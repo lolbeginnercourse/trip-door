@@ -1,0 +1,31 @@
+id,name,url,additional_source,review_attempt_date,checked,source_status,retrieval_freshness,evidence_level,region_scope,branch_verified,review_due,v5_review_origin,snapshot_date
+embroidery-01,Y.T.C,https://kameoka-ytc.com/service/,https://kameoka-ytc.com/mochikomi/,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,京都府亀岡市・発送相談,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+embroidery-02,ユニクロ,https://www.uniqlo.com/jp/ja/special-feature/sustainability/re-uniqlo-studio,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,国内のRE.UNIQLO STUDIO対象店舗,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+embroidery-03,無印良品,https://www.muji.com/jp/shop/service/embroidery/,,2026-12-20,,転送先のみ取得・サービス本文未確認,本文なし,参照制限あり,現行対象店舗未確認,False,2026-12-21,第4版の取得記録を継承（第5版では再取得していない）,
+embroidery-04,SeeQ Creationlab,https://www.seeq-kyoto.com/mochikomi/embroidery/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,京都・事前相談／発送,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+embroidery-05,ナイスユニ,https://food-uni.com/page/contents/12367/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,福岡県・実店舗,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+embroidery-06,ナイスユニ,https://food-uni.com/page/contents/12367/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,福岡県・実店舗,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+wood-01,カインズ,https://customer.cainz.com/support/faq/0000000169/0000000171/000001427,,2026-12-20,,公式検索索引のみ・本文取得不可,索引約1週間前,参照制限あり,カインズの対象購入店舗,False,2026-12-21,第4版の取得記録を継承（第5版では再取得していない）,
+wood-02,カインズ,https://diy-style.cainz.com/factory/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,カインズ工房設置店舗,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+wood-03,コーナン,https://contents.kohnan-eshop.com/service-wood-cutting/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,コーナンの対応店舗,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+wood-04,みんなの木工房DIY好き。,https://www.diysuki.com/%E6%9C%A8%E6%9D%90%E3%82%AB%E3%83%83%E3%83%88/,,2026-12-20,,公式本文取得（取得内容の範囲）,約4か月前,取得内容が古い,工房への本人持参・所在地は公式案内参照,False,2026-12-21,第4版の取得記録を継承（第5版では再取得していない）,
+laminate-01,キンコーズ,https://www.kinkos.co.jp/service/laminate,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,キンコーズ対応店舗,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+laminate-02,キンコーズ,https://www.kinkos.co.jp/service/self-laminate,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,キンコーズ対応店舗（3店舗除外）,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+laminate-03,晴光デジタルクリエイト,https://www.seiko-dcs.co.jp/catalog/lamination.html,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,新潟県・公式店舗案内参照,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+laminate-04,京都こぴい,https://kyotocopy.tkc.best-hp.jp/kakou,,2026-12-20,,公式本文取得（取得内容の範囲）,約4か月前,取得内容が古い,京都市・公式店舗案内参照,False,2026-12-21,第4版の取得記録を継承（第5版では再取得していない）,
+laminate-05,西武写真印刷,https://www.i-seibu.co.jp/lami.html,,2026-12-20,,公式本文取得（取得内容の範囲）,約5か月前,取得内容が古い,東京都豊島区目白,False,2026-12-21,第4版の取得記録を継承（第5版では再取得していない）,
+laminate-06,45プリントプロ,https://www.45color.co.jp/print/print_other/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,45プリントプロ対応店舗,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+laminate-07,デジタルプリント,https://www.dpmz.jp/product/laminate/,,2026-12-20,,公式本文取得（取得内容の範囲）,約5か月前,取得内容が古い,公式店舗案内参照,False,2026-12-21,第4版の取得記録を継承（第5版では再取得していない）,
+photo-01,カメラのキタムラ,https://www.kitamura-print.com/data_conversion/data_cd/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,カメラのキタムラ対応店舗,False,2027-01-20,第5版で公式掲載情報を再確認（店舗・見積未確認）,2026-12-20
+photo-02,節目写真館,https://fushime.com/,https://fushime.com/service/,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,郵送,False,2026-12-21,第5版で公式掲載情報を再確認（店舗・見積未確認）,2026-12-20
+photo-03,富士フイルム,https://www.fujifilm.com/jp/ja/consumer/photoprinting/photo-organization/media/photo-to-dvd,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,取扱店・ネット注文案内,False,2027-01-20,第5版で公式掲載情報を再確認（店舗・見積未確認）,2026-12-20
+tshirt-02,キンコーズ,https://www.kinkos.co.jp/news/heat-transfer-printing/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,名古屋・京都・大阪・神戸の6店舗,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+tshirt-03,アトムプリント,https://www.atom-print.com/item04_1/,https://www.atom-print.com/ask_type/take/,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,大阪・谷町本店ほか相談,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+tshirt-04,キンコーズ,https://www.kinkos.co.jp/news/heat-transfer-printing/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,名古屋・京都・大阪・神戸の6店舗,False,2027-01-20,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+randoseru-01,Askalカバン工房,https://askal.jp/randoseru-remake/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,郵送・公式案内参照,False,2026-12-21,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+randoseru-02,土屋鞄,https://tsuchiya-randoseru.jp/collections/remake_othercompanies,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,郵送・期間限定,False,2026-12-21,第4版の取得記録を継承（第5版では再取得していない）,2026-12-20
+randoseru-03,黒川鞄工房,https://kurokawa-kaban.com/products/rm3,https://kurokawa-kaban.com/pages/remake,2026-12-20,,公式商品URLの本文再取得不可,本文なし,参照制限あり,現行受付未確認,False,2026-12-21,第4版の取得記録を継承（第5版では再取得していない）,
+photo-04,コイデカメラ,https://www.koide.jp/service/data/maintenance/cd-dvd/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,コイデカメラ対応店舗,False,2027-01-20,第5版で新規公式本文を参照（店舗・見積未確認）,2026-12-20
+photo-05,ジェイピーシー,https://www.jp-c.jp/contents/scan_home/index.html,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,原稿送付・返却条件を公式に確認,False,2027-01-20,第5版で新規公式本文を参照（店舗・見積未確認）,2026-12-20
+photo-06,パレットプラザ,https://www.paletteplaza.jp/print/service/,,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,公式本文参照,パレットプラザ対応店舗,False,2027-01-20,第5版で新規公式本文を参照（店舗・見積未確認）,2026-12-20
+

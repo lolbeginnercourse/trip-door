@@ -1,0 +1,9 @@
+id,a4,a3,a2,fixed,tax,limit,total_known,provider,service,bring,source_url,checked,review_attempt_date,source_status,retrieval_freshness,thickness_um,price_comparable,published_formula_known,actual_total_verified
+laminate-01,352,616,1430,2640,税込,持参手数料1注文につき。地域差・端数差あり。,False,キンコーズ,スタッフ加工,条件付き,https://www.kinkos.co.jp/service/laminate,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,100,True,True,False
+laminate-02,165,275,,0,税込,セルフ。A2対象外。対応店舗のみ。,False,キンコーズ,セルフラミネート,条件付き,https://www.kinkos.co.jp/service/self-laminate,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,100,True,True,False
+laminate-03,220,330,770,,税込,持参品1枚から。追加料金の有無未確認。,False,晴光デジタルクリエイト,両面パウチ（100μm）,条件付き,https://www.seiko-dcs.co.jp/catalog/lamination.html,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,100,True,False,False
+laminate-04,176,297,880,,税込・会員,会員価格。枚数割との併用不可。一般価格・加算未確認。,False,京都こぴい,両面パウチ（100μm）,条件付き,https://kyotocopy.tkc.best-hp.jp/kakou,,2026-12-20,公式本文取得（取得内容の範囲）,約4か月前,100,True,False,False
+laminate-05,300,370,1800,,税抜,税率10%で換算可能。持参時の加算・最小数未確認。,False,西武写真印刷,ラミネート（100μm）,条件付き,https://www.i-seibu.co.jp/lami.html,,2026-12-20,公式本文取得（取得内容の範囲）,約5か月前,100,True,False,False
+laminate-06,165,275,682,,税込,1〜9枚の価格。持参印刷物不可。,False,45プリントプロ,両面パウチ（100μm）,不可,https://www.45color.co.jp/print/print_other/,2026-12-20,2026-12-20,公式本文取得（取得内容の範囲）,当日取得表示,100,False,False,False
+laminate-07,330,550,,,税込,持参印刷物不可。大判は基本的に片面のため除外。,False,デジタルプリント,ラミネート・パウチ,不可,https://www.dpmz.jp/product/laminate/,,2026-12-20,公式本文取得（取得内容の範囲）,約5か月前,,False,False,False
+

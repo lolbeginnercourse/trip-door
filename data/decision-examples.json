@@ -1,0 +1,2623 @@
+{
+  "version": "7.0",
+  "as_of": "2026-12-20",
+  "scope": "仮定条件に対する公式掲載条件の判定・試算。実利用・見積未確認。",
+  "cases": [
+    {
+      "case_id": "name-one",
+      "title": "持参品1点に名前を刺繍",
+      "topic": "embroidery",
+      "citation_path": "topics/embroidery.html#embroidery-answer-04",
+      "results": [
+        {
+          "service_id": "embroidery-05",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "持参",
+            "items": 1,
+            "colors": 5,
+            "width_mm": 120,
+            "height_mm": 80,
+            "one_position": true,
+            "one_order": true
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 1100,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 1,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-05--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "持参",
+              "expected": [
+                "持参"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-05--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "colors",
+              "op": "le",
+              "input": 5,
+              "expected": 8,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-05--v7-max_colors"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "colors",
+              "op": "le",
+              "input": 5,
+              "expected": 5,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-05--v7-standard_colors"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "width_mm",
+              "op": "le",
+              "input": 120,
+              "expected": 120,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-05--v7-standard_width"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "height_mm",
+              "op": "le",
+              "input": 80,
+              "expected": 80,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-05--v7-standard_height"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "embroidery-05--v7-consultation",
+            "embroidery-05--v7-min_items",
+            "embroidery-05--v7-origin",
+            "embroidery-05--v7-max_colors",
+            "embroidery-05--v7-standard_colors",
+            "embroidery-05--v7-standard_width",
+            "embroidery-05--v7-standard_height",
+            "embroidery-05--v7-item_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "embroidery-05--v7-item_fee",
+              "unit_price": 1100,
+              "unit": "JPY/点",
+              "multiplier": 1,
+              "subtotal": 1100
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "素材・形状の現物確認、事前予約、権利確認が必要。基本範囲外は見積もり。",
+            "来店予約・現物確認が必要。"
+          ]
+        }
+      ],
+      "note": "福岡のナイスユニ。予約・現物確認が必要。"
+    },
+    {
+      "case_id": "logo-first",
+      "title": "持参品1点に初回ロゴ刺繍",
+      "topic": "embroidery",
+      "citation_path": "topics/embroidery.html#v7-logo-first",
+      "results": [
+        {
+          "service_id": "embroidery-06",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "持参",
+            "items": 1,
+            "colors": 5,
+            "width_mm": 120,
+            "height_mm": 80,
+            "one_position": true,
+            "one_order": true,
+            "same_design": true,
+            "files": 1,
+            "first_order": true
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 5500,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 1,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "持参",
+              "expected": [
+                "持参"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "colors",
+              "op": "le",
+              "input": 5,
+              "expected": 8,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-max_colors"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "colors",
+              "op": "le",
+              "input": 5,
+              "expected": 5,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-standard_colors"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "width_mm",
+              "op": "le",
+              "input": 120,
+              "expected": 120,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-standard_width"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "height_mm",
+              "op": "le",
+              "input": 80,
+              "expected": 80,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-standard_height"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "embroidery-06--v7-consultation",
+            "embroidery-06--v7-min_items",
+            "embroidery-06--v7-origin",
+            "embroidery-06--v7-max_colors",
+            "embroidery-06--v7-standard_colors",
+            "embroidery-06--v7-standard_width",
+            "embroidery-06--v7-standard_height",
+            "embroidery-06--v7-item_fee",
+            "embroidery-06--v7-initial_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "embroidery-06--v7-item_fee",
+              "unit_price": 2200,
+              "unit": "JPY/点",
+              "multiplier": 1,
+              "subtotal": 2200
+            },
+            {
+              "fact_id": "embroidery-06--v7-initial_fee",
+              "unit_price": 3300,
+              "unit": "JPY/データ",
+              "multiplier": 1,
+              "subtotal": 3300
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "素材・形状の現物確認、事前予約、権利確認が必要。基本範囲外は見積もり。",
+            "来店予約・現物確認が必要。ロゴは同一データの初回／再利用を区別。"
+          ]
+        }
+      ],
+      "note": "別のデザイン・素材・配置の場合は同じ価格とは限らない。"
+    },
+    {
+      "case_id": "logo-seven",
+      "title": "7色のロゴ刺繍",
+      "topic": "embroidery",
+      "citation_path": "topics/embroidery.html#v7-logo-seven",
+      "results": [
+        {
+          "service_id": "embroidery-06",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "持参",
+            "items": 1,
+            "colors": 7,
+            "width_mm": 120,
+            "height_mm": 80,
+            "one_position": true,
+            "one_order": true,
+            "same_design": true,
+            "files": 1,
+            "first_order": true
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "quote_required",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 1,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "持参",
+              "expected": [
+                "持参"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "colors",
+              "op": "le",
+              "input": 7,
+              "expected": 8,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-max_colors"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "colors",
+              "op": "le",
+              "input": 7,
+              "expected": 5,
+              "result": "quote_required",
+              "fact_ids": [
+                "embroidery-06--v7-standard_colors"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "width_mm",
+              "op": "le",
+              "input": 120,
+              "expected": 120,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-standard_width"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "height_mm",
+              "op": "le",
+              "input": 80,
+              "expected": 80,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-standard_height"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "embroidery-06--v7-consultation",
+            "embroidery-06--v7-min_items",
+            "embroidery-06--v7-origin",
+            "embroidery-06--v7-max_colors",
+            "embroidery-06--v7-standard_colors",
+            "embroidery-06--v7-standard_width",
+            "embroidery-06--v7-standard_height"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "素材・形状の現物確認、事前予約、権利確認が必要。基本範囲外は見積もり。",
+            "来店予約・現物確認が必要。ロゴは同一データの初回／再利用を区別。"
+          ]
+        }
+      ],
+      "note": "5色を超えても最大8色の範囲内。加工不可とは断定しない。"
+    },
+    {
+      "case_id": "logo-nine",
+      "title": "9色のロゴ刺繍",
+      "topic": "embroidery",
+      "citation_path": "topics/embroidery.html#v7-logo-nine",
+      "results": [
+        {
+          "service_id": "embroidery-06",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "持参",
+            "items": 1,
+            "colors": 9,
+            "width_mm": 120,
+            "height_mm": 80,
+            "one_position": true,
+            "one_order": true,
+            "same_design": true,
+            "files": 1,
+            "first_order": true
+          },
+          "decision": "outside_published_scope",
+          "price_status": "not_calculated",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 1,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "持参",
+              "expected": [
+                "持参"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "colors",
+              "op": "le",
+              "input": 9,
+              "expected": 8,
+              "result": "outside_published_scope",
+              "fact_ids": [
+                "embroidery-06--v7-max_colors"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "embroidery-06--v7-consultation",
+            "embroidery-06--v7-min_items",
+            "embroidery-06--v7-origin",
+            "embroidery-06--v7-max_colors"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "素材・形状の現物確認、事前予約、権利確認が必要。基本範囲外は見積もり。"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "case_id": "logo-repeat",
+      "title": "同一ロゴデータの再利用・5点",
+      "topic": "embroidery",
+      "citation_path": "topics/embroidery.html#v7-logo-repeat",
+      "results": [
+        {
+          "service_id": "embroidery-06",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "持参",
+            "items": 5,
+            "colors": 5,
+            "width_mm": 120,
+            "height_mm": 80,
+            "one_position": true,
+            "one_order": true,
+            "same_design": true,
+            "files": 1,
+            "first_order": false
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 11000,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 5,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "持参",
+              "expected": [
+                "持参"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "colors",
+              "op": "le",
+              "input": 5,
+              "expected": 8,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-max_colors"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "colors",
+              "op": "le",
+              "input": 5,
+              "expected": 5,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-standard_colors"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "width_mm",
+              "op": "le",
+              "input": 120,
+              "expected": 120,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-standard_width"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "height_mm",
+              "op": "le",
+              "input": 80,
+              "expected": 80,
+              "result": "pass",
+              "fact_ids": [
+                "embroidery-06--v7-standard_height"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "embroidery-06--v7-consultation",
+            "embroidery-06--v7-min_items",
+            "embroidery-06--v7-origin",
+            "embroidery-06--v7-max_colors",
+            "embroidery-06--v7-standard_colors",
+            "embroidery-06--v7-standard_width",
+            "embroidery-06--v7-standard_height",
+            "embroidery-06--v7-item_fee",
+            "embroidery-06--v7-repeat_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "embroidery-06--v7-item_fee",
+              "unit_price": 2200,
+              "unit": "JPY/点",
+              "multiplier": 5,
+              "subtotal": 11000
+            },
+            {
+              "fact_id": "embroidery-06--v7-repeat_fee",
+              "unit_price": 0,
+              "unit": "JPY/データ",
+              "multiplier": 1,
+              "subtotal": 0
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "素材・形状の現物確認、事前予約、権利確認が必要。基本範囲外は見積もり。",
+            "来店予約・現物確認が必要。ロゴは同一データの初回／再利用を区別。"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "case_id": "lam-a4",
+      "title": "持参A4原稿1枚・標準100μm",
+      "topic": "laminate",
+      "citation_path": "topics/laminate.html#laminate-answer-02",
+      "results": [
+        {
+          "service_id": "laminate-02",
+          "as_of": "2026-12-20",
+          "context": {
+            "size": "A4",
+            "film_um": 100,
+            "origin": "持参",
+            "items": 1,
+            "one_order": true,
+            "standard_original": true,
+            "irreplaceable": false,
+            "heat_sensitive": false,
+            "store": "四条烏丸店"
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 165,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "size",
+              "op": "in",
+              "input": "A4",
+              "expected": [
+                "名刺",
+                "写真",
+                "A4",
+                "A3",
+                "B5",
+                "B4"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-sizes"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "irreplaceable",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-irreplaceable"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "heat_sensitive",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-heat_sensitive"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "not_in",
+              "input": "四条烏丸店",
+              "expected": [
+                "虎ノ門店",
+                "麹町店",
+                "大手町店"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-excluded_stores"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "laminate-02--v7-sizes",
+            "laminate-02--v7-irreplaceable",
+            "laminate-02--v7-heat_sensitive",
+            "laminate-02--v7-excluded_stores",
+            "laminate-02--v7-a4_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "laminate-02--v7-a4_fee",
+              "unit_price": 165,
+              "unit": "JPY/枚",
+              "multiplier": 1,
+              "subtotal": 165
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "個別の原稿・店舗受付は未確認。加工に不向きな原稿もある。",
+            "A4・標準100μm・持参した通常紙・1注文に限定。追加費用、店舗価格差は要確認。"
+          ]
+        },
+        {
+          "service_id": "laminate-01",
+          "as_of": "2026-12-20",
+          "context": {
+            "size": "A4",
+            "film_um": 100,
+            "origin": "持参",
+            "items": 1,
+            "one_order": true,
+            "standard_original": true,
+            "irreplaceable": false,
+            "heat_sensitive": false,
+            "store": "四条烏丸店"
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 2992,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "size",
+              "op": "in",
+              "input": "A4",
+              "expected": [
+                "名刺",
+                "写真",
+                "A4",
+                "A3",
+                "B5",
+                "B4",
+                "A2",
+                "A1",
+                "A0",
+                "B3",
+                "B2",
+                "B1",
+                "B0"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "laminate-01--v7-sizes"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "irreplaceable",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-01--v7-irreplaceable"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "heat_sensitive",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-01--v7-heat_sensitive"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "laminate-01--v7-sizes",
+            "laminate-01--v7-irreplaceable",
+            "laminate-01--v7-heat_sensitive",
+            "laminate-01--v7-a4_fee",
+            "laminate-01--v7-bring_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "laminate-01--v7-a4_fee",
+              "unit_price": 352,
+              "unit": "JPY/枚",
+              "multiplier": 1,
+              "subtotal": 352
+            },
+            {
+              "fact_id": "laminate-01--v7-bring_fee",
+              "unit_price": 2640,
+              "unit": "JPY/注文",
+              "multiplier": 1,
+              "subtotal": 2640
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "個別の原稿・店舗受付は未確認。加工に不向きな原稿もある。",
+            "A4・標準100μm・持参した通常紙・1注文に限定。追加費用、店舗価格差は要確認。"
+          ]
+        }
+      ],
+      "note": "セルフとスタッフ作業の差は2,827円（同一原稿条件の掲載料試算）。店舗差と実精算額は未確認。"
+    },
+    {
+      "case_id": "lam-a2",
+      "title": "持参A2ポスター1枚・標準100μm",
+      "topic": "laminate",
+      "citation_path": "topics/laminate.html#laminate-answer-03",
+      "results": [
+        {
+          "service_id": "laminate-02",
+          "as_of": "2026-12-20",
+          "context": {
+            "size": "A2",
+            "film_um": 100,
+            "origin": "持参",
+            "items": 1,
+            "one_order": true,
+            "standard_original": true,
+            "irreplaceable": false,
+            "heat_sensitive": false,
+            "store": "四条烏丸店"
+          },
+          "decision": "outside_published_scope",
+          "price_status": "not_calculated",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "size",
+              "op": "in",
+              "input": "A2",
+              "expected": [
+                "名刺",
+                "写真",
+                "A4",
+                "A3",
+                "B5",
+                "B4"
+              ],
+              "result": "outside_published_scope",
+              "fact_ids": [
+                "laminate-02--v7-sizes"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "irreplaceable",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-irreplaceable"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "heat_sensitive",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-heat_sensitive"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "not_in",
+              "input": "四条烏丸店",
+              "expected": [
+                "虎ノ門店",
+                "麹町店",
+                "大手町店"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-excluded_stores"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "laminate-02--v7-sizes",
+            "laminate-02--v7-irreplaceable",
+            "laminate-02--v7-heat_sensitive",
+            "laminate-02--v7-excluded_stores"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "個別の原稿・店舗受付は未確認。加工に不向きな原稿もある。"
+          ]
+        },
+        {
+          "service_id": "laminate-01",
+          "as_of": "2026-12-20",
+          "context": {
+            "size": "A2",
+            "film_um": 100,
+            "origin": "持参",
+            "items": 1,
+            "one_order": true,
+            "standard_original": true,
+            "irreplaceable": false,
+            "heat_sensitive": false,
+            "store": "四条烏丸店"
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 4070,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "size",
+              "op": "in",
+              "input": "A2",
+              "expected": [
+                "名刺",
+                "写真",
+                "A4",
+                "A3",
+                "B5",
+                "B4",
+                "A2",
+                "A1",
+                "A0",
+                "B3",
+                "B2",
+                "B1",
+                "B0"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "laminate-01--v7-sizes"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "irreplaceable",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-01--v7-irreplaceable"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "heat_sensitive",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-01--v7-heat_sensitive"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "laminate-01--v7-sizes",
+            "laminate-01--v7-irreplaceable",
+            "laminate-01--v7-heat_sensitive",
+            "laminate-01--v7-a2_fee",
+            "laminate-01--v7-bring_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "laminate-01--v7-a2_fee",
+              "unit_price": 1430,
+              "unit": "JPY/枚",
+              "multiplier": 1,
+              "subtotal": 1430
+            },
+            {
+              "fact_id": "laminate-01--v7-bring_fee",
+              "unit_price": 2640,
+              "unit": "JPY/注文",
+              "multiplier": 1,
+              "subtotal": 2640
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "個別の原稿・店舗受付は未確認。加工に不向きな原稿もある。",
+            "A4・標準100μm・持参した通常紙・1注文に限定。追加費用、店舗価格差は要確認。"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "case_id": "lam-original",
+      "title": "代替できない貴重な原本",
+      "topic": "laminate",
+      "citation_path": "topics/laminate.html#laminate-answer-04",
+      "results": [
+        {
+          "service_id": "laminate-02",
+          "as_of": "2026-12-20",
+          "context": {
+            "size": "A4",
+            "film_um": 100,
+            "origin": "持参",
+            "items": 1,
+            "one_order": true,
+            "standard_original": true,
+            "irreplaceable": true,
+            "heat_sensitive": false,
+            "store": "四条烏丸店"
+          },
+          "decision": "outside_published_scope",
+          "price_status": "not_calculated",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "size",
+              "op": "in",
+              "input": "A4",
+              "expected": [
+                "名刺",
+                "写真",
+                "A4",
+                "A3",
+                "B5",
+                "B4"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-sizes"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "irreplaceable",
+              "op": "eq",
+              "input": true,
+              "expected": false,
+              "result": "outside_published_scope",
+              "fact_ids": [
+                "laminate-02--v7-irreplaceable"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "heat_sensitive",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-heat_sensitive"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "not_in",
+              "input": "四条烏丸店",
+              "expected": [
+                "虎ノ門店",
+                "麹町店",
+                "大手町店"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-excluded_stores"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "laminate-02--v7-sizes",
+            "laminate-02--v7-irreplaceable",
+            "laminate-02--v7-heat_sensitive",
+            "laminate-02--v7-excluded_stores"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "個別の原稿・店舗受付は未確認。加工に不向きな原稿もある。"
+          ]
+        },
+        {
+          "service_id": "laminate-01",
+          "as_of": "2026-12-20",
+          "context": {
+            "size": "A4",
+            "film_um": 100,
+            "origin": "持参",
+            "items": 1,
+            "one_order": true,
+            "standard_original": true,
+            "irreplaceable": true,
+            "heat_sensitive": false,
+            "store": "四条烏丸店"
+          },
+          "decision": "outside_published_scope",
+          "price_status": "not_calculated",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "size",
+              "op": "in",
+              "input": "A4",
+              "expected": [
+                "名刺",
+                "写真",
+                "A4",
+                "A3",
+                "B5",
+                "B4",
+                "A2",
+                "A1",
+                "A0",
+                "B3",
+                "B2",
+                "B1",
+                "B0"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "laminate-01--v7-sizes"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "irreplaceable",
+              "op": "eq",
+              "input": true,
+              "expected": false,
+              "result": "outside_published_scope",
+              "fact_ids": [
+                "laminate-01--v7-irreplaceable"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "heat_sensitive",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-01--v7-heat_sensitive"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "laminate-01--v7-sizes",
+            "laminate-01--v7-irreplaceable",
+            "laminate-01--v7-heat_sensitive"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "個別の原稿・店舗受付は未確認。加工に不向きな原稿もある。"
+          ]
+        }
+      ],
+      "note": "原本ではなくコピーの加工を検討する。"
+    },
+    {
+      "case_id": "lam-store",
+      "title": "虎ノ門店でセルフラミネート",
+      "topic": "laminate",
+      "citation_path": "topics/laminate.html#v7-lam-store",
+      "results": [
+        {
+          "service_id": "laminate-02",
+          "as_of": "2026-12-20",
+          "context": {
+            "size": "A4",
+            "film_um": 100,
+            "origin": "持参",
+            "items": 1,
+            "one_order": true,
+            "standard_original": true,
+            "irreplaceable": false,
+            "heat_sensitive": false,
+            "store": "虎ノ門店"
+          },
+          "decision": "outside_published_scope",
+          "price_status": "not_calculated",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "size",
+              "op": "in",
+              "input": "A4",
+              "expected": [
+                "名刺",
+                "写真",
+                "A4",
+                "A3",
+                "B5",
+                "B4"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-sizes"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "irreplaceable",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-irreplaceable"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "heat_sensitive",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "laminate-02--v7-heat_sensitive"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "not_in",
+              "input": "虎ノ門店",
+              "expected": [
+                "虎ノ門店",
+                "麹町店",
+                "大手町店"
+              ],
+              "result": "outside_published_scope",
+              "fact_ids": [
+                "laminate-02--v7-excluded_stores"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "laminate-02--v7-sizes",
+            "laminate-02--v7-irreplaceable",
+            "laminate-02--v7-heat_sensitive",
+            "laminate-02--v7-excluded_stores"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "個別の原稿・店舗受付は未確認。加工に不向きな原稿もある。"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "case_id": "shirt-self",
+      "title": "ポリエステル100%持参Tシャツ1枚・セルフ転写",
+      "topic": "tshirt",
+      "citation_path": "topics/tshirt.html#tshirt-answer-01",
+      "results": [
+        {
+          "service_id": "tshirt-02",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "持参",
+            "items": 1,
+            "material": "ポリエステル100%",
+            "white_ink": false,
+            "width_mm": 203,
+            "height_mm": 305,
+            "store": "四条烏丸店",
+            "faces": 1,
+            "files": 1,
+            "one_order": true
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 1650,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "in",
+              "input": "四条烏丸店",
+              "expected": [
+                "池下店",
+                "伏見店",
+                "四条烏丸店",
+                "梅田店",
+                "御堂筋本町店",
+                "三宮店"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-stores"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 1,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "持参",
+              "expected": [
+                "持参",
+                "店舗購入"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "material",
+              "op": "eq",
+              "input": "ポリエステル100%",
+              "expected": "ポリエステル100%",
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-material"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "white_ink",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-white_ink"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "width_mm",
+              "op": "le",
+              "input": 203,
+              "expected": 203,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-max_width"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "height_mm",
+              "op": "le",
+              "input": 305,
+              "expected": 305,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-max_height"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "tshirt-02--v7-stores",
+            "tshirt-02--v7-min_items",
+            "tshirt-02--v7-origin",
+            "tshirt-02--v7-material",
+            "tshirt-02--v7-white_ink",
+            "tshirt-02--v7-max_width",
+            "tshirt-02--v7-max_height",
+            "tshirt-02--v7-print_fee",
+            "tshirt-02--v7-own_shirt_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "tshirt-02--v7-print_fee",
+              "unit_price": 1650,
+              "unit": "JPY/面",
+              "multiplier": 1,
+              "subtotal": 1650
+            },
+            {
+              "fact_id": "tshirt-02--v7-own_shirt_fee",
+              "unit_price": 0,
+              "unit": "JPY/枚",
+              "multiplier": 1,
+              "subtotal": 0
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "実際の店舗受付・対応データ・権利関係・仕上がりは要確認。30枚以上は店舗へ相談。",
+            "印刷面数とファイル数を区別。通常の公開料金の試算。"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "case_id": "shirt-staff",
+      "title": "店舗購入Tシャツ10枚・スタッフ転写・同一ファイル1件",
+      "topic": "tshirt",
+      "citation_path": "topics/tshirt.html#tshirt-answer-03",
+      "results": [
+        {
+          "service_id": "tshirt-04",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "店舗購入",
+            "items": 10,
+            "material": "ポリエステル100%",
+            "white_ink": false,
+            "width_mm": 203,
+            "height_mm": 305,
+            "store": "四条烏丸店",
+            "faces": 10,
+            "files": 1,
+            "one_order": true
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 31020,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "in",
+              "input": "四条烏丸店",
+              "expected": [
+                "池下店",
+                "伏見店",
+                "四条烏丸店",
+                "梅田店",
+                "御堂筋本町店",
+                "三宮店"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-stores"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 10,
+              "expected": 10,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "店舗購入",
+              "expected": [
+                "店舗購入"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "material",
+              "op": "eq",
+              "input": "ポリエステル100%",
+              "expected": "ポリエステル100%",
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-material"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "white_ink",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-white_ink"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "width_mm",
+              "op": "le",
+              "input": 203,
+              "expected": 203,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-max_width"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "height_mm",
+              "op": "le",
+              "input": 305,
+              "expected": 305,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-max_height"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "items",
+              "op": "le",
+              "input": 10,
+              "expected": 29,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-quote_max_items"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "tshirt-04--v7-stores",
+            "tshirt-04--v7-min_items",
+            "tshirt-04--v7-origin",
+            "tshirt-04--v7-material",
+            "tshirt-04--v7-white_ink",
+            "tshirt-04--v7-max_width",
+            "tshirt-04--v7-max_height",
+            "tshirt-04--v7-quote_max_items",
+            "tshirt-04--v7-print_fee",
+            "tshirt-04--v7-shirt_fee",
+            "tshirt-04--v7-file_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "tshirt-04--v7-print_fee",
+              "unit_price": 1980,
+              "unit": "JPY/面",
+              "multiplier": 10,
+              "subtotal": 19800
+            },
+            {
+              "fact_id": "tshirt-04--v7-shirt_fee",
+              "unit_price": 990,
+              "unit": "JPY/枚",
+              "multiplier": 10,
+              "subtotal": 9900
+            },
+            {
+              "fact_id": "tshirt-04--v7-file_fee",
+              "unit_price": 1320,
+              "unit": "JPY/ファイル",
+              "multiplier": 1,
+              "subtotal": 1320
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "実際の店舗受付・対応データ・権利関係・仕上がりは要確認。30枚以上は店舗へ相談。",
+            "印刷面数とファイル数を区別。通常の公開料金の試算。"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "case_id": "shirt-cotton",
+      "title": "綿100%の持参Tシャツ1枚",
+      "topic": "tshirt",
+      "citation_path": "topics/tshirt.html#v7-shirt-cotton",
+      "results": [
+        {
+          "service_id": "tshirt-02",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "持参",
+            "items": 1,
+            "material": "綿100%",
+            "white_ink": false,
+            "width_mm": 203,
+            "height_mm": 305,
+            "store": "四条烏丸店",
+            "faces": 1,
+            "files": 1,
+            "one_order": true
+          },
+          "decision": "outside_published_scope",
+          "price_status": "not_calculated",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "in",
+              "input": "四条烏丸店",
+              "expected": [
+                "池下店",
+                "伏見店",
+                "四条烏丸店",
+                "梅田店",
+                "御堂筋本町店",
+                "三宮店"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-stores"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 1,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "持参",
+              "expected": [
+                "持参",
+                "店舗購入"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "material",
+              "op": "eq",
+              "input": "綿100%",
+              "expected": "ポリエステル100%",
+              "result": "outside_published_scope",
+              "fact_ids": [
+                "tshirt-02--v7-material"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "white_ink",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-white_ink"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "width_mm",
+              "op": "le",
+              "input": 203,
+              "expected": 203,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-max_width"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "height_mm",
+              "op": "le",
+              "input": 305,
+              "expected": 305,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-max_height"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "tshirt-02--v7-stores",
+            "tshirt-02--v7-min_items",
+            "tshirt-02--v7-origin",
+            "tshirt-02--v7-material",
+            "tshirt-02--v7-white_ink",
+            "tshirt-02--v7-max_width",
+            "tshirt-02--v7-max_height"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "実際の店舗受付・対応データ・権利関係・仕上がりは要確認。30枚以上は店舗へ相談。"
+          ]
+        },
+        {
+          "service_id": "tshirt-04",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "持参",
+            "items": 1,
+            "material": "綿100%",
+            "white_ink": false,
+            "width_mm": 203,
+            "height_mm": 305,
+            "store": "四条烏丸店",
+            "faces": 1,
+            "files": 1,
+            "one_order": true
+          },
+          "decision": "outside_published_scope",
+          "price_status": "not_calculated",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "in",
+              "input": "四条烏丸店",
+              "expected": [
+                "池下店",
+                "伏見店",
+                "四条烏丸店",
+                "梅田店",
+                "御堂筋本町店",
+                "三宮店"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-stores"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 1,
+              "expected": 10,
+              "result": "outside_published_scope",
+              "fact_ids": [
+                "tshirt-04--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "持参",
+              "expected": [
+                "店舗購入"
+              ],
+              "result": "outside_published_scope",
+              "fact_ids": [
+                "tshirt-04--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "material",
+              "op": "eq",
+              "input": "綿100%",
+              "expected": "ポリエステル100%",
+              "result": "outside_published_scope",
+              "fact_ids": [
+                "tshirt-04--v7-material"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "white_ink",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-white_ink"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "width_mm",
+              "op": "le",
+              "input": 203,
+              "expected": 203,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-max_width"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "height_mm",
+              "op": "le",
+              "input": 305,
+              "expected": 305,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-max_height"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "tshirt-04--v7-stores",
+            "tshirt-04--v7-min_items",
+            "tshirt-04--v7-origin",
+            "tshirt-04--v7-material",
+            "tshirt-04--v7-white_ink",
+            "tshirt-04--v7-max_width",
+            "tshirt-04--v7-max_height"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "実際の店舗受付・対応データ・権利関係・仕上がりは要確認。30枚以上は店舗へ相談。"
+          ]
+        }
+      ],
+      "note": "他社のプリント技術まで不可と判断しない。"
+    },
+    {
+      "case_id": "shirt-material-unknown",
+      "title": "持参Tシャツ1枚・素材不明",
+      "topic": "tshirt",
+      "citation_path": "topics/tshirt.html#v7-shirt-material-unknown",
+      "results": [
+        {
+          "service_id": "tshirt-02",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "持参",
+            "items": 1,
+            "white_ink": false,
+            "width_mm": 203,
+            "height_mm": 305,
+            "store": "四条烏丸店",
+            "faces": 1,
+            "files": 1,
+            "one_order": true
+          },
+          "decision": "unknown",
+          "price_status": "not_calculated",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "in",
+              "input": "四条烏丸店",
+              "expected": [
+                "池下店",
+                "伏見店",
+                "四条烏丸店",
+                "梅田店",
+                "御堂筋本町店",
+                "三宮店"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-stores"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 1,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "持参",
+              "expected": [
+                "持参",
+                "店舗購入"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "material",
+              "op": "eq",
+              "input": null,
+              "expected": "ポリエステル100%",
+              "result": "missing_input",
+              "fact_ids": [
+                "tshirt-02--v7-material"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "white_ink",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-white_ink"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "width_mm",
+              "op": "le",
+              "input": 203,
+              "expected": 203,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-max_width"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "height_mm",
+              "op": "le",
+              "input": 305,
+              "expected": 305,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-max_height"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "tshirt-02--v7-stores",
+            "tshirt-02--v7-min_items",
+            "tshirt-02--v7-origin",
+            "tshirt-02--v7-material",
+            "tshirt-02--v7-white_ink",
+            "tshirt-02--v7-max_width",
+            "tshirt-02--v7-max_height"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "実際の店舗受付・対応データ・権利関係・仕上がりは要確認。30枚以上は店舗へ相談。"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "case_id": "shirt-store",
+      "title": "公式6店舗以外の店舗でセルフ転写",
+      "topic": "tshirt",
+      "citation_path": "topics/tshirt.html#v7-shirt-store",
+      "results": [
+        {
+          "service_id": "tshirt-02",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "持参",
+            "items": 1,
+            "material": "ポリエステル100%",
+            "white_ink": false,
+            "width_mm": 203,
+            "height_mm": 305,
+            "store": "6店舗以外",
+            "faces": 1,
+            "files": 1,
+            "one_order": true
+          },
+          "decision": "outside_published_scope",
+          "price_status": "not_calculated",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "in",
+              "input": "6店舗以外",
+              "expected": [
+                "池下店",
+                "伏見店",
+                "四条烏丸店",
+                "梅田店",
+                "御堂筋本町店",
+                "三宮店"
+              ],
+              "result": "outside_published_scope",
+              "fact_ids": [
+                "tshirt-02--v7-stores"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 1,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "持参",
+              "expected": [
+                "持参",
+                "店舗購入"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "material",
+              "op": "eq",
+              "input": "ポリエステル100%",
+              "expected": "ポリエステル100%",
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-material"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "white_ink",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-white_ink"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "width_mm",
+              "op": "le",
+              "input": 203,
+              "expected": 203,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-max_width"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "height_mm",
+              "op": "le",
+              "input": 305,
+              "expected": 305,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-02--v7-max_height"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "tshirt-02--v7-stores",
+            "tshirt-02--v7-min_items",
+            "tshirt-02--v7-origin",
+            "tshirt-02--v7-material",
+            "tshirt-02--v7-white_ink",
+            "tshirt-02--v7-max_width",
+            "tshirt-02--v7-max_height"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "実際の店舗受付・対応データ・権利関係・仕上がりは要確認。30枚以上は店舗へ相談。"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "case_id": "shirt-large",
+      "title": "店舗購入Tシャツ30枚・スタッフ転写",
+      "topic": "tshirt",
+      "citation_path": "topics/tshirt.html#v7-shirt-large",
+      "results": [
+        {
+          "service_id": "tshirt-04",
+          "as_of": "2026-12-20",
+          "context": {
+            "origin": "店舗購入",
+            "items": 30,
+            "material": "ポリエステル100%",
+            "white_ink": false,
+            "width_mm": 203,
+            "height_mm": 305,
+            "store": "四条烏丸店",
+            "faces": 30,
+            "files": 1,
+            "one_order": true
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "quote_required",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "in",
+              "input": "四条烏丸店",
+              "expected": [
+                "池下店",
+                "伏見店",
+                "四条烏丸店",
+                "梅田店",
+                "御堂筋本町店",
+                "三宮店"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-stores"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 30,
+              "expected": 10,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-min_items"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "origin",
+              "op": "in",
+              "input": "店舗購入",
+              "expected": [
+                "店舗購入"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-origin"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "material",
+              "op": "eq",
+              "input": "ポリエステル100%",
+              "expected": "ポリエステル100%",
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-material"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "white_ink",
+              "op": "eq",
+              "input": false,
+              "expected": false,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-white_ink"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "width_mm",
+              "op": "le",
+              "input": 203,
+              "expected": 203,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-max_width"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "height_mm",
+              "op": "le",
+              "input": 305,
+              "expected": 305,
+              "result": "pass",
+              "fact_ids": [
+                "tshirt-04--v7-max_height"
+              ]
+            },
+            {
+              "phase": "price",
+              "field": "items",
+              "op": "le",
+              "input": 30,
+              "expected": 29,
+              "result": "quote_required",
+              "fact_ids": [
+                "tshirt-04--v7-quote_max_items"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "tshirt-04--v7-stores",
+            "tshirt-04--v7-min_items",
+            "tshirt-04--v7-origin",
+            "tshirt-04--v7-material",
+            "tshirt-04--v7-white_ink",
+            "tshirt-04--v7-max_width",
+            "tshirt-04--v7-max_height",
+            "tshirt-04--v7-quote_max_items"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "実際の店舗受付・対応データ・権利関係・仕上がりは要確認。30枚以上は店舗へ相談。",
+            "印刷面数とファイル数を区別。通常の公開料金の試算。"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "case_id": "photo-one",
+      "title": "紙写真L判1枚・片面のCD保存",
+      "topic": "photo",
+      "citation_path": "topics/photo.html#photo-answer-01",
+      "results": [
+        {
+          "service_id": "photo-01",
+          "as_of": "2026-12-20",
+          "context": {
+            "photo_size": "L",
+            "photo_format": "紙写真",
+            "items": 1,
+            "scan_sides": 1,
+            "single_face": true,
+            "delivery": "CD",
+            "one_order": true,
+            "store": "各社の対象店舗（仮定）"
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 660,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "delivery",
+              "op": "eq",
+              "input": "CD",
+              "expected": "CD",
+              "result": "pass",
+              "fact_ids": [
+                "photo-01--v7-delivery"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "photo_size",
+              "op": "in",
+              "input": "L",
+              "expected": [
+                "L",
+                "2L",
+                "A4",
+                "はがき"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "photo-01--v7-sizes"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 1,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "photo-01--v7-min_items"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "photo-01--v7-delivery",
+            "photo-01--v7-sizes",
+            "photo-01--v7-min_items",
+            "photo-01--v7-base_fee",
+            "photo-01--v7-scan_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "photo-01--v7-base_fee",
+              "unit_price": 550,
+              "unit": "JPY/注文",
+              "multiplier": 1,
+              "subtotal": 550
+            },
+            {
+              "fact_id": "photo-01--v7-scan_fee",
+              "unit_price": 110,
+              "unit": "JPY/面",
+              "multiplier": 1,
+              "subtotal": 110
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "納期・対象店舗・原稿の状態は別途確認。",
+            "バラのL判写真・1注文のCD保存料金。画像品質の同等性は保証しない。"
+          ]
+        }
+      ],
+      "note": "年末年始の納期と個別店舗の受付は未確認。"
+    },
+    {
+      "case_id": "photo-ten",
+      "title": "紙写真L判10枚・片面のCD保存",
+      "topic": "photo",
+      "citation_path": "topics/photo.html#photo-answer-02",
+      "results": [
+        {
+          "service_id": "photo-01",
+          "as_of": "2026-12-20",
+          "context": {
+            "photo_size": "L",
+            "photo_format": "紙写真",
+            "items": 10,
+            "scan_sides": 10,
+            "single_face": true,
+            "delivery": "CD",
+            "one_order": true,
+            "store": "各社の対象店舗（仮定）"
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 1650,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "delivery",
+              "op": "eq",
+              "input": "CD",
+              "expected": "CD",
+              "result": "pass",
+              "fact_ids": [
+                "photo-01--v7-delivery"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "photo_size",
+              "op": "in",
+              "input": "L",
+              "expected": [
+                "L",
+                "2L",
+                "A4",
+                "はがき"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "photo-01--v7-sizes"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 10,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "photo-01--v7-min_items"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "photo-01--v7-delivery",
+            "photo-01--v7-sizes",
+            "photo-01--v7-min_items",
+            "photo-01--v7-base_fee",
+            "photo-01--v7-scan_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "photo-01--v7-base_fee",
+              "unit_price": 550,
+              "unit": "JPY/注文",
+              "multiplier": 1,
+              "subtotal": 550
+            },
+            {
+              "fact_id": "photo-01--v7-scan_fee",
+              "unit_price": 110,
+              "unit": "JPY/面",
+              "multiplier": 10,
+              "subtotal": 1100
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "納期・対象店舗・原稿の状態は別途確認。",
+            "バラのL判写真・1注文のCD保存料金。画像品質の同等性は保証しない。"
+          ]
+        },
+        {
+          "service_id": "photo-04",
+          "as_of": "2026-12-20",
+          "context": {
+            "photo_size": "L",
+            "photo_format": "紙写真",
+            "items": 10,
+            "scan_sides": 10,
+            "single_face": true,
+            "delivery": "CD",
+            "one_order": true,
+            "store": "各社の対象店舗（仮定）"
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 5600,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "delivery",
+              "op": "eq",
+              "input": "CD",
+              "expected": "CD",
+              "result": "pass",
+              "fact_ids": [
+                "photo-04--v7-delivery"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "not_in",
+              "input": "各社の対象店舗（仮定）",
+              "expected": [
+                "PHOTOLAB ペリエ千葉店",
+                "フルルガーデン八千代店",
+                "ステラタウン大宮店"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "photo-04--v7-excluded_stores"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "photo-04--v7-delivery",
+            "photo-04--v7-excluded_stores",
+            "photo-04--v7-base_fee",
+            "photo-04--v7-scan_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "photo-04--v7-base_fee",
+              "unit_price": 1200,
+              "unit": "JPY/注文",
+              "multiplier": 1,
+              "subtotal": 1200
+            },
+            {
+              "fact_id": "photo-04--v7-scan_fee",
+              "unit_price": 440,
+              "unit": "JPY/枚",
+              "multiplier": 10,
+              "subtotal": 4400
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "納期・対象店舗・原稿の状態は別途確認。",
+            "バラのL判写真・1注文のCD保存料金。画像品質の同等性は保証しない。"
+          ]
+        }
+      ],
+      "note": "解像度・画像補正の同等性は未検証。"
+    },
+    {
+      "case_id": "photo-double",
+      "title": "紙写真L判1枚・両面のCD保存",
+      "topic": "photo",
+      "citation_path": "topics/photo.html#photo-answer-06",
+      "results": [
+        {
+          "service_id": "photo-01",
+          "as_of": "2026-12-20",
+          "context": {
+            "photo_size": "L",
+            "photo_format": "紙写真",
+            "items": 1,
+            "scan_sides": 2,
+            "single_face": false,
+            "delivery": "CD",
+            "one_order": true,
+            "store": "各社の対象店舗（仮定）"
+          },
+          "decision": "matches_reviewed_requirements",
+          "price_status": "published_price_estimate",
+          "price_jpy": 770,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "delivery",
+              "op": "eq",
+              "input": "CD",
+              "expected": "CD",
+              "result": "pass",
+              "fact_ids": [
+                "photo-01--v7-delivery"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "photo_size",
+              "op": "in",
+              "input": "L",
+              "expected": [
+                "L",
+                "2L",
+                "A4",
+                "はがき"
+              ],
+              "result": "pass",
+              "fact_ids": [
+                "photo-01--v7-sizes"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "items",
+              "op": "ge",
+              "input": 1,
+              "expected": 1,
+              "result": "pass",
+              "fact_ids": [
+                "photo-01--v7-min_items"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "photo-01--v7-delivery",
+            "photo-01--v7-sizes",
+            "photo-01--v7-min_items",
+            "photo-01--v7-base_fee",
+            "photo-01--v7-scan_fee"
+          ],
+          "price_terms": [
+            {
+              "fact_id": "photo-01--v7-base_fee",
+              "unit_price": 550,
+              "unit": "JPY/注文",
+              "multiplier": 1,
+              "subtotal": 550
+            },
+            {
+              "fact_id": "photo-01--v7-scan_fee",
+              "unit_price": 110,
+              "unit": "JPY/面",
+              "multiplier": 2,
+              "subtotal": 220
+            }
+          ],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "納期・対象店舗・原稿の状態は別途確認。",
+            "バラのL判写真・1注文のCD保存料金。画像品質の同等性は保証しない。"
+          ]
+        }
+      ],
+      "note": ""
+    },
+    {
+      "case_id": "photo-excluded",
+      "title": "フルルガーデン八千代店でCD保存",
+      "topic": "photo",
+      "citation_path": "topics/photo.html#v7-photo-excluded",
+      "results": [
+        {
+          "service_id": "photo-04",
+          "as_of": "2026-12-20",
+          "context": {
+            "photo_size": "L",
+            "photo_format": "紙写真",
+            "items": 10,
+            "scan_sides": 10,
+            "single_face": true,
+            "delivery": "CD",
+            "one_order": true,
+            "store": "フルルガーデン八千代店"
+          },
+          "decision": "outside_published_scope",
+          "price_status": "not_calculated",
+          "price_jpy": null,
+          "checks": [
+            {
+              "phase": "eligibility",
+              "field": "delivery",
+              "op": "eq",
+              "input": "CD",
+              "expected": "CD",
+              "result": "pass",
+              "fact_ids": [
+                "photo-04--v7-delivery"
+              ]
+            },
+            {
+              "phase": "eligibility",
+              "field": "store",
+              "op": "not_in",
+              "input": "フルルガーデン八千代店",
+              "expected": [
+                "PHOTOLAB ペリエ千葉店",
+                "フルルガーデン八千代店",
+                "ステラタウン大宮店"
+              ],
+              "result": "outside_published_scope",
+              "fact_ids": [
+                "photo-04--v7-excluded_stores"
+              ]
+            }
+          ],
+          "fact_ids": [
+            "photo-04--v7-delivery",
+            "photo-04--v7-excluded_stores"
+          ],
+          "price_terms": [],
+          "actual_acceptance_verified": false,
+          "notes": [
+            "納期・対象店舗・原稿の状態は別途確認。"
+          ]
+        }
+      ],
+      "note": ""
+    }
+  ]
+}
+

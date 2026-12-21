@@ -1,0 +1,915 @@
+{
+  "version": "5.0",
+  "claims": [
+    {
+      "id": "embroidery-answer-01",
+      "question": "他社で買った服1点に刺繍",
+      "answer": "Y.T.C（京都・亀岡、発送相談可）・SeeQ Creationlab（京都、写真で事前相談）・ナイスユニ（福岡、来店予約・現物確認）が1点からの他店購入品加工の候補。個別受付は未確認。",
+      "page": "topics/embroidery.html#embroidery-answer-01",
+      "evidence_ids": [
+        "embroidery-01",
+        "embroidery-04",
+        "embroidery-05",
+        "embroidery-06"
+      ],
+      "sources": [
+        "https://kameoka-ytc.com/service/",
+        "https://kameoka-ytc.com/mochikomi/",
+        "https://www.seeq-kyoto.com/mochikomi/embroidery/",
+        "https://food-uni.com/page/contents/12367/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "embroidery-01",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "embroidery-04",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "embroidery-05",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "embroidery-06",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "embroidery-answer-02",
+      "question": "以前買ったユニクロの服",
+      "answer": "対象商品ならRE.UNIQLO STUDIO。コラボ等は対象外。",
+      "page": "topics/embroidery.html#embroidery-answer-02",
+      "evidence_ids": [
+        "embroidery-02"
+      ],
+      "sources": [
+        "https://www.uniqlo.com/jp/ja/special-feature/sustainability/re-uniqlo-studio"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "embroidery-02",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "embroidery-answer-03",
+      "question": "無印良品の商品に刺繍",
+      "answer": "無印良品の旧案内は当日購入品等が中心でした。現在は案内URLが転送されるため、現行条件・料金・対象店舗は未確認です。",
+      "page": "topics/embroidery.html#embroidery-answer-03",
+      "evidence_ids": [
+        "embroidery-03"
+      ],
+      "sources": [
+        "https://www.muji.com/jp/shop/service/embroidery/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "embroidery-03",
+          "level": "参照制限あり",
+          "freshness": "本文なし"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2026-12-21",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "embroidery-answer-04",
+      "question": "福岡で持ち込みハンカチ1点に名前を入れたい",
+      "answer": "条件：持参・店舗購入：持参／数量：1／色数：5／横幅(mm)：120／縦幅(mm)：80／各品1箇所：はい／1注文：はい。 ナイスユニ｜持ち込みネーム刺繍：確認した掲載条件に合致（実際の受付は未確認）。 掲載料金試算 1,100円（1,100円×1）。実支払額は未確認。 福岡のナイスユニ。予約・現物確認が必要。",
+      "page": "topics/embroidery.html#embroidery-answer-04",
+      "evidence_ids": [
+        "embroidery-05"
+      ],
+      "sources": [
+        "https://food-uni.com/page/contents/12367/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "embroidery-05",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "項目単位の公式掲載情報を照合。実受付未確認。",
+      "verified_fact_ids": [
+        "embroidery-05--v7-consultation",
+        "embroidery-05--v7-min_items",
+        "embroidery-05--v7-origin",
+        "embroidery-05--v7-max_colors",
+        "embroidery-05--v7-standard_colors",
+        "embroidery-05--v7-standard_width",
+        "embroidery-05--v7-standard_height",
+        "embroidery-05--v7-item_fee"
+      ],
+      "generation": "v7-decision"
+    },
+    {
+      "id": "embroidery-answer-05",
+      "question": "自分のロゴを持参した服1点に入れたい",
+      "answer": "ナイスユニの基本範囲内は初回5,500円（2,200＋3,300円）の掲載料金試算。追加加工や特殊素材は見積もり。ユニクロのオリジナル刺繍は自社対象品のみ7,500円〜。",
+      "page": "topics/embroidery.html#embroidery-answer-05",
+      "evidence_ids": [
+        "embroidery-06",
+        "embroidery-02"
+      ],
+      "sources": [
+        "https://food-uni.com/page/contents/12367/",
+        "https://www.uniqlo.com/jp/ja/special-feature/sustainability/re-uniqlo-studio"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "embroidery-06",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "embroidery-02",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "laminate-answer-01",
+      "question": "店員にA4原稿を1枚だけ頼みたい",
+      "answer": "晴光デジタルクリエイトは持参品1枚から、A4・100μmの掲載加工料220円（税込）。追加料金の有無は要確認。キンコーズは同条件の掲載合計2,992円。45プリントプロは持参原稿不可。デジタルプリントの取得記録は古く、現行の持参可否は未確認。",
+      "page": "topics/laminate.html#laminate-answer-01",
+      "evidence_ids": [
+        "laminate-03",
+        "laminate-01",
+        "laminate-06",
+        "laminate-07"
+      ],
+      "sources": [
+        "https://www.seiko-dcs.co.jp/catalog/lamination.html",
+        "https://www.kinkos.co.jp/service/laminate",
+        "https://www.45color.co.jp/print/print_other/",
+        "https://www.dpmz.jp/product/laminate/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "laminate-03",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "laminate-01",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "laminate-06",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "laminate-07",
+          "level": "取得内容が古い",
+          "freshness": "約5か月前"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2026-12-21",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "laminate-answer-02",
+      "question": "持参したA4を1枚だけ加工",
+      "answer": "条件：原稿サイズ：A4／フィルム厚(μm)：100／持参・店舗購入：持参／数量：1／1注文：はい／通常の原稿：はい／代替不能な原本：いいえ／熱に弱い原稿：いいえ／店舗：四条烏丸店。 キンコーズ｜セルフラミネート：確認した掲載条件に合致（実際の受付は未確認）。 掲載料金試算 165円（165円×1）。実支払額は未確認。 キンコーズ｜スタッフ加工：確認した掲載条件に合致（実際の受付は未確認）。 掲載料金試算 2,992円（352円×1＋2,640円×1）。実支払額は未確認。 セルフとスタッフ作業の差は2,827円（同一原稿条件の掲載料試算）。店舗差と実精算額は未確認。",
+      "page": "topics/laminate.html#laminate-answer-02",
+      "evidence_ids": [
+        "laminate-01",
+        "laminate-02"
+      ],
+      "sources": [
+        "https://www.kinkos.co.jp/service/self-laminate/",
+        "https://www.kinkos.co.jp/service/laminate/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "laminate-01",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "laminate-02",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "項目単位の公式掲載情報を照合。実受付未確認。",
+      "verified_fact_ids": [
+        "laminate-02--v7-sizes",
+        "laminate-02--v7-irreplaceable",
+        "laminate-02--v7-heat_sensitive",
+        "laminate-02--v7-excluded_stores",
+        "laminate-02--v7-a4_fee",
+        "laminate-01--v7-sizes",
+        "laminate-01--v7-irreplaceable",
+        "laminate-01--v7-heat_sensitive",
+        "laminate-01--v7-a4_fee",
+        "laminate-01--v7-bring_fee"
+      ],
+      "generation": "v7-decision"
+    },
+    {
+      "id": "laminate-answer-03",
+      "question": "A2ポスターを1枚",
+      "answer": "条件：原稿サイズ：A2／フィルム厚(μm)：100／持参・店舗購入：持参／数量：1／1注文：はい／通常の原稿：はい／代替不能な原本：いいえ／熱に弱い原稿：いいえ／店舗：四条烏丸店。 キンコーズ｜セルフラミネート：この掲載条件では対象外。 判定理由：原稿サイズ（入力：A2／掲載条件：名刺・写真・A4・A3・B5・B4）。 試算なし。 キンコーズ｜スタッフ加工：確認した掲載条件に合致（実際の受付は未確認）。 掲載料金試算 4,070円（1,430円×1＋2,640円×1）。実支払額は未確認。 ",
+      "page": "topics/laminate.html#laminate-answer-03",
+      "evidence_ids": [
+        "laminate-01",
+        "laminate-02"
+      ],
+      "sources": [
+        "https://www.kinkos.co.jp/service/self-laminate/",
+        "https://www.kinkos.co.jp/service/laminate/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "laminate-01",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "laminate-02",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "項目単位の公式掲載情報を照合。実受付未確認。",
+      "verified_fact_ids": [
+        "laminate-02--v7-sizes",
+        "laminate-02--v7-irreplaceable",
+        "laminate-02--v7-heat_sensitive",
+        "laminate-02--v7-excluded_stores",
+        "laminate-01--v7-sizes",
+        "laminate-01--v7-irreplaceable",
+        "laminate-01--v7-heat_sensitive",
+        "laminate-01--v7-a2_fee",
+        "laminate-01--v7-bring_fee"
+      ],
+      "generation": "v7-decision"
+    },
+    {
+      "id": "laminate-answer-04",
+      "question": "代替できない思い出の原本",
+      "answer": "条件：原稿サイズ：A4／フィルム厚(μm)：100／持参・店舗購入：持参／数量：1／1注文：はい／通常の原稿：はい／代替不能な原本：はい／熱に弱い原稿：いいえ／店舗：四条烏丸店。 キンコーズ｜セルフラミネート：この掲載条件では対象外。 判定理由：代替不能な原本（入力：はい／掲載条件：いいえ）。 試算なし。 キンコーズ｜スタッフ加工：この掲載条件では対象外。 判定理由：代替不能な原本（入力：はい／掲載条件：いいえ）。 試算なし。 原本ではなくコピーの加工を検討する。",
+      "page": "topics/laminate.html#laminate-answer-04",
+      "evidence_ids": [
+        "laminate-01",
+        "laminate-02"
+      ],
+      "sources": [
+        "https://www.kinkos.co.jp/service/self-laminate/",
+        "https://www.kinkos.co.jp/service/laminate/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "laminate-01",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "laminate-02",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "項目単位の公式掲載情報を照合。実受付未確認。",
+      "verified_fact_ids": [
+        "laminate-02--v7-sizes",
+        "laminate-02--v7-irreplaceable",
+        "laminate-02--v7-heat_sensitive",
+        "laminate-02--v7-excluded_stores",
+        "laminate-01--v7-sizes",
+        "laminate-01--v7-irreplaceable",
+        "laminate-01--v7-heat_sensitive"
+      ],
+      "generation": "v7-decision"
+    },
+    {
+      "id": "photo-answer-01",
+      "question": "紙の写真1枚を店頭でデータ化",
+      "answer": "条件：写真サイズ：L／写真の種類：紙写真／数量：1／スキャン面数：1／各品片面：はい／納品形式：CD／1注文：はい／店舗：各社の対象店舗（仮定）。 カメラのキタムラ｜紙・写真をCD保存：確認した掲載条件に合致（実際の受付は未確認）。 掲載料金試算 660円（550円×1＋110円×1）。実支払額は未確認。 年末年始の納期と個別店舗の受付は未確認。",
+      "page": "topics/photo.html#photo-answer-01",
+      "evidence_ids": [
+        "photo-01"
+      ],
+      "sources": [
+        "https://www.kitamura-print.com/data_conversion/data_cd/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "photo-01",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "項目単位の公式掲載情報を照合。実受付未確認。",
+      "verified_fact_ids": [
+        "photo-01--v7-delivery",
+        "photo-01--v7-sizes",
+        "photo-01--v7-min_items",
+        "photo-01--v7-base_fee",
+        "photo-01--v7-scan_fee"
+      ],
+      "generation": "v7-decision"
+    },
+    {
+      "id": "photo-answer-02",
+      "question": "紙写真10枚を店頭でCD保存",
+      "answer": "条件：写真サイズ：L／写真の種類：紙写真／数量：10／スキャン面数：10／各品片面：はい／納品形式：CD／1注文：はい／店舗：各社の対象店舗（仮定）。 カメラのキタムラ｜紙・写真をCD保存：確認した掲載条件に合致（実際の受付は未確認）。 掲載料金試算 1,650円（550円×1＋110円×10）。実支払額は未確認。 コイデカメラ｜写真プリントのCD保存：確認した掲載条件に合致（実際の受付は未確認）。 掲載料金試算 5,600円（1,200円×1＋440円×10）。実支払額は未確認。 解像度・画像補正の同等性は未検証。",
+      "page": "topics/photo.html#photo-answer-02",
+      "evidence_ids": [
+        "photo-01",
+        "photo-04"
+      ],
+      "sources": [
+        "https://www.kitamura-print.com/data_conversion/data_cd/",
+        "https://www.koide.jp/service/data/maintenance/cd-dvd/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "photo-01",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "photo-04",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "項目単位の公式掲載情報を照合。実受付未確認。",
+      "verified_fact_ids": [
+        "photo-01--v7-delivery",
+        "photo-01--v7-sizes",
+        "photo-01--v7-min_items",
+        "photo-01--v7-base_fee",
+        "photo-01--v7-scan_fee",
+        "photo-04--v7-delivery",
+        "photo-04--v7-excluded_stores",
+        "photo-04--v7-base_fee",
+        "photo-04--v7-scan_fee"
+      ],
+      "generation": "v7-decision"
+    },
+    {
+      "id": "photo-answer-03",
+      "question": "アルバムごと大量に送る",
+      "answer": "節目写真館の郵送メニューを確認。料金は点数とプランで変わる。",
+      "page": "topics/photo.html#photo-answer-03",
+      "evidence_ids": [
+        "photo-02"
+      ],
+      "sources": [
+        "https://fushime.com/",
+        "https://fushime.com/service/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "photo-02",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2026-12-21",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "photo-answer-04",
+      "question": "ネガやプリントをDVDに保存",
+      "answer": "富士フイルムは写真プリント・フィルムのパソコン専用DVD保存を案内。現行価格・個別受付は未確認。",
+      "page": "topics/photo.html#photo-answer-04",
+      "evidence_ids": [
+        "photo-03"
+      ],
+      "sources": [
+        "https://www.fujifilm.com/jp/ja/consumer/photoprinting/photo-organization/media/photo-to-dvd"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "photo-03",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "photo-answer-05",
+      "question": "写真200枚を安くデータ化したい",
+      "answer": "節目写真館の紙写真200枚1,880円〜は、ゆっくりプラン・標準画質の30%割引後の掲載例です。同プランは利用料金1万円以上（送料・発送キット代を除く）から申込。基本1,200円、オプション、送料も考慮が必要で、200枚だけを1,880円で依頼できるとはいえません。",
+      "page": "topics/photo.html#photo-answer-05",
+      "evidence_ids": [
+        "photo-02"
+      ],
+      "sources": [
+        "https://fushime.com/",
+        "https://fushime.com/service/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "photo-02",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2026-12-21",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "photo-answer-06",
+      "question": "写真1枚の表と裏をスキャンしたい",
+      "answer": "条件：写真サイズ：L／写真の種類：紙写真／数量：1／スキャン面数：2／各品片面：いいえ／納品形式：CD／1注文：はい／店舗：各社の対象店舗（仮定）。 カメラのキタムラ｜紙・写真をCD保存：確認した掲載条件に合致（実際の受付は未確認）。 掲載料金試算 770円（550円×1＋110円×2）。実支払額は未確認。 ",
+      "page": "topics/photo.html#photo-answer-06",
+      "evidence_ids": [
+        "photo-01"
+      ],
+      "sources": [
+        "https://www.kitamura-print.com/data_conversion/data_cd/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "photo-01",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "項目単位の公式掲載情報を照合。実受付未確認。",
+      "verified_fact_ids": [
+        "photo-01--v7-delivery",
+        "photo-01--v7-sizes",
+        "photo-01--v7-min_items",
+        "photo-01--v7-base_fee",
+        "photo-01--v7-scan_fee"
+      ],
+      "generation": "v7-decision"
+    },
+    {
+      "id": "randoseru-answer-01",
+      "question": "他社製ランドセルを財布に",
+      "answer": "Askalが候補。革面積や劣化は要相談。黒川鞄工房の他社製対応は未確認。",
+      "page": "topics/randoseru.html#randoseru-answer-01",
+      "evidence_ids": [
+        "randoseru-01",
+        "randoseru-03"
+      ],
+      "sources": [
+        "https://askal.jp/randoseru-remake/",
+        "https://kurokawa-kaban.com/products/rm3",
+        "https://kurokawa-kaban.com/pages/remake"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "randoseru-01",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "randoseru-03",
+          "level": "参照制限あり",
+          "freshness": "本文なし"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2026-12-21",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "randoseru-answer-02",
+      "question": "他社製ランドセルをパスケース・ペンケースに",
+      "answer": "土屋鞄の他社製ランドセル向けは2026年12月21日〜2027年1月18日9時の受付予定。2026年12月20日時点は開始前。個別受付未確認。",
+      "page": "topics/randoseru.html#randoseru-answer-02",
+      "evidence_ids": [
+        "randoseru-02"
+      ],
+      "sources": [
+        "https://tsuchiya-randoseru.jp/collections/remake_othercompanies"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "randoseru-02",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2026-12-21",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "randoseru-answer-03",
+      "question": "黒川鞄工房のL型財布を依頼",
+      "answer": "黒川鞄工房のL型財布の商品ページを再取得できず、現行受付日程・対象メーカーは未確認です。過去版の日程で受付中とは判断しないでください。",
+      "page": "topics/randoseru.html#randoseru-answer-03",
+      "evidence_ids": [
+        "randoseru-03"
+      ],
+      "sources": [
+        "https://kurokawa-kaban.com/products/rm3",
+        "https://kurokawa-kaban.com/pages/remake"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "randoseru-03",
+          "level": "参照制限あり",
+          "freshness": "本文なし"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2026-12-21",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "tshirt-answer-01",
+      "question": "手持ちのポリエステル100%のTシャツ1枚",
+      "answer": "条件：持参・店舗購入：持参／数量：1／素材：ポリエステル100%／白インク必須：いいえ／横幅(mm)：203／縦幅(mm)：305／店舗：四条烏丸店／加工面数：1／入稿ファイル数：1／1注文：はい。 キンコーズ｜6店舗限定 転写セルフ：確認した掲載条件に合致（実際の受付は未確認）。 掲載料金試算 1,650円（1,650円×1＋0円×1）。実支払額は未確認。 ",
+      "page": "topics/tshirt.html#tshirt-answer-01",
+      "evidence_ids": [
+        "tshirt-02"
+      ],
+      "sources": [
+        "https://www.kinkos.co.jp/news/heat-transfer-printing/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "tshirt-02",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "項目単位の公式掲載情報を照合。実受付未確認。",
+      "verified_fact_ids": [
+        "tshirt-02--v7-stores",
+        "tshirt-02--v7-min_items",
+        "tshirt-02--v7-origin",
+        "tshirt-02--v7-material",
+        "tshirt-02--v7-white_ink",
+        "tshirt-02--v7-max_width",
+        "tshirt-02--v7-max_height",
+        "tshirt-02--v7-print_fee",
+        "tshirt-02--v7-own_shirt_fee"
+      ],
+      "generation": "v7-decision"
+    },
+    {
+      "id": "tshirt-answer-02",
+      "question": "綿の服を持参してスタッフに1枚加工を依頼",
+      "answer": "キンコーズ6店舗限定セルフ転写はポリエステル100%のため綿は対象外で、スタッフ加工も持参品不可です。綿の持参衣類1枚はアトムプリントなど現物判定の専門店に相談。受付・総額は未確認。",
+      "page": "topics/tshirt.html#tshirt-answer-02",
+      "evidence_ids": [
+        "tshirt-02",
+        "tshirt-03",
+        "tshirt-04"
+      ],
+      "sources": [
+        "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+        "https://www.atom-print.com/item04_1/",
+        "https://www.atom-print.com/ask_type/take/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "tshirt-02",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "tshirt-03",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "tshirt-04",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "tshirt-answer-03",
+      "question": "スタッフに同一図案で10枚作ってもらう",
+      "answer": "条件：持参・店舗購入：店舗購入／数量：10／素材：ポリエステル100%／白インク必須：いいえ／横幅(mm)：203／縦幅(mm)：305／店舗：四条烏丸店／加工面数：10／入稿ファイル数：1／1注文：はい。 キンコーズ｜6店舗限定 転写フルサービス：確認した掲載条件に合致（実際の受付は未確認）。 掲載料金試算 31,020円（1,980円×10＋990円×10＋1,320円×1）。実支払額は未確認。 ",
+      "page": "topics/tshirt.html#tshirt-answer-03",
+      "evidence_ids": [
+        "tshirt-04"
+      ],
+      "sources": [
+        "https://www.kinkos.co.jp/news/heat-transfer-printing/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "tshirt-04",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "項目単位の公式掲載情報を照合。実受付未確認。",
+      "verified_fact_ids": [
+        "tshirt-04--v7-stores",
+        "tshirt-04--v7-min_items",
+        "tshirt-04--v7-origin",
+        "tshirt-04--v7-material",
+        "tshirt-04--v7-white_ink",
+        "tshirt-04--v7-max_width",
+        "tshirt-04--v7-max_height",
+        "tshirt-04--v7-quote_max_items",
+        "tshirt-04--v7-print_fee",
+        "tshirt-04--v7-shirt_fee",
+        "tshirt-04--v7-file_fee"
+      ],
+      "generation": "v7-decision"
+    },
+    {
+      "id": "wood-answer-01",
+      "question": "他店購入の木材を店員に切ってほしい",
+      "answer": "みんなの木工房DIY好き。は本人持参の加工相談を案内（取得内容は約4か月前）。コーナンの通常カットは購入材限定。カインズの通常カットは検索索引のみで現行条件未確認。",
+      "page": "topics/wood.html#wood-answer-01",
+      "evidence_ids": [
+        "wood-04",
+        "wood-01",
+        "wood-03"
+      ],
+      "sources": [
+        "https://www.diysuki.com/%E6%9C%A8%E6%9D%90%E3%82%AB%E3%83%83%E3%83%88/",
+        "https://customer.cainz.com/support/faq/0000000169/0000000171/000001427",
+        "https://contents.kohnan-eshop.com/service-wood-cutting/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "wood-04",
+          "level": "取得内容が古い",
+          "freshness": "約4か月前"
+        },
+        {
+          "id": "wood-01",
+          "level": "参照制限あり",
+          "freshness": "索引約1週間前"
+        },
+        {
+          "id": "wood-03",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2026-12-21",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "wood-answer-02",
+      "question": "他店購入の板を自分で切る",
+      "answer": "カインズ工房は持参木材のセルフ加工を30分250円〜と案内（設備設置店舗・工具・加工能力に制限）。店員の木材カットとは別サービス。個別利用は未確認。",
+      "page": "topics/wood.html#wood-answer-02",
+      "evidence_ids": [
+        "wood-02"
+      ],
+      "sources": [
+        "https://diy-style.cainz.com/factory/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "wood-02",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "wood-answer-03",
+      "question": "カインズで当日購入した厚さ40mmの板を直線カット",
+      "answer": "カインズ通常木材カットの公式FAQ検索索引には当日購入材・厚さ45mm未満・直線1カット50円とあります。ただし公式本文を取得できないため、40mmの板が現行条件で加工できるか、料金も購入店舗へ確認してください。",
+      "page": "topics/wood.html#wood-answer-03",
+      "evidence_ids": [
+        "wood-01"
+      ],
+      "sources": [
+        "https://customer.cainz.com/support/faq/0000000169/0000000171/000001427"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "wood-01",
+          "level": "参照制限あり",
+          "freshness": "索引約1週間前"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2026-12-21",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "photo-answer-07",
+      "question": "L判の写真を600dpiで200枚、ダウンロードで受け取りたい",
+      "answer": "ジェイピーシーのA4以下のプリント写真600dpi・200枚、標準ダウンロード納品の掲載料金試算は15,000円（税込、基本3,000円＋60円×200）。原稿送料・返却・追加作業は別、正式見積未取得。",
+      "page": "topics/photo.html#photo-answer-07",
+      "evidence_ids": [
+        "photo-05"
+      ],
+      "sources": [
+        "https://www.jp-c.jp/contents/scan_home/index.html"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "photo-05",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "photo-answer-08",
+      "question": "CDドライブがないのでスマホで紙写真を見たい",
+      "answer": "パレットプラザはフォトコピーのスマホ転送を980円〜と案内（追加加工・総額は要確認）。ジェイピーシーはダウンロード納品が標準。キタムラと富士フイルムの掲載メニューはCD/DVD受取なので、読取り機器が必要な場合があります。",
+      "page": "topics/photo.html#photo-answer-08",
+      "evidence_ids": [
+        "photo-06",
+        "photo-05",
+        "photo-01",
+        "photo-03"
+      ],
+      "sources": [
+        "https://www.paletteplaza.jp/print/service/",
+        "https://www.jp-c.jp/contents/scan_home/index.html",
+        "https://www.kitamura-print.com/data_conversion/data_cd/",
+        "https://www.fujifilm.com/jp/ja/consumer/photoprinting/photo-organization/media/photo-to-dvd"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "photo-06",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "photo-05",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "photo-01",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        },
+        {
+          "id": "photo-03",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "photo-answer-09",
+      "question": "コイデカメラの写真データ化をどの店舗でも頼める？",
+      "answer": "公式案内ではPHOTOLAB ペリエ千葉店・フルルガーデン八千代店・ステラタウン大宮店は「写真やデータをCD・DVD保存」の対象外。その他店舗も個別の受付は要確認。",
+      "page": "topics/photo.html#photo-answer-09",
+      "evidence_ids": [
+        "photo-04"
+      ],
+      "sources": [
+        "https://www.koide.jp/service/data/maintenance/cd-dvd/"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "photo-04",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    },
+    {
+      "id": "photo-answer-10",
+      "question": "写真200枚をUSBで受け取りたい",
+      "answer": "ジェイピーシーのA4以下のプリント写真600dpi・200枚のUSB納品は17,500円（税込）の掲載料金試算（基本3,000円＋60円×200＋USB2,500円）。原稿送料・返却・追加作業は別で正式見積未取得。",
+      "page": "topics/photo.html#photo-answer-10",
+      "evidence_ids": [
+        "photo-05"
+      ],
+      "sources": [
+        "https://www.jp-c.jp/contents/scan_home/index.html"
+      ],
+      "review_attempt_date": "2026-12-20",
+      "evidence_limits": [
+        {
+          "id": "photo-05",
+          "level": "公式本文参照",
+          "freshness": "当日取得表示"
+        }
+      ],
+      "actual_acceptance_verified": false,
+      "source_snapshot_date": "2026-12-20",
+      "next_review_due": "2027-01-20",
+      "source_scope": "取得した公式掲載情報。実受付・見積未確認。"
+    }
+  ]
+}
+

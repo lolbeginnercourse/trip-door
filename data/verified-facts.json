@@ -1,0 +1,1698 @@
+{
+  "version": "7.0",
+  "scope": "8サービスの項目別公式掲載情報。現行受付・実利用は未確認。旧版の事実候補とは別管理。",
+  "review_date": "2026-12-20",
+  "facts": [
+    {
+      "id": "embroidery-05--v7-min_items",
+      "subject": "embroidery-05",
+      "predicate": "min_items",
+      "value": 1,
+      "unit": "点",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ネーム刺繍・受付数量",
+      "evidence_summary": "1点から相談可能。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-05--v7-min_items"
+    },
+    {
+      "id": "embroidery-05--v7-origin",
+      "subject": "embroidery-05",
+      "predicate": "origin",
+      "value": [
+        "持参"
+      ],
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "よくある質問・他店購入品",
+      "evidence_summary": "他社購入品も現物確認の対象。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-05--v7-origin"
+    },
+    {
+      "id": "embroidery-05--v7-max_colors",
+      "subject": "embroidery-05",
+      "predicate": "max_colors",
+      "value": 8,
+      "unit": "色",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "もっと大きな刺繍や、カラフルな刺繍",
+      "evidence_summary": "糸色は最大8色。6色以上は別見積もり。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-05--v7-max_colors"
+    },
+    {
+      "id": "embroidery-05--v7-standard_colors",
+      "subject": "embroidery-05",
+      "predicate": "standard_colors",
+      "value": 5,
+      "unit": "色",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ネーム刺繍・基本糸色",
+      "evidence_summary": "基本料金は5色以内。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-05--v7-standard_colors"
+    },
+    {
+      "id": "embroidery-05--v7-standard_width",
+      "subject": "embroidery-05",
+      "predicate": "standard_width",
+      "value": 120,
+      "unit": "mm",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ネーム刺繍・基本刺繍サイズ",
+      "evidence_summary": "基本料金の横幅は12cm以内。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-05--v7-standard_width"
+    },
+    {
+      "id": "embroidery-05--v7-standard_height",
+      "subject": "embroidery-05",
+      "predicate": "standard_height",
+      "value": 80,
+      "unit": "mm",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ネーム刺繍・基本刺繍サイズ",
+      "evidence_summary": "基本料金の縦幅は8cm以内。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-05--v7-standard_height"
+    },
+    {
+      "id": "embroidery-05--v7-item_fee",
+      "subject": "embroidery-05",
+      "predicate": "item_fee",
+      "value": 1100,
+      "unit": "JPY/点",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ネーム刺繍・税込価格",
+      "evidence_summary": "基本仕様の加工料。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-05--v7-item_fee"
+    },
+    {
+      "id": "embroidery-05--v7-consultation",
+      "subject": "embroidery-05",
+      "predicate": "consultation",
+      "value": true,
+      "unit": "boolean",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "受付方法・利用方法",
+      "evidence_summary": "来店予約と現物確認が必要。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-05--v7-consultation"
+    },
+    {
+      "id": "embroidery-06--v7-min_items",
+      "subject": "embroidery-06",
+      "predicate": "min_items",
+      "value": 1,
+      "unit": "点",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ロゴ刺繍・受付数量",
+      "evidence_summary": "1点から相談可能。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-06--v7-min_items"
+    },
+    {
+      "id": "embroidery-06--v7-origin",
+      "subject": "embroidery-06",
+      "predicate": "origin",
+      "value": [
+        "持参"
+      ],
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "よくある質問・他店購入品",
+      "evidence_summary": "他社購入品も現物確認の対象。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-06--v7-origin"
+    },
+    {
+      "id": "embroidery-06--v7-max_colors",
+      "subject": "embroidery-06",
+      "predicate": "max_colors",
+      "value": 8,
+      "unit": "色",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "もっと大きな刺繍や、カラフルな刺繍",
+      "evidence_summary": "糸色は最大8色。6色以上は別見積もり。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-06--v7-max_colors"
+    },
+    {
+      "id": "embroidery-06--v7-standard_colors",
+      "subject": "embroidery-06",
+      "predicate": "standard_colors",
+      "value": 5,
+      "unit": "色",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ロゴ刺繍・基本糸色",
+      "evidence_summary": "基本料金は5色以内。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-06--v7-standard_colors"
+    },
+    {
+      "id": "embroidery-06--v7-standard_width",
+      "subject": "embroidery-06",
+      "predicate": "standard_width",
+      "value": 120,
+      "unit": "mm",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ロゴ刺繍・基本刺繍サイズ",
+      "evidence_summary": "基本料金の横幅は12cm以内。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-06--v7-standard_width"
+    },
+    {
+      "id": "embroidery-06--v7-standard_height",
+      "subject": "embroidery-06",
+      "predicate": "standard_height",
+      "value": 80,
+      "unit": "mm",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ロゴ刺繍・基本刺繍サイズ",
+      "evidence_summary": "基本料金の縦幅は8cm以内。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-06--v7-standard_height"
+    },
+    {
+      "id": "embroidery-06--v7-item_fee",
+      "subject": "embroidery-06",
+      "predicate": "item_fee",
+      "value": 2200,
+      "unit": "JPY/点",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ロゴ刺繍・税込価格",
+      "evidence_summary": "基本仕様の加工料。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-06--v7-item_fee"
+    },
+    {
+      "id": "embroidery-06--v7-initial_fee",
+      "subject": "embroidery-06",
+      "predicate": "initial_fee",
+      "value": 3300,
+      "unit": "JPY/データ",
+      "scope": {
+        "first_order": true
+      },
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ロゴ刺繍データ作成代",
+      "evidence_summary": "初回の同じデータ作成にかかる料金。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-06--v7-initial_fee"
+    },
+    {
+      "id": "embroidery-06--v7-repeat_fee",
+      "subject": "embroidery-06",
+      "predicate": "repeat_fee",
+      "value": 0,
+      "unit": "JPY/データ",
+      "scope": {
+        "first_order": false
+      },
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "ロゴ刺繍データ作成代は初回のみ",
+      "evidence_summary": "同じデータを修正せず再利用する場合は作成料なし。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-06--v7-repeat_fee"
+    },
+    {
+      "id": "embroidery-06--v7-consultation",
+      "subject": "embroidery-06",
+      "predicate": "consultation",
+      "value": true,
+      "unit": "boolean",
+      "scope": {},
+      "source_url": "https://food-uni.com/page/contents/12367/",
+      "source_section": "受付方法・利用方法",
+      "evidence_summary": "来店予約と現物確認が必要。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/embroidery.html#embroidery-06--v7-consultation"
+    },
+    {
+      "id": "laminate-01--v7-sizes",
+      "subject": "laminate-01",
+      "predicate": "sizes",
+      "value": [
+        "名刺",
+        "写真",
+        "A4",
+        "A3",
+        "B5",
+        "B4",
+        "A2",
+        "A1",
+        "A0",
+        "B3",
+        "B2",
+        "B1",
+        "B0"
+      ],
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/service/laminate/",
+      "source_section": "取り扱いサイズ",
+      "evidence_summary": "公式に掲載されるサイズ。掲載外の小型サイズの切り出し等は別確認。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/laminate.html#laminate-01--v7-sizes"
+    },
+    {
+      "id": "laminate-01--v7-irreplaceable",
+      "subject": "laminate-01",
+      "predicate": "irreplaceable",
+      "value": false,
+      "unit": "boolean",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/service/laminate/",
+      "source_section": "ラミネート利用前の注意",
+      "evidence_summary": "代替不能な原本・貴重品は対象外。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/laminate.html#laminate-01--v7-irreplaceable"
+    },
+    {
+      "id": "laminate-01--v7-heat_sensitive",
+      "subject": "laminate-01",
+      "predicate": "heat_sensitive",
+      "value": false,
+      "unit": "boolean",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/service/laminate/",
+      "source_section": "ラミネート利用前の注意",
+      "evidence_summary": "熱で変質する原稿は対象外。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/laminate.html#laminate-01--v7-heat_sensitive"
+    },
+    {
+      "id": "laminate-01--v7-a4_fee",
+      "subject": "laminate-01",
+      "predicate": "a4_fee",
+      "value": 352,
+      "unit": "JPY/枚",
+      "scope": {
+        "size": "A4",
+        "film_um": 100
+      },
+      "source_url": "https://www.kinkos.co.jp/service/laminate/",
+      "source_section": "価格表・標準100μm A4",
+      "evidence_summary": "A4標準100μmの公開加工料。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/laminate.html#laminate-01--v7-a4_fee"
+    },
+    {
+      "id": "laminate-01--v7-a2_fee",
+      "subject": "laminate-01",
+      "predicate": "a2_fee",
+      "value": 1430,
+      "unit": "JPY/枚",
+      "scope": {
+        "size": "A2",
+        "film_um": 100
+      },
+      "source_url": "https://www.kinkos.co.jp/service/laminate/",
+      "source_section": "A3以上・大判両面標準100μm",
+      "evidence_summary": "持参A2の大判加工料。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/laminate.html#laminate-01--v7-a2_fee"
+    },
+    {
+      "id": "laminate-01--v7-bring_fee",
+      "subject": "laminate-01",
+      "predicate": "bring_fee",
+      "value": 2640,
+      "unit": "JPY/注文",
+      "scope": {
+        "origin": "持参"
+      },
+      "source_url": "https://www.kinkos.co.jp/service/laminate/",
+      "source_section": "持込加工手数料",
+      "evidence_summary": "持参原稿をスタッフが加工する1注文の手数料。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/laminate.html#laminate-01--v7-bring_fee"
+    },
+    {
+      "id": "laminate-02--v7-sizes",
+      "subject": "laminate-02",
+      "predicate": "sizes",
+      "value": [
+        "名刺",
+        "写真",
+        "A4",
+        "A3",
+        "B5",
+        "B4"
+      ],
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/service/self-laminate/",
+      "source_section": "取り扱いサイズ",
+      "evidence_summary": "公式に掲載されるサイズ。掲載外の小型サイズの切り出し等は別確認。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/laminate.html#laminate-02--v7-sizes"
+    },
+    {
+      "id": "laminate-02--v7-irreplaceable",
+      "subject": "laminate-02",
+      "predicate": "irreplaceable",
+      "value": false,
+      "unit": "boolean",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/service/self-laminate/",
+      "source_section": "ラミネート利用前の注意",
+      "evidence_summary": "代替不能な原本・貴重品は対象外。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/laminate.html#laminate-02--v7-irreplaceable"
+    },
+    {
+      "id": "laminate-02--v7-heat_sensitive",
+      "subject": "laminate-02",
+      "predicate": "heat_sensitive",
+      "value": false,
+      "unit": "boolean",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/service/self-laminate/",
+      "source_section": "ラミネート利用前の注意",
+      "evidence_summary": "熱で変質する原稿は対象外。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/laminate.html#laminate-02--v7-heat_sensitive"
+    },
+    {
+      "id": "laminate-02--v7-excluded_stores",
+      "subject": "laminate-02",
+      "predicate": "excluded_stores",
+      "value": [
+        "虎ノ門店",
+        "麹町店",
+        "大手町店"
+      ],
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/service/self-laminate/",
+      "source_section": "サービス概要・対象外店舗",
+      "evidence_summary": "3店舗は対象外。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/laminate.html#laminate-02--v7-excluded_stores"
+    },
+    {
+      "id": "laminate-02--v7-a4_fee",
+      "subject": "laminate-02",
+      "predicate": "a4_fee",
+      "value": 165,
+      "unit": "JPY/枚",
+      "scope": {
+        "size": "A4",
+        "film_um": 100
+      },
+      "source_url": "https://www.kinkos.co.jp/service/self-laminate/",
+      "source_section": "価格表・標準100μm A4",
+      "evidence_summary": "A4標準100μmの公開加工料。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/laminate.html#laminate-02--v7-a4_fee"
+    },
+    {
+      "id": "tshirt-02--v7-stores",
+      "subject": "tshirt-02",
+      "predicate": "stores",
+      "value": [
+        "池下店",
+        "伏見店",
+        "四条烏丸店",
+        "梅田店",
+        "御堂筋本町店",
+        "三宮店"
+      ],
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "対応店舗",
+      "evidence_summary": "公式案内に掲載の6店舗のみ。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-02--v7-stores"
+    },
+    {
+      "id": "tshirt-02--v7-min_items",
+      "subject": "tshirt-02",
+      "predicate": "min_items",
+      "value": 1,
+      "unit": "枚",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格／セルフサービス",
+      "evidence_summary": "スタッフ作業は10枚以上。セルフは1枚以上。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-02--v7-min_items"
+    },
+    {
+      "id": "tshirt-02--v7-origin",
+      "subject": "tshirt-02",
+      "predicate": "origin",
+      "value": [
+        "持参",
+        "店舗購入"
+      ],
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付時の詳細／セルフサービス",
+      "evidence_summary": "スタッフ加工は素材購入が必要。セルフは持参も可能。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-02--v7-origin"
+    },
+    {
+      "id": "tshirt-02--v7-material",
+      "subject": "tshirt-02",
+      "predicate": "material",
+      "value": "ポリエステル100%",
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格・素材",
+      "evidence_summary": "対象素材はポリエステル100%。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-02--v7-material"
+    },
+    {
+      "id": "tshirt-02--v7-white_ink",
+      "subject": "tshirt-02",
+      "predicate": "white_ink",
+      "value": false,
+      "unit": "boolean",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格・カラー仕様",
+      "evidence_summary": "白インクは使えない。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-02--v7-white_ink"
+    },
+    {
+      "id": "tshirt-02--v7-max_width",
+      "subject": "tshirt-02",
+      "predicate": "max_width",
+      "value": 203,
+      "unit": "mm",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格・最大サイズ",
+      "evidence_summary": "最大印刷サイズの一辺203mm。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-02--v7-max_width"
+    },
+    {
+      "id": "tshirt-02--v7-max_height",
+      "subject": "tshirt-02",
+      "predicate": "max_height",
+      "value": 305,
+      "unit": "mm",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格・最大サイズ",
+      "evidence_summary": "最大印刷サイズのもう一辺305mm。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-02--v7-max_height"
+    },
+    {
+      "id": "tshirt-02--v7-print_fee",
+      "subject": "tshirt-02",
+      "predicate": "print_fee",
+      "value": 1650,
+      "unit": "JPY/面",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格／セルフサービス",
+      "evidence_summary": "税込1面単価。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-02--v7-print_fee"
+    },
+    {
+      "id": "tshirt-02--v7-shirt_fee",
+      "subject": "tshirt-02",
+      "predicate": "shirt_fee",
+      "value": 990,
+      "unit": "JPY/枚",
+      "scope": {
+        "origin": "店舗購入"
+      },
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "店頭販売Tシャツ",
+      "evidence_summary": "店舗購入のTシャツ代。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-02--v7-shirt_fee"
+    },
+    {
+      "id": "tshirt-02--v7-own_shirt_fee",
+      "subject": "tshirt-02",
+      "predicate": "own_shirt_fee",
+      "value": 0,
+      "unit": "JPY/枚",
+      "scope": {
+        "origin": "持参"
+      },
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付時の詳細／セルフ",
+      "evidence_summary": "持参素材の追加料金なし。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-02--v7-own_shirt_fee"
+    },
+    {
+      "id": "tshirt-04--v7-stores",
+      "subject": "tshirt-04",
+      "predicate": "stores",
+      "value": [
+        "池下店",
+        "伏見店",
+        "四条烏丸店",
+        "梅田店",
+        "御堂筋本町店",
+        "三宮店"
+      ],
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "対応店舗",
+      "evidence_summary": "公式案内に掲載の6店舗のみ。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-04--v7-stores"
+    },
+    {
+      "id": "tshirt-04--v7-min_items",
+      "subject": "tshirt-04",
+      "predicate": "min_items",
+      "value": 10,
+      "unit": "枚",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格／フルサービス",
+      "evidence_summary": "スタッフ作業は10枚以上。セルフは1枚以上。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-04--v7-min_items"
+    },
+    {
+      "id": "tshirt-04--v7-origin",
+      "subject": "tshirt-04",
+      "predicate": "origin",
+      "value": [
+        "店舗購入"
+      ],
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付時の詳細／フルサービス",
+      "evidence_summary": "スタッフ加工は素材購入が必要。セルフは持参も可能。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-04--v7-origin"
+    },
+    {
+      "id": "tshirt-04--v7-material",
+      "subject": "tshirt-04",
+      "predicate": "material",
+      "value": "ポリエステル100%",
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格・素材",
+      "evidence_summary": "対象素材はポリエステル100%。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-04--v7-material"
+    },
+    {
+      "id": "tshirt-04--v7-white_ink",
+      "subject": "tshirt-04",
+      "predicate": "white_ink",
+      "value": false,
+      "unit": "boolean",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格・カラー仕様",
+      "evidence_summary": "白インクは使えない。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-04--v7-white_ink"
+    },
+    {
+      "id": "tshirt-04--v7-max_width",
+      "subject": "tshirt-04",
+      "predicate": "max_width",
+      "value": 203,
+      "unit": "mm",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格・最大サイズ",
+      "evidence_summary": "最大印刷サイズの一辺203mm。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-04--v7-max_width"
+    },
+    {
+      "id": "tshirt-04--v7-max_height",
+      "subject": "tshirt-04",
+      "predicate": "max_height",
+      "value": 305,
+      "unit": "mm",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格・最大サイズ",
+      "evidence_summary": "最大印刷サイズのもう一辺305mm。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-04--v7-max_height"
+    },
+    {
+      "id": "tshirt-04--v7-print_fee",
+      "subject": "tshirt-04",
+      "predicate": "print_fee",
+      "value": 1980,
+      "unit": "JPY/面",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付方法・価格／フルサービス",
+      "evidence_summary": "税込1面単価。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-04--v7-print_fee"
+    },
+    {
+      "id": "tshirt-04--v7-shirt_fee",
+      "subject": "tshirt-04",
+      "predicate": "shirt_fee",
+      "value": 990,
+      "unit": "JPY/枚",
+      "scope": {
+        "origin": "店舗購入"
+      },
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "店頭販売Tシャツ",
+      "evidence_summary": "店舗購入のTシャツ代。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-04--v7-shirt_fee"
+    },
+    {
+      "id": "tshirt-04--v7-quote_max_items",
+      "subject": "tshirt-04",
+      "predicate": "quote_max_items",
+      "value": 29,
+      "unit": "枚",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "受付時の詳細・大量受注",
+      "evidence_summary": "30枚以上の注文は店舗に相談する条件。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-04--v7-quote_max_items"
+    },
+    {
+      "id": "tshirt-04--v7-file_fee",
+      "subject": "tshirt-04",
+      "predicate": "file_fee",
+      "value": 1320,
+      "unit": "JPY/ファイル",
+      "scope": {},
+      "source_url": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+      "source_section": "出力基本料金",
+      "evidence_summary": "入稿ファイル単位の出力基本料。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/tshirt.html#tshirt-04--v7-file_fee"
+    },
+    {
+      "id": "photo-01--v7-delivery",
+      "subject": "photo-01",
+      "predicate": "delivery",
+      "value": "CD",
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.kitamura-print.com/data_conversion/data_cd/",
+      "source_section": "サービス詳細・写真プリント",
+      "evidence_summary": "紙写真のCD納品。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/photo.html#photo-01--v7-delivery"
+    },
+    {
+      "id": "photo-01--v7-base_fee",
+      "subject": "photo-01",
+      "predicate": "base_fee",
+      "value": 550,
+      "unit": "JPY/注文",
+      "scope": {},
+      "source_url": "https://www.kitamura-print.com/data_conversion/data_cd/",
+      "source_section": "料金のしくみ",
+      "evidence_summary": "税込基本料。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/photo.html#photo-01--v7-base_fee"
+    },
+    {
+      "id": "photo-01--v7-scan_fee",
+      "subject": "photo-01",
+      "predicate": "scan_fee",
+      "value": 110,
+      "unit": "JPY/面",
+      "scope": {},
+      "source_url": "https://www.kitamura-print.com/data_conversion/data_cd/",
+      "source_section": "料金のしくみ",
+      "evidence_summary": "片面ごとに110円。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/photo.html#photo-01--v7-scan_fee"
+    },
+    {
+      "id": "photo-01--v7-sizes",
+      "subject": "photo-01",
+      "predicate": "sizes",
+      "value": [
+        "L",
+        "2L",
+        "A4",
+        "はがき"
+      ],
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.kitamura-print.com/data_conversion/data_cd/",
+      "source_section": "受付できるサイズ",
+      "evidence_summary": "A4以下の紙写真。判定対象はここに列挙した規格だけ。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/photo.html#photo-01--v7-sizes"
+    },
+    {
+      "id": "photo-01--v7-min_items",
+      "subject": "photo-01",
+      "predicate": "min_items",
+      "value": 1,
+      "unit": "枚",
+      "scope": {},
+      "source_url": "https://www.kitamura-print.com/data_conversion/data_cd/",
+      "source_section": "1枚から受付可能",
+      "evidence_summary": "写真1枚から受付可能。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/photo.html#photo-01--v7-min_items"
+    },
+    {
+      "id": "photo-04--v7-delivery",
+      "subject": "photo-04",
+      "predicate": "delivery",
+      "value": "CD",
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.koide.jp/service/data/maintenance/cd-dvd/",
+      "source_section": "サービス詳細・写真プリント",
+      "evidence_summary": "紙写真のCD納品。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/photo.html#photo-04--v7-delivery"
+    },
+    {
+      "id": "photo-04--v7-base_fee",
+      "subject": "photo-04",
+      "predicate": "base_fee",
+      "value": 1200,
+      "unit": "JPY/注文",
+      "scope": {},
+      "source_url": "https://www.koide.jp/service/data/maintenance/cd-dvd/",
+      "source_section": "写真プリントのCD保存",
+      "evidence_summary": "税込基本料。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/photo.html#photo-04--v7-base_fee"
+    },
+    {
+      "id": "photo-04--v7-scan_fee",
+      "subject": "photo-04",
+      "predicate": "scan_fee",
+      "value": 440,
+      "unit": "JPY/枚",
+      "scope": {},
+      "source_url": "https://www.koide.jp/service/data/maintenance/cd-dvd/",
+      "source_section": "写真プリントのCD保存",
+      "evidence_summary": "写真1枚の税込単価。四切以上は別料金。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/photo.html#photo-04--v7-scan_fee"
+    },
+    {
+      "id": "photo-04--v7-excluded_stores",
+      "subject": "photo-04",
+      "predicate": "excluded_stores",
+      "value": [
+        "PHOTOLAB ペリエ千葉店",
+        "フルルガーデン八千代店",
+        "ステラタウン大宮店"
+      ],
+      "unit": "enum",
+      "scope": {},
+      "source_url": "https://www.koide.jp/service/data/maintenance/cd-dvd/",
+      "source_section": "ページ冒頭・実施していない店舗",
+      "evidence_summary": "3店舗で対象サービス実施なし。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/photo.html#photo-04--v7-excluded_stores"
+    },
+    {
+      "id": "photo-04--v7-large_fee",
+      "subject": "photo-04",
+      "predicate": "large_fee",
+      "value": 1200,
+      "unit": "JPY/枚",
+      "scope": {
+        "photo_size": "四切以上"
+      },
+      "source_url": "https://www.koide.jp/service/data/maintenance/cd-dvd/",
+      "source_section": "写真プリントのCD保存",
+      "evidence_summary": "四切以上の原版は別途作業料。",
+      "reviewed_on": "2026-12-20",
+      "review_due": "2027-01-20",
+      "valid_from": null,
+      "valid_until": null,
+      "status": "field_reviewed",
+      "verification": "公式掲載情報を項目単位で照合（要約）。店舗の受付・実見積もりは未確認。",
+      "citation_path": "topics/photo.html#photo-04--v7-large_fee"
+    }
+  ],
+  "policies": {
+    "embroidery-05": {
+      "service_id": "embroidery-05",
+      "requirements": [
+        {
+          "field": "items",
+          "op": "ge",
+          "fact": "min_items",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "origin",
+          "op": "in",
+          "fact": "origin",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "colors",
+          "op": "le",
+          "fact": "max_colors",
+          "on_fail": "outside_published_scope"
+        }
+      ],
+      "quote": {
+        "requirements": [
+          {
+            "field": "colors",
+            "op": "le",
+            "fact": "standard_colors",
+            "on_fail": "quote_required"
+          },
+          {
+            "field": "width_mm",
+            "op": "le",
+            "fact": "standard_width",
+            "on_fail": "quote_required"
+          },
+          {
+            "field": "height_mm",
+            "op": "le",
+            "fact": "standard_height",
+            "on_fail": "quote_required"
+          }
+        ],
+        "terms": [
+          {
+            "fact": "item_fee",
+            "multiplier": "items"
+          }
+        ],
+        "limit": "来店予約・現物確認が必要。",
+        "required_context": {
+          "one_position": true,
+          "one_order": true
+        }
+      },
+      "notes": [
+        "素材・形状の現物確認、事前予約、権利確認が必要。基本範囲外は見積もり。"
+      ],
+      "service_label": "ナイスユニ｜持ち込みネーム刺繍",
+      "context_facts": [
+        "consultation"
+      ]
+    },
+    "embroidery-06": {
+      "service_id": "embroidery-06",
+      "requirements": [
+        {
+          "field": "items",
+          "op": "ge",
+          "fact": "min_items",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "origin",
+          "op": "in",
+          "fact": "origin",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "colors",
+          "op": "le",
+          "fact": "max_colors",
+          "on_fail": "outside_published_scope"
+        }
+      ],
+      "quote": {
+        "requirements": [
+          {
+            "field": "colors",
+            "op": "le",
+            "fact": "standard_colors",
+            "on_fail": "quote_required"
+          },
+          {
+            "field": "width_mm",
+            "op": "le",
+            "fact": "standard_width",
+            "on_fail": "quote_required"
+          },
+          {
+            "field": "height_mm",
+            "op": "le",
+            "fact": "standard_height",
+            "on_fail": "quote_required"
+          }
+        ],
+        "terms": [
+          {
+            "fact": "item_fee",
+            "multiplier": "items"
+          },
+          {
+            "fact": "design_fee",
+            "multiplier": "files"
+          }
+        ],
+        "limit": "来店予約・現物確認が必要。ロゴは同一データの初回／再利用を区別。",
+        "required_context": {
+          "one_position": true,
+          "one_order": true,
+          "same_design": true,
+          "files": 1
+        },
+        "select_terms": {
+          "design_fee": [
+            "initial_fee",
+            "repeat_fee"
+          ]
+        }
+      },
+      "notes": [
+        "素材・形状の現物確認、事前予約、権利確認が必要。基本範囲外は見積もり。"
+      ],
+      "service_label": "ナイスユニ｜持ち込みロゴ刺繍",
+      "context_facts": [
+        "consultation"
+      ]
+    },
+    "laminate-01": {
+      "notes": [
+        "個別の原稿・店舗受付は未確認。加工に不向きな原稿もある。"
+      ],
+      "quote": {
+        "limit": "指定サイズ（A4またはA2）・標準100μm・持参した通常紙・1注文の試算。追加費用、店舗価格差は要確認。",
+        "required_context": {
+          "one_order": true,
+          "origin": "持参",
+          "standard_original": true
+        },
+        "requirements": [],
+        "select_terms": {
+          "sheet_fee": [
+            "a4_fee",
+            "a2_fee"
+          ]
+        },
+        "terms": [
+          {
+            "fact": "sheet_fee",
+            "multiplier": "items"
+          },
+          {
+            "fact": "bring_fee",
+            "multiplier": null
+          }
+        ]
+      },
+      "requirements": [
+        {
+          "fact": "sizes",
+          "field": "size",
+          "on_fail": "unsupported_size_model",
+          "op": "in"
+        },
+        {
+          "fact": "irreplaceable",
+          "field": "irreplaceable",
+          "on_fail": "outside_published_scope",
+          "op": "eq"
+        },
+        {
+          "fact": "heat_sensitive",
+          "field": "heat_sensitive",
+          "on_fail": "outside_published_scope",
+          "op": "eq"
+        }
+      ],
+      "service_id": "laminate-01",
+      "service_label": "キンコーズ｜スタッフ加工"
+    },
+    "laminate-02": {
+      "service_id": "laminate-02",
+      "requirements": [
+        {
+          "field": "size",
+          "op": "in",
+          "fact": "sizes",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "irreplaceable",
+          "op": "eq",
+          "fact": "irreplaceable",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "heat_sensitive",
+          "op": "eq",
+          "fact": "heat_sensitive",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "store",
+          "op": "not_in",
+          "fact": "excluded_stores",
+          "on_fail": "outside_published_scope"
+        }
+      ],
+      "quote": {
+        "requirements": [],
+        "terms": [
+          {
+            "fact": "sheet_fee",
+            "multiplier": "items"
+          }
+        ],
+        "limit": "A4・標準100μm・持参した通常紙・1注文に限定。追加費用、店舗価格差は要確認。",
+        "required_context": {
+          "origin": "持参",
+          "one_order": true,
+          "standard_original": true
+        },
+        "select_terms": {
+          "sheet_fee": [
+            "a4_fee"
+          ]
+        }
+      },
+      "notes": [
+        "個別の原稿・店舗受付は未確認。加工に不向きな原稿もある。"
+      ],
+      "service_label": "キンコーズ｜セルフラミネート"
+    },
+    "tshirt-02": {
+      "service_id": "tshirt-02",
+      "requirements": [
+        {
+          "field": "store",
+          "op": "in",
+          "fact": "stores",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "items",
+          "op": "ge",
+          "fact": "min_items",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "origin",
+          "op": "in",
+          "fact": "origin",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "material",
+          "op": "eq",
+          "fact": "material",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "white_ink",
+          "op": "eq",
+          "fact": "white_ink",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "width_mm",
+          "op": "le",
+          "fact": "max_width",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "height_mm",
+          "op": "le",
+          "fact": "max_height",
+          "on_fail": "outside_published_scope"
+        }
+      ],
+      "quote": {
+        "requirements": [],
+        "terms": [
+          {
+            "fact": "print_fee",
+            "multiplier": "faces"
+          },
+          {
+            "fact": "material_fee",
+            "multiplier": "items"
+          }
+        ],
+        "limit": "印刷面数とファイル数を区別。通常の公開料金の試算。",
+        "select_terms": {
+          "material_fee": [
+            "shirt_fee",
+            "own_shirt_fee"
+          ]
+        },
+        "required_context": {
+          "one_order": true
+        }
+      },
+      "notes": [
+        "実際の店舗受付・対応データ・権利関係・仕上がりは要確認。30枚以上は店舗へ相談。"
+      ],
+      "service_label": "キンコーズ｜6店舗限定 転写セルフ"
+    },
+    "tshirt-04": {
+      "service_id": "tshirt-04",
+      "requirements": [
+        {
+          "field": "store",
+          "op": "in",
+          "fact": "stores",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "items",
+          "op": "ge",
+          "fact": "min_items",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "origin",
+          "op": "in",
+          "fact": "origin",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "material",
+          "op": "eq",
+          "fact": "material",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "white_ink",
+          "op": "eq",
+          "fact": "white_ink",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "width_mm",
+          "op": "le",
+          "fact": "max_width",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "height_mm",
+          "op": "le",
+          "fact": "max_height",
+          "on_fail": "outside_published_scope"
+        }
+      ],
+      "quote": {
+        "requirements": [
+          {
+            "field": "items",
+            "op": "le",
+            "fact": "quote_max_items",
+            "on_fail": "quote_required"
+          }
+        ],
+        "terms": [
+          {
+            "fact": "print_fee",
+            "multiplier": "faces"
+          },
+          {
+            "fact": "material_fee",
+            "multiplier": "items"
+          },
+          {
+            "fact": "file_fee",
+            "multiplier": "files"
+          }
+        ],
+        "limit": "印刷面数とファイル数を区別。通常の公開料金の試算。",
+        "select_terms": {
+          "material_fee": [
+            "shirt_fee"
+          ]
+        },
+        "required_context": {
+          "one_order": true
+        }
+      },
+      "notes": [
+        "実際の店舗受付・対応データ・権利関係・仕上がりは要確認。30枚以上は店舗へ相談。"
+      ],
+      "service_label": "キンコーズ｜6店舗限定 転写フルサービス"
+    },
+    "photo-01": {
+      "service_id": "photo-01",
+      "requirements": [
+        {
+          "field": "delivery",
+          "op": "eq",
+          "fact": "delivery",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "photo_size",
+          "op": "in",
+          "fact": "sizes",
+          "on_fail": "unsupported_size_model"
+        },
+        {
+          "field": "items",
+          "op": "ge",
+          "fact": "min_items",
+          "on_fail": "outside_published_scope"
+        }
+      ],
+      "quote": {
+        "requirements": [],
+        "terms": [
+          {
+            "fact": "base_fee",
+            "multiplier": null
+          },
+          {
+            "fact": "scan_fee",
+            "multiplier": "scan_sides"
+          }
+        ],
+        "limit": "バラのL判写真・1注文のCD保存料金。画像品質の同等性は保証しない。",
+        "required_context": {
+          "photo_size": "L",
+          "photo_format": "紙写真",
+          "one_order": true
+        }
+      },
+      "notes": [
+        "納期・対象店舗・原稿の状態は別途確認。"
+      ],
+      "service_label": "カメラのキタムラ｜紙・写真をCD保存"
+    },
+    "photo-04": {
+      "service_id": "photo-04",
+      "requirements": [
+        {
+          "field": "delivery",
+          "op": "eq",
+          "fact": "delivery",
+          "on_fail": "outside_published_scope"
+        },
+        {
+          "field": "store",
+          "op": "not_in",
+          "fact": "excluded_stores",
+          "on_fail": "outside_published_scope"
+        }
+      ],
+      "quote": {
+        "requirements": [],
+        "terms": [
+          {
+            "fact": "base_fee",
+            "multiplier": null
+          },
+          {
+            "fact": "scan_fee",
+            "multiplier": "items"
+          }
+        ],
+        "limit": "バラのL判写真・1注文のCD保存料金。画像品質の同等性は保証しない。",
+        "required_context": {
+          "photo_size": "L",
+          "photo_format": "紙写真",
+          "one_order": true,
+          "single_face": true
+        }
+      },
+      "notes": [
+        "納期・対象店舗・原稿の状態は別途確認。"
+      ],
+      "service_label": "コイデカメラ｜写真プリントのCD保存"
+    }
+  },
+  "field_labels": {
+    "items": "数量",
+    "faces": "加工面数",
+    "files": "入稿ファイル数",
+    "origin": "持参・店舗購入",
+    "material": "素材",
+    "width_mm": "横幅(mm)",
+    "height_mm": "縦幅(mm)",
+    "colors": "色数",
+    "store": "店舗",
+    "size": "原稿サイズ",
+    "film_um": "フィルム厚(μm)",
+    "irreplaceable": "代替不能な原本",
+    "heat_sensitive": "熱に弱い原稿",
+    "delivery": "納品形式",
+    "scan_sides": "スキャン面数",
+    "photo_format": "写真の種類",
+    "first_order": "初回ロゴデータ作成",
+    "same_design": "同一図案",
+    "one_position": "各品1箇所",
+    "one_order": "1注文",
+    "white_ink": "白インク必須",
+    "data_format": "データ形式",
+    "actual_item_check": "現物確認",
+    "rights_ok": "使用権利確認",
+    "store_eligible": "サービス対象店舗確認",
+    "standard_original": "通常の原稿",
+    "photo_size": "写真サイズ",
+    "single_face": "各品片面",
+    "own_item": "持参品",
+    "consultation": "個別相談"
+  },
+  "source_urls": {
+    "nice": "https://food-uni.com/page/contents/12367/",
+    "staff": "https://www.kinkos.co.jp/service/laminate/",
+    "self": "https://www.kinkos.co.jp/service/self-laminate/",
+    "transfer": "https://www.kinkos.co.jp/news/heat-transfer-printing/",
+    "kitamura": "https://www.kitamura-print.com/data_conversion/data_cd/",
+    "koide": "https://www.koide.jp/service/data/maintenance/cd-dvd/"
+  }
+}
+

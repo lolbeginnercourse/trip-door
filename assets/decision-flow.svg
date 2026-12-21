@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-labelledby="title desc">
+<title id="title">根拠の照合から公開・再確認まで</title><desc id="desc">公式資料、条件の照合、独立審査済み回答、更新時の再確認の流れ</desc>
+<rect width="720" height="320" rx="8" fill="#f5f1e8"/>
+<g font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#22282e">
+<rect x="26" y="22" width="312" height="116" rx="6" fill="#eaf0fc"/><text x="182" y="55" font-size="20">01 公式資料</text><text x="182" y="90" font-size="16">出典・適用条件・照合日</text><text x="182" y="114" font-size="16">確認値を記録</text>
+<path d="M345 80H372M361 69l11 11-11 11" stroke="#194ec5" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="382" y="22" width="312" height="116" rx="6" fill="#fbe5a0"/><text x="538" y="55" font-size="20">02 条件の照合</text><text x="538" y="90" font-size="16">対象・単位・例外を確認</text><text x="538" y="114" font-size="16">未確認は保留</text>
+<path d="M538 143V172M527 161l11 11 11-11" stroke="#194ec5" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="382" y="182" width="312" height="116" rx="6" fill="#194ec5"/><text x="538" y="215" font-size="20" fill="white">03 独立審査・公開</text><text x="538" y="250" font-size="16" fill="white">判断と根拠を一緒に表示</text><text x="538" y="274" font-size="16" fill="white">実際の受付とは区別</text>
+<path d="M375 240H348M359 229l-11 11 11 11" stroke="#194ec5" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="26" y="182" width="312" height="116" rx="6" fill="#fae5de"/><text x="182" y="215" font-size="20">04 再確認</text><text x="182" y="250" font-size="16">根拠の変更・失効を検知</text><text x="182" y="274" font-size="16">影響する回答を停止</text>
+<path d="M182 177V148M171 159l11-11 11 11" stroke="#194ec5" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g></svg>
+

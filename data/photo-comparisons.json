@@ -1,0 +1,97 @@
+{
+  "version": "7.0",
+  "snapshot_date": "2026-12-20",
+  "actual_quotes_verified": false,
+  "store_cd": [
+    {
+      "quantity": 1,
+      "kitamura": 660,
+      "koide": 1640,
+      "difference": 980,
+      "scope": "L判のバラ写真・各片面・1注文・店頭CD。解像度・画質同等未確認。",
+      "source_ids": "photo-01;photo-04"
+    },
+    {
+      "quantity": 10,
+      "kitamura": 1650,
+      "koide": 5600,
+      "difference": 3950,
+      "scope": "L判のバラ写真・各片面・1注文・店頭CD。解像度・画質同等未確認。",
+      "source_ids": "photo-01;photo-04"
+    },
+    {
+      "quantity": 30,
+      "kitamura": 3850,
+      "koide": 14400,
+      "difference": 10550,
+      "scope": "L判のバラ写真・各片面・1注文・店頭CD。解像度・画質同等未確認。",
+      "source_ids": "photo-01;photo-04"
+    },
+    {
+      "quantity": 50,
+      "kitamura": 6050,
+      "koide": 23200,
+      "difference": 17150,
+      "scope": "L判のバラ写真・各片面・1注文・店頭CD。解像度・画質同等未確認。",
+      "source_ids": "photo-01;photo-04"
+    },
+    {
+      "quantity": 100,
+      "kitamura": 11550,
+      "koide": 45200,
+      "difference": 33650,
+      "scope": "L判のバラ写真・各片面・1注文・店頭CD。解像度・画質同等未確認。",
+      "source_ids": "photo-01;photo-04"
+    }
+  ],
+  "jpc_delivery": [
+    {
+      "quantity": 1,
+      "download": 3060,
+      "dvd": 3560,
+      "usb": 5560,
+      "scope": "JPC・A4以下のバラ写真600dpi・税込。送料・返却・追加作業別。",
+      "source_ids": "photo-05"
+    },
+    {
+      "quantity": 10,
+      "download": 3600,
+      "dvd": 4100,
+      "usb": 6100,
+      "scope": "JPC・A4以下のバラ写真600dpi・税込。送料・返却・追加作業別。",
+      "source_ids": "photo-05"
+    },
+    {
+      "quantity": 50,
+      "download": 6000,
+      "dvd": 6500,
+      "usb": 8500,
+      "scope": "JPC・A4以下のバラ写真600dpi・税込。送料・返却・追加作業別。",
+      "source_ids": "photo-05"
+    },
+    {
+      "quantity": 100,
+      "download": 9000,
+      "dvd": 9500,
+      "usb": 11500,
+      "scope": "JPC・A4以下のバラ写真600dpi・税込。送料・返却・追加作業別。",
+      "source_ids": "photo-05"
+    },
+    {
+      "quantity": 200,
+      "download": 15000,
+      "dvd": 15500,
+      "usb": 17500,
+      "scope": "JPC・A4以下のバラ写真600dpi・税込。送料・返却・追加作業別。",
+      "source_ids": "photo-05"
+    }
+  ],
+  "source_urls": [
+    "https://www.kitamura-print.com/data_conversion/data_cd/",
+    "https://www.koide.jp/service/data/maintenance/cd-dvd/",
+    "https://www.jp-c.jp/contents/scan_home/index.html"
+  ],
+  "store_cd_origin": "V7の項目別根拠から再生成",
+  "jpc_delivery_origin": "V5の取得記録を継承（V7では項目別照合していない）"
+}
+
