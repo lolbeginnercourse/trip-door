@@ -55,6 +55,23 @@ class PublicBuildTests(unittest.TestCase):
         self.assertEqual(d['sources']['camp-closure-cached']['status'],'historical_search_cache_direct_404')
         text=(self.out/storefile('kohnan:571')).read_text()
         self.assertIn('原ページ直接取得は404',text);self.assertIn('一般修理の候補には含めません',text)
+    def test_separate_tenant_desk_discovery(self):
+        data=read('data/supplemental-store-facts-20261226.json')
+        matrix={(r['store_id'],r['service_id']) for r in self.p['condition_matrix']}
+        index=json.loads((self.out/'data/facility-search-index.json').read_text())
+        for sid,provider,hours in [('kohnan:279','ミスターミニット','14:00〜16:30'),('kohnan:168','プラスワン','月曜・火曜定休')]:
+            self.assertNotIn((sid,'key_making'),matrix)
+            r=data['new_provider_leads'][sid]
+            self.assertEqual(r['scope'],'separate_provider_verified_listing_not_matrix')
+            self.assertIn('合鍵作成',r['listed_services'])
+            body=(self.out/storefile(sid)).read_text()
+            for token in (provider,hours,'上記17項目集計・比較候補には含めない','受付や作業完了を保証しない','本体店舗の照合根拠'):
+                self.assertIn(token,body)
+            hit=next(x for x in index if x['path']==storefile(sid))
+            self.assertIn('合カギ',hit['keywords'])
+            self.assertIn('本体の条件集計外',hit['summary'])
+        self.assertNotIn('kohnan:450',data['new_provider_leads'])
+        self.assertEqual(data['new_provider_leads']['kohnan:279']['excluded_match_source'],'tenant-host-450')
     def test_price_labels_not_total_or_cross_region(self):
         groups=price_groups(self.d,self.p['stores']);self.assertEqual(len(groups),14)
         for g in groups:

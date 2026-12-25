@@ -124,6 +124,9 @@ def build(out):
         if i in supplemental.get('new_provider_leads',{}):
             r=supplemental['new_provider_leads'][i];source=supplemental['sources'][r['source']]
             out_html.append('<h2>別提供者の公式店舗案内（本体サービス一覧とは別）</h2><p>'+E(r['fact'])+' <a href="'+E(source['url'])+'">専門店公式根拠</a>（確認日2026-12-26）</p>')
+            if r.get('listed_services'):
+                host=supplemental['sources'][r['host_source']]
+                out_html.append('<p>専門窓口：'+E(r['provider'])+'。掲載サービス：'+E('、'.join(r['listed_services']))+'。<a href="'+E(host['url'])+'">本体店舗の照合根拠</a>。上記17項目集計・比較候補には含めない。店本体の営業とは別で、当日の受付や作業完了を保証しない。</p>')
         if i in supplemental['historical_leads']:
             r=supplemental['historical_leads'][i];source=supplemental['sources'][r['source']]
             out_html.append('<h2>閉店後の相談先に関する過去の案内（現在未確認）</h2><p>'+E(r['fact'])+' 2025-04-25の公式告知を検索キャッシュで確認、原ページ直接取得は404。<a href="'+E(supplemental['sources']['camp-directory']['url'])+'">現在の店舗窓口</a>へ確認が必要です。一般修理の候補には含めません。</p>')
@@ -131,7 +134,10 @@ def build(out):
         if related:
             out_html.append('<h2>同都道府県の公開料金区分比較</h2><ul>'+ ''.join('<li><a href="facility-price-label-comparison.html#group-'+str(n)+'">'+E(g['label']+' '+g['unit'])+'</a>：掲載料金区分の差 '+E(g['published_label_difference_yen'])+'円。条件・追加費用は同一と限りません。</li>' for n,g in related)+'</ul>')
         write(out,name,head(close(out_html),name,summary,True))
-        records.append({'title':st['official_name'],'path':name,'keywords':st['address']+' '+ ' '.join(v['label'] for v in sdata[i]['listings'].values())+' '+ ' '.join(sc[r['scenario_id']]['definition']['title'] for r in qualified+leads),'summary':summary,'type':'店舗'})
+        tenant=supplemental.get('new_provider_leads',{}).get(i,{})
+        tenant_keywords=(' '+tenant.get('provider','')+' '+' '.join(tenant.get('listed_services',[]))+' 合カギ') if tenant.get('listed_services') else ''
+        tenant_summary=' 別提供者の専門窓口の掲載：'+ '、'.join(tenant['listed_services'])+'（本体の条件集計外、受付未確認）。' if tenant.get('listed_services') else ''
+        records.append({'title':st['official_name'],'path':name,'keywords':st['address']+' '+ ' '.join(v['label'] for v in sdata[i]['listings'].values())+' '+ ' '.join(sc[r['scenario_id']]['definition']['title'] for r in qualified+leads)+tenant_keywords,'summary':summary+tenant_summary,'type':'店舗'})
         if pr['individual_scope_field_cells']>=4 and len(qualified)>=2:candidate_pages.append(name)
     for i,info in {**sc,**qs}.items():
         name=purposefile(i);title=info['definition']['title'] if i in sc else info['title']

@@ -23,6 +23,43 @@
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_public_page_reviewed",
       "sha256": "2d6c2361dab47b4a95869787ec84b2ab6b5ef9bc84191d988ba0dabd82e0fb5b"
+    },
+    "minit-kawasaki-279": {
+      "url": "https://www.minit.co.jp/shopsearch/detail/1136/",
+      "title": "ミスターミニット コーナン川崎小田栄店",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "c764d3dd8b92860a6fb9af77843d3e83f0a7426fc5abeaeb66574fddca93ab60",
+      "scope": "提供者の個店ページ、ホームセンター店内1Fと明示。"
+    },
+    "plus-meinohama-168": {
+      "url": "https://www.plusone-net.jp/storelist/ex_store.php?area_id=11",
+      "title": "プラスワン 九州・沖縄店舗一覧",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "2e887029b507f226e2a61cde1562bc11de4c127b88a61606a0eb9f38ce76de71",
+      "scope": "提供者の個店欄と店舗所在地照合。"
+    },
+    "tenant-host-279": {
+      "url": "https://map.hc-kohnan.com/shop/279",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "c3c4e467cd1d468e6d95462d7890de474af3a3ae1b37837c223bc0723ce76384",
+      "scope": "小売店本体の所在地照合。"
+    },
+    "tenant-host-168": {
+      "url": "https://map.hc-kohnan.com/shop/168",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "a4ecd9cad1210d7ef6f4344b3aa93a831586ce9a3dae2cb930115904835657ae",
+      "scope": "小売店本体の所在地照合。"
+    },
+    "tenant-host-450": {
+      "url": "https://map.hc-kohnan.com/shop/450",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "3021aa892ae4f777ee6ccf26ebeeae53371ff0723a3e13690a23a760a0300380",
+      "scope": "同一所在地の照合。450はホームセンターとは別のPRO店舗。"
     }
   },
   "camp_contacts": {
@@ -109,6 +146,47 @@
     "kohnan:234": {
       "source": "plus-sakai-provider",
       "fact": "併設プラスワン コーナン堺店の提供者公式に合カギ、靴・カバン・傘修理、時計電池交換の案内。10:00〜19:00（不定休あり）、電話072-245-5700。コーナン本体サービス一覧とは別の専門窓口。料金PDFは画像形式で正確な金額の抽出未実施。"
+    },
+    "kohnan:279": {
+      "source": "minit-kawasaki-279",
+      "host_source": "tenant-host-279",
+      "excluded_match_source": "tenant-host-450",
+      "provider": "ミスターミニット コーナン川崎小田栄店",
+      "listed_services": [
+        "合鍵作成",
+        "靴修理",
+        "スニーカー修理",
+        "靴磨き",
+        "カバン修理",
+        "時計修理・電池交換",
+        "傘修理",
+        "スーツケース修理",
+        "印鑑作成",
+        "ダビング",
+        "包丁研ぎ",
+        "杖先修理"
+      ],
+      "ordinary_hours": "毎日10:00〜13:00、14:00〜16:30、17:00〜20:00（間に休憩あり）",
+      "phone": "044-589-4370",
+      "scope": "separate_provider_verified_listing_not_matrix",
+      "fact": "ホームセンターコーナン川崎小田栄店1階の専門店（同じ所在地のコーナンPROとは別）。通常営業は毎日10:00〜13:00、14:00〜16:30、17:00〜20:00。電話044-589-4370。住居・事務所・店舗、自転車、車・バイク、トランスポンダーキーの複製メニュー掲載あり。個々の鍵の可否・料金・所要時間・予約は未確認。家庭用包丁研ぎの案内あり（特殊包丁は対象外、刃欠け1mm以上又は刃渡り20cm超は追加税込550円、基本料金・総額未確認）。年末年始のお知らせは12/31 18時閉店、1/1・1/2休業と掲載、年の明記がないため日付確定は要確認。"
+    },
+    "kohnan:168": {
+      "source": "plus-meinohama-168",
+      "host_source": "tenant-host-168",
+      "provider": "プラスワン コーナンめいのはま店",
+      "listed_services": [
+        "合鍵作成",
+        "靴修理",
+        "カバン修理",
+        "傘修理",
+        "時計電池交換",
+        "抗菌・クリーニング"
+      ],
+      "ordinary_hours": "10:00〜20:00、月・火休み",
+      "phone": "092-235-3079",
+      "scope": "separate_provider_verified_listing_not_matrix",
+      "fact": "コーナンめいのはま店内のプラスワン（福岡市西区小戸2-1-32）。合鍵、靴・カバン・傘修理、時計電池交換、抗菌・クリーニングの掲載あり。通常10:00〜20:00、月曜・火曜定休。電話092-235-3079。鍵の種類別利用可否・料金・所要時間・予約・臨時休業は未確認。"
     }
   }
 }
