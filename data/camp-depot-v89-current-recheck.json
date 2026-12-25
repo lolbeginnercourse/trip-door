@@ -1,0 +1,192 @@
+{
+  "schema": "v89-camp-depot-scoped-recheck-1",
+  "checked_jst": "2026-12-26",
+  "stores": [
+    {
+      "store_id": "kohnan:575",
+      "official_heading": "CAMP DEPOT（キャンプデポ） 鈴鹿中央通り店",
+      "source_url": "https://map.hc-kohnan.com/shop/575",
+      "index_snapshot_age": "yesterday",
+      "service_list_status": "unknown",
+      "source_service_section_present": false,
+      "facilities": [
+        {
+          "label": "AED",
+          "source_section": "施設",
+          "status": "listed_only"
+        }
+      ],
+      "current_store_level_service_availability": "unknown"
+    },
+    {
+      "store_id": "kohnan:691",
+      "official_heading": "CAMP DEPOT（キャンプデポ） 大和店",
+      "source_url": "https://map.hc-kohnan.com/shop/691",
+      "index_snapshot_age": "yesterday",
+      "service_list_status": "unknown",
+      "source_service_section_present": false,
+      "facilities": [
+        {
+          "label": "AED",
+          "source_section": "施設",
+          "status": "listed_only"
+        }
+      ],
+      "current_store_level_service_availability": "unknown"
+    },
+    {
+      "store_id": "kohnan:692",
+      "official_heading": "CAMP DEPOT（キャンプデポ） イオン天王町店",
+      "source_url": "https://map.hc-kohnan.com/shop/692",
+      "index_snapshot_age": "yesterday",
+      "service_list_status": "unknown",
+      "source_service_section_present": false,
+      "facilities": [
+        {
+          "label": "AED",
+          "source_section": "施設",
+          "status": "listed_only"
+        }
+      ],
+      "current_store_level_service_availability": "unknown"
+    },
+    {
+      "store_id": "kohnan:690",
+      "official_heading": "CAMP DEPOT（キャンプデポ） 姫路網干店",
+      "source_url": "https://map.hc-kohnan.com/shop/690",
+      "index_snapshot_age": "5 days ago",
+      "service_list_status": "unknown",
+      "source_service_section_present": false,
+      "facilities": [
+        {
+          "label": "AED",
+          "source_section": "施設",
+          "status": "listed_only"
+        }
+      ],
+      "current_store_level_service_availability": "unknown"
+    },
+    {
+      "store_id": "kohnan:571",
+      "official_heading": "CAMP DEPOT（キャンプデポ） 鳳東町店",
+      "source_url": "https://map.hc-kohnan.com/shop/571",
+      "index_snapshot_age": "today",
+      "service_list_status": "unknown",
+      "source_service_section_present": false,
+      "facilities": [
+        {
+          "label": "AED",
+          "source_section": "施設",
+          "status": "listed_only"
+        }
+      ],
+      "current_store_level_service_availability": "unknown"
+    },
+    {
+      "store_id": "kohnan:576",
+      "official_heading": "CAMP DEPOT（キャンプデポ） 貝塚店",
+      "source_url": "https://map.hc-kohnan.com/shop/576",
+      "index_snapshot_age": "today",
+      "service_list_status": "unknown",
+      "source_service_section_present": false,
+      "facilities": [
+        {
+          "label": "AED",
+          "source_section": "施設",
+          "status": "listed_only"
+        }
+      ],
+      "current_store_level_service_availability": "unknown"
+    },
+    {
+      "store_id": "kohnan:574",
+      "official_heading": "CAMP DEPOT（キャンプデポ） 大津堅田店",
+      "source_url": "https://map.hc-kohnan.com/shop/574",
+      "index_snapshot_age": "today",
+      "service_list_status": "unknown",
+      "source_service_section_present": false,
+      "facilities": [
+        {
+          "label": "AED",
+          "source_section": "施設",
+          "status": "listed_only"
+        }
+      ],
+      "current_store_level_service_availability": "unknown"
+    },
+    {
+      "store_id": "kohnan:573",
+      "official_heading": "CAMP DEPOT（キャンプデポ） 綾川店",
+      "source_url": "https://map.hc-kohnan.com/shop/573",
+      "index_snapshot_age": "today",
+      "service_list_status": "unknown",
+      "source_service_section_present": false,
+      "facilities": [
+        {
+          "label": "AED",
+          "source_section": "施設",
+          "status": "listed_only"
+        }
+      ],
+      "current_store_level_service_availability": "unknown"
+    }
+  ],
+  "brand_common_evidence": [
+    {
+      "service": "オンライン注文・キャンプデポ店舗受取",
+      "scope": "brand_common_conditional_service_not_store_confirmed",
+      "store_candidates": [
+        "kohnan:575",
+        "kohnan:691",
+        "kohnan:692",
+        "kohnan:690",
+        "kohnan:571",
+        "kohnan:576",
+        "kohnan:574",
+        "kohnan:573"
+      ],
+      "source_urls": [
+        "https://www.kohnan-eshop.com/shop/pages/uketori.aspx",
+        "https://www.kohnan-eshop.com/shop/pages/aboutorder.aspx",
+        "https://www.kohnan-eshop.com/shop/pages/delivery.aspx"
+      ],
+      "conditions": "対象アイコンがある商品のみ、店舗指定と会員登録、準備完了連絡から原則14日以内に受取。店舗受取送料無料、商品代別。受取のみ対象は他業態店舗や宅配の通常注文不可。準備2〜10日程度は受取専用品の案内で、店舗と在庫で延長。各店を実際に商品で選択できるか未検証。",
+      "allowed_to_use": "条件付き案内として使用、個別店舗presentへの自動変換不可"
+    },
+    {
+      "service": "メーカー直送店舗受取",
+      "scope": "brand_common_conditional_service_not_store_confirmed",
+      "store_candidates": [
+        "kohnan:575",
+        "kohnan:691",
+        "kohnan:692",
+        "kohnan:690",
+        "kohnan:571",
+        "kohnan:576",
+        "kohnan:574",
+        "kohnan:573"
+      ],
+      "source_urls": [
+        "https://www.kohnan-eshop.com/shop/pg/1muketori/"
+      ],
+      "conditions": "対象アイコン品。月〜木の10時までの注文は当日発送、店舗配送1〜3日。祝日・年末年始・夏季休業等は除外。キャンセル・返品・交換不可。店舗によって対象外、準備完了連絡後に来店。",
+      "allowed_to_use": "条件付き案内として使用、個別店舗presentへの自動変換不可"
+    }
+  ],
+  "historical_store_specific_records": [
+    {
+      "store_id": "kohnan:575",
+      "source_url": "https://www.camp-depot.com/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E9%96%8B%E5%82%AC%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
+      "published": "2026-01-16",
+      "effective_dates": [
+        "2026-01-17",
+        "2026-01-18"
+      ],
+      "event": "カトラリー制作体験",
+      "status": "past_announced_not_current",
+      "fee": "unknown",
+      "note": "11時・16時枠、その他時間について対応可能な場合はスタッフに相談。今後の開催・現行受付は不明。"
+    }
+  ],
+  "limitations": "8店の公式店舗ページの施設掲載とサービス欄欠落は確認した。共通制度の根拠を個店への確認済みとしては扱わない。価格・在庫・試用・貸出・修理・今後の催事は引き続き個店未確認。独立ページを自動生成しない。"
+}
