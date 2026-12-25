@@ -138,8 +138,8 @@ class PurposeTests(unittest.TestCase):
             self.assertFalse(r['store_id']=='kohnan:327' and r['service_id']=='pet_grooming')
             for f in r['fields']:self.assertIn(f['source_id'],src)
         pp=[(r['store_id'],p) for r in d['records'] for p in r['price_examples'] if p['service_id']==r['service_id']]
-        self.assertEqual(len(pp),213)
-        self.assertEqual(len({i for i,p in pp}),71)
+        self.assertEqual(len(pp),216)
+        self.assertEqual(len({i for i,p in pp}),72)
         self.assertTrue(any(i=='dcm:12_0487' and p['yen']==4950 and p['unit']=='1泊' for i,p in pp))
         self.assertTrue(any(i=='kohnan:205' and p['yen']==4500 and p['unit']=='1泊2日' for i,p in pp))
         self.assertTrue(any(i=='kohnan:211' and '換算不可' in p['unit'] for i,p in pp))
@@ -149,8 +149,18 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),12867)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),18872)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),13124)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),18615)
+    def test_followup_provider_scope(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        self.assertEqual(len(d['provider_followup_20261226']['matched_ken_stores']),36)
+        self.assertEqual(len(d['provider_followup_20261226']['kowa_stores']),9)
+        self.assertTrue(any(r['store_id']=='dcm:02_4563' and any(p['yen']==4400 and p['unit']=='1泊2日' for p in r['price_examples']) for r in d['records']))
+        for q in ('hotel_8_nights','hotel_staff_24h'):
+            self.assertEqual(next(r for r in self.p['condition_questions'][q]['results'] if r['store_id']=='dcm:02_4563')['status'],'condition_excluded')
+        records=[r for r in d['records'] if r.get('status')=='provider_followup_20261226']
+        self.assertFalse(any(r['store_id']=='kohnan:327' and r['service_id']=='pet_grooming' for r in records))
+        self.assertTrue(all(not (r['store_id']=='kohnan:234' and 'bell-maju' in r['source_id']) for r in records))
     def test_mixed_pdf_conditions_service_scoped(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         self.assertEqual(d['refinement']['removed_unscoped_fields'],54)

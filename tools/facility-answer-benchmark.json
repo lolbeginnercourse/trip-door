@@ -1293,9 +1293,9 @@
       "query": "猫を1泊預けたい",
       "condition_question_id": "hotel_cat",
       "expected_counts": {
-        "unknown": 139,
-        "condition_excluded": 12,
-        "listing_candidate": 6
+        "unknown": 138,
+        "listing_candidate": 7,
+        "condition_excluded": 12
       },
       "required_qualifiers": [
         "質問固有の根拠",
@@ -1308,10 +1308,10 @@
       "query": "大型犬を1泊預けたい",
       "condition_question_id": "hotel_large_dog",
       "expected_counts": {
-        "unknown": 133,
+        "unknown": 132,
+        "conditional_restriction": 2,
         "condition_excluded": 22,
-        "listing_candidate": 1,
-        "conditional_restriction": 1
+        "listing_candidate": 1
       },
       "required_qualifiers": [
         "質問固有の根拠",
@@ -1367,8 +1367,8 @@
       "query": "犬を8泊預けたい",
       "condition_question_id": "hotel_8_nights",
       "expected_counts": {
-        "unknown": 155,
-        "condition_excluded": 2
+        "unknown": 154,
+        "condition_excluded": 3
       },
       "required_qualifiers": [
         "質問固有の根拠",
@@ -1396,8 +1396,8 @@
       "query": "24時間スタッフ常駐のホテルを利用したい",
       "condition_question_id": "hotel_staff_24h",
       "expected_counts": {
-        "unknown": 149,
-        "condition_excluded": 8
+        "unknown": 148,
+        "condition_excluded": 9
       },
       "required_qualifiers": [
         "質問固有の根拠",
