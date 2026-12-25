@@ -585,6 +585,14 @@
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_public_page_reviewed",
       "sha256": "31f76d1748ec0d9d9e3fcba4e917bb21d29f52d500b53eecb13a80bf627a3724"
+    },
+    {
+      "id": "fastgap_cycle_ins",
+      "url": "https://www.dcm-hc.co.jp/service/cycle_insurance/",
+      "title": "サイクルメンテナンスパック｜サービス｜ＤＣＭ",
+      "checked_jst": "2026-12-26",
+      "sha256": "193fae8c96d2b5d3dca5c6c2fec8a93ad571b8476ba018dc71f5bd66c8ac4a76",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "rules": [
@@ -2445,6 +2453,52 @@
       ],
       "scope": "provider_store_specific",
       "limits": "公式の名前・住所を照合した個店範囲。実際の受付・空き・総額は未確認。"
+    },
+    {
+      "id": "fastgap_d_cycle_package",
+      "chain": "dcm",
+      "service_id": "bike_repair",
+      "evidence_ids": [
+        "fastgap_cycle_ins"
+      ],
+      "summary": "新車購入時のパック限定条件。通常修理との区別。",
+      "fields": {
+        "eligible_user": "サイクルメンテナンスパック加入はDCM新車購入当日に限る。一般修理の利用資格とは別。",
+        "purchase_condition": "新車購入時のみ加入可能な別制度。既存の他店購入車への適用は未確認。",
+        "fee": "加入者の1年間点検調整無料・修理工賃50%割引。加入料・一般工賃は別確認。",
+        "fee_scope": "加入者限定の1年間の点検・修理工賃の特典。部品代・総額は未確定。",
+        "procedure": "パックは新車購入時に店舗で申し込む。通常修理の受付手続きとは別。",
+        "quantities": "点検調整無料と修理工賃割引の対象期間は1年間。"
+      },
+      "raw_names": [
+        "自転車修理"
+      ],
+      "store_ids": [
+        "dcm:01_0208",
+        "dcm:01_0214",
+        "dcm:01_0251",
+        "dcm:01_0268",
+        "dcm:01_0300",
+        "dcm:02_4507",
+        "dcm:03_3003",
+        "dcm:03_3006",
+        "dcm:03_3009",
+        "dcm:03_3011",
+        "dcm:03_3012",
+        "dcm:03_3014",
+        "dcm:03_3101",
+        "dcm:03_3103",
+        "dcm:03_3108",
+        "dcm:03_3206",
+        "dcm:03_3207",
+        "dcm:03_3208",
+        "dcm:03_4202",
+        "dcm:03_4203",
+        "dcm:03_4302",
+        "dcm:13_0297"
+      ],
+      "scope": "purpose_limited_chain_policy",
+      "limits": "対象22店のDCMサイクル部門掲載に限定。一般修理・加入料・現地受付は未確認。"
     }
   ]
 }

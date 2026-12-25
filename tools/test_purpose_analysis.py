@@ -149,8 +149,24 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),13124)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),18615)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),13724)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),18015)
+    def test_fast_gap_evidence_precise_scope(self):
+        from tools.extend_fast_gap_evidence import grooming_notes
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        self.assertEqual(len(d['fast_gap_review']['grooming_pages']),54)
+        self.assertEqual(len(d['fast_gap_review']['hourly_care_pages']),14)
+        self.assertEqual(d['fast_gap_review']['verified_portal_counts'],{'pet_hotel':85,'pet_grooming':82})
+        self.assertEqual(grooming_notes('トリミング料金一覧 ホテル料金一覧 7歳以上は、トリマーと要相談'),{})
+        self.assertEqual(grooming_notes('トリミング料金一覧 7歳以上は、トリマーと要相談')['eligible_user'],'7歳以上はトリマーに相談。')
+        for field,token in [('fee','550円'),('quantities','最大3時間'),('bring_items','タオル')]:
+            self.assertTrue(any(token in x['value'] and x['scope']=='store_specific_official_directory' for x in rows['kohnan:36','pet_self_wash']['fields'][field]))
+        self.assertTrue(any('DXルーム' in x['value'] and '880円' in x['value'] for x in rows['kohnan:371','pet_temporary_care']['fields']['fee']))
+        self.assertTrue(any('会員登録' in x['value'] and x['scope']=='provider_policy_for_verified_store' for x in rows['kohnan:101','pet_grooming']['fields']['eligible_user']))
+        self.assertNotIn(('kohnan:327','pet_grooming'),rows)
+        self.assertTrue(any('加入者' in x['value'] and x['scope']=='purpose_limited_chain_policy' for x in rows['dcm:01_0208','bike_repair']['fields']['fee']))
+        self.assertFalse(any(x.get('scope')=='purpose_limited_chain_policy' for x in rows['dcm:01_0281','bike_repair']['fields'].get('fee',[])))
     def test_followup_provider_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         self.assertEqual(len(d['provider_followup_20261226']['matched_ken_stores']),36)
