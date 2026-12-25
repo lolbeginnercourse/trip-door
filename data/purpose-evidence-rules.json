@@ -593,6 +593,14 @@
       "checked_jst": "2026-12-26",
       "sha256": "193fae8c96d2b5d3dca5c6c2fec8a93ad571b8476ba018dc71f5bd66c8ac4a76",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "easycond_pro_hem",
+      "url": "https://kohnan-pro.com/event/1860/",
+      "title": "すそ上げ無料サービス！ ｜ コーナンＰＲＯ | 職人専門店コーナンプロ | コーナン商事",
+      "checked_jst": "2026-12-26",
+      "sha256": "ce26b12e02c0d799c298a49e98a565f11f40817da9e9890f805b1922c0d70d5e",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "rules": [
@@ -2499,6 +2507,27 @@
       ],
       "scope": "purpose_limited_chain_policy",
       "limits": "対象22店のDCMサイクル部門掲載に限定。一般修理・加入料・現地受付は未確認。"
+    },
+    {
+      "id": "easycond_pro_hem_rules",
+      "chain": "kohnan",
+      "service_id": "hemming",
+      "evidence_ids": [
+        "easycond_pro_hem"
+      ],
+      "summary": "コーナンPROの裾上げ案内。",
+      "fields": {
+        "quantities": "当店購入ズボン1枚から、複数枚可。",
+        "same_day": "注文が多い場合は日数がかかる場合あり。即日完了を保証しない。",
+        "prohibited": "商品によって裾上げができない場合あり。",
+        "procedure": "購入したズボンについて係員へ確認。"
+      },
+      "raw_names": [],
+      "store_ids": [
+        "kohnan:644"
+      ],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "PRO関目店の現行掲載とブランド一般案内の照合。店舗個別の受付・仕上がりは要確認。"
     }
   ]
 }

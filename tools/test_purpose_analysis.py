@@ -149,8 +149,28 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),13724)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),18015)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),13924)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),17815)
+    def test_easy_conditions_precise_daycare_and_provider(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        info=d['easy_conditions_review']
+        self.assertEqual(len(info['daycare_pdf_rows']),16)
+        self.assertEqual(len({x[0] for x in info['kowa_directory_matches']}),24)
+        self.assertEqual(len(info['kowa_directory_matches']),46)
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        def has(i,svc,k,token,scope=None):
+            self.assertTrue(any(token in x['value'] and (scope is None or x['scope']==scope) for x in rows[i,svc]['fields'][k]),(i,svc,k,token))
+        has('kohnan:310','pet_temporary_care','fee','L25kgまで880円')
+        has('kohnan:344','pet_temporary_care','eligible_user','L25kgまでの区分は取扱なし')
+        has('kohnan:353','pet_temporary_care','fee_scope','宿泊料金ではない')
+        has('kohnan:227','pet_temporary_care','combination','食事・散歩サービスなし')
+        has('dcm:03_3006','pet_hotel','fee','猫3,850円','store_specific_official_directory')
+        has('dcm:03_3006','pet_grooming','service_hours','10:00〜18:00','store_specific_official_directory')
+        self.assertNotIn(('dcm:03_3006','pet_temporary_care'),rows)
+        has('dcm:13_0304','pet_hotel','reservation','完全予約制','provider_policy_for_verified_store')
+        has('dcm:01_0208','pet_hotel','reservation','問い合わせフォームでは不可','provider_policy_for_verified_store')
+        has('dcm:03_3206','staff_wood_processing_workshop','service_hours','9:30～18:00','direct_store_listing_condition')
+        self.assertFalse(any(x.get('source_id','').startswith('easycond:') for x in rows['kohnan:327','pet_hotel']['fields'].get('eligible_user',[])))
     def test_fast_gap_evidence_precise_scope(self):
         from tools.extend_fast_gap_evidence import grooming_notes
         rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
