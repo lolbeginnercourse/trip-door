@@ -1,0 +1,494 @@
+{
+  "schema": "v89-condition-followup-1",
+  "target_report_data_version": "05d79669c13834d8022f0d93a1a9e5bada277c6884804bb926962ec4e011d8f2",
+  "analysis_rule_version": "3.5.0",
+  "checked_jst": "2026-12-26",
+  "summary": {
+    "records": 23,
+    "service_ids": [
+      "certificate_photo",
+      "culture_class",
+      "diy_class",
+      "kerosene_delivery",
+      "shoe_repair",
+      "tax_free_service",
+      "watch_battery"
+    ],
+    "not_operational_availability_guarantee": true
+  },
+  "scope_note": "根拠の適用範囲を店舗・講座・日付・事業者共通に分ける。35項目スキーマ本体と未統合。価格の税区分が未記載なら不明。サービス利用実績や予約成立を示さない。",
+  "records": [
+    {
+      "record_id": "v89followup:certificate_photo:1",
+      "service_id": "certificate_photo",
+      "subject": "DNP証明写真機・決済加盟店",
+      "scope": "store_specific",
+      "store_ids": [
+        "dcm:01_0305"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "payment_network_official_search_index",
+      "source_urls": [
+        "https://map.j-coin.jp/jcoinpay/spot/detail?code=DNP230762",
+        "https://www.dcm-hc.co.jp/shop/detail/01_0305.html"
+      ],
+      "summary": "J-Coin Pay加盟店検索にDCM西尾店のDNP証明写真機が名称・住所付きで掲載。具体的な機種、料金、現在稼働、決済失敗時の対応は未確認。"
+    },
+    {
+      "record_id": "v89followup:certificate_photo:2",
+      "service_id": "certificate_photo",
+      "subject": "DNP証明写真機・決済加盟店",
+      "scope": "store_specific",
+      "store_ids": [
+        "dcm:01_0308"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "payment_network_official_search_index",
+      "source_urls": [
+        "https://map.j-coin.jp/jcoinpay/spot/detail?code=DNP230180",
+        "https://www.dcm-hc.co.jp/shop/detail/01_0308.html"
+      ],
+      "summary": "J-Coin Pay加盟店検索にDCM豊田店のDNP証明写真機が上挙母4-1-1の住所付きで掲載。現在の機種・料金・稼働や写真データ対応は未確認。"
+    },
+    {
+      "record_id": "v89followup:certificate_photo:3",
+      "service_id": "certificate_photo",
+      "subject": "Photo ME機能・価格の注意",
+      "scope": "provider_general",
+      "store_ids": [],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_search_index",
+      "source_urls": [
+        "https://www.me-group.jp/individual/photo-me/",
+        "https://locator.me-group.jp/Client/",
+        "https://www.me-group.jp/column/20261117/"
+      ],
+      "summary": "運営者の公式案内上、画像ダウンロードやマイナンバー直接申請などは機種で異なる。料金は撮影機の表示確認が必要。特定DCMの設置機種・料金への適用は未確認。"
+    },
+    {
+      "record_id": "v89followup:culture_class:4",
+      "service_id": "culture_class",
+      "subject": "アメリカンフラワー（ディップアート）",
+      "scope": "course_store_specific",
+      "store_ids": [
+        "dcm:03_3011"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/culture/flower/culture_261116.html"
+      ],
+      "summary": "第4木曜10:00〜12:30。11〜3月は体験期間の案内。体験2,700円（材料費込）、ペンチ・ワイヤー切りはさみ持参（購入可能）。通常月謝、次回の空き、予約成立は未確認。",
+      "price": {
+        "amount_yen": 2700,
+        "unit": "体験1回",
+        "tax_inclusion": "記載なし",
+        "materials_included": true
+      }
+    },
+    {
+      "record_id": "v89followup:culture_class:5",
+      "service_id": "culture_class",
+      "subject": "箏・三絃",
+      "scope": "course_store_specific",
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/culture/music/culture_260413.html"
+      ],
+      "summary": "第2・4木曜9:30〜12:30。入会費0円、月2回分4,500円、教本・爪等は別途実費。筆記用具持参、楽器の貸出は無料。次回の受入れ、実費額は未確認。",
+      "price": {
+        "enrollment_yen": 0,
+        "monthly_yen": 4500,
+        "sessions_per_month": 2,
+        "extra_costs": true,
+        "tax_inclusion": "記載なし"
+      }
+    },
+    {
+      "record_id": "v89followup:culture_class:6",
+      "service_id": "culture_class",
+      "subject": "やさしい日本画入門",
+      "scope": "course_store_specific",
+      "store_ids": [
+        "dcm:03_3108"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/culture/art/culture_240624.html"
+      ],
+      "summary": "第3・4日曜10:00〜12:00、月2回。入会費なし、月額4,000円、材料費別途、初回見学無料。初回持参物は2B鉛筆・練り消し・F6スケッチブック。現在の空きは未確認。",
+      "price": {
+        "enrollment_yen": 0,
+        "monthly_yen": 4000,
+        "sessions_per_month": 2,
+        "materials_included": false,
+        "first_observation_yen": 0,
+        "tax_inclusion": "記載なし"
+      }
+    },
+    {
+      "record_id": "v89followup:culture_class:7",
+      "service_id": "culture_class",
+      "subject": "一蓮水墨画教室",
+      "scope": "course_store_specific",
+      "store_ids": [
+        "dcm:03_3012"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/culture/art/culture_230118.html"
+      ],
+      "summary": "第1・3金曜13:00〜16:30、月2回。入会費1,000円、受講料2,500円（材料費込み）。初回の用具持参不要、後から揃える。受講料の単位・空き・支払方法は問い合わせ。",
+      "price": {
+        "enrollment_yen": 1000,
+        "lesson_fee_as_displayed_yen": 2500,
+        "unit": "公式表に明記なし",
+        "materials_included": true,
+        "tax_inclusion": "記載なし"
+      }
+    },
+    {
+      "record_id": "v89followup:diy_class:8",
+      "service_id": "diy_class",
+      "subject": "西岡店2027年1月DIY教室",
+      "scope": "store_month_specific",
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/diy/20271_diyworkshop_nishioka.html",
+        "https://dcm-diyclub.com/lesson/cls/48"
+      ],
+      "summary": "子ども・初心者向けの案内。WEBは無料会員登録をして予約、店頭サービスカウンターまたは電話で事前予約も可。定員到達で締切。作品持帰り用バッグとエプロンを持参。個々の講座の年齢・保護者条件、材料費内訳、当日の空きは別途確認。",
+      "effective_from": "2027-01-04",
+      "effective_through": "2027-01-31"
+    },
+    {
+      "record_id": "v89followup:diy_class:9",
+      "service_id": "diy_class",
+      "subject": "ピンボール",
+      "scope": "event_store_specific",
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/diy/20271_diyworkshop_nishioka.html",
+        "https://dcm-diyclub.com/lesson/cls/48"
+      ],
+      "summary": "公式予約一覧に掲載された開催日・参加費・所要時間・定員。無塗装仕上げ。確認時点で募集表示、空きは変動するため保証しない。",
+      "event_date_as_displayed": "2027-01-09",
+      "price": {
+        "amount_yen": 1000,
+        "unit": "参加費（1講座）",
+        "tax_inclusion": "記載なし"
+      },
+      "duration_minutes": 60,
+      "capacity_per_session": 4
+    },
+    {
+      "record_id": "v89followup:diy_class:10",
+      "service_id": "diy_class",
+      "subject": "オリジナルおみくじ",
+      "scope": "event_store_specific",
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/diy/20271_diyworkshop_nishioka.html",
+        "https://dcm-diyclub.com/lesson/cls/48"
+      ],
+      "summary": "公式予約一覧に掲載された開催日・参加費・所要時間・定員。電動工具不使用。確認時点で募集表示、空きは変動するため保証しない。",
+      "event_date_as_displayed": "2027-01-10",
+      "price": {
+        "amount_yen": 500,
+        "unit": "参加費（1講座）",
+        "tax_inclusion": "記載なし"
+      },
+      "duration_minutes": 60,
+      "capacity_per_session": 4
+    },
+    {
+      "record_id": "v89followup:diy_class:11",
+      "service_id": "diy_class",
+      "subject": "4段ディスプレイラック",
+      "scope": "event_store_specific",
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/diy/20271_diyworkshop_nishioka.html",
+        "https://dcm-diyclub.com/lesson/cls/48"
+      ],
+      "summary": "公式予約一覧に掲載された開催日・参加費・所要時間・定員。午前1回・電動工具使用。確認時点で募集表示、空きは変動するため保証しない。",
+      "event_date_as_displayed": "2027-01-16",
+      "price": {
+        "amount_yen": 2500,
+        "unit": "参加費（1講座）",
+        "tax_inclusion": "記載なし"
+      },
+      "duration_minutes": 180,
+      "capacity_per_session": 2
+    },
+    {
+      "record_id": "v89followup:diy_class:12",
+      "service_id": "diy_class",
+      "subject": "親子でままごとミニキッチン",
+      "scope": "event_store_specific",
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/diy/20271_diyworkshop_nishioka.html",
+        "https://dcm-diyclub.com/lesson/cls/48"
+      ],
+      "summary": "公式予約一覧に掲載された開催日・参加費・所要時間・定員。午前1回・電動工具使用。確認時点で募集表示、空きは変動するため保証しない。",
+      "event_date_as_displayed": "2027-01-17",
+      "price": {
+        "amount_yen": 4000,
+        "unit": "参加費（1講座）",
+        "tax_inclusion": "記載なし"
+      },
+      "duration_minutes": 180,
+      "capacity_per_session": 2
+    },
+    {
+      "record_id": "v89followup:diy_class:13",
+      "service_id": "diy_class",
+      "subject": "マイボックス",
+      "scope": "event_store_specific",
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/diy/20271_diyworkshop_nishioka.html",
+        "https://dcm-diyclub.com/lesson/cls/48"
+      ],
+      "summary": "公式予約一覧に掲載された開催日・参加費・所要時間・定員。電動工具使用。確認時点で募集表示、空きは変動するため保証しない。",
+      "event_date_as_displayed": "2027-01-23",
+      "price": {
+        "amount_yen": 2000,
+        "unit": "参加費（1講座）",
+        "tax_inclusion": "記載なし"
+      },
+      "duration_minutes": 120,
+      "capacity_per_session": 4
+    },
+    {
+      "record_id": "v89followup:diy_class:14",
+      "service_id": "diy_class",
+      "subject": "ソーイングボックス",
+      "scope": "event_store_specific",
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/diy/20271_diyworkshop_nishioka.html",
+        "https://dcm-diyclub.com/lesson/cls/48"
+      ],
+      "summary": "公式予約一覧に掲載された開催日・参加費・所要時間・定員。350×270mm以上の布持参。確認時点で募集表示、空きは変動するため保証しない。",
+      "event_date_as_displayed": "2027-01-24",
+      "price": {
+        "amount_yen": 1500,
+        "unit": "参加費（1講座）",
+        "tax_inclusion": "記載なし"
+      },
+      "duration_minutes": 120,
+      "capacity_per_session": 4
+    },
+    {
+      "record_id": "v89followup:diy_class:15",
+      "service_id": "diy_class",
+      "subject": "小型ベンチ",
+      "scope": "event_store_specific",
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/event/diy/20271_diyworkshop_nishioka.html",
+        "https://dcm-diyclub.com/lesson/cls/48"
+      ],
+      "summary": "公式予約一覧に掲載された開催日・参加費・所要時間・定員。午前1回・電動工具使用。確認時点で募集表示、空きは変動するため保証しない。",
+      "event_date_as_displayed": "2027-01-30/31",
+      "price": {
+        "amount_yen": 2000,
+        "unit": "参加費（1講座）",
+        "tax_inclusion": "記載なし"
+      },
+      "duration_minutes": 180,
+      "capacity_per_session": 2
+    },
+    {
+      "record_id": "v89followup:kerosene_delivery:16",
+      "service_id": "kerosene_delivery",
+      "subject": "なんば店の灯油宅配",
+      "scope": "store_specific",
+      "store_ids": [
+        "dcm:02_4563"
+      ],
+      "status": "listed_only",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/shop/detail/02_4563.html"
+      ],
+      "summary": "公式店舗ページに灯油宅配の掲載あり。配達エリア、最小注文量、灯油単価、配送料、容器、予約・支払方法、今季受付状況は確認できない。通常の商品配達と混同しない。"
+    },
+    {
+      "record_id": "v89followup:shoe_repair:17",
+      "service_id": "shoe_repair",
+      "subject": "便利屋ベンベン厚別東店の靴修理",
+      "scope": "named_provider_stores_exception",
+      "store_ids": [
+        "dcm:03_3012"
+      ],
+      "status": "explicit_not_offered",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/service/handyman/",
+        "https://www.dcm-hc.co.jp/shop/detail/03_3012.html"
+      ],
+      "summary": "公式サービス説明に厚別東店では靴修理を扱わないと明示。ベンベンでの靴修理について非対応。別事業者や他サービスの非対応に拡張しない。"
+    },
+    {
+      "record_id": "v89followup:shoe_repair:18",
+      "service_id": "shoe_repair",
+      "subject": "便利屋ベンベン靴修理",
+      "scope": "named_provider_stores",
+      "store_ids": [
+        "dcm:03_3011",
+        "dcm:03_3108",
+        "dcm:03_3206"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser + official_search_index",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/service/handyman/",
+        "https://www.dcm-hc.co.jp/shop/detail/03_3206.html"
+      ],
+      "summary": "公式対象店4店のうち靴修理の例外は厚別東店。残り3店はサービス説明の対象候補。かかと修理、他店購入品、素材、料金、所要時間、予約・当日受付の確定情報なし。八王子みなみ野店では公式店舗ページにも靴修理が掲載。"
+    },
+    {
+      "record_id": "v89followup:shoe_repair:19",
+      "service_id": "shoe_repair",
+      "subject": "稲城押立店の靴修理",
+      "scope": "store_specific",
+      "store_ids": [
+        "dcm:12_0487"
+      ],
+      "status": "listed_only",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_search_index",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/shop/detail/12_0487.html"
+      ],
+      "summary": "公式店舗ページに靴修理掲載。ベンベン運営と断定しない。修理範囲、持込条件、料金、受付時間、所要時間は未確認。"
+    },
+    {
+      "record_id": "v89followup:tax_free_service:20",
+      "service_id": "tax_free_service",
+      "subject": "なんば店の免税店表示",
+      "scope": "store_specific",
+      "store_ids": [
+        "dcm:02_4563"
+      ],
+      "status": "listed_only",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/shop/detail/02_4563.html"
+      ],
+      "summary": "公式店舗ページに免税店の掲載あり。返金方法・手数料・専用カウンター・時間・対象商品は店別に未確認。"
+    },
+    {
+      "record_id": "v89followup:tax_free_service:21",
+      "service_id": "tax_free_service",
+      "subject": "消費税免税リファンド方式",
+      "scope": "national_rule_not_store_specific",
+      "store_ids": [],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "government_official_page",
+      "source_urls": [
+        "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html"
+      ],
+      "summary": "観光庁資料による2026年11月1日以降の制度。免税対象者は税込購入、同一店1日の税抜5,000円以上など対象条件、購入後90日以内の出国時に旅券と物品の税関確認、確認後返金。出国前消費・物品不足等では返金不可。店舗実装・返金方法・手数料は未確認。",
+      "effective_from": "2026-11-01",
+      "minimum_tax_excluded_purchase_yen": 5000,
+      "export_confirmation_within_days": 90
+    },
+    {
+      "record_id": "v89followup:watch_battery:22",
+      "service_id": "watch_battery",
+      "subject": "便利屋ベンベン腕時計電池交換",
+      "scope": "named_provider_stores",
+      "store_ids": [
+        "dcm:03_3012",
+        "dcm:03_3011",
+        "dcm:03_3108",
+        "dcm:03_3206"
+      ],
+      "status": "conditional",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/service/handyman/"
+      ],
+      "summary": "公式サービス案内の画像で腕時計の電池交換を案内。対象店を限定。時計種類、電池代込みか、防水検査、即日受付・外部預り・料金は未確認。厚別東店の靴修理非対応の注意は時計へ適用しない。"
+    },
+    {
+      "record_id": "v89followup:watch_battery:23",
+      "service_id": "watch_battery",
+      "subject": "なんば店の時計電池交換と年末年始",
+      "scope": "store_specific",
+      "store_ids": [
+        "dcm:02_4563"
+      ],
+      "status": "listed_only",
+      "checked_jst": "2026-12-26",
+      "evidence_method": "official_site_browser",
+      "source_urls": [
+        "https://www.dcm-hc.co.jp/shop/detail/02_4563.html"
+      ],
+      "summary": "公式店舗ページに電池交換掲載。セキュリティセンターが2027年1月2日・3日休業と明示されるが、時計電池交換の担当と確認できないため時計交換も休業と断定しない。通常・年末年始の受付時間、料金、機種制限は未確認。"
+    }
+  ]
+}
