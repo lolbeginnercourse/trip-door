@@ -17,6 +17,18 @@ SCOPE_LABEL={'chain_policy_for_listed_service':'チェーン共通案内（掲�
  'store_specific_supplement':'店舗固有の専用公式案内','store_specific':'店舗固有の公式条件',
  'provider_store_specific':'対象店舗の提供主体別条件','provider_policy_not_store_confirmed':'提供主体共通規約・個店適用未確認',
  'purpose_limited_chain_policy':'目的が限定されたチェーン共通案内','brand_common_store_candidates':'ブランド共通制度（個店確認なし）','national_policy_not_store_confirmed':'国の制度（店舗運用未確認）'}
+QUESTION_DEFS={
+ 'hotel_cat':'猫を1泊預けたい',
+ 'hotel_large_dog':'大型犬を1泊預けたい',
+ 'hotel_age_10':'10歳の小型犬を1泊預けたい',
+ 'hotel_new_online':'初めてホテルを利用する際にネットだけで予約したい',
+ 'hotel_first_no_trial':'初めて犬を預ける際に事前の試し預かりなしで利用したい',
+ 'hotel_8_nights':'犬を8泊預けたい',
+ 'hotel_medication':'宿泊中に投薬が必要な犬を預けたい',
+ 'hotel_staff_24h':'24時間スタッフ常駐のホテルを利用したい'}
+QUESTION_STATUS={'condition_excluded':'指定条件と明示規定が不一致','conditional_restriction':'部分条件に制限・適用範囲確認','listing_candidate':'指定対象の料金・受付案内あり（利用成立未確認）','unknown':'質問固有の根拠不足'}
+DETAIL_SCOPES={'store_specific_provider_reviewed','store_specific_provider_pdf_service_reviewed','store_specific_official_directory','direct_store_listing_condition','store_specific_provider','store_specific_provider_pdf','store_specific','store_specific_supplement','provider_store_specific'}
+def detail_anchor(i,k):return i+'--'+k
 def read(p):return json.loads((ROOT/p).read_text())
 def sha(b):return hashlib.sha256(b).hexdigest()
 def enc(x):return json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()
@@ -181,10 +193,54 @@ def build():
                 capability_evidence='direct_listing' if listing else 'dedicated_store_page' if service in supplemental else 'brand_policy_only',
                 rule_ids=[r['id'] for r in relevant],fields=dict(fields),unknown_fields=[k for k in FIELDS if k not in fields]))
     if set(detail_by)-{(r['store_id'],r['service_id']) for r in matrix}:raise ValueError('Unmapped detail row: '+str(set(detail_by)-{(r['store_id'],r['service_id']) for r in matrix}))
+    matrix_index={(r['store_id'],r['service_id']):r for r in matrix}
+    detail_index={key:rows for key,rows in detail_by.items()}
+    qchecks=defaultdict(list)
+    for check in detail.get('condition_checks',[]):
+        key=(check['store_id'],check['service_id'])
+        if (key not in matrix_index or check['question_id'] not in QUESTION_DEFS or check['status'] not in QUESTION_STATUS or
+            check['status']=='unknown' or check['source_id'] not in detail_sources or
+            not any(f['source_id']==check['source_id'] and f['scope']==check['scope'] for r in detail_index[key] for f in r['fields'])):
+            raise ValueError('Invalid question check '+str(check))
+        qchecks[check['question_id'],check['store_id']].append(check)
+    questions={}
+    for q,title in QUESTION_DEFS.items():
+        qr=[]
+        for i in stores:
+            cs=qchecks[q,i]
+            if cs:
+                statuses={c['status'] for c in cs}
+                # A positive and negative source conflict cannot be treated as availability.
+                state=next(iter(statuses)) if len(statuses)==1 else 'conditional_restriction'
+            else:state='unknown'
+            qr.append(dict(store_id=i,status=state,evidence=cs))
+        questions[q]=dict(title=title,service_id='pet_hotel',results=qr,counts=dict(Counter(x['status'] for x in qr)))
+    profiles={}
+    by_store=defaultdict(list)
+    for r in matrix:by_store[r['store_id']].append(r)
+    service_sets={i:{k for k,v in s['listings'].items() if v['entity_type']=='service'} for i,s in stores.items()}
+    signatures=Counter((s['chain_key'],tuple(sorted(service_sets[i]))) for i,s in stores.items())
+    for i,s in stores.items():
+        same=[j for j,t in stores.items() if j!=i and s['region_status']==t['region_status']=='confirmed' and s['prefecture_code'] and s['prefecture_code']==t['prefecture_code']]
+        regional_unique=sorted(k for k in service_sets[i] if same and not any(k in service_sets[j] for j in same))
+        exact=sum(bool({f['scope'] for f in vals}&DETAIL_SCOPES) for r in by_store[i] for vals in r['fields'].values())
+        profiles[i]=dict(listed_service_count=len(service_sets[i]),same_prefecture_comparison_count=len(same),
+            selected_prefecture_only_service_ids=regional_unique,selected_chain_service_composition_count=signatures[s['chain_key'],tuple(sorted(service_sets[i]))],
+            unknown_fields=sum(len(r['unknown_fields']) for r in by_store[i]),field_cells=sum(len(FIELDS) for r in by_store[i]),
+            individual_scope_field_cells=exact,additional_detail_service_ids=sorted(k for j,k in detail_index if j==i))
+    # Connect actual store/service evidence to each matching primary or
+    # alternative route. Keep general status distinct from particular conditions.
+    for row in results:
+        for route in row['routes']:
+            keys=[k for k in route['matched'] if (row['store_id'],k) in detail_index]
+            if keys and route['status'] in POS|{'condition_excluded'}:
+                route['store_condition_service_ids']=sorted(set(keys))
+        row['primary_detail_service_ids']=sorted({k for route in row['routes'] if route['kind']=='primary' for k in route.get('store_condition_service_ids',[])})
+        row['alternative_detail_service_ids']=sorted({k for route in row['routes'] if route['kind']=='alternative' for k in route.get('store_condition_service_ids',[])})
     version=sha(enc(dict(inputs={p:sha((ROOT/p).read_bytes()) for p in PATHS},builder=sha(Path(__file__).read_bytes()))))
     return dict(schema='purpose-analysis-1',data_version=version,listing_data_version=snap['data_version'],
         evaluation_date=sc['evaluation_date'],status_definitions=STATUS,store_count=len(stores),sources=ev['sources'],rules=ev['rules'],
-        scenarios=scenario_index,results=results,condition_matrix=matrix,detail_source_file=DETAIL,detail_source_count=len(detail_sources),
+        scenarios=scenario_index,results=results,condition_matrix=matrix,detail_source_file=DETAIL,detail_source_count=len(detail_sources),condition_questions=questions,store_profiles=profiles,
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -196,6 +252,21 @@ def close(out):return '\n'.join(out+['</main></body></html>\n'])
 def count_text(c):return ' / '.join(f'{STATUS[k]} {c.get(k,0)}店' for k in STATUS)
 def render(payload):
     stores=payload['stores']; rules={r['id']:r for r in payload['rules']}; src={r['id']:r for r in payload['sources']}
+    details=read(DETAIL);ds={x['id']:x for x in details['sources']}
+    dby=defaultdict(list)
+    for r in details['records']:dby[r['store_id'],r['service_id']].extend(r['fields'])
+    def detail_links(i,service_ids):
+        result=[]
+        for k in service_ids:
+            fs=dby[i,k]
+            # Use scoped reviewed values first; never treat a generic provider
+            # name, price marker, or store hours as a specific fit.
+            preferred=[f for f in fs if f['scope'] in ('store_specific_provider_reviewed','store_specific_provider_pdf_service_reviewed','store_specific_official_directory')]
+            picked=sorted(preferred or [f for f in fs if f['scope']=='store_specific_provider' and f['field'] in ('fee','reservation','prohibited','eligible_user','service_hours')],key=lambda f:('eligible_user','prohibited','reservation','service_hours','fee','procedure','quantities','provider','fee_scope','combination','bring_items','equipment','worker','carry_in','delivery','purchase_condition','same_day').index(f['field']))[:2]
+            # Each short answer still links to the exact evidence at the service level.
+            label='個店条件'+('：'+ '／'.join(x['value'] for x in picked) if picked else '（掲載・提供主体・受付の確認範囲）')
+            result.append('<a href="facility-store-specific-conditions.html#'+E(detail_anchor(i,k))+'">'+E(label)+'</a>')
+        return '。'+'。'.join(result) if result else ''
     byq=defaultdict(list);bystore=defaultdict(list)
     for row in payload['results']:byq[row['scenario_id']].append(row);bystore[row['store_id']].append(row)
     out=page('利用目的・条件から店舗を比較')
@@ -204,7 +275,19 @@ def render(payload):
           '<p>データ版 <code>'+E(payload['data_version'])+'</code></p><h2>目的を選ぶ</h2><div class="cards">']
     for qid,info in payload['scenarios'].items():
         q=info['definition'];out.append('<div class="card"><a href="#'+E(qid)+'">'+E(q['title'])+'</a></div>')
-    out.append('</div><h2>目的別の比較</h2>')
+    out.append('</div><h2 id="individual-condition-questions">個店の具体条件で絞り込む</h2><p>157店全体を比較。特定の利用条件に対する根拠のみで判定し、一般的な提供掲載や空欄から利用可否を推定しません。</p>')
+    for q,v in payload['condition_questions'].items():
+        out.append('<section id="'+E(q)+'"><h3>'+E(v['title'])+'</h3><p>'+E(' / '.join(f"{QUESTION_STATUS[k]} {v['counts'].get(k,0)}店" for k in QUESTION_STATUS))+'。</p><ul>')
+        for row in v['results']:
+            if row['status']=='unknown':continue
+            i=row['store_id'];st=stores[i]
+            out.append('<li>'+E(st['official_name'])+'（'+E(st['prefecture'])+'）：'+E(QUESTION_STATUS[row['status']])+'。')
+            for item in row['evidence']:
+                e=ds[item['source_id']]
+                out.append(E(item['reason'])+' <a href="'+E(e['url'])+'">公式根拠</a>'+(' p.'+E(item['source_page']) if item.get('source_page') else ''))
+            out.append('<a href="facility-store-specific-conditions.html#'+E(detail_anchor(i,v['service_id']))+'">個店の条件</a></li>')
+        out.append('</ul><details><summary>質問固有の根拠不足の店舗</summary><p>'+ '、'.join('<a href="facility-purpose-store-matrix.html#'+E(r['store_id'])+'">'+E(stores[r['store_id']]['official_name'])+'</a>' for r in v['results'] if r['status']=='unknown')+'</p></details></section>')
+    out.append('<h2>目的別の比較</h2>')
     for qid,info in payload['scenarios'].items():
         q=info['definition'];rows=byq[qid];out.append('<section id="'+E(qid)+'"><h3>'+E(q['title'])+'</h3>')
         out.append('<p><strong>条件：</strong>'+E(q['condition'])+'。<strong>判定基準日：</strong>'+E(q.get('scenario_date',payload['evaluation_date']))+'（根拠確認日2026年12月26日）</p>')
@@ -228,7 +311,7 @@ def render(payload):
                 out.append('<details><summary>'+str(len(matches))+'店の根拠・比較候補</summary><ul>')
                 for row,r in sorted(matches,key=lambda item:(stores[item[0]['store_id']]['prefecture_code'] or '',stores[item[0]['store_id']]['official_name'])):
                     s=stores[row['store_id']]
-                    out.append('<li><a href="'+E(s['source_url'])+'">'+E(s['official_name'])+'</a>（'+E(s['prefecture']+' '+s['municipality'])+'）：'+E(STATUS[r['status']])+('（公式終了：'+E('、'.join(v['service_id']+' '+v['effective_date'] for v in r.get('explicit_store_exclusion',[])))+'）' if r.get('explicit_store_exclusion') else '')+'。<a href="facility-purpose-store-matrix.html#'+E(row['store_id'])+'">店舗の目的別比較</a>。</li>')
+                    out.append('<li><a href="'+E(s['source_url'])+'">'+E(s['official_name'])+'</a>（'+E(s['prefecture']+' '+s['municipality'])+'）：'+E(STATUS[r['status']])+('（公式終了：'+E('、'.join(v['service_id']+' '+v['effective_date'] for v in r.get('explicit_store_exclusion',[])))+'）' if r.get('explicit_store_exclusion') else '')+'。<a href="facility-purpose-store-matrix.html#'+E(row['store_id'])+'">店舗の目的別比較</a>'+detail_links(row['store_id'],r.get('store_condition_service_ids',[]))+'。</li>')
                 out.append('</ul></details>')
             else:out.append('<p>この調査範囲では該当根拠を持つ候補なし。全国で不可という意味ではありません。</p>')
             out.append('</div>')
@@ -255,8 +338,18 @@ def render(payload):
             if row['alternative_status'] in POS:out.append('。条件変更の別手段：'+E(STATUS[row['alternative_status']]))
             if row['status'] not in ('documented_fit','conditional_candidate') and row['same_prefecture_candidates']:
                 out.append('。同都道府県の比較候補：'+', '.join('<a href="#'+E(c['store_id'])+'">'+E(stores[c['store_id']]['official_name'])+'</a>（'+E(STATUS[c['status']])+'）' for c in row['same_prefecture_candidates']))
+            out.append(detail_links(i,row['primary_detail_service_ids']))
+            if row['alternative_detail_service_ids']:out.append('。別手段の'+detail_links(i,row['alternative_detail_service_ids']).lstrip('。'))
             out.append('。</li>')
-        out.append('</ul></section>')
+        out.append('</ul>')
+        profile=payload['store_profiles'][i]
+        out.append('<p>選定した同チェーン内で同じ掲載サービス構成：'+str(profile['selected_chain_service_composition_count'])+'店（自店含む）。個店スコープの条件欄 '+str(profile['individual_scope_field_cells'])+'、未確認 '+str(profile['unknown_fields'])+'（全'+str(profile['field_cells'])+'欄）。共通制度・掲載内容は実際の受付とは異なります。</p>')
+        relevant=[(q,x) for q,v in payload['condition_questions'].items() for x in v['results'] if x['store_id']==i and x['status']!='unknown']
+        if relevant:
+            out.append('<h3>個店の具体条件判定</h3><ul>')
+            for q,x in relevant:out.append('<li><a href="facility-purpose-analysis.html#'+E(q)+'">'+E(payload['condition_questions'][q]['title'])+'</a>：'+E(QUESTION_STATUS[x['status']])+'。'+E('／'.join(e['reason'] for e in x['evidence']))+'</li>')
+            out.append('</ul>')
+        out.append('</section>')
     matrixhtml=close(out)
     matrixrows=[]
     for r in payload['results']:
@@ -264,7 +357,7 @@ def render(payload):
             chain=r['chain'],prefecture_code=r['prefecture_code'],status=r['status'],alternative_status=r['alternative_status'],
             matching_route_ids=';'.join(m['method_id'] for m in r['routes'] if m['status'] in POS and m['kind']=='primary'),alternative_route_ids=';'.join(m['method_id'] for m in r['routes'] if m['status'] in POS and m['kind']=='alternative'),sole_candidate_in_selected_prefecture=r['sole_positive_in_selected_prefecture'],
             exclusion_route_ids=';'.join(m['method_id'] for m in r['routes'] if m['status']=='condition_excluded'),
-            same_prefecture_candidates=';'.join(c['store_id'] for c in r['same_prefecture_candidates']),source_url=stores[r['store_id']]['source_url']))
+            same_prefecture_candidates=';'.join(c['store_id'] for c in r['same_prefecture_candidates']),primary_detail_service_ids=';'.join(r['primary_detail_service_ids']),alternative_detail_service_ids=';'.join(r['alternative_detail_service_ids']),source_url=stores[r['store_id']]['source_url']))
     conditions=[]
     for row in payload['condition_matrix']:
         conditions.append(dict(data_version=payload['data_version'],store_id=row['store_id'],chain=row['chain'],service_id=row['service_id'],
@@ -273,7 +366,7 @@ def render(payload):
             **{k:' | '.join(x['scope']+': '+x['value'] for x in v) for k,v in row['fields'].items()}))
     return {'facility-purpose-analysis.html':index,'facility-purpose-store-matrix.html':matrixhtml,'facility-store-specific-conditions.html':render_store_detail(payload),
         'data/purpose-analysis.json':json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n',
-        'data/purpose-store-matrix.csv':csvout(matrixrows,['data_version','scenario_id','store_id','official_name','chain','prefecture_code','status','alternative_status','matching_route_ids','alternative_route_ids','sole_candidate_in_selected_prefecture','exclusion_route_ids','same_prefecture_candidates','source_url']),
+        'data/purpose-store-matrix.csv':csvout(matrixrows,['data_version','scenario_id','store_id','official_name','chain','prefecture_code','status','alternative_status','matching_route_ids','alternative_route_ids','sole_candidate_in_selected_prefecture','exclusion_route_ids','same_prefecture_candidates','primary_detail_service_ids','alternative_detail_service_ids','source_url']),
         'data/purpose-condition-matrix.csv':csvout(conditions,['data_version','store_id','chain','service_id','capability_evidence','scope_rule_ids','detail_source_ids','unknown_fields','source_url']+FIELDS)}
 def render_store_detail(payload):
     d=read(DETAIL);src={s['id']:s for s in d['sources']};store=payload['stores']
@@ -285,7 +378,7 @@ def render_store_detail(payload):
     labels={'pet_hotel':'ペットホテル','pet_grooming':'ペットトリミング','pet_temporary_care':'ペット一時預かり',
         'pet_self_wash':'ペットセルフウォッシュ','bike_repair':'自転車修理','truck_rental':'トラック貸出',
         'self_workshop':'工作スペース','hemming':'すそ上げ','watch_battery':'時計電池交換',
-        'shoe_repair':'靴修理','nameplate_making':'表札作成','key_making':'合鍵作成'}
+        'shoe_repair':'靴修理','nameplate_making':'表札作成','key_making':'合鍵作成','plant_repotting':'植え替え','bike_share':'シェアサイクル','product_delivery':'商品配送','diy_class':'DIY教室','staff_wood_processing_workshop':'スタッフ木材加工','auto_in_car_pit':'車のタイヤ交換（カーピット）','welfare_support_department':'福祉用具レンタル・相談','store_pickup_order':'ネット注文店舗受取'}
     FL=dict(carry_in='持込',eligible_user='利用対象・資格',fee='料金例',prohibited='制限・禁止・取消',
         reservation='予約',same_day='当日受付',worker='作業者',purchase_condition='購入条件',
         equipment='設備',service_hours='営業時間・受付',combination='併用',fee_scope='料金適用範囲',
@@ -293,7 +386,7 @@ def render_store_detail(payload):
     scopes={'store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
         'direct_store_listing_condition':'公式店舗の掲載条件','store_registered_business_name_not_service_operator':'登録事業所名・サービス担当主体未確認',
         'provider_policy_for_verified_store':'照合済み提供者の共通案内','provider_page_not_current_directory':'公式予約一覧未掲載の公開ページ',
-        'provider_price_pdf_not_current_directory':'予約一覧未掲載の公開料金表'}
+        'provider_price_pdf_not_current_directory':'予約一覧未掲載の公開料金表','store_specific_provider_reviewed':'個店公式受付条件・精査済み','store_specific_provider_pdf_service_reviewed':'個店PDFの該当サービス区分・精査済み','store_specific_official_directory':'個店公式案内・店舗IDと住所照合'}
     out=page('全157店舗の個店別料金・利用条件')
     out.append('<p>調査対象157店すべてについて公式店舗ページを照合。2026年12月26日確認。店舗営業時間は個別サービス受付時間とは異なります。価格は公式の公開価格例であり、予約成立・実際の支払総額を保証しません。<a href="facility-purpose-analysis.html">目的別判定</a> / <a href="data/store-detail-additions-20261226.json">個店根拠JSON</a></p>')
     out.append('<h2>店舗別の公開料金例：ペットホテル・トリミング・一時預かり</h2><p>犬種、体重、部屋、泊・日・時間の単位、繁忙期条件は店により異なります。1日料金を1泊料金に換算しません。安さの順位をつけず個店の価格表を確認できるようにしています。</p>')
@@ -312,12 +405,21 @@ def render_store_detail(payload):
         if c.get('holiday'):out.append('<p>掲載休業日：'+E(c['holiday'])+'</p>')
         if c.get('pet_department_hours'):out.append('<p>ペット部門の掲載時間（個別受付とは別）：'+E(c['pet_department_hours']['value'])+'</p>')
         if i=='kohnan:327':out.append('<p>公式店舗ページにはトリミング掲載なし。検索で見つかった公開予約ページは公式予約一覧に掲載されていないため、トリミング提供の現行確認として採用していません。ホテル・一時預かりの料金は公開参考表のみ。</p>')
-        if not by[i]:out.append('<p>追加の個店サービス条件の明示根拠を確認できませんでした。店舗営業時間は上記記録。未確認を利用不可とは扱いません。</p>')
+        profile=payload['store_profiles'][i]
+        out.append('<p>選定内の掲載サービス '+str(profile['listed_service_count'])+'件／同都道府県比較対象 '+str(profile['same_prefecture_comparison_count'])+'店。個店スコープ根拠欄 '+str(profile['individual_scope_field_cells'])+'／未確認 '+str(profile['unknown_fields'])+'（全'+str(profile['field_cells'])+'欄）。</p>')
+        if profile['selected_prefecture_only_service_ids']:
+            out.append('<p>この比較対象内で当店だけに掲載確認：'+E('、'.join(labels.get(k,k) for k in profile['selected_prefecture_only_service_ids']))+'。地域全店舗で唯一・実利用可とは意味しません。</p>')
+        if not by[i]:
+            out.append('<p>追加の個店サービス条件の明示根拠を確認できませんでした。店舗営業時間は上記記録。未確認を利用不可とは扱いません。</p>')
+            if 'CAMP DEPOT' in c['official_name']:
+                rule=next(r for r in payload['rules'] if r['id']=='k_camp_manufacturer')
+                sources={x['id']:x for x in payload['sources']}
+                out.append('<p>ブランド共通案内にあるメーカー直送店舗受取対象商品は、指定店で準備完了連絡後の受取候補に限ります。通常の店舗受取、個店の対象品、持込加工・その他受付は未確認。'+', '.join('<a href="'+E(sources[k]['url'])+'">ブランド制度の根拠</a>' for k in rule['evidence_ids'])+'。</p>')
         else:
             grouped=defaultdict(list)
             for r in by[i]:grouped[r['service_id']].extend(r['fields'])
             for k,fs in sorted(grouped.items()):
-                out.append('<details><summary>'+E(labels.get(k,k))+'：'+str(len(fs))+'件の掲載根拠</summary><ul>')
+                out.append('<details id="'+E(detail_anchor(i,k))+'"><summary>'+E(labels.get(k,k))+'：'+str(len(fs))+'件の掲載根拠</summary><ul>')
                 for f in fs:
                     source=src[f['source_id']]
                     out.append('<li>'+E(FL[f['field']])+'：'+E(f['value'])+'（'+E(scopes.get(f['scope'],f['scope']))+'） <a href="'+E(source['url'])+'">根拠</a>'+(' p.'+E(f['source_page']) if f.get('source_page') else '')+'</li>')

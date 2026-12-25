@@ -180,6 +180,8 @@ def pdf_conditions(pdf,kind,src):
     except Exception:return []
     out=[]
     for pn,page in enumerate(unicodedata.normalize('NFKC',t).split('\f'),1):
+        # Mixed service pages require section-level manual review.
+        if re.search('トリミング料金|トリミング価格|シャンプー料金',page) and re.search('ホテル料金|ホテル価格|ペットホテル|宿泊料金',page):continue
         if kind=='hotel' and not re.search('ホテル料金|ホテル価格|ペットホテル|宿泊料金',page):continue
         if kind=='trimming' and not re.search('トリミング料金|トリミング価格',page):continue
         def add(k,v):

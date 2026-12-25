@@ -217,6 +217,86 @@
       "title": "ペットランド石川店 個店案内",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_provider_html"
+    },
+    {
+      "id": "k_garden_repot_src",
+      "url": "https://gardens.hc-kohnan.com/service/",
+      "title": "gardens umekita 店舗サービス",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_service_html",
+      "sha256": "bcd12906179659c97a922ac8314bc32e3353b5c58c0c1fa50002b860993ee344"
+    },
+    {
+      "id": "auto_pit_src_dcm_02_4028",
+      "url": "https://www.auto-in.jp/fee/tamano/",
+      "title": "AUTO IN 玉野店 タイヤ工賃",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_service_html",
+      "sha256": "12c11bc21f2275067ec5f32f4db9f4d98d83f7d3bd3bd0d61b858b6d2348c0bd"
+    },
+    {
+      "id": "auto_pit_src_dcm_02_4063",
+      "url": "https://www.auto-in.jp/fee/uwajimakita/",
+      "title": "AUTO IN 宇和島北店 タイヤ工賃",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_service_html",
+      "sha256": "7f03ea74a5b0ed949f7e940a32811781dc3b0834e86977f889f6f9a72e082733"
+    },
+    {
+      "id": "auto_pit_src_dcm_02_4562",
+      "url": "https://www.auto-in.jp/fee/shimonoseki/",
+      "title": "AUTO IN 下関店 タイヤ工賃",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_service_html",
+      "sha256": "b6c6e8c78b372702733e699c3324db968c2ce189e0db96e998d0db4fe5c73af0"
+    },
+    {
+      "id": "auto_pit_src_dcm_01_0308",
+      "url": "https://www.auto-in.jp/fee/toyota/",
+      "title": "AUTO IN 豊田店 タイヤ工賃",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_service_html",
+      "sha256": "e89ffa31662de0d1f4355d3e4a50abdbb9899b03d30ac5b79fad269bd9354ba5"
+    },
+    {
+      "id": "auto_pit_src_dcm_03_3006",
+      "url": "https://www.auto-in.jp/fee/nishioka/",
+      "title": "AUTO IN 西岡店 タイヤ工賃",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_service_html",
+      "sha256": "8938b41bd6300c7add3747e03e8f5098b98f7a193c70808a862d38b07755f7db"
+    },
+    {
+      "id": "auto_pit_src_dcm_02_4453",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/02_4453.html",
+      "title": "ＤＣＭ南生駒店",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_store_html",
+      "sha256": "57bc763b0051756242e6104e3d3e3893ff7c1b8836470a216ee68518ecc81422"
+    },
+    {
+      "id": "d_taihei_jan_src",
+      "url": "https://www.dcm-hc.co.jp/event/diy/20271_diyworkshop_taihei.html",
+      "title": "DCM太平店 2027年1月のDIY教室",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_service_html",
+      "sha256": "09b4f561c691bb464775cc0454d9140091f8c1815c0f8628eb9d07455b312165"
+    },
+    {
+      "id": "d_welfare_directory_src",
+      "url": "https://www.dcm-hc.co.jp/service/fukushi/shoplist/",
+      "title": "DCM はぁ～とふるの森 店舗一覧",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_service_html",
+      "sha256": "4c6b6681606167592ada3bd85e4012edcf3b0a8e96e79ab21ec95842b35549ac"
+    },
+    {
+      "id": "d_welfare_rental_src",
+      "url": "https://www.dcm-hc.co.jp/service/fukushi/rental-service/",
+      "title": "DCM はぁ～とふるの森 レンタル案内",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_service_html",
+      "sha256": "d6b7fac5ce74b28ff504725f87630445754dd8895af3ec7e066cd2a02e1dde7a"
     }
   ],
   "rules": [
@@ -1184,6 +1264,202 @@
       ],
       "raw_names": [],
       "limits": "機種、受付、空き、追加料金は店舗に確認。掲載条件は実際の予約成立を意味しない。"
+    },
+    {
+      "id": "k_garden_repot",
+      "chain": "kohnan",
+      "service_id": "plant_repotting",
+      "evidence_ids": [
+        "k_garden_repot_src"
+      ],
+      "summary": "gardens umekitaでは購入者向けの植え替えを実施。持込の植物・鉢は不可。季節・気温により休止。",
+      "fields": {
+        "purchase_condition": "当店購入者",
+        "carry_in": "持込植物・鉢は対応不可",
+        "fee": "3号まで600円（税込）から",
+        "fee_scope": "鉢底ネット・鉢底石・用土込み",
+        "service_hours": "4月初旬〜7月中旬、9月中旬〜10月下旬目安。気温で変動"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "kohnan:804"
+      ],
+      "raw_names": [],
+      "limits": "対象期間・購入条件・価格区分に限定。実際の受付・植物の状態は未確認。"
+    },
+    {
+      "id": "auto_pit_dcm_02_4028",
+      "chain": "dcm",
+      "service_id": "auto_in_car_pit",
+      "evidence_ids": [
+        "auto_pit_src_dcm_02_4028"
+      ],
+      "summary": "店舗固有のタイヤ交換案内。事業者公式料金・持込条件を照合。",
+      "fields": {
+        "worker": "カーピットでのタイヤ交換サービス",
+        "carry_in": "新品・純正サイズ16インチまで（中古不可）",
+        "fee": "15インチ新品持込4本12,760円（税込工賃例）",
+        "fee_scope": "組替・バランス調整／廃タイヤ処分／バルブ交換。タイヤ本体・追加作業別。",
+        "prohibited": "中古品・輸入車・TPMS装着車不可の案内"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "dcm:02_4028"
+      ],
+      "raw_names": [],
+      "limits": "車種・部品・最終受付・実際の作業可否・追加料金は確認必要。"
+    },
+    {
+      "id": "auto_pit_dcm_02_4063",
+      "chain": "dcm",
+      "service_id": "auto_in_car_pit",
+      "evidence_ids": [
+        "auto_pit_src_dcm_02_4063"
+      ],
+      "summary": "店舗固有のタイヤ交換案内。事業者公式料金・持込条件を照合。",
+      "fields": {
+        "worker": "カーピットでのタイヤ交換サービス",
+        "carry_in": "新品・純正サイズ16インチまで（中古不可）",
+        "fee": "15インチ新品持込4本12,760円（税込工賃例）",
+        "fee_scope": "組替・バランス調整／廃タイヤ処分／バルブ交換。タイヤ本体・追加作業別。",
+        "prohibited": "中古品・輸入車・TPMS装着車不可の案内"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "dcm:02_4063"
+      ],
+      "raw_names": [],
+      "limits": "車種・部品・最終受付・実際の作業可否・追加料金は確認必要。"
+    },
+    {
+      "id": "auto_pit_dcm_02_4562",
+      "chain": "dcm",
+      "service_id": "auto_in_car_pit",
+      "evidence_ids": [
+        "auto_pit_src_dcm_02_4562"
+      ],
+      "summary": "店舗固有のタイヤ交換案内。事業者公式料金・持込条件を照合。",
+      "fields": {
+        "worker": "カーピットでのタイヤ交換サービス",
+        "carry_in": "新品・純正サイズ16インチまで（中古不可）",
+        "fee": "15インチ新品持込4本12,760円（税込工賃例）",
+        "fee_scope": "組替・バランス調整／廃タイヤ処分／バルブ交換。タイヤ本体・追加作業別。",
+        "prohibited": "中古品・輸入車・TPMS装着車不可の案内"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "dcm:02_4562"
+      ],
+      "raw_names": [],
+      "limits": "車種・部品・最終受付・実際の作業可否・追加料金は確認必要。"
+    },
+    {
+      "id": "auto_pit_dcm_01_0308",
+      "chain": "dcm",
+      "service_id": "auto_in_car_pit",
+      "evidence_ids": [
+        "auto_pit_src_dcm_01_0308"
+      ],
+      "summary": "店舗固有のタイヤ交換案内。事業者公式料金・持込条件を照合。",
+      "fields": {
+        "worker": "カーピットでのタイヤ交換サービス",
+        "carry_in": "新品・純正サイズ16インチまで（中古不可）",
+        "fee": "15インチ新品持込4本12,320円（税込工賃例）",
+        "fee_scope": "組替・バランス調整／廃タイヤ処分／バルブ交換。タイヤ本体・追加作業別。",
+        "prohibited": "中古品・輸入車・TPMS装着車不可の案内"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "dcm:01_0308"
+      ],
+      "raw_names": [],
+      "limits": "車種・部品・最終受付・実際の作業可否・追加料金は確認必要。"
+    },
+    {
+      "id": "auto_pit_dcm_03_3006",
+      "chain": "dcm",
+      "service_id": "auto_in_car_pit",
+      "evidence_ids": [
+        "auto_pit_src_dcm_03_3006"
+      ],
+      "summary": "店舗固有のタイヤ交換案内。事業者公式料金・持込条件を照合。",
+      "fields": {
+        "worker": "カーピットでのタイヤ交換サービス",
+        "carry_in": "新品・純正サイズ16インチまで（中古不可）",
+        "fee": "15インチ新品持込4本11,880円（税込工賃例）",
+        "fee_scope": "組替・バランス調整／廃タイヤ処分／バルブ交換。タイヤ本体・追加作業別。",
+        "prohibited": "中古品・輸入車・TPMS装着車不可の案内"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "raw_names": [],
+      "limits": "車種・部品・最終受付・実際の作業可否・追加料金は確認必要。"
+    },
+    {
+      "id": "auto_pit_dcm_02_4453",
+      "chain": "dcm",
+      "service_id": "auto_in_car_pit",
+      "evidence_ids": [
+        "auto_pit_src_dcm_02_4453"
+      ],
+      "summary": "店舗固有のタイヤ交換案内。事業者・持込・料金は未確認。",
+      "fields": {
+        "worker": "カーピットでのタイヤ交換サービス",
+        "service_hours": "カーピット9:00〜20:00。最終受付は未確認。"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "dcm:02_4453"
+      ],
+      "raw_names": [],
+      "limits": "車種・部品・最終受付・実際の作業可否・追加料金は確認必要。"
+    },
+    {
+      "id": "d_taihei_jan",
+      "chain": "dcm",
+      "service_id": "diy_class",
+      "evidence_ids": [
+        "d_taihei_jan_src"
+      ],
+      "summary": "太平店の2027年1月DIY教室、初心者・子ども向け歓迎、事前予約、持参物の案内。",
+      "fields": {
+        "reservation": "事前予約。ウェブ（無料会員登録）、サービスカウンター、電話。満員で締切。",
+        "bring_items": "持帰り用マイバッグとエプロン",
+        "service_hours": "2027年1月4日〜31日のイベント案内。個別講座・空き別確認。"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "dcm:03_0137"
+      ],
+      "raw_names": [],
+      "limits": "期間内の実施と申込案内。個別日程、参加費、年齢別参加条件は未確認。"
+    },
+    {
+      "id": "d_welfare_directory",
+      "chain": "dcm",
+      "service_id": "welfare_support_department",
+      "evidence_ids": [
+        "d_welfare_directory_src",
+        "d_welfare_rental_src"
+      ],
+      "summary": "はぁ～とふるの森の店舗別公式一覧で住所一致した7店舗。提供者のレンタル・専門相談員案内と結合。",
+      "fields": {
+        "provider": "はぁ～とふるの森の窓口公式掲載"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "dcm:03_0205",
+        "dcm:03_3003",
+        "dcm:03_3006",
+        "dcm:03_3009",
+        "dcm:03_3011",
+        "dcm:03_3012",
+        "dcm:03_3108"
+      ],
+      "raw_names": [],
+      "limits": "住所不一致の石川店はルール対象外。個別利用資格・介護保険・品目・価格・提供地域は別確認。"
     }
   ]
 }

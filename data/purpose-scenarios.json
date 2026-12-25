@@ -1752,6 +1752,28 @@
           "raw_requirements": {},
           "price_example": null,
           "supplemental_required_ids": []
+        },
+        {
+          "id": "taihei-jan",
+          "title": "DCM太平店2027年1月教室",
+          "chain": "dcm",
+          "requires": [
+            "diy_class"
+          ],
+          "rule_ids": [
+            "d_taihei_jan"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "1月教室の事前申込・持参物を公式案内。個別日程・参加費・空き未確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_0137"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "diy_class"
+          ]
         }
       ],
       "limit": "講座の日時が過ぎた場合や満席では受講できない。"
@@ -2363,6 +2385,517 @@
         }
       ],
       "limit": "この調査範囲の店舗固有案内。他店の非対応・全国唯一は意味しない。"
+    },
+    {
+      "id": "repot-purchased",
+      "category": "園芸",
+      "title": "購入した植物を店で植え替えてもらいたい",
+      "condition": "当店購入品、実施期間と鉢区分は確認",
+      "methods": [
+        {
+          "id": "repot-purchased-804",
+          "title": "gardens umekita 植え替えサービス",
+          "chain": "kohnan",
+          "requires": [
+            "plant_repotting"
+          ],
+          "rule_ids": [
+            "k_garden_repot"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "購入者向け有料植え替えの案内。期間・気温・鉢サイズ等は個別確認",
+          "kind": "primary",
+          "store_ids": [
+            "kohnan:804"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "plant_repotting"
+          ]
+        }
+      ],
+      "limit": "店舗固有案内に基づく。その他の店舗の非対応や受付成立を意味しない。"
+    },
+    {
+      "id": "repot-own",
+      "category": "園芸",
+      "title": "自宅の植物・鉢を持ち込んで植え替えてもらいたい",
+      "condition": "持込植物・鉢",
+      "methods": [
+        {
+          "id": "repot-own-804",
+          "title": "gardens umekita 植え替えサービス",
+          "chain": "kohnan",
+          "requires": [
+            "plant_repotting"
+          ],
+          "rule_ids": [
+            "k_garden_repot"
+          ],
+          "decision": "condition_excluded",
+          "reason": "個店公式で持込植物・鉢は対応外と明記",
+          "kind": "primary",
+          "store_ids": [
+            "kohnan:804"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "plant_repotting"
+          ]
+        }
+      ],
+      "limit": "店舗固有案内に基づく。その他の店舗の非対応や受付成立を意味しない。"
+    },
+    {
+      "id": "tire-general",
+      "category": "車両メンテナンス",
+      "title": "車のタイヤを交換してもらいたい",
+      "condition": "車種、タイヤ購入・持込条件は個別確認",
+      "methods": [
+        {
+          "id": "tire-general-dcm_02_4028",
+          "title": "AUTO IN 玉野店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_02_4028"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "タイヤ交換を個店案内に明示。適合・受付条件要確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:02_4028"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-general-dcm_02_4063",
+          "title": "AUTO IN 宇和島北店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_02_4063"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "タイヤ交換を個店案内に明示。適合・受付条件要確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:02_4063"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-general-dcm_02_4562",
+          "title": "AUTO IN 下関店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_02_4562"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "タイヤ交換を個店案内に明示。適合・受付条件要確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:02_4562"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-general-dcm_01_0308",
+          "title": "AUTO IN 豊田店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_01_0308"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "タイヤ交換を個店案内に明示。適合・受付条件要確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:01_0308"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-general-dcm_03_3006",
+          "title": "AUTO IN 西岡店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_03_3006"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "タイヤ交換を個店案内に明示。適合・受付条件要確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3006"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-general-dcm_02_4453",
+          "title": "ＤＣＭ南生駒店",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_02_4453"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "タイヤ交換を個店案内に明示。適合・受付条件要確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:02_4453"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        }
+      ],
+      "limit": "個店の公開工賃・規定に限定。実作業の保証はなく、未確認店を不可と扱わない。"
+    },
+    {
+      "id": "tire-carry15",
+      "category": "車両メンテナンス",
+      "title": "ネット購入した新品純正15インチタイヤ4本を持ち込み交換したい",
+      "condition": "国産車・TPMSなし・純正新品15インチ、組替・バランス調整・廃タイヤ・バルブ交換を同じ前提で比較",
+      "methods": [
+        {
+          "id": "tire-carry15-dcm_02_4028",
+          "title": "AUTO IN 玉野店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_02_4028"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "新品純正15インチの持込工賃を明示。車種・適合・持込条件は確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:02_4028"
+          ],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 12760,
+            "unit": "新品純正15インチ持込・4本交換工賃（税込）",
+            "formula": "3,190円×4本",
+            "scope": "組替・バランス調整／廃タイヤ処分／バルブ交換。タイヤ本体・追加作業別。"
+          },
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-carry15-dcm_02_4063",
+          "title": "AUTO IN 宇和島北店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_02_4063"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "新品純正15インチの持込工賃を明示。車種・適合・持込条件は確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:02_4063"
+          ],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 12760,
+            "unit": "新品純正15インチ持込・4本交換工賃（税込）",
+            "formula": "3,190円×4本",
+            "scope": "組替・バランス調整／廃タイヤ処分／バルブ交換。タイヤ本体・追加作業別。"
+          },
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-carry15-dcm_02_4562",
+          "title": "AUTO IN 下関店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_02_4562"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "新品純正15インチの持込工賃を明示。車種・適合・持込条件は確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:02_4562"
+          ],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 12760,
+            "unit": "新品純正15インチ持込・4本交換工賃（税込）",
+            "formula": "3,190円×4本",
+            "scope": "組替・バランス調整／廃タイヤ処分／バルブ交換。タイヤ本体・追加作業別。"
+          },
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-carry15-dcm_01_0308",
+          "title": "AUTO IN 豊田店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_01_0308"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "新品純正15インチの持込工賃を明示。車種・適合・持込条件は確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:01_0308"
+          ],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 12320,
+            "unit": "新品純正15インチ持込・4本交換工賃（税込）",
+            "formula": "3,080円×4本",
+            "scope": "組替・バランス調整／廃タイヤ処分／バルブ交換。タイヤ本体・追加作業別。"
+          },
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-carry15-dcm_03_3006",
+          "title": "AUTO IN 西岡店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_03_3006"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "新品純正15インチの持込工賃を明示。車種・適合・持込条件は確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3006"
+          ],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 11880,
+            "unit": "新品純正15インチ持込・4本交換工賃（税込）",
+            "formula": "2,970円×4本",
+            "scope": "組替・バランス調整／廃タイヤ処分／バルブ交換。タイヤ本体・追加作業別。"
+          },
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        }
+      ],
+      "limit": "個店の公開工賃・規定に限定。実作業の保証はなく、未確認店を不可と扱わない。",
+      "price_comparison": {
+        "methods": [
+          "tire-carry15-dcm_02_4028",
+          "tire-carry15-dcm_03_3006"
+        ],
+        "comparison_label": "玉野店と西岡店の同条件4本掲載工賃の差",
+        "caveat": "同じ15インチ新品純正の持込・組替・バランス・廃タイヤ・バルブ交換の掲載例。別地域のため最安店への移動推奨ではない。車種、追加費用、受付確認。"
+      }
+    },
+    {
+      "id": "tire-used",
+      "category": "車両メンテナンス",
+      "title": "中古タイヤを持ち込んで交換してもらいたい",
+      "condition": "中古タイヤ持ち込み",
+      "methods": [
+        {
+          "id": "tire-used-dcm_02_4028",
+          "title": "AUTO IN 玉野店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_02_4028"
+          ],
+          "decision": "condition_excluded",
+          "reason": "持込タイヤの中古品は不可との公式案内",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:02_4028"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-used-dcm_02_4063",
+          "title": "AUTO IN 宇和島北店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_02_4063"
+          ],
+          "decision": "condition_excluded",
+          "reason": "持込タイヤの中古品は不可との公式案内",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:02_4063"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-used-dcm_02_4562",
+          "title": "AUTO IN 下関店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_02_4562"
+          ],
+          "decision": "condition_excluded",
+          "reason": "持込タイヤの中古品は不可との公式案内",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:02_4562"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-used-dcm_01_0308",
+          "title": "AUTO IN 豊田店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_01_0308"
+          ],
+          "decision": "condition_excluded",
+          "reason": "持込タイヤの中古品は不可との公式案内",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:01_0308"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        },
+        {
+          "id": "tire-used-dcm_03_3006",
+          "title": "AUTO IN 西岡店 タイヤ工賃",
+          "chain": "dcm",
+          "requires": [
+            "auto_in_car_pit"
+          ],
+          "rule_ids": [
+            "auto_pit_dcm_03_3006"
+          ],
+          "decision": "condition_excluded",
+          "reason": "持込タイヤの中古品は不可との公式案内",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3006"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "auto_in_car_pit"
+          ]
+        }
+      ],
+      "limit": "個店の公開工賃・規定に限定。実作業の保証はなく、未確認店を不可と扱わない。"
+    },
+    {
+      "id": "welfare-rental",
+      "category": "生活支援",
+      "title": "福祉用具のレンタルを店頭で相談したい",
+      "condition": "専門相談員への相談、対象用具・契約条件・提供地域を確認",
+      "methods": [
+        {
+          "id": "welfare-verified",
+          "title": "DCM はぁ～とふるの森（住所一致店舗）",
+          "chain": "dcm",
+          "requires": [
+            "welfare_support_department"
+          ],
+          "rule_ids": [
+            "d_welfare_directory"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "7店の公式窓口・住所を照合。提供者共通レンタル案内あり。保険適用・料金・空きは未確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_0205",
+            "dcm:03_3003",
+            "dcm:03_3006",
+            "dcm:03_3009",
+            "dcm:03_3011",
+            "dcm:03_3012",
+            "dcm:03_3108"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "welfare_support_department"
+          ]
+        }
+      ],
+      "limit": "石川店は事業者一覧と店舗住所の番地が異なり適用未確定。その他未確認店舗も不可としない。"
     }
   ]
 }
