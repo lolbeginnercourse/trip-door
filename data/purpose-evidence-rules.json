@@ -1,0 +1,1090 @@
+{
+  "schema": "purpose-evidence-rules-1",
+  "checked_jst": "2026-12-26",
+  "sources": [
+    {
+      "id": "dcm_diy",
+      "url": "https://www.dcm-hc.co.jp/diy/",
+      "title": "DCM DIY倶楽部",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "d01bc3c826f1000572dae8182c9a732ac4701492fedded6a5cfeaa0f7d22b1c6"
+    },
+    {
+      "id": "dcm_meister",
+      "url": "https://www.dcm-hc.co.jp/service/meister/",
+      "title": "マイスター工房",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "e632e988d214bef21eba7b9c43999ed26e206f7776988f80a1cbcdeae82614f0"
+    },
+    {
+      "id": "dcm_workroom",
+      "url": "https://www.dcm-hc.co.jp/service/diy_workshop/",
+      "title": "みんなの工作室",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "6de7182bf7d9f1aedf4029d18fea0abe5806c15b99fd83af8116a9d7f0cd287e"
+    },
+    {
+      "id": "dcm_workroom_terms",
+      "url": "https://www.dcm-hc.co.jp/pdf/service/diy_workshop/20261101.pdf",
+      "title": "みんなの工作室 利用上の注意",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_index_or_prior_store_evidence"
+    },
+    {
+      "id": "dcm_tool",
+      "url": "https://www.dcm-hc.co.jp/service/rental_tool/",
+      "title": "レンタル電動工具",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "524d693f9786cf6847235e626f767cf1844c76a8c7540597fb6ecdefc8592e34"
+    },
+    {
+      "id": "dcm_place",
+      "url": "https://www.dcm-hc.co.jp/dcm-diy-place/",
+      "title": "DCM DIY place 店舗・各Studio情報",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "5d6c003813658764a54b49d05a032c2c0a431017c35f3a42d37dbb16dd4277b9"
+    },
+    {
+      "id": "dcm_cycle",
+      "url": "https://www.dcm-hc.co.jp/service/cycle/",
+      "title": "DCMサイクル",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "8118cb9da842ad0cdddb4c75ba69cf743200a4424575d52097d87c7a8edb03aa"
+    },
+    {
+      "id": "k_faq",
+      "url": "https://www.hc-kohnan.com/contact/qanda/",
+      "title": "コーナン公式FAQ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "7ac823f386841fc1960fa6e32aec26c9148c54a64853bf4702be1bd2a086a9dc"
+    },
+    {
+      "id": "k_wood",
+      "url": "https://contents.kohnan-eshop.com/service-wood-cutting/",
+      "title": "コーナン公式木材カット案内",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "9001914f797c84006eb8c3543369199e2c30f122bd1469aa7ea5a41b9f1f17ed"
+    },
+    {
+      "id": "k_wood_form",
+      "url": "https://www.hc-kohnan.com/files/service/kousakuzumen.pdf",
+      "title": "木材カット申込用紙",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_index_or_prior_store_evidence"
+    },
+    {
+      "id": "k_service",
+      "url": "https://www.hc-kohnan.com/service/stores/",
+      "title": "コーナン店舗サービス",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "838b73975d15adea358fe05ac630614a256d011f3d677ffd42559cf32dce5e13"
+    },
+    {
+      "id": "k_labo",
+      "url": "https://www.hc-kohnan.com/service/stores/diylabo/",
+      "title": "D.I.Y LABO 利用方針",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "47b6d2c50483c6e0b06205a1feb89c9afd7bf16983a76537ee541536b4e48016"
+    },
+    {
+      "id": "k_tool",
+      "url": "https://www.hc-kohnan.com/service/stores/rental_tool/",
+      "title": "レンタル工具 利用条件・料金表",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "2b4d53d08f6ce8d59a7a712334806dc05d65db44043a017a01ec4a499e38c844"
+    },
+    {
+      "id": "k_laser",
+      "url": "https://www.hc-kohnan.com/service/stores/laser/",
+      "title": "レーザー加工 利用条件・休止告知",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "16bc5d4650b158f2f9e53276e456a1bcf9cde0f449e4ea285df497ff5dca667b"
+    },
+    {
+      "id": "k_pet",
+      "url": "https://www.kohnan-eshop.com/shop/pages/pet_service.aspx",
+      "title": "Pet Plaza 予約・サービス案内",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_html",
+      "html_sha256": "0df7d33e5b8de1ba2ea04d85d6c3073c476b133b05dd4dfcf7cca00b9f150c8c"
+    },
+    {
+      "id": "dcm_benben",
+      "url": "https://www.dcm-hc.co.jp/service/handyman/",
+      "title": "便利屋ベンベン公式対象店",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_index_or_prior_store_evidence"
+    },
+    {
+      "id": "dcm_nishioka",
+      "url": "https://www.dcm-hc.co.jp/event/diy/20271_diyworkshop_nishioka.html",
+      "title": "西岡店2027年1月DIY教室",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_index_or_prior_store_evidence"
+    },
+    {
+      "id": "tax_rule",
+      "url": "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html",
+      "title": "観光庁免税制度",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_index_or_prior_store_evidence"
+    },
+    {
+      "id": "k_pro_notice",
+      "url": "https://map.hc-kohnan.com/shop/644",
+      "title": "関目店の個別店舗表示",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_index_or_prior_store_evidence"
+    },
+    {
+      "id": "k_pickup_detail",
+      "url": "https://www.kohnan-eshop.com/shop/pages/uketori.aspx",
+      "title": "店舗受取の公式利用条件",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_page_index"
+    },
+    {
+      "id": "k_manufacturer_pickup",
+      "url": "https://www.kohnan-eshop.com/shop/pg/1muketori/",
+      "title": "メーカー直送店舗受取",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_page_index"
+    },
+    {
+      "id": "k_bike_share",
+      "url": "https://www.hc-kohnan.com/service/stores/cycle_shere/",
+      "title": "自転車シェア公式案内",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_page_index"
+    },
+    {
+      "id": "culture_src_4",
+      "url": "https://www.dcm-hc.co.jp/event/culture/flower/culture_261116.html",
+      "title": "アメリカンフラワー（ディップアート）の公式講座案内",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_page_index"
+    },
+    {
+      "id": "culture_src_5",
+      "url": "https://www.dcm-hc.co.jp/event/culture/music/culture_260413.html",
+      "title": "箏・三絃の公式講座案内",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_page_index"
+    },
+    {
+      "id": "culture_src_6",
+      "url": "https://www.dcm-hc.co.jp/event/culture/art/culture_240624.html",
+      "title": "やさしい日本画入門の公式講座案内",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_page_index"
+    },
+    {
+      "id": "culture_src_7",
+      "url": "https://www.dcm-hc.co.jp/event/culture/art/culture_230118.html",
+      "title": "一蓮水墨画教室の公式講座案内",
+      "checked_jst": "2026-12-26",
+      "retrieval": "official_page_index"
+    }
+  ],
+  "rules": [
+    {
+      "id": "d_wood",
+      "chain": "dcm",
+      "service_id": "wood_cut",
+      "evidence_ids": [
+        "dcm_diy"
+      ],
+      "summary": "購入木材の長さ加工を有料で案内。持参材・個店単価は未確認。",
+      "fields": {
+        "purchase_condition": "DCMで購入した木材が案内対象",
+        "fee": "有料、個店単価未確認",
+        "worker": "スタッフ加工"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_wood",
+      "chain": "kohnan",
+      "service_id": "wood_cut",
+      "evidence_ids": [
+        "k_faq",
+        "k_wood",
+        "k_wood_form"
+      ],
+      "summary": "購入木材の直線加工。持込品は対象外。33円/カットは多数店での税込例であり全店共通価格ではない。",
+      "fields": {
+        "purchase_condition": "店舗購入木材",
+        "carry_in": "他店・自宅所有材は加工不可",
+        "fee": "多数店33円/カット（税込）、個店差あり",
+        "prohibited": "既製木製品、石膏ボード、不燃パネル等は対象外。高精度加工不可",
+        "worker": "スタッフ直線加工",
+        "equipment": "刃厚分約3〜4mm、機械差あり",
+        "procedure": "購入後に窓口で加工寸法を指定",
+        "fee_scope": "多数店の例、店舗価格は要確認"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_meister",
+      "chain": "dcm",
+      "service_id": "staff_wood_processing_workshop",
+      "evidence_ids": [
+        "dcm_meister"
+      ],
+      "summary": "スタッフによる木材加工・オーダー。曜日・時間によって直線のみ。",
+      "fields": {
+        "worker": "専任スタッフ",
+        "fee": "有料・作業別見積",
+        "prohibited": "曜日時間によって直線のみ",
+        "fee_scope": "店舗・加工内容別"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_workroom",
+      "chain": "dcm",
+      "service_id": "self_workshop",
+      "evidence_ids": [
+        "dcm_workroom",
+        "dcm_workroom_terms"
+      ],
+      "summary": "みんなの工作室は購入品を加工するセルフスペース。受付申込、手工具無料、電動工具有料。",
+      "fields": {
+        "purchase_condition": "購入材、当店購入材に限る旨の注意",
+        "carry_in": "当店購入材以外は許可を確認できない（利用注意では当店購入材のみ）",
+        "worker": "セルフ",
+        "fee": "手工具無料、電動工具有料",
+        "procedure": "商品購入→店頭申込→作業→清掃",
+        "prohibited": "私物等の預かり・配送なし",
+        "service_hours": "営業時間内",
+        "fee_scope": "通常みんなの工作室"
+      },
+      "store_ids": [],
+      "raw_names": [
+        "みんなの工作室"
+      ],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_self_workroom",
+      "chain": "dcm",
+      "service_id": "self_workshop",
+      "evidence_ids": [
+        "dcm_workroom"
+      ],
+      "summary": "セルフみんなの工作室は購入材でDIY、申込不要、室内手工具無料。",
+      "fields": {
+        "purchase_condition": "DCM購入材",
+        "carry_in": "自宅・他店購入材の受入根拠なし",
+        "worker": "セルフ",
+        "fee": "室内手工具無料",
+        "procedure": "申込不要と公式案内",
+        "fee_scope": "セルフ型の室内手工具"
+      },
+      "store_ids": [],
+      "raw_names": [
+        "セルフみんなの工作室"
+      ],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_workroom",
+      "chain": "kohnan",
+      "service_id": "self_workshop",
+      "evidence_ids": [
+        "k_labo",
+        "k_service"
+      ],
+      "summary": "利用店舗で購入した材料・工具に限る工作スペース。一般個人向け無料。",
+      "fields": {
+        "purchase_condition": "利用店舗購入の材料・工具",
+        "carry_in": "自宅・他店購入材料は対象外",
+        "worker": "セルフ",
+        "fee": "スペース・室内工具無料",
+        "eligible_user": "一般のお客様",
+        "prohibited": "利用目的に沿わない使い方は制限あり",
+        "procedure": "D.I.Y LABOは受付要",
+        "fee_scope": "D.I.Y LABO/セルフ工房の規定"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_tool",
+      "chain": "dcm",
+      "service_id": "tool_rental",
+      "evidence_ids": [
+        "dcm_tool"
+      ],
+      "summary": "2泊3日。公式案内の工具例600円（税込）。長期貸出なし、延滞は1日基本料と同額。",
+      "fields": {
+        "fee": "例600円/2泊3日（税込）、延滞1日基本料",
+        "quantities": "2泊3日、長期貸出なし",
+        "bring_items": "身分証明書、先端工具は自分で用意",
+        "equipment": "本体のみ、機種は店舗差",
+        "service_hours": "開店から18時（なんば・大井競馬場前19時）",
+        "procedure": "サービスカウンター等で申込",
+        "fee_scope": "公式工具料金表の例",
+        "worker": "利用者"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_tool",
+      "chain": "kohnan",
+      "service_id": "tool_rental",
+      "evidence_ids": [
+        "k_tool"
+      ],
+      "summary": "標準プランの本体・ヘッド別料金。2泊3日各330円、4泊5日各990円、5泊6日まで。機種・ビーバートザン等で差。",
+      "fields": {
+        "fee": "各330円/2泊3日、各990円/4泊5日、税込",
+        "quantities": "原則2泊3日、延長5泊6日まで",
+        "bring_items": "身分証明書、先端工具は原則持参",
+        "equipment": "本体とヘッドは別貸出、機種店舗差",
+        "procedure": "店頭サービスカウンター",
+        "fee_scope": "標準料金表、店舗・方式差",
+        "worker": "利用者",
+        "prohibited": "長期貸出は最長5泊6日。延滞料は別"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_place_cut",
+      "chain": "dcm",
+      "service_id": "wood_cut",
+      "evidence_ids": [
+        "dcm_place"
+      ],
+      "summary": "恵比寿DIY place Studio3。購入木材直線加工・100mmまでの穴あけを案内。",
+      "fields": {
+        "purchase_condition": "当該DIY placeで購入",
+        "carry_in": "持参材は対象外",
+        "fee": "税込50円/カット（直線カット）",
+        "worker": "加工サービス窓口",
+        "equipment": "木材直線カット・穴あけ（〜100mm）",
+        "service_hours": "通常10〜20時（受付19時）",
+        "fee_scope": "恵比寿DIY placeのみ"
+      },
+      "store_ids": [
+        "dcm:03_6101"
+      ],
+      "raw_names": [],
+      "scope": "store_specific_supplement",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_place_space",
+      "chain": "dcm",
+      "service_id": "self_workshop",
+      "evidence_ids": [
+        "dcm_place"
+      ],
+      "summary": "恵比寿DIY place Studio2。当日税込1,000円以上購入、最大4時間、室内工具等無料。",
+      "fields": {
+        "purchase_condition": "当日1,000円以上（税込）購入",
+        "fee": "条件達成時の室内工具・塗料無料",
+        "quantities": "最大4時間",
+        "service_hours": "通常10〜20時、受付19時",
+        "procedure": "総合受付で申込書",
+        "worker": "セルフ",
+        "fee_scope": "恵比寿DIY place Studio2のみ"
+      },
+      "store_ids": [
+        "dcm:03_6101"
+      ],
+      "raw_names": [],
+      "scope": "store_specific_supplement",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_truck_light",
+      "chain": "kohnan",
+      "service_id": "truck_rental",
+      "evidence_ids": [
+        "k_service",
+        "k_faq"
+      ],
+      "summary": "購入した大型・大量商品を運ぶ軽トラックは原則90分無料。店により貸出時間等が異なる。",
+      "fields": {
+        "purchase_condition": "店舗購入した大型・大量商品",
+        "fee": "90分無料の案内",
+        "quantities": "原則90分、店舗例外あり",
+        "fee_scope": "軽トラックの案内",
+        "worker": "利用者運転"
+      },
+      "store_ids": [],
+      "raw_names": [
+        "軽トラック貸出 (90分)"
+      ],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_cycle_truck",
+      "chain": "dcm",
+      "service_id": "truck_rental",
+      "evidence_ids": [
+        "dcm_cycle"
+      ],
+      "summary": "購入自転車を持ち帰るためのトラック無料貸出。原則往復90分、本人免許証。",
+      "fields": {
+        "purchase_condition": "購入自転車の持帰り",
+        "fee": "原則無料",
+        "quantities": "往復90分以内",
+        "bring_items": "本人の運転免許証",
+        "fee_scope": "DCMサイクルの購入自転車向け",
+        "worker": "利用者運転"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "purpose_limited_chain_policy",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_delivery",
+      "chain": "kohnan",
+      "service_id": "product_delivery",
+      "evidence_ids": [
+        "k_service",
+        "k_faq"
+      ],
+      "summary": "購入商品の自宅配送。有料、エリア・料金は店舗別。",
+      "fields": {
+        "purchase_condition": "購入商品",
+        "fee": "有料・個店確認",
+        "delivery": "自宅配送",
+        "fee_scope": "店舗・配送区域別"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_assembly",
+      "chain": "kohnan",
+      "service_id": "furniture_assembly_delivery",
+      "evidence_ids": [
+        "k_service"
+      ],
+      "summary": "店舗購入の家具を自宅配送し、組立作業を行う有料サービス。",
+      "fields": {
+        "purchase_condition": "店舗購入家具",
+        "worker": "配送・組立担当者",
+        "fee": "有料・個店見積",
+        "delivery": "自宅配送・組立",
+        "fee_scope": "店舗・商品別",
+        "combination": "購入家具の配送と組立を一体で案内する同一サービス"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_bike",
+      "chain": "kohnan",
+      "service_id": "bike_repair",
+      "evidence_ids": [
+        "k_service"
+      ],
+      "summary": "自転車の簡易修理・調整。有料、即時対応は整備士・作業内容に依存。",
+      "fields": {
+        "worker": "整備担当",
+        "fee": "有料・修理別",
+        "same_day": "即時対応は未保証",
+        "fee_scope": "個店・修理内容別"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_bike",
+      "chain": "dcm",
+      "service_id": "bike_repair",
+      "evidence_ids": [
+        "dcm_cycle"
+      ],
+      "summary": "修理・調整を案内。預かり中の代車制度はDCMサイクルの案内で個店・在庫確認要。",
+      "fields": {
+        "worker": "専門スタッフ",
+        "same_day": "受付・完了の保証なし",
+        "delivery": "修理・調整預かり中の代車案内あり（対象店・在庫確認要）"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_hemming",
+      "chain": "kohnan",
+      "service_id": "hemming",
+      "evidence_ids": [
+        "k_service"
+      ],
+      "summary": "店舗購入衣類のすそ上げは無料。持込衣類の対応は案内されていない。",
+      "fields": {
+        "purchase_condition": "店舗購入衣類",
+        "fee": "無料",
+        "worker": "店舗作業",
+        "fee_scope": "購入衣類のすそ上げ"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_key",
+      "chain": "kohnan",
+      "service_id": "key_making",
+      "evidence_ids": [
+        "k_service"
+      ],
+      "summary": "合鍵作成は有料。鍵種類・料金・当日完了は個店確認。",
+      "fields": {
+        "fee": "有料",
+        "worker": "店舗作業",
+        "fee_scope": "鍵種類・店舗別"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_laser_staff",
+      "chain": "kohnan",
+      "service_id": "laser_processing",
+      "evidence_ids": [
+        "k_laser"
+      ],
+      "summary": "ドイト西新井店のスタッフレーザー加工。購入対象素材のみ、3日前まで予約、データ持参。2027年1月から当面休止。",
+      "fields": {
+        "purchase_condition": "取扱素材のみ購入",
+        "carry_in": "持込素材不可（スタッフ加工）",
+        "worker": "スタッフ",
+        "reservation": "3日前まで",
+        "bring_items": "作成データをSD/USBで持参",
+        "fee": "切断210円〜、彫刻440円〜（税込）、A4切断1,000円〜の例",
+        "equipment": "最大1000×600mm、木材・アクリル等",
+        "prohibited": "金属切断不可、塩ビ不可、大量業務加工不可",
+        "fee_scope": "ドイト西新井店・加工内容別"
+      },
+      "store_ids": [
+        "kohnan:331"
+      ],
+      "raw_names": [],
+      "scope": "store_specific",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_laser_self",
+      "chain": "kohnan",
+      "service_id": "laser_processing",
+      "evidence_ids": [
+        "k_laser"
+      ],
+      "summary": "ドイト西新井店のレーザー時間貸し。適合持参材可、予約3日前、15分1,100円〜。2027年1月から休止。",
+      "fields": {
+        "carry_in": "加工適合の持参素材のみ可",
+        "worker": "セルフ",
+        "reservation": "3日前まで",
+        "bring_items": "作成データをSD/USB、Illustrator操作",
+        "fee": "15分1,100円〜（税込）",
+        "equipment": "レーザー加工機",
+        "prohibited": "金属切断不可、塩ビ不可、大量業務加工不可",
+        "fee_scope": "ドイト西新井店の時間貸し"
+      },
+      "store_ids": [
+        "kohnan:331"
+      ],
+      "raw_names": [],
+      "scope": "store_specific",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_laser_pause",
+      "chain": "kohnan",
+      "service_id": "laser_processing",
+      "evidence_ids": [
+        "k_laser"
+      ],
+      "summary": "2027年1月から時間貸しとスタッフ加工が当面休止。再開日未定。",
+      "fields": {
+        "service_hours": "2027年1月以降当面休止（再開告知待ち）"
+      },
+      "store_ids": [
+        "kohnan:331"
+      ],
+      "raw_names": [],
+      "scope": "store_specific",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_hotel",
+      "chain": "kohnan",
+      "service_id": "pet_hotel",
+      "evidence_ids": [
+        "k_service"
+      ],
+      "summary": "旅行等のペット預かり。料金・受入動物・年齢・ワクチン・部屋は個店確認。",
+      "fields": {
+        "fee": "有料",
+        "delivery": "預かり・店頭受取"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_groom",
+      "chain": "kohnan",
+      "service_id": "pet_grooming",
+      "evidence_ids": [
+        "k_service"
+      ],
+      "summary": "カット、シャンプー、爪切り等を案内。対象動物・料金・予約は個店確認。",
+      "fields": {
+        "fee": "有料",
+        "worker": "トリマー"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_petplaza",
+      "chain": "kohnan",
+      "service_id": "pet_grooming",
+      "evidence_ids": [
+        "k_pet"
+      ],
+      "summary": "Pet Plazaの予約利用に会員登録、初回トリミング時は1年以内のワクチン証明等。個店の運営主体適用は要照合。",
+      "fields": {
+        "eligible_user": "Pet Plaza会員登録",
+        "bring_items": "初回はワクチン証明等",
+        "reservation": "予約窓口あり"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "provider_policy_not_store_confirmed",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_short_pet",
+      "chain": "kohnan",
+      "service_id": "pet_temporary_care",
+      "evidence_ids": [
+        "k_service"
+      ],
+      "summary": "数時間〜半日程度のペット預かり。有料、当日受付と部屋空きは不明。",
+      "fields": {
+        "fee": "有料",
+        "quantities": "数時間〜半日程度",
+        "delivery": "店頭で預かり・受取"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_petwash",
+      "chain": "kohnan",
+      "service_id": "pet_self_wash",
+      "evidence_ids": [
+        "k_service"
+      ],
+      "summary": "利用者が店内設備でペットを洗浄する有料サービス。",
+      "fields": {
+        "worker": "セルフ",
+        "fee": "有料",
+        "equipment": "店内洗浄設備"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_support",
+      "chain": "kohnan",
+      "service_id": "convenience_support",
+      "evidence_ids": [
+        "k_service"
+      ],
+      "summary": "電球交換・収納庫組立などを自宅訪問で行う有料サービス。",
+      "fields": {
+        "worker": "訪問担当者",
+        "fee": "有料・内容別見積",
+        "delivery": "自宅訪問"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_benben_watch",
+      "chain": "dcm",
+      "service_id": "watch_battery",
+      "evidence_ids": [
+        "dcm_benben"
+      ],
+      "summary": "公式ベンベン対象店の電池交換案内。機種・防水検査・料金・当日完了は不明。",
+      "fields": {
+        "worker": "ベンベン窓口",
+        "fee": "有料サービス"
+      },
+      "store_ids": [
+        "dcm:03_3012",
+        "dcm:03_3011",
+        "dcm:03_3108",
+        "dcm:03_3206"
+      ],
+      "raw_names": [],
+      "scope": "provider_store_specific",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_benben_shoe",
+      "chain": "dcm",
+      "service_id": "shoe_repair",
+      "evidence_ids": [
+        "dcm_benben"
+      ],
+      "summary": "ベンベンの靴修理説明対象。厚別東店は非提供。素材・かかと・料金は不明。",
+      "fields": {
+        "worker": "ベンベン窓口",
+        "fee": "有料"
+      },
+      "store_ids": [
+        "dcm:03_3011",
+        "dcm:03_3108",
+        "dcm:03_3206"
+      ],
+      "raw_names": [],
+      "scope": "provider_store_specific",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_benben_no_shoe",
+      "chain": "dcm",
+      "service_id": "shoe_repair",
+      "evidence_ids": [
+        "dcm_benben"
+      ],
+      "summary": "厚別東店のベンベンでは靴修理を行わない。別の提供主体には一般化しない。",
+      "fields": {
+        "prohibited": "当該店ベンベンの靴修理は非提供"
+      },
+      "store_ids": [
+        "dcm:03_3012"
+      ],
+      "raw_names": [],
+      "scope": "provider_store_specific",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_diy_nishioka",
+      "chain": "dcm",
+      "service_id": "diy_class",
+      "evidence_ids": [
+        "dcm_nishioka"
+      ],
+      "summary": "西岡店の2027年1月の個別講座は予約枠、対象・料金が異なる。",
+      "fields": {
+        "reservation": "教室別事前予約・定員",
+        "fee": "2027年1月個別講座500〜4,000円の既存確認記録",
+        "bring_items": "講座別。持帰り袋等",
+        "fee_scope": "西岡店2027年1月の講座"
+      },
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "raw_names": [],
+      "scope": "store_specific",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "k_pickup",
+      "chain": "kohnan",
+      "service_id": "store_pickup_order",
+      "evidence_ids": [
+        "k_service",
+        "k_pickup_detail"
+      ],
+      "summary": "対象商品のオンライン注文、会員登録と対象店舗選択。受取送料無料、準備完了連絡後に14日以内受取。店舗・商品別対象外あり。",
+      "fields": {
+        "purchase_condition": "コーナンeショップ購入対象商品",
+        "fee": "店頭受取無料の案内",
+        "delivery": "店舗受取",
+        "eligible_user": "会員登録",
+        "procedure": "対象商品と受取店の指定、準備完了連絡後に受取",
+        "quantities": "準備の案内2〜10日程度、連絡後14日以内の受取、例外あり"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
+    },
+    {
+      "id": "d_tool_late",
+      "chain": "dcm",
+      "service_id": "tool_rental",
+      "evidence_ids": [
+        "dcm_tool"
+      ],
+      "summary": "なんば店・大井競馬場前店は受付19時までと名指しの案内。",
+      "fields": {
+        "service_hours": "開店〜19時（両店のレンタル受付例外）"
+      },
+      "store_ids": [
+        "dcm:02_4563",
+        "dcm:03_4302"
+      ],
+      "raw_names": [],
+      "scope": "store_specific",
+      "limits": "当日の営業時間変更・在庫は確認要。"
+    },
+    {
+      "id": "k_camp_manufacturer",
+      "chain": "kohnan",
+      "service_id": "store_pickup_order",
+      "evidence_ids": [
+        "k_manufacturer_pickup"
+      ],
+      "summary": "メーカー直送店舗受取の対象業態にキャンプデポが明記。ただし一部店対象外、商品と個店選択は未確認。",
+      "fields": {
+        "purchase_condition": "メーカー直送店舗受取マークの商品",
+        "delivery": "指定店で準備完了連絡後に受取",
+        "prohibited": "対象品キャンセル・返品・交換不可",
+        "quantities": "月〜木10時までの注文時に当日発送、店舗配送1〜3日、休日等除く"
+      },
+      "store_ids": [
+        "kohnan:575",
+        "kohnan:691",
+        "kohnan:692",
+        "kohnan:690",
+        "kohnan:571",
+        "kohnan:576",
+        "kohnan:574",
+        "kohnan:573"
+      ],
+      "raw_names": [],
+      "scope": "brand_common_store_candidates",
+      "limits": "個店の受付・在庫・料金の適用は未確認。"
+    },
+    {
+      "id": "k_gardens_excluded",
+      "chain": "kohnan",
+      "service_id": "store_pickup_order",
+      "evidence_ids": [
+        "k_manufacturer_pickup"
+      ],
+      "summary": "gardens umekitaはメーカー直送店舗受取の明示的な対象外。通常の店舗受取は別サービス。",
+      "fields": {
+        "prohibited": "メーカー直送店舗受取は当該店対象外"
+      },
+      "store_ids": [
+        "kohnan:804"
+      ],
+      "raw_names": [],
+      "scope": "store_specific",
+      "limits": "個店の受付・在庫・料金の適用は未確認。"
+    },
+    {
+      "id": "k_bikeshare",
+      "chain": "kohnan",
+      "service_id": "bike_share",
+      "evidence_ids": [
+        "k_bike_share"
+      ],
+      "summary": "一部店舗にHELLO CYCLINGまたはドコモ・バイクシェアのステーション。運営事業者アプリと空き・返却場所の確認が必要。",
+      "fields": {
+        "provider": "店舗によって運営事業者が異なる",
+        "procedure": "事業者のアプリ・利用登録・返却場所確認",
+        "fee_scope": "事業者・利用区分別",
+        "prohibited": "満車時は別の返却場所確認"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の受付・在庫・料金の適用は未確認。"
+    },
+    {
+      "id": "k_remodel",
+      "chain": "kohnan",
+      "service_id": "remodeling",
+      "evidence_ids": [
+        "k_service"
+      ],
+      "summary": "小規模工事から住宅リフォームのメニュー案内。見積・地域・工事条件は確認要。",
+      "fields": {
+        "fee": "有料・見積",
+        "worker": "工事担当者"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "個店の受付・在庫・料金の適用は未確認。"
+    },
+    {
+      "id": "dcm_tax",
+      "chain": "dcm",
+      "service_id": "tax_free_service",
+      "evidence_ids": [
+        "tax_rule"
+      ],
+      "summary": "2026年11月以降の制度は税込購入後、90日以内の出国時確認後に返金。購入者資格・物品・同一店同日税抜5,000円以上等の条件。店舗の返金運用は別確認。",
+      "fields": {
+        "eligible_user": "制度上の免税購入対象者",
+        "purchase_condition": "同一店同日税抜5,000円以上等（例外あり）",
+        "procedure": "税込購入後、購入90日以内の出国時税関確認、旅券と物品を所持",
+        "fee_scope": "国の制度、店舗手数料・運用は未確認"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "national_policy_not_store_confirmed",
+      "limits": "個店の受付・在庫・料金の適用は未確認。"
+    },
+    {
+      "id": "kohnan_tax",
+      "chain": "kohnan",
+      "service_id": "tax_free_service",
+      "evidence_ids": [
+        "tax_rule"
+      ],
+      "summary": "2026年11月以降の制度は税込購入後、90日以内の出国時確認後に返金。購入者資格・物品・同一店同日税抜5,000円以上等の条件。店舗の返金運用は別確認。",
+      "fields": {
+        "eligible_user": "制度上の免税購入対象者",
+        "purchase_condition": "同一店同日税抜5,000円以上等（例外あり）",
+        "procedure": "税込購入後、購入90日以内の出国時税関確認、旅券と物品を所持",
+        "fee_scope": "国の制度、店舗手数料・運用は未確認"
+      },
+      "store_ids": [],
+      "raw_names": [],
+      "scope": "national_policy_not_store_confirmed",
+      "limits": "個店の受付・在庫・料金の適用は未確認。"
+    },
+    {
+      "id": "culture_4",
+      "chain": "dcm",
+      "service_id": "culture_class",
+      "evidence_ids": [
+        "culture_src_4"
+      ],
+      "summary": "アメリカンフラワー（ディップアート）の個別講座案内。第4木曜10:00〜12:30。11〜3月は体験期間の案内。体験2,700円（材料費込）、ペンチ・ワイヤー切りはさみ持参（購入可能）。通常月謝、次回の空き、予約成立は未確認。",
+      "fields": {
+        "fee": "体験2,700円（材料費込）",
+        "service_hours": "第4木曜10:00〜12:30",
+        "bring_items": "ペンチ、ワイヤー切りはさみ"
+      },
+      "store_ids": [
+        "dcm:03_3011"
+      ],
+      "raw_names": [],
+      "scope": "store_specific",
+      "limits": "個店の受付・在庫・料金の適用は未確認。"
+    },
+    {
+      "id": "culture_5",
+      "chain": "dcm",
+      "service_id": "culture_class",
+      "evidence_ids": [
+        "culture_src_5"
+      ],
+      "summary": "箏・三絃の個別講座案内。第2・4木曜9:30〜12:30。入会費0円、月2回分4,500円、教本・爪等は別途実費。筆記用具持参、楽器の貸出は無料。次回の受入れ、実費額は未確認。",
+      "fields": {
+        "fee": "入会0円、月2回4,500円、教本等実費",
+        "service_hours": "第2・4木曜9:30〜12:30",
+        "bring_items": "筆記用具",
+        "equipment": "楽器貸出無料"
+      },
+      "store_ids": [
+        "dcm:03_3006"
+      ],
+      "raw_names": [],
+      "scope": "store_specific",
+      "limits": "個店の受付・在庫・料金の適用は未確認。"
+    },
+    {
+      "id": "culture_6",
+      "chain": "dcm",
+      "service_id": "culture_class",
+      "evidence_ids": [
+        "culture_src_6"
+      ],
+      "summary": "やさしい日本画入門の個別講座案内。第3・4日曜10:00〜12:00、月2回。入会費なし、月額4,000円、材料費別途、初回見学無料。初回持参物は2B鉛筆・練り消し・F6スケッチブック。現在の空きは未確認。",
+      "fields": {
+        "fee": "入会費なし、月4,000円、材料別、初回見学無料",
+        "service_hours": "第3・4日曜10:00〜12:00",
+        "bring_items": "2B鉛筆、練り消し、F6スケッチブック"
+      },
+      "store_ids": [
+        "dcm:03_3108"
+      ],
+      "raw_names": [],
+      "scope": "store_specific",
+      "limits": "個店の受付・在庫・料金の適用は未確認。"
+    },
+    {
+      "id": "culture_7",
+      "chain": "dcm",
+      "service_id": "culture_class",
+      "evidence_ids": [
+        "culture_src_7"
+      ],
+      "summary": "一蓮水墨画教室の個別講座案内。第1・3金曜13:00〜16:30、月2回。入会費1,000円、受講料2,500円（材料費込み）。初回の用具持参不要、後から揃える。受講料の単位・空き・支払方法は問い合わせ。",
+      "fields": {
+        "fee": "入会1,000円、受講料2,500円（単位未確認・材料込み）",
+        "service_hours": "第1・3金曜13:00〜16:30",
+        "bring_items": "初回用具不要と案内"
+      },
+      "store_ids": [
+        "dcm:03_3012"
+      ],
+      "raw_names": [],
+      "scope": "store_specific",
+      "limits": "個店の受付・在庫・料金の適用は未確認。"
+    }
+  ]
+}

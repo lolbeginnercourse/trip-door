@@ -1,0 +1,2257 @@
+{
+  "schema": "purpose-scenarios-1",
+  "evaluation_date": "2026-12-26",
+  "scenarios": [
+    {
+      "id": "wood-10",
+      "category": "加工",
+      "title": "購入する木材をスタッフに10カットしてもらいたい",
+      "condition": "購入木材・直線加工10回・スタッフ作業",
+      "methods": [
+        {
+          "id": "k-straight",
+          "title": "購入木材の直線加工",
+          "chain": "kohnan",
+          "requires": [
+            "wood_cut"
+          ],
+          "rule_ids": [
+            "k_wood"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "購入木材・直線・対応寸法を確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 330,
+            "unit": "10カットの加工料金例",
+            "formula": "33円 × 10",
+            "scope": "多数店の税込単価例、店舗差・クーポン除外、木材代別"
+          },
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-straight",
+          "title": "購入木材の加工",
+          "chain": "dcm",
+          "requires": [
+            "wood_cut"
+          ],
+          "rule_ids": [
+            "d_wood"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "購入木材の直線加工案内。料金・受付確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "place-cut",
+          "title": "恵比寿DIY place Studio3",
+          "chain": "dcm",
+          "requires": [
+            "wood_cut"
+          ],
+          "rule_ids": [
+            "d_place_cut"
+          ],
+          "decision": "documented_fit",
+          "reason": "当該店で購入した木材の直線加工は公開条件上対象",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_6101"
+          ],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 500,
+            "unit": "10カットの加工料金",
+            "formula": "50円 × 10",
+            "scope": "恵比寿DIY place限定、直線カット、木材代別"
+          },
+          "supplemental_required_ids": [
+            "wood_cut"
+          ]
+        }
+      ],
+      "limit": "商品代、クーポン、個店単価、加工寸法、当日完了は別。料金の対象範囲が違うため安さだけで順位付けしない。",
+      "price_comparison": {
+        "methods": [
+          "k-straight",
+          "place-cut"
+        ],
+        "comparison_label": "10回の直線カット加工料金の参考差",
+        "caveat": "コーナンは多数店の単価例、DCMは恵比寿DIY place固有。木材代・クーポン・受付条件を除く。全店舗の最安比較ではない。"
+      }
+    },
+    {
+      "id": "own-wood",
+      "category": "加工",
+      "title": "自宅・他店で購入した木材をスタッフに切ってもらいたい",
+      "condition": "持参材、スタッフ加工",
+      "methods": [
+        {
+          "id": "k-no-own",
+          "title": "コーナン通常木材カット",
+          "chain": "kohnan",
+          "requires": [
+            "wood_cut"
+          ],
+          "rule_ids": [
+            "k_wood"
+          ],
+          "decision": "condition_excluded",
+          "reason": "公式FAQで持参品加工を明示的に断っている",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-own-unknown",
+          "title": "DCM通常加工",
+          "chain": "dcm",
+          "requires": [
+            "wood_cut"
+          ],
+          "rule_ids": [
+            "d_wood"
+          ],
+          "decision": "listing_only",
+          "reason": "購入材を対象とする案内しかなく、所有材の受入根拠なし",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "place-no-own",
+          "title": "恵比寿DIY place",
+          "chain": "dcm",
+          "requires": [
+            "wood_cut"
+          ],
+          "rule_ids": [
+            "d_place_cut"
+          ],
+          "decision": "condition_excluded",
+          "reason": "当該DIY placeで購入した商品に限定",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_6101"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "wood_cut"
+          ]
+        },
+        {
+          "id": "d-rent-alt",
+          "title": "自宅作業用工具を借りる",
+          "chain": "dcm",
+          "requires": [
+            "tool_rental"
+          ],
+          "rule_ids": [
+            "d_tool"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "スタッフ依頼ではなく自分で加工する別手段。工具適合・安全確認要",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 600,
+            "unit": "2泊3日工具本体例",
+            "formula": "600円 × 1",
+            "scope": "公式掲載ドリル例、先端工具代別、店舗機種差"
+          },
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "k-rent-alt",
+          "title": "自宅作業用工具を借りる",
+          "chain": "kohnan",
+          "requires": [
+            "tool_rental"
+          ],
+          "rule_ids": [
+            "k_tool"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "スタッフ依頼とは異なる別手段。工具適合・安全確認要",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 660,
+            "unit": "2泊3日 本体＋ヘッド",
+            "formula": "330円 × 2",
+            "scope": "標準税込料金表、先端工具代別、機種・店舗差"
+          },
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "スタッフ加工とセルフ加工を同じ適合結果にしない。DCM全店の持込不可は未証明。"
+    },
+    {
+      "id": "staff-custom",
+      "category": "加工",
+      "title": "直線以外の加工やオーダーメイドをスタッフに相談したい",
+      "condition": "木材加工・作業をスタッフに依頼",
+      "methods": [
+        {
+          "id": "meister",
+          "title": "DCMマイスター工房",
+          "chain": "dcm",
+          "requires": [
+            "staff_wood_processing_workshop"
+          ],
+          "rule_ids": [
+            "d_meister"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "時間帯によって直線のみの場合。作業・材質・料金見積確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "laser-alt",
+          "title": "データを用意してレーザー加工",
+          "chain": "kohnan",
+          "requires": [
+            "laser_processing"
+          ],
+          "rule_ids": [
+            "k_laser_staff"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "対象素材とデータが適合する場合の別加工法。2027年1月休止予定",
+          "kind": "alternative",
+          "store_ids": [
+            "kohnan:331"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "曲線・穴あけ等の個別加工が必ず受けられるとは限らない。"
+    },
+    {
+      "id": "workroom-purchased",
+      "category": "制作",
+      "title": "購入した材料を店内で自分で工作したい",
+      "condition": "購入材、自分で加工、店内スペース",
+      "methods": [
+        {
+          "id": "k-work",
+          "title": "D.I.Y LABO・セルフ工房",
+          "chain": "kohnan",
+          "requires": [
+            "self_workshop"
+          ],
+          "rule_ids": [
+            "k_workroom"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "利用店舗購入材・工具が条件、店頭確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-work",
+          "title": "みんなの工作室",
+          "chain": "dcm",
+          "requires": [
+            "self_workshop"
+          ],
+          "rule_ids": [
+            "d_workroom"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "購入材・申込、電動工具は別料金",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {
+            "self_workshop": [
+              "みんなの工作室"
+            ]
+          },
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-self-work",
+          "title": "セルフみんなの工作室",
+          "chain": "dcm",
+          "requires": [
+            "self_workshop"
+          ],
+          "rule_ids": [
+            "d_self_workroom"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "DCM購入材・手工具無料。設備・受入条件を確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {
+            "self_workshop": [
+              "セルフみんなの工作室"
+            ]
+          },
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "place-space",
+          "title": "恵比寿DIY place Studio2",
+          "chain": "dcm",
+          "requires": [
+            "self_workshop"
+          ],
+          "rule_ids": [
+            "d_place_space"
+          ],
+          "decision": "documented_fit",
+          "reason": "当日税込1,000円以上購入・最大4時間・申込が公開条件",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_6101"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "self_workshop"
+          ]
+        }
+      ],
+      "limit": "店内機材と空きは要確認。恵比寿の1,000円購入条件は他店舗に適用しない。"
+    },
+    {
+      "id": "workroom-own",
+      "category": "制作",
+      "title": "自宅の材料を店内の工作室に持ち込みたい",
+      "condition": "他店購入または自宅所有材、店内セルフ作業",
+      "methods": [
+        {
+          "id": "k-no-own-room",
+          "title": "コーナン工作室",
+          "chain": "kohnan",
+          "requires": [
+            "self_workshop"
+          ],
+          "rule_ids": [
+            "k_workroom"
+          ],
+          "decision": "condition_excluded",
+          "reason": "利用店舗で購入した材料・工具に限定",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-work-no-own",
+          "title": "DCM通常みんなの工作室",
+          "chain": "dcm",
+          "requires": [
+            "self_workshop"
+          ],
+          "rule_ids": [
+            "d_workroom"
+          ],
+          "decision": "condition_excluded",
+          "reason": "利用注意で当店購入材のみと明示",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {
+            "self_workshop": [
+              "みんなの工作室"
+            ]
+          },
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-self-unknown",
+          "title": "DCMセルフみんなの工作室",
+          "chain": "dcm",
+          "requires": [
+            "self_workshop"
+          ],
+          "rule_ids": [
+            "d_self_workroom"
+          ],
+          "decision": "listing_only",
+          "reason": "購入材の案内のみ。持参材受入未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {
+            "self_workshop": [
+              "セルフみんなの工作室"
+            ]
+          },
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "place-own",
+          "title": "恵比寿DIY place Studio2",
+          "chain": "dcm",
+          "requires": [
+            "self_workshop"
+          ],
+          "rule_ids": [
+            "d_place_space"
+          ],
+          "decision": "listing_only",
+          "reason": "当日購入条件のみ確認。所有材受入は未確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_6101"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "self_workshop"
+          ]
+        },
+        {
+          "id": "d-home",
+          "title": "自宅作業用工具レンタル",
+          "chain": "dcm",
+          "requires": [
+            "tool_rental"
+          ],
+          "rule_ids": [
+            "d_tool"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "店内作業ではない別手段",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "k-home",
+          "title": "自宅作業用工具レンタル",
+          "chain": "kohnan",
+          "requires": [
+            "tool_rental"
+          ],
+          "rule_ids": [
+            "k_tool"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "店内作業ではない別手段",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "工作室の利用条件、材料持込、工具持込を混同しない。"
+    },
+    {
+      "id": "drill-2n",
+      "category": "貸出",
+      "title": "電動ドリルを2泊3日借りたい",
+      "condition": "2泊3日、標準的なドリル作業、先端工具別",
+      "methods": [
+        {
+          "id": "d-tool",
+          "title": "電動工具本体",
+          "chain": "dcm",
+          "requires": [
+            "tool_rental"
+          ],
+          "rule_ids": [
+            "d_tool"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "本人確認書類、対応機種と在庫確認が必要",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 600,
+            "unit": "2泊3日工具本体例",
+            "formula": "600円 × 1",
+            "scope": "公式掲載ドリル例、先端工具代別、店舗機種差"
+          },
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "k-tool",
+          "title": "標準本体＋ヘッド",
+          "chain": "kohnan",
+          "requires": [
+            "tool_rental"
+          ],
+          "rule_ids": [
+            "k_tool"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "本人確認書類、対応機種と在庫確認が必要",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 660,
+            "unit": "2泊3日 本体＋ヘッド",
+            "formula": "330円 × 2",
+            "scope": "標準税込料金表、先端工具代別、機種・店舗差"
+          },
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "k-head-only",
+          "title": "本体を所有している場合のヘッドだけ",
+          "chain": "kohnan",
+          "requires": [
+            "tool_rental"
+          ],
+          "rule_ids": [
+            "k_tool"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "対応する本体をすでに所有し、ヘッド互換性を確認する場合",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 330,
+            "unit": "2泊3日 ヘッド単体",
+            "formula": "330円 × 1",
+            "scope": "標準料金表、対応本体は別"
+          },
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "実際の機種・貸出在庫は保証しない。本体＋ヘッドとヘッド単体は同一条件ではない。",
+      "price_comparison": {
+        "methods": [
+          "d-tool",
+          "k-tool"
+        ],
+        "comparison_label": "同じ2泊3日の本体・必要ヘッドの基本料金の参考差",
+        "caveat": "公式掲載機種例と標準料金表の比較。実際の機種・先端工具・クーポン・条件は異なる。"
+      }
+    },
+    {
+      "id": "drill-4n",
+      "category": "貸出",
+      "title": "電動ドリルを4泊5日借りたい",
+      "condition": "4泊5日、標準本体と必要なヘッド",
+      "methods": [
+        {
+          "id": "d-no-long",
+          "title": "DCM工具レンタル",
+          "chain": "dcm",
+          "requires": [
+            "tool_rental"
+          ],
+          "rule_ids": [
+            "d_tool"
+          ],
+          "decision": "condition_excluded",
+          "reason": "通常貸出2泊3日を超える長期貸出は行わない。延滞を利用プランにしない",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "k-long",
+          "title": "コーナン標準プラン",
+          "chain": "kohnan",
+          "requires": [
+            "tool_rental"
+          ],
+          "rule_ids": [
+            "k_tool"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "延長可能期間内。店頭で機種・延長可否を確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 1980,
+            "unit": "4泊5日 本体＋ヘッド",
+            "formula": "990円 × 2",
+            "scope": "標準税込料金表、先端工具代別"
+          },
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "予約・延長が成立するかは確認が必要。"
+    },
+    {
+      "id": "large-transport",
+      "category": "運搬",
+      "title": "店で買った大型商品を軽トラックで持ち帰りたい",
+      "condition": "店舗購入・利用者運転・軽トラ",
+      "methods": [
+        {
+          "id": "k-light",
+          "title": "コーナン軽トラック",
+          "chain": "kohnan",
+          "requires": [
+            "truck_rental"
+          ],
+          "rule_ids": [
+            "k_truck_light"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "大型購入品の原則90分無料貸出。免許・車両在庫・店別時間確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {
+            "truck_rental": [
+              "軽トラック貸出 (90分)"
+            ]
+          },
+          "price_example": {
+            "yen": 0,
+            "unit": "原則90分",
+            "formula": "無料貸出規定",
+            "scope": "軽トラ対象購入商品、個店条件あり"
+          },
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-truck",
+          "title": "DCMトラック掲載店",
+          "chain": "dcm",
+          "requires": [
+            "truck_rental"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "無料トラックの掲載。軽トラ種類、購入条件、貸出時間は未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "k-delivery-alt",
+          "title": "購入品の自宅配送",
+          "chain": "kohnan",
+          "requires": [
+            "product_delivery"
+          ],
+          "rule_ids": [
+            "k_delivery"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "運転しない別手段。配送料見積",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-delivery-alt",
+          "title": "DCM商品配達掲載",
+          "chain": "dcm",
+          "requires": [
+            "product_delivery"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "運転しない別手段。範囲・料金確認",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "1.5t以上の車両を軽トラと同一扱いしない。"
+    },
+    {
+      "id": "heavy-truck",
+      "category": "運搬",
+      "title": "1.5t超の車両を借りたい",
+      "condition": "1.5t超の掲載車両、必要な運転資格",
+      "methods": [
+        {
+          "id": "k-heavy",
+          "title": "コーナン1.5t超トラック",
+          "chain": "kohnan",
+          "requires": [
+            "truck_rental"
+          ],
+          "rule_ids": [],
+          "decision": "conditional_candidate",
+          "reason": "個店掲載には90分無料、準中型免許以上の条件。実際の車種と適合免許確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {
+            "truck_rental": [
+              "1.5t超トラック貸出 (90分)"
+            ]
+          },
+          "price_example": {
+            "yen": 0,
+            "unit": "90分掲載",
+            "formula": "無料表記",
+            "scope": "該当車両、免許条件あり"
+          },
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "普通免許だけで運転可能と断定しない。1.5tと1.5t超を区別。"
+    },
+    {
+      "id": "wood-transport",
+      "category": "複合",
+      "title": "購入木材をカットして自分で運びたい",
+      "condition": "木材購入・加工＋同店で軽トラ貸出",
+      "methods": [
+        {
+          "id": "k-cut-truck",
+          "title": "コーナン木材カット＋軽トラック",
+          "chain": "kohnan",
+          "requires": [
+            "wood_cut",
+            "truck_rental"
+          ],
+          "rule_ids": [
+            "k_wood",
+            "k_truck_light"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "購入木材・直線加工・大型品条件。依頼順序と車両空き要確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {
+            "truck_rental": [
+              "軽トラック貸出 (90分)"
+            ]
+          },
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-cut-truck",
+          "title": "DCM木材加工＋トラック",
+          "chain": "dcm",
+          "requires": [
+            "wood_cut",
+            "truck_rental"
+          ],
+          "rule_ids": [
+            "d_wood"
+          ],
+          "decision": "listing_only",
+          "reason": "同店掲載の組合せ。車両条件・連続利用は不明",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "k-cut-delivery",
+          "title": "コーナン木材カット＋配送",
+          "chain": "kohnan",
+          "requires": [
+            "wood_cut",
+            "product_delivery"
+          ],
+          "rule_ids": [
+            "k_wood",
+            "k_delivery"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "運転不要の別手段。カット後配送の可否と料金確認",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-cut-delivery",
+          "title": "DCM木材加工＋配達",
+          "chain": "dcm",
+          "requires": [
+            "wood_cut",
+            "product_delivery"
+          ],
+          "rule_ids": [
+            "d_wood"
+          ],
+          "decision": "listing_only",
+          "reason": "配送可否・連続利用確認",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "併記だけで同日連続利用可能とは判定しない。加工後のサイズ・配送費は不明。"
+    },
+    {
+      "id": "wood-steel",
+      "category": "複合",
+      "title": "木材と鋼材を同じ店舗で切断したい",
+      "condition": "木材カットと鋼材カット、スタッフ受付",
+      "methods": [
+        {
+          "id": "k-wood-steel",
+          "title": "コーナン木材＋鋼材カット",
+          "chain": "kohnan",
+          "requires": [
+            "wood_cut",
+            "steel_cut"
+          ],
+          "rule_ids": [
+            "k_wood"
+          ],
+          "decision": "listing_only",
+          "reason": "二つの掲載は確認。鋼材の種類・厚さ・持込・料金は不明",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-wood-steel",
+          "title": "DCM木材＋鋼材カットの照合",
+          "chain": "dcm",
+          "requires": [
+            "wood_cut",
+            "steel_cut"
+          ],
+          "rule_ids": [
+            "d_wood"
+          ],
+          "decision": "listing_only",
+          "reason": "木材加工の掲載を鋼材加工に拡張しない",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "DCMの未掲載は非対応ではない。木材の料金を鋼材へ適用しない。"
+    },
+    {
+      "id": "steel-cut",
+      "category": "加工",
+      "title": "鋼材の切断をスタッフに相談したい",
+      "condition": "鋼材カット、具体的な材質・断面は要確認",
+      "methods": [
+        {
+          "id": "k-steel",
+          "title": "鋼材カット掲載",
+          "chain": "kohnan",
+          "requires": [
+            "steel_cut"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "有料等の店舗掲載のみ。加工範囲・材質・料金・受付を確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "木材カットやレーザー加工とは異なる。鋼材切断機の能力を推測しない。"
+    },
+    {
+      "id": "laser-staff",
+      "category": "加工",
+      "title": "購入した木材やアクリルをレーザーでスタッフ加工したい",
+      "condition": "2026年12月・対象購入材・事前作成データ・事前予約",
+      "methods": [
+        {
+          "id": "laser-staff",
+          "title": "ドイト西新井店スタッフ加工",
+          "chain": "kohnan",
+          "requires": [
+            "laser_processing"
+          ],
+          "rule_ids": [
+            "k_laser_staff",
+            "k_laser_pause"
+          ],
+          "decision": "documented_fit",
+          "reason": "3日前まで予約・対象購入素材・データ持参が公開条件。12月時点、2027年1月より休止予定",
+          "kind": "primary",
+          "store_ids": [
+            "kohnan:331"
+          ],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 1000,
+            "unit": "A4切断の下限例",
+            "formula": "公式A4切断例1,000円〜",
+            "scope": "加工内容により変動、素材代・追加費用別"
+          },
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "受入枠・素材適合・仕上がり保証は未確認。2027年1月以降は休止。"
+    },
+    {
+      "id": "laser-own-self",
+      "category": "加工",
+      "title": "持参した適合素材をレーザー加工機で自分で加工したい",
+      "condition": "2026年12月・適合持参素材・30分・データ準備",
+      "methods": [
+        {
+          "id": "laser-self",
+          "title": "ドイト西新井店時間貸出",
+          "chain": "kohnan",
+          "requires": [
+            "laser_processing"
+          ],
+          "rule_ids": [
+            "k_laser_self",
+            "k_laser_pause"
+          ],
+          "decision": "documented_fit",
+          "reason": "3日前予約・適合持参材・Illustrator操作が条件。2027年1月休止",
+          "kind": "primary",
+          "store_ids": [
+            "kohnan:331"
+          ],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 2200,
+            "unit": "30分の最低額試算",
+            "formula": "1,100円 × 2",
+            "scope": "15分1,100円〜の下限、時間・追加費用別"
+          },
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "スタッフ加工では持参素材不可。金属、塩ビ等は別制限。"
+    },
+    {
+      "id": "laser-jan",
+      "category": "加工",
+      "title": "2027年1月にレーザー加工を使いたい",
+      "condition": "2027年1月15日、スタッフまたはセルフ",
+      "methods": [
+        {
+          "id": "laser-paused",
+          "title": "ドイト西新井店",
+          "chain": "kohnan",
+          "requires": [
+            "laser_processing"
+          ],
+          "rule_ids": [
+            "k_laser_pause"
+          ],
+          "decision": "condition_excluded",
+          "reason": "2027年1月から時間貸出・加工とも当面休止、再開日未定",
+          "kind": "primary",
+          "store_ids": [
+            "kohnan:331"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "再開後の利用を保証しない。他店に同機能が未掲載でも全国にないとは言えない。",
+      "scenario_date": "2027-01-15"
+    },
+    {
+      "id": "laser-metal",
+      "category": "加工",
+      "title": "レーザーで金属を切断したい",
+      "condition": "金属切断、レーザー指定",
+      "methods": [
+        {
+          "id": "laser-no-metal",
+          "title": "ドイト西新井店レーザー",
+          "chain": "kohnan",
+          "requires": [
+            "laser_processing"
+          ],
+          "rule_ids": [
+            "k_laser_staff"
+          ],
+          "decision": "condition_excluded",
+          "reason": "公式FAQで金属切断不可",
+          "kind": "primary",
+          "store_ids": [
+            "kohnan:331"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "steel-other",
+          "title": "鋼材切断を店舗に相談",
+          "chain": "kohnan",
+          "requires": [
+            "steel_cut"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "鋼材で切断方法を変更する別手段。材質・加工可否不明",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "金属彫刻・マーキング・鋼材切断と混同しない。"
+    },
+    {
+      "id": "laser-no-data",
+      "category": "加工",
+      "title": "データを持たずにアクリルをレーザー切断したい",
+      "condition": "自作加工データなし、スタッフ加工",
+      "methods": [
+        {
+          "id": "laser-data-mandatory",
+          "title": "ドイト西新井店",
+          "chain": "kohnan",
+          "requires": [
+            "laser_processing"
+          ],
+          "rule_ids": [
+            "k_laser_staff"
+          ],
+          "decision": "condition_excluded",
+          "reason": "アクリル直線もデータが必要。データ作成をスタッフへ依頼できない",
+          "kind": "primary",
+          "store_ids": [
+            "kohnan:331"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "素材購入だけでは受付条件を満たさない。"
+    },
+    {
+      "id": "bike-today",
+      "category": "修理",
+      "title": "今日中に自転車の簡単な修理をしたい",
+      "condition": "当日受付・当日完了を希望",
+      "methods": [
+        {
+          "id": "k-bike",
+          "title": "コーナン簡易修理・調整",
+          "chain": "kohnan",
+          "requires": [
+            "bike_repair"
+          ],
+          "rule_ids": [
+            "k_bike"
+          ],
+          "decision": "listing_only",
+          "reason": "整備士不在・作業内容により即時不可。当日完了の根拠なし",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-bike",
+          "title": "DCM自転車修理",
+          "chain": "dcm",
+          "requires": [
+            "bike_repair"
+          ],
+          "rule_ids": [
+            "d_bike"
+          ],
+          "decision": "listing_only",
+          "reason": "修理掲載、受付・完了時間と部品在庫未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "当日完了は両社とも保証しない。持込品・車種・破損状態も要確認。"
+    },
+    {
+      "id": "bike-home",
+      "category": "運搬",
+      "title": "購入した自転車を自分で運びたい",
+      "condition": "購入自転車・免許証・90分以内",
+      "methods": [
+        {
+          "id": "d-cycle-truck",
+          "title": "DCMサイクルの購入自転車向けトラック",
+          "chain": "dcm",
+          "requires": [
+            "dcm_cycle_department",
+            "truck_rental"
+          ],
+          "rule_ids": [
+            "d_cycle_truck"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "DCMサイクル売場と車両併記。原則往復90分、本人免許証、空き確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 0,
+            "unit": "往復90分以内",
+            "formula": "無料案内",
+            "scope": "購入自転車向け"
+          },
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "k-bike-truck",
+          "title": "コーナン軽トラック",
+          "chain": "kohnan",
+          "requires": [
+            "truck_rental"
+          ],
+          "rule_ids": [
+            "k_truck_light"
+          ],
+          "decision": "listing_only",
+          "reason": "大型購入品として対象となるか、車両・購入店舗確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {
+            "truck_rental": [
+              "軽トラック貸出 (90分)"
+            ]
+          },
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "自転車購入に限定したDCM案内を他商品へ拡張しない。"
+    },
+    {
+      "id": "pet-groom",
+      "category": "ペット",
+      "title": "ペットのトリミングをスタッフに依頼したい",
+      "condition": "犬等のトリミング、対象動物・年齢確認",
+      "methods": [
+        {
+          "id": "k-groom",
+          "title": "コーナンペットトリミング",
+          "chain": "kohnan",
+          "requires": [
+            "pet_grooming"
+          ],
+          "rule_ids": [
+            "k_groom"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "有料、動物種・健康・予約・料金は要確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-groom",
+          "title": "DCMペットトリミング",
+          "chain": "dcm",
+          "requires": [
+            "pet_grooming"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "店舗ペット欄で掲載。担当事業者・受付・料金確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "Pet Plaza共通規約は運営事業者が一致した場合のみ適用。"
+    },
+    {
+      "id": "pet-short",
+      "category": "ペット",
+      "title": "買物中だけ数時間ペットを預けたい",
+      "condition": "数時間〜半日、日帰り",
+      "methods": [
+        {
+          "id": "k-pet-short",
+          "title": "コーナン一時預かり",
+          "chain": "kohnan",
+          "requires": [
+            "pet_temporary_care"
+          ],
+          "rule_ids": [
+            "k_short_pet"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "有料、受入動物・ワクチン・空き・時間単価要確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "宿泊ペットホテル掲載だけでは一時預かり可能としない。"
+    },
+    {
+      "id": "pet-overnight",
+      "category": "ペット",
+      "title": "旅行でペットを一泊預けたい",
+      "condition": "宿泊・一泊・動物種と健康状態の確認",
+      "methods": [
+        {
+          "id": "k-hotel",
+          "title": "コーナンペットホテル",
+          "chain": "kohnan",
+          "requires": [
+            "pet_hotel"
+          ],
+          "rule_ids": [
+            "k_hotel"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "有料。個店・運営主体・部屋・ワクチン・年齢・一泊総額を確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-hotel",
+          "title": "DCMペットホテル",
+          "chain": "dcm",
+          "requires": [
+            "pet_hotel"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "ペット情報に掲載。運営主体・受付・料金未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "一時預かり・宿泊を区別する。"
+    },
+    {
+      "id": "pet-wash",
+      "category": "ペット",
+      "title": "自分でペットを洗える設備を使いたい",
+      "condition": "セルフ洗浄設備・動物種",
+      "methods": [
+        {
+          "id": "k-selfwash",
+          "title": "コーナンセルフウォッシュ",
+          "chain": "kohnan",
+          "requires": [
+            "pet_self_wash"
+          ],
+          "rule_ids": [
+            "k_petwash"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "有料、設備利用条件・空き確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "k-groom-alt",
+          "title": "スタッフによるシャンプー",
+          "chain": "kohnan",
+          "requires": [
+            "pet_grooming"
+          ],
+          "rule_ids": [
+            "k_groom"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "洗浄目的は近いがスタッフ作業に変更する別手段",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-groom-alt",
+          "title": "DCMスタッフケア候補",
+          "chain": "dcm",
+          "requires": [
+            "pet_grooming"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "店員に任せる別手段",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "セルフ洗浄とスタッフ作業を同じ料金やサービスとして比較しない。"
+    },
+    {
+      "id": "bought-hemming",
+      "category": "修理",
+      "title": "購入する衣類のすそ上げを無料でしてほしい",
+      "condition": "店舗購入衣類・すそ上げ",
+      "methods": [
+        {
+          "id": "k-hemming",
+          "title": "コーナンすそ上げ",
+          "chain": "kohnan",
+          "requires": [
+            "hemming"
+          ],
+          "rule_ids": [
+            "k_hemming"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "店舗購入衣類が無料の案内。対象素材・受付時間確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 0,
+            "unit": "すそ上げサービス",
+            "formula": "無料規定",
+            "scope": "店舗で購入した対象衣類のみ"
+          },
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "他店購入や持参衣類についての無料条件ではない。"
+    },
+    {
+      "id": "own-hemming",
+      "category": "修理",
+      "title": "手持ちのズボンをすそ上げしてほしい",
+      "condition": "自宅所有・他店購入衣類",
+      "methods": [
+        {
+          "id": "k-own-hem",
+          "title": "コーナンすそ上げ掲載",
+          "chain": "kohnan",
+          "requires": [
+            "hemming"
+          ],
+          "rule_ids": [
+            "k_hemming"
+          ],
+          "decision": "listing_only",
+          "reason": "無料案内は店舗購入衣類の条件。手持ち品を受付する根拠なし",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "購入条件が合わないため無料を確定しない。持込受付自体は未確認。"
+    },
+    {
+      "id": "duplicate-key",
+      "category": "修理",
+      "title": "合鍵を作りたい",
+      "condition": "鍵の種類・素材・権利確認・料金",
+      "methods": [
+        {
+          "id": "k-key",
+          "title": "コーナン合鍵作成",
+          "chain": "kohnan",
+          "requires": [
+            "key_making"
+          ],
+          "rule_ids": [
+            "k_key"
+          ],
+          "decision": "listing_only",
+          "reason": "有料掲載。鍵種・料金・作成可否確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-key",
+          "title": "DCM合鍵作成",
+          "chain": "dcm",
+          "requires": [
+            "key_making"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "店別掲載。鍵種・料金・作成可否確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "防犯鍵・特殊鍵をすべて作れるとは断定しない。"
+    },
+    {
+      "id": "battery",
+      "category": "修理",
+      "title": "腕時計の電池交換を依頼したい",
+      "condition": "時計機種・防水性・料金・受付確認",
+      "methods": [
+        {
+          "id": "d-watch",
+          "title": "DCM時計電池交換",
+          "chain": "dcm",
+          "requires": [
+            "watch_battery"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "店別掲載。時計種類、防水検査、当日完了、料金不明",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-benben-watch",
+          "title": "ベンベン電池交換",
+          "chain": "dcm",
+          "requires": [
+            "watch_battery"
+          ],
+          "rule_ids": [
+            "d_benben_watch"
+          ],
+          "decision": "listing_only",
+          "reason": "該当提供主体の案内あり。機種・料金・防水検査不明",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3012",
+            "dcm:03_3011",
+            "dcm:03_3108",
+            "dcm:03_3206"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "同日修理やメーカー保証は別確認。"
+    },
+    {
+      "id": "shoe",
+      "category": "修理",
+      "title": "靴を持ち込んで修理したい",
+      "condition": "靴修理・素材・修理範囲・料金",
+      "methods": [
+        {
+          "id": "d-shoe",
+          "title": "DCM靴修理掲載",
+          "chain": "dcm",
+          "requires": [
+            "shoe_repair"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "個店掲載。持参靴の素材・状態・作業内容は未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "benben-shoe",
+          "title": "便利屋ベンベン対象店",
+          "chain": "dcm",
+          "requires": [],
+          "rule_ids": [
+            "d_benben_shoe"
+          ],
+          "decision": "listing_only",
+          "reason": "名指しの事業者案内があるが素材・料金・受付は不明",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3011",
+            "dcm:03_3108",
+            "dcm:03_3206"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "厚別東店のベンベンでは非提供。他の提供主体まで不可とはしない。"
+    },
+    {
+      "id": "benben-shoe",
+      "category": "修理",
+      "title": "便利屋ベンベンで靴修理を相談したい",
+      "condition": "提供主体をベンベンに限定",
+      "methods": [
+        {
+          "id": "benben-yes",
+          "title": "対象店の掲載",
+          "chain": "dcm",
+          "requires": [],
+          "rule_ids": [
+            "d_benben_shoe"
+          ],
+          "decision": "listing_only",
+          "reason": "対象店のベンベンに相談候補。具体的作業は未確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3011",
+            "dcm:03_3108",
+            "dcm:03_3206"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "benben-no",
+          "title": "厚別東店ベンベン",
+          "chain": "dcm",
+          "requires": [],
+          "rule_ids": [
+            "d_benben_no_shoe"
+          ],
+          "decision": "condition_excluded",
+          "reason": "当該店舗のベンベンは靴修理非提供",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3012"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "提供主体を限定した非提供の根拠で、店舗全体に一般化しない。"
+    },
+    {
+      "id": "furniture-delivery",
+      "category": "運搬",
+      "title": "購入した家具を自宅まで届けて組み立ててほしい",
+      "condition": "購入家具・自宅配送＋スタッフ組立",
+      "methods": [
+        {
+          "id": "k-assembly",
+          "title": "コーナン家具組立配送",
+          "chain": "kohnan",
+          "requires": [
+            "furniture_assembly_delivery"
+          ],
+          "rule_ids": [
+            "k_assembly"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "配送と組立を同一サービスとして案内。有料・商品と区域確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-delivery-only",
+          "title": "DCM商品配達のみ",
+          "chain": "dcm",
+          "requires": [
+            "product_delivery"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "配送の掲載のみ、組立を含む根拠なし",
+          "kind": "alternative",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "配達のみを組立込みと判定しない。"
+    },
+    {
+      "id": "home-help",
+      "category": "修理",
+      "title": "自宅まで来てもらい電球交換や収納庫組立を頼みたい",
+      "condition": "自宅訪問・スタッフ作業",
+      "methods": [
+        {
+          "id": "k-home-support",
+          "title": "コーナンコンビニサポート",
+          "chain": "kohnan",
+          "requires": [
+            "convenience_support"
+          ],
+          "rule_ids": [
+            "k_support"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "訪問作業の案内。有料・地域・作業内容見積",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "d-living",
+          "title": "DCM住まい支援掲載",
+          "chain": "dcm",
+          "requires": [
+            "living_support"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "支援の掲載。具体的作業と訪問範囲は要確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "対象業務と訪問範囲を明示し、異なる提供主体を混同しない。"
+    },
+    {
+      "id": "diy-lesson",
+      "category": "制作",
+      "title": "DIY初心者向けの教室に参加したい",
+      "condition": "教室・講師・予約・料金",
+      "methods": [
+        {
+          "id": "d-class",
+          "title": "DCM DIY教室（店別掲載）",
+          "chain": "dcm",
+          "requires": [
+            "diy_class"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "教室掲載。具体的講座・予約・参加費・年齢条件は未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "nishioka-class",
+          "title": "DCM西岡店2027年1月個別教室",
+          "chain": "dcm",
+          "requires": [],
+          "rule_ids": [
+            "d_diy_nishioka"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "個別講座の予約・定員・料金の案内。空きは未確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3006"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "講座の日時が過ぎた場合や満席では受講できない。"
+    },
+    {
+      "id": "photo-id",
+      "category": "制作",
+      "title": "証明写真を撮影したい",
+      "condition": "証明写真の種別・サイズ・料金・稼働",
+      "methods": [
+        {
+          "id": "d-proof",
+          "title": "DCM証明写真掲載",
+          "chain": "dcm",
+          "requires": [
+            "certificate_photo"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "掲載のみ。機種・サイズ・料金・当日稼働は未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "設置機器の型番、データ受取、本人確認用の要件を推測しない。"
+    },
+    {
+      "id": "photo-print",
+      "category": "制作",
+      "title": "写真を現地でプリントしたい",
+      "condition": "写真プリント・媒体・サイズ・料金",
+      "methods": [
+        {
+          "id": "d-print",
+          "title": "DCM写真プリント",
+          "chain": "dcm",
+          "requires": [
+            "photo_print"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "掲載のみ。媒体・規格・料金・即日可否未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "写真プリントと証明写真撮影は異なる。"
+    },
+    {
+      "id": "ink-recycling",
+      "category": "回収",
+      "title": "使い終えたインクカートリッジを無料で回収してほしい",
+      "condition": "使用済みカートリッジ・対象メーカー確認",
+      "methods": [
+        {
+          "id": "d-ink",
+          "title": "DCMインク回収無料表記",
+          "chain": "dcm",
+          "requires": [
+            "ink_cartridge_recycling"
+          ],
+          "rule_ids": [],
+          "decision": "conditional_candidate",
+          "reason": "個店掲載に無料表記。対象メーカー・汚損等の受付条件は未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 0,
+            "unit": "無料回収表示",
+            "formula": "無料表記",
+            "scope": "対象品のみ、受入条件要確認"
+          },
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "すべての型番・メーカーを受け入れるとは限らない。"
+    },
+    {
+      "id": "kerosene-delivery",
+      "category": "運搬",
+      "title": "灯油を自宅に配達してほしい",
+      "condition": "灯油宅配・地域・最低数量・単価",
+      "methods": [
+        {
+          "id": "d-touyu",
+          "title": "DCM灯油宅配掲載",
+          "chain": "dcm",
+          "requires": [
+            "kerosene_delivery"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "個店掲載。対象住所・最小量・配送料・受付期間不明",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "通常の商品配送や灯油販売を灯油宅配と同一扱いしない。"
+    },
+    {
+      "id": "online-pickup",
+      "category": "受取",
+      "title": "ネット注文の商品を店頭で受け取りたい",
+      "condition": "通常の店舗受取対象商品、会員登録、準備完了連絡後",
+      "methods": [
+        {
+          "id": "k-pickup",
+          "title": "コーナン通常店舗受取",
+          "chain": "kohnan",
+          "requires": [
+            "store_pickup_order"
+          ],
+          "rule_ids": [
+            "k_pickup"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "対象商品・利用店舗を選択。準備完了後14日以内。送料無料、商品代別",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "メーカー直送、通常受取、自転車専用受取、ロッカー受取は別条件。東向島店は通常受取終了の告知あり。"
+    },
+    {
+      "id": "manufacturer-pickup",
+      "category": "受取",
+      "title": "メーカー直送品をキャンプデポや店舗で受け取りたい",
+      "condition": "メーカー直送店舗受取マークの商品を指定",
+      "methods": [
+        {
+          "id": "camp-brand",
+          "title": "キャンプデポの業態共通制度",
+          "chain": "kohnan",
+          "requires": [],
+          "rule_ids": [
+            "k_camp_manufacturer"
+          ],
+          "decision": "brand_policy_only",
+          "reason": "対象業態には含むが各店・商品が選択可能か未確認",
+          "kind": "primary",
+          "store_ids": [
+            "kohnan:575",
+            "kohnan:691",
+            "kohnan:692",
+            "kohnan:690",
+            "kohnan:571",
+            "kohnan:576",
+            "kohnan:574",
+            "kohnan:573"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "garden-no",
+          "title": "gardens umekita",
+          "chain": "kohnan",
+          "requires": [],
+          "rule_ids": [
+            "k_gardens_excluded"
+          ],
+          "decision": "condition_excluded",
+          "reason": "公式でメーカー直送店舗受取対象外。通常受取と区別",
+          "kind": "primary",
+          "store_ids": [
+            "kohnan:804"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "キャンプデポ8店は個店にサービス欄がなくブランド条件のみ。メーカー直送の対象店・商品は注文画面で要確認。"
+    },
+    {
+      "id": "nameplate",
+      "category": "制作",
+      "title": "表札を作ってもらいたい",
+      "condition": "表札・素材・サイズ・文字・納期",
+      "methods": [
+        {
+          "id": "nameplate-listed",
+          "title": "公式店舗掲載",
+          "chain": "dcm",
+          "requires": [
+            "nameplate_making"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "店別の表札作成掲載。素材、文字数、料金、納期は未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "レーザー名入れと表札作成の条件を同一視しない。"
+    },
+    {
+      "id": "plant-wrap",
+      "category": "制作",
+      "title": "購入する植物を贈答用に包装したい",
+      "condition": "植物ラッピング・対象商品・包装費",
+      "methods": [
+        {
+          "id": "plant-wrap-listed",
+          "title": "公式店舗掲載",
+          "chain": "dcm",
+          "requires": [
+            "plant_wrapping"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "店別掲載。購入条件・包装種類・料金を確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "贈答包装、持参植物の受付を確定しない。"
+    },
+    {
+      "id": "pet-microbubble",
+      "category": "ペット",
+      "title": "ペットのマイクロバブルシャンプーを利用したい",
+      "condition": "マイクロバブルシャンプー、対象動物",
+      "methods": [
+        {
+          "id": "pet-microbubble-listed",
+          "title": "公式店舗掲載",
+          "chain": "dcm",
+          "requires": [
+            "pet_microbubble_shampoo"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "個店ペットサービス欄の掲載。料金・動物種・予約未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "通常のトリミング・セルフウォッシュと同一機能とはしない。"
+    },
+    {
+      "id": "oil-recycling",
+      "category": "回収",
+      "title": "使用済みの食用油を回収してほしい",
+      "condition": "家庭の食用油、容器・油種確認",
+      "methods": [
+        {
+          "id": "oil-recycling-listed",
+          "title": "公式店舗掲載",
+          "chain": "dcm",
+          "requires": [
+            "cooking_oil_recycling"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "無料表記を含む個店掲載。容器・油種・量の制限は未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "機械油・廃油を同じ対象としない。"
+    },
+    {
+      "id": "paper-recycling",
+      "category": "回収",
+      "title": "古紙を回収してほしい",
+      "condition": "古紙種類・持込数量・回収時間",
+      "methods": [
+        {
+          "id": "paper-recycling-listed",
+          "title": "公式店舗掲載",
+          "chain": "dcm",
+          "requires": [
+            "paper_recycling"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "無料表記を含む個店掲載。古紙種類・数量未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "回収ボックスの設置と全品受入を同一扱いしない。"
+    },
+    {
+      "id": "clothes-recycling",
+      "category": "回収",
+      "title": "不要衣類を回収してほしい",
+      "condition": "古着、状態・数量確認",
+      "methods": [
+        {
+          "id": "clothes-recycling-listed",
+          "title": "公式店舗掲載",
+          "chain": "dcm",
+          "requires": [
+            "used_clothing_recycling_free"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "無料表記を含む個店掲載。対象衣類・汚損・数量未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "あらゆる繊維製品の回収は保証しない。"
+    },
+    {
+      "id": "remodel-home",
+      "category": "修理",
+      "title": "住宅設備のリフォームを相談したい",
+      "condition": "スタッフ・工事内容・見積",
+      "methods": [
+        {
+          "id": "d-remodel",
+          "title": "DCMリフォーム掲載",
+          "chain": "dcm",
+          "requires": [
+            "remodeling"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "リフォーム相談掲載。施工可能な範囲・見積確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "k-remodel",
+          "title": "コーナンリフォーム",
+          "chain": "kohnan",
+          "requires": [
+            "remodeling"
+          ],
+          "rule_ids": [
+            "k_remodel"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "施工メニューの案内あり。工事内容・地域・見積確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "DIYリフォーム専門売場と施工依頼を区別する。"
+    },
+    {
+      "id": "culture-class",
+      "category": "制作",
+      "title": "定期的なカルチャー教室に参加したい",
+      "condition": "講座内容・開催日・料金・参加条件",
+      "methods": [
+        {
+          "id": "d-culture",
+          "title": "DCMカルチャー教室掲載",
+          "chain": "dcm",
+          "requires": [
+            "culture_class"
+          ],
+          "rule_ids": [],
+          "decision": "listing_only",
+          "reason": "店舗掲載。個別講座・空き未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "course-4",
+          "title": "個別公式講座",
+          "chain": "dcm",
+          "requires": [],
+          "rule_ids": [
+            "culture_4"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "講座日時・料金の公表例あり。継続・空き・別途費用確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3011"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "course-5",
+          "title": "個別公式講座",
+          "chain": "dcm",
+          "requires": [],
+          "rule_ids": [
+            "culture_5"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "講座日時・料金の公表例あり。継続・空き・別途費用確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3006"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "course-6",
+          "title": "個別公式講座",
+          "chain": "dcm",
+          "requires": [],
+          "rule_ids": [
+            "culture_6"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "講座日時・料金の公表例あり。継続・空き・別途費用確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3108"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "course-7",
+          "title": "個別公式講座",
+          "chain": "dcm",
+          "requires": [],
+          "rule_ids": [
+            "culture_7"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "講座日時・料金の公表例あり。継続・空き・別途費用確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3012"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "講座ごとの内容・料金体系・開催状況は別。公開済み案内を現在の空きと扱わない。"
+    },
+    {
+      "id": "bicycle-share",
+      "category": "貸出",
+      "title": "店からシェアサイクルで移動したい",
+      "condition": "シェアサイクル、運営アプリ、車両と返却ポート",
+      "methods": [
+        {
+          "id": "k-bikeshare",
+          "title": "コーナン自転車シェア",
+          "chain": "kohnan",
+          "requires": [
+            "bike_share"
+          ],
+          "rule_ids": [
+            "k_bikeshare"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "運営主体・登録・利用料金・車両・返却ポート確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "自転車販売、レンタル工具、購入自転車の運搬とは別。"
+    },
+    {
+      "id": "tax-refund",
+      "category": "受取",
+      "title": "旅行者向け免税制度の対象店舗を探したい",
+      "condition": "2026年11月以降のリファンド方式、資格と対象物品確認",
+      "methods": [
+        {
+          "id": "d-tax",
+          "title": "DCM免税店掲載",
+          "chain": "dcm",
+          "requires": [
+            "tax_free_service"
+          ],
+          "rule_ids": [
+            "dcm_tax"
+          ],
+          "decision": "listing_only",
+          "reason": "免税掲載と国の制度。店舗での返金手段、手数料、対象商品は未確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        },
+        {
+          "id": "k-tax",
+          "title": "コーナン免税掲載",
+          "chain": "kohnan",
+          "requires": [
+            "tax_free_service"
+          ],
+          "rule_ids": [
+            "kohnan_tax"
+          ],
+          "decision": "listing_only",
+          "reason": "免税掲載と国の制度。店舗運用を確認",
+          "kind": "primary",
+          "store_ids": [],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
+        }
+      ],
+      "limit": "購入時に税抜精算と決めつけない。国の制度と店舗受付を分ける。"
+    }
+  ]
+}
