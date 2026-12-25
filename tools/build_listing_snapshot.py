@@ -16,7 +16,9 @@ INPUTS = [
     'data/camp-depot-v89-current-recheck.json',
     'data/dcm-v89-condition-followup-20261226.json',
 ]
-POLICY = 'listing-snapshot-20261226.1'
+DIRECT = 'data/direct-store-observations-20261226.json'
+INPUTS.append(DIRECT)
+POLICY = 'listing-snapshot-20261226.2'
 def read(p): return json.loads((ROOT / p).read_text(encoding='utf-8'))
 def norm(s): return ' '.join(unicodedata.normalize('NFKC', s).split())
 def digest(b): return hashlib.sha256(b).hexdigest()
@@ -48,7 +50,7 @@ def create_snapshot():
     old={ch:read(f'facility-analysis-{ch}.json') for ch in ('dcm','kohnan')}
     # Canonical IDs only; source raw names and variant IDs stay as evidence.
     catalog={}
-    rawmap=defaultdict(set)
+    rawmap=defaultdict(set); dcmmap=defaultdict(set)
     for ch,d in old.items():
         for c in d['aggregates']['service_catalog']:
             key=(ch,c['canonical_service_id'])
@@ -60,8 +62,8 @@ def create_snapshot():
                 catalog.setdefault(key,(z['label'],z['entity_type']))
                 if catalog[key][1]!=z['entity_type']:
                     raise ValueError(f'entity conflict {key}')
-                if ch=='kohnan':
-                    for raw in z['raw_names']:rawmap[norm(raw)].add(k)
+                for raw in z['raw_names']:
+                    (rawmap if ch=='kohnan' else dcmmap)[norm(raw)].add(k)
     for raw,(k,label,typ) in ALIASES.items():
         catalog.setdefault(('kohnan',k),(label,typ))
         rawmap[norm(raw)].add(k)
@@ -77,36 +79,39 @@ def create_snapshot():
                     source_kind='legacy_store_record',variant_ids=z.get('variant_ids',[]),
                     evidence_ids=z.get('evidence_ids',[])))
         return rows
-    store_inputs={}
-    def add(s,kind):
-        i=s['store_id']
-        if i in store_inputs:raise ValueError('Duplicate store observation '+i)
-        store_inputs[i]=(s,kind)
-    for p in INPUTS[2:4]:
-        for s in read(p)['stores']:add(s,p)
-    # The 12 reviewed stores have classified evidence; normalize at canonical level.
-    candidates=defaultdict(list)
-    with (ROOT/INPUTS[4]).open(encoding='utf-8',newline='') as f:
-        for r in csv.DictReader(f):candidates[r['store_id']].append(r)
-    for i,rs in candidates.items():
-        items=[]
-        for r in rs:
-            k=r['canonical_service_id']
-            # Same-purpose canonical IDs in reviewed rows retain raw variant and mapping basis.
-            # Preserve the candidate's narrower source item ID, not a fabricated variant.
-            catalog.setdefault(('kohnan',k),(r['normalized_label'],r['entity_type']))
-            items.append(dict(raw_name=r['raw_service_name'],canonical_id=k,source_section='service',
-                fee_display=None if r['fee_as_written']=='未確認' else r['fee_as_written'],
-                condition_summary=r['condition_as_written'] or None,
-                source_item_id=r['source_item_id'],mapping_basis=r['mapping_basis'],
-                additional_evidence_url=r['additional_evidence_url'] or None))
-        add(dict(store_id=i,official_name=rs[0]['store_name'],source_url=rs[0]['source_url'],
-            checked_jst=rs[0]['source_checked_at'],index_snapshot_age='not_recorded',
-            service_list_status='listed',observations=items),INPUTS[4])
-    for s in read(INPUTS[5])['stores']:
-        add(dict(store_id=s['store_id'],source_url=s['source_url'],checked_jst=read(INPUTS[5])['checked_jst'],
-            index_snapshot_age=s['index_snapshot_age'],service_list_status='section_not_observed',
-            observations=[dict(raw_name=r['label'],source_section='facility',fee_display=None) for r in s['facilities']]),INPUTS[5])
+    # The current direct HTML has precedence over historical observations.
+    direct=read(DIRECT)
+    if direct['failed'] or len(direct['stores'])!=157:raise ValueError('Incomplete direct source observation')
+    store_inputs={r['store_id']:r for r in direct['stores']}
+    if len(store_inputs)!=157:raise ValueError('Duplicate direct source ID')
+    dcm_overrides={
+        ('specialty','DIY教室'):('diy_class','DIY教室','service'),
+        ('specialty','DIYリフォーム'):('diy_remodeling_department','DIYリフォーム専門売場','specialty_department'),
+        ('specialty','クイックパーツ'):('quick_parts_department','クイックパーツ資材売場','specialty_department'),
+        ('specialty','マイスター工房'):('staff_wood_processing_workshop','マイスター工房・スタッフ加工','service'),
+        ('specialty','レジャーフィールド'):('outdoor_department','レジャーフィールド・アウトドア売場','specialty_department'),
+        ('specialty','はぁ～とふるの森'):('welfare_support_department','はぁ～とふるの森・福祉用品売場','specialty_department'),
+        ('specialty','ローゼンハーブ'):('rose_herb_department','ローゼンハーブ・園芸売場','specialty_department'),
+        ('facility','ペットカート'):('pet_cart','ペットカート','equipment'),
+        ('facility','身障者用駐車場'):('accessible_parking','身障者用駐車場','facility'),
+        ('facility','車イス貸出'):('wheelchair_lending','車イス貸出','amenity'),
+        ('facility','多目的トイレ'):('accessible_restroom','多目的トイレ','amenity'),
+        ('facility','おむつ交換台'):('diaper_changing_table','おむつ交換台','equipment'),
+        ('facility','セルフレジ'):('self_checkout','セルフレジ','equipment'),
+        ('facility','ATM設置'):('bank_atm','ATM設置','equipment'),
+        ('facility','授乳室'):('nursing_room','授乳室','amenity'),
+        ('facility','ベビーベッド'):('baby_bed','ベビーベッド','equipment'),
+        ('facility','EVスタンド'):('ev_charging_station','EVスタンド','equipment'),
+        ('facility','カフェ'):('cafe_listing','カフェ','co_located_facility'),
+        ('pet_service','動物病院'):('pet_medical_listing','動物病院の掲載','co_located_facility'),
+        ('pet_service','マイクロバブルシャンプー'):('pet_microbubble_shampoo','マイクロバブルシャンプー','service'),
+        ('tenant','CanDo'):('cando_tenant','CanDo','co_located_facility'),
+        ('tenant','セキュリティセンター'):('security_center_tenant','セキュリティセンター併設','co_located_facility'),
+        ('tenant','コインランドリー'):('coin_laundry_tenant','コインランドリー併設','co_located_facility'),
+    }
+    dcm_overrides={(sec,norm(raw)):v for (sec,raw),v in dcm_overrides.items()}
+    for k,label,typ in dcm_overrides.values():catalog[('dcm',k)]=(label,typ)
+    name_variants={'kohnan:337','kohnan:504','kohnan:571','kohnan:573','kohnan:574','kohnan:575','kohnan:576','kohnan:690','kohnan:691','kohnan:692','kohnan:804'}
     stores=[]; changes=[]; uncatalogued=[]
     for ch,d in old.items():
         for s in d['stores']:
@@ -115,27 +120,35 @@ def create_snapshot():
             rec={k:s[k] for k in ('store_id','official_name','chain_id','prefecture','prefecture_code','region_status','municipality','address','source_url')}
             rec['chain_key']=ch
             rec['legacy_service_list_status']=s['service_list_status']
-            if ch=='dcm':
-                rows=baseline; rec['service_list_status']='legacy_listed' if s['service_list_status']=='listed' else 'unknown'
-                rec['source_kind']='legacy_store_record'; rec['source_checked_at']=s['source_checked_at']
-                absent={}
-            else:
-                o,kind=store_inputs.pop(i)
-                if o['source_url']!=s['source_url']:raise ValueError('URL/store ID mismatch '+i)
-                if 'prefecture' in o and o['prefecture']!=s['prefecture']:raise ValueError('Prefecture mismatch '+i)
-                rec['source_kind']=kind; rec['source_checked_at']=o['checked_jst'];rec['index_snapshot_age']=o.get('index_snapshot_age')
-                rec['service_list_status']=o['service_list_status']
-                rows=[]
-                for a in o['observations']:
-                    raw=a['raw_name']; matches=rawmap.get(norm(raw),set())
-                    k=a.get('canonical_id') or (next(iter(matches)) if len(matches)==1 else None)
-                    if not k:
-                        uncatalogued.append(dict(store_id=i,raw_name=raw,source_section=a['source_section'],source_url=s['source_url']))
-                        continue
-                    row={**a,'canonical_id':k,'source_url':s['source_url'],'checked_jst':o['checked_jst'],'source_kind':kind}
-                    rows.append(row)
-                absent={a['canonical_service_id']:{**a,'source_url':s['source_url'],'checked_jst':o['checked_jst']}
-                        for a in o.get('explicit_ended_services',[])}
+            o=store_inputs.pop(i);kind=DIRECT
+            if o['source_url']!=s['source_url'] or o['prefecture']!=s['prefecture']:raise ValueError('URL/region mismatch '+i)
+            if not o['name_exact_after_normalization'] and i not in name_variants:raise ValueError('Unreviewed official display-name change '+i)
+            rec['legacy_official_name']=s['official_name'];rec['official_name']=o['official_heading']
+            rec['source_kind']=kind; rec['source_checked_at']=o['checked_jst']
+            rec['retrieved_at_jst']=o['retrieved_at_jst'];rec['source_html_sha256']=o['source_html_sha256']
+            rec['service_list_status']=o['service_list_status']
+            rec['registered_pet_business_names']=[a for a in o['observations'] if a['source_section']=='pet_business']
+            rec['notice_review']=o.get('notice_review',[])
+            rec['scope_limited_negative_observations']=[a for a in o.get('explicit_ended_services',[]) if a.get('status')=='explicit_not_offered']
+            rows=[]
+            for a in o['observations']:
+                if a['source_section']=='pet_business':continue
+                raw=a['raw_name'];section=a['source_section']
+                if ch=='dcm':
+                    override=dcm_overrides.get((section,norm(raw)))
+                    if override:
+                        k=override[0]
+                        if k=='staff_wood_processing_workshop' and '専任スタッフ' not in (a.get('condition_summary') or ''):raise ValueError('Staff processing evidence required '+i)
+                    else:
+                        matches=dcmmap.get(norm(raw),set());k=next(iter(matches)) if len(matches)==1 else None
+                else:
+                    matches=rawmap.get(norm(raw),set());k=next(iter(matches)) if len(matches)==1 else None
+                if not k:
+                    uncatalogued.append(dict(store_id=i,raw_name=raw,source_section=section,source_url=s['source_url']))
+                    continue
+                rows.append({**a,'canonical_id':k,'source_url':s['source_url'],'checked_jst':o['checked_jst'],'source_kind':kind})
+            absent={a['canonical_service_id']:{**a,'source_url':s['source_url'],'checked_jst':o['checked_jst']}
+                    for a in o.get('explicit_ended_services',[]) if a.get('status')!='explicit_not_offered'}
             grouped=defaultdict(list)
             for r in rows: grouped[r['canonical_id']].append(r)
             rec['listings']={}
@@ -145,11 +158,11 @@ def create_snapshot():
                 rec['listings'][k]=dict(label=label,entity_type=typ,status='listed',availability_status='unknown',evidence=rs)
             rec['explicit_ended_services']=absent
             now=set(grouped)
-            if previous!=now or absent or (ch=='kohnan' and s['service_list_status']!=rec['service_list_status']):
+            if previous!=now or absent or s['service_list_status']!=rec['service_list_status'] or rec['notice_review'] or rec['scope_limited_negative_observations']:
                 changes.append(dict(store_id=i,official_name=s['official_name'],
                     previous_service_list_status=s['service_list_status'],new_service_list_status=rec['service_list_status'],
                     added_listing_ids=sorted(now-previous),not_reobserved_ids=sorted(previous-now-set(absent)),
-                    explicit_ended_ids=sorted(absent),source_url=s['source_url'],checked_at=rec['source_checked_at']))
+                    explicit_ended_ids=sorted(absent),scope_limited_negative_ids=[a['canonical_service_id'] for a in rec['scope_limited_negative_observations']],notice_count=len(rec['notice_review']),source_url=s['source_url'],checked_at=rec['source_checked_at']))
             stores.append(rec)
     if store_inputs:raise ValueError('Unknown store IDs '+str(store_inputs))
     if uncatalogued:raise ValueError('Unmapped source labels: '+str(uncatalogued))
@@ -194,9 +207,9 @@ def create_snapshot():
             total['store_profiles'].append(dict(store_id=s['store_id'],similar_candidates=candidates[:5],regional_candidates=same_region[:5]))
         summaries[ch]=total
     payload=dict(schema='listing-snapshot-1',policy=POLICY,
-        scope='157 selected store records only; Kohnan current indexed observations, DCM legacy records and separate dated condition evidence; no actual availability guarantee',
+        scope='157 selected store records; direct official HTTP HTML observations on 2026-12-26, not actual availability or national provision rates',
         inputs_sha256=inputs,builder_sha256=digest(Path(__file__).read_bytes()),stores=stores,chains=summaries,changes=changes,
-        dcm_condition_evidence=read(INPUTS[-1]),camp_depot_brand_common_evidence=read(INPUTS[5])['brand_common_evidence'])
+        dcm_condition_evidence=read('data/dcm-v89-condition-followup-20261226.json'),camp_depot_brand_common_evidence=read(INPUTS[5])['brand_common_evidence'])
     payload['data_version']=digest(enc(payload))
     return payload
 
@@ -228,7 +241,7 @@ def render(payload):
         return '<div style="overflow-x:auto"><table><thead><tr>'+''.join('<th>'+E(h)+'</th>' for h in headers)+'</tr></thead><tbody>'+''.join(row(r) for r in rows)+'</tbody></table></div>'
     out=['<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>店舗別掲載情報・再集計｜できること百科</title><link rel="stylesheet" href="style.css"></head><body><main class="wrap">',
          '<nav><a href="index.html">ホーム</a> / <a href="facility-analysis.html">店舗機能分析</a></nav><h1>店舗別掲載情報・再集計</h1>',
-         '<p>調査対象157店舗（DCM 43、コーナン114）。全国全店舗の提供率ではありません。コーナンは2026年12月26日時点のウェブ索引による観測（索引の鮮度は店舗ごとに異なる）。DCMは12月22〜23日の旧店舗記録および別途追加条件根拠。実際の受付・稼働、料金総額、禁止事項は未確認です。</p>',
+         '<p>調査対象157店舗（DCM 43、コーナン114）。全国全店舗の提供率ではありません。全157店舗の公式店舗ページを2026年12月26日に直接HTTP取得して掲載欄を観測。別途追加条件根拠は個店と制度共通を分離。実際の受付・稼働、料金総額、禁止事項は未確認です。</p>',
          '<p>旧111件はサービス欄確認12件追加と、販売情報のみだったCAMP DEPOT 5件を混在させた集計です。未掲載は非対応ではありません。明示的に終了したサービスだけ別に集計します。</p>',
          '<p>データ版 <code style="overflow-wrap:anywhere">'+v+'</code> / <a href="data/listing-snapshot.json">JSON</a> / <a href="data/listing-snapshot.csv">CSV</a> / <a href="data/listing-snapshot-search.json">検索データ</a> / <a href="data/listing-snapshot-changes.csv">更新履歴</a></p>']
     for ch,t in payload['chains'].items():
@@ -248,6 +261,8 @@ def render(payload):
             out.append('<details id="'+E(i)+'"><summary>'+E(s['official_name']+'（'+s['prefecture']+'・'+s['municipality']+'）')+'</summary><p><a href="'+E(s['source_url'])+'">公式店舗ページ</a> / '+E(status_labels[s['service_list_status']])+' / '+E(s['source_checked_at'])+'</p>')
             out.append('<p>掲載機能：'+E('、'.join(r['label'] for r in s['listings'].values()) or '確認なし')+'</p>')
             if s['listings']:out.append(table(['機能','掲載名称','費用表示（総額ではない）'],[(r['label'],' / '.join(sorted({e['raw_name'] for e in r['evidence']})),' / '.join(sorted({e.get('fee_display') or '未確認' for e in r['evidence']}))) for r in s['listings'].values()]))
+            if s['scope_limited_negative_observations']:out.append('<p>適用範囲限定の非提供：'+E('、'.join(a['canonical_service_id']+'（'+a['scope']+'）' for a in s['scope_limited_negative_observations']))+'</p>')
+            if s['notice_review']:out.append('<p>利用条件に関する公式告知あり。<a href="'+E(s['source_url'])+'">最新告知の確認</a></p>')
             if s['explicit_ended_services']:out.append('<p>公式に終了を明示：'+E('、'.join(s['explicit_ended_services']))+'</p>')
             out.append(table(['同都道府県の候補','共通掲載数','掲載集合の和','掲載Jaccard %','双方確認比較項目数','双方確認・正状態和','双方確認比較 %'],[(names[r['store_id']],r['common_listed_count'],r['listing_union_count'],r['listing_jaccard_percent'],r['comparable_item_count'],r['comparable_positive_union_count'],r['confirmed_state_similarity_percent'] if r['confirmed_state_similarity_percent'] is not None else '算出なし') for r in candidates]) if candidates else '<p>比較可能な候補なし。類似度は算出しません。</p>')
             out.append('</details>')
@@ -263,12 +278,12 @@ def render(payload):
             csvrows.append({**common,'canonical_id':k,'status':'explicit_ended','availability_status':'not_available_as_of_stated_date'})
         if not s['listings'] and not s['explicit_ended_services']:csvrows.append({**common,'status':'unknown'})
     for r in csvrows:r['data_version']=v
-    changes=[{**r,'data_version':v,**{k:';'.join(r[k]) for k in ('added_listing_ids','not_reobserved_ids','explicit_ended_ids')}} for r in payload['changes']]
+    changes=[{**r,'data_version':v,**{k:';'.join(r[k]) for k in ('added_listing_ids','not_reobserved_ids','explicit_ended_ids','scope_limited_negative_ids')}} for r in payload['changes']]
     return {'facility-listing-snapshot.html':'\n'.join(out),
         'data/listing-snapshot.json':jsontext(payload),
         'data/listing-snapshot-search.json':jsontext(dict(data_version=v,store_count=len(search),stores=search)),
         'data/listing-snapshot.csv':csvtext(csvrows,['data_version','store_id','official_name','chain_key','prefecture','prefecture_code','municipality','source_url','source_checked_at','service_list_status','canonical_id','label','entity_type','status','availability_status','raw_names','fee_display']),
-        'data/listing-snapshot-changes.csv':csvtext(changes,['data_version','store_id','official_name','previous_service_list_status','new_service_list_status','added_listing_ids','not_reobserved_ids','explicit_ended_ids','source_url','checked_at'])}
+        'data/listing-snapshot-changes.csv':csvtext(changes,['data_version','store_id','official_name','previous_service_list_status','new_service_list_status','added_listing_ids','not_reobserved_ids','explicit_ended_ids','scope_limited_negative_ids','notice_count','source_url','checked_at'])}
 
 def historical_notices(payload):
     """Leave old analysis data and anchors intact; conspicuously link to current snapshot."""

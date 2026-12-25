@@ -24,11 +24,27 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(Counter(s['chain_key'] for s in self.stores.values()),{'dcm':43,'kohnan':114})
         self.assertEqual(self.x['chains']['kohnan']['section_status_counts'],
                          {'listed':105,'combined_section':1,'section_not_observed':8})
-        self.assertEqual(self.x['chains']['dcm']['section_status_counts'],{'legacy_listed':43})
+        self.assertEqual(self.x['chains']['dcm']['section_status_counts'],{'listed':43})
         for i,s in self.stores.items():
             self.assertEqual(i,s['store_id'])
             self.assertTrue(i.startswith(s['chain_key']+':'))
             if s['chain_key']=='kohnan':self.assertTrue(s['source_url'].endswith('/'+i.split(':')[1]))
+    def test_direct_retrieval_and_notices(self):
+        direct=json.loads((ROOT/'data/direct-store-observations-20261226.json').read_text())
+        self.assertFalse(direct['failed'])
+        self.assertEqual(len(direct['stores']),157)
+        self.assertEqual({r['store_id'] for r in direct['stores']},set(self.stores))
+        for r in direct['stores']:
+            self.assertEqual(r['http_status'],200)
+            self.assertEqual(r['retrieval_method'],'direct_official_http_html')
+            self.assertRegex(r['source_html_sha256'],r'^[0-9a-f]{64}$')
+            self.assertEqual(self.stores[r['store_id']]['official_name'],r['official_heading'])
+        d=self.stores['dcm:03_3012']
+        self.assertEqual([a['canonical_service_id'] for a in d['scope_limited_negative_observations']],['shoe_repair'])
+        self.assertNotIn('shoe_repair',d['explicit_ended_services'])
+        k=self.stores['kohnan:331']
+        self.assertIn('laser_processing',k['listings'])
+        self.assertEqual(k['notice_review'][0]['effective_month'],'2027-01')
     def test_region_buckets(self):
         for ch,chain in self.x['chains'].items():
             groups=[i for r in chain['regions'] for i in r['store_ids']]
@@ -138,7 +154,7 @@ class SnapshotTest(unittest.TestCase):
         self.assertTrue(set(self.stores)<=page.ids)
     def test_change_history_and_reproducibility(self):
         changes={r['store_id']:r for r in self.x['changes']}
-        self.assertEqual(len(changes),114)
+        self.assertEqual(len(changes),157)
         self.assertEqual(set(changes['kohnan:337']['explicit_ended_ids']),{'key_making','tool_rental','store_pickup_order'})
         with (ROOT/'data/listing-snapshot-changes.csv').open(newline='') as f: rows=list(csv.DictReader(f))
         self.assertEqual({r['store_id'] for r in rows},set(changes))
