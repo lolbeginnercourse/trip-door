@@ -51,7 +51,7 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('wood-10','dcm:03_6101'),'documented_fit')
         self.assertEqual(self.get('own-wood','dcm:03_6101'),'condition_excluded')
         self.assertEqual(self.get('own-wood','kohnan:63'),'condition_excluded')
-        self.assertEqual(self.get('own-wood','dcm:03_3004'),'listing_only')
+        self.assertEqual(self.get('own-wood','dcm:03_3004'),'condition_excluded')
         self.assertEqual(self.p['scenarios']['wood-10']['price_comparison']['difference_yen'],170)
         self.assertEqual(self.p['scenarios']['drill-2n']['price_comparison']['difference_yen'],60)
         self.assertEqual(self.get('drill-4n','dcm:03_3004'),'condition_excluded')
@@ -149,8 +149,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),8059)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),23680)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),12867)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),18872)
     def test_mixed_pdf_conditions_service_scoped(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         self.assertEqual(d['refinement']['removed_unscoped_fields'],54)
@@ -248,6 +248,19 @@ class PurposeTests(unittest.TestCase):
         with (ROOT/'data/purpose-store-matrix.csv').open(newline='') as f:rows=list(csv.DictReader(f))
         self.assertEqual(len(rows),8792);self.assertEqual({r['data_version'] for r in rows},{self.p['data_version']})
         for r in rows:self.assertEqual(r['status'],self.rows[(r['scenario_id'],r['store_id'])]['status'])
+    def test_gap_faq_scope(self):
+        r=self.rows['own-wood','dcm:03_3004'];self.assertEqual(r['status'],'condition_excluded')
+        self.assertTrue(any('gap_d_wood_faq' in a['rule_ids'] for a in r['routes']))
+        matrix={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertTrue(any('事前予約なし' in r['value'] for r in matrix['dcm:03_3004','truck_rental']['fields']['reservation']))
+        self.assertFalse(any('gap_d_wood_faq'==x for x in matrix['dcm:03_3004','tool_rental']['rule_ids']))
+        for q in self.p['condition_questions'].values():
+            for row in q['results']:
+                for e in row['evidence']:
+                    if e.get('gap_pdf_review'):
+                        self.assertEqual(e['source_page'],2)
+                        self.assertNotEqual(e['store_id'],'kohnan:78')
+        self.assertEqual(next(r for r in self.p['condition_questions']['hotel_large_dog']['results'] if r['store_id']=='kohnan:63')['status'],'condition_excluded')
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:

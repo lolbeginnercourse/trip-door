@@ -6,6 +6,8 @@ from urllib.parse import urlsplit, urljoin, unquote
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 from tools.supplemental_analysis import hours_review, price_groups
+from tools.condition_gap_queue import summarize
+from tools.build_purpose_analysis import SCOPE_LABEL, FIELDS, DETAIL_SCOPES
 from tools.build_purpose_analysis import STATUS, QUALIFIED, E, page, close, read
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -73,6 +75,11 @@ def build(out):
     write(out,'data/store-hours-review.json',json.dumps(hours,ensure_ascii=False,separators=(',',':')))
     write(out,'data/price-label-comparison.json',json.dumps(prices,ensure_ascii=False,separators=(',',':')))
     write(out,'data/supplemental-store-facts-20261226.json',json.dumps(supplemental,ensure_ascii=False,separators=(',',':')))
+    coverage,queue=summarize(p);write(out,'data/condition-coverage-summary.json',json.dumps(coverage,ensure_ascii=False,separators=(',',':')))
+    rules={r['id']:r for r in p['rules']};rule_sources={x['id']:x for x in p['sources']}
+    matrices=defaultdict(list)
+    for row in p['condition_matrix']:matrices[row['store_id']].append(row)
+    field_labels=dict(carry_in='持込',eligible_user='対象・資格',fee='料金例',prohibited='制限・禁止',reservation='予約',same_day='当日',worker='作業者',purchase_condition='購入条件',equipment='設備',service_hours='受付時間',combination='併用',fee_scope='料金範囲',procedure='手順',bring_items='持参物',quantities='数量・時間',delivery='受取・配送',provider='提供主体')
     records=[];candidate_pages=[];archive=[]
     for i,st in stores.items():
         name=storefile(i);title=st['official_name']+'の利用条件・サービス比較'
@@ -85,6 +92,25 @@ def build(out):
         out_html=page(title)+['<p>'+E(summary)+'</p><p>公式確認日 <time datetime="2026-12-26">2026年12月26日</time>。店の営業とサービス受付は別。実利用保証・全国唯一の意味ではありません。<a href="'+E(st['source_url'])+'">公式店舗</a></p>']
         if local:
             out_html.append('<h2>この調査範囲で条件根拠のある候補が当店だけの目的</h2><ul>'+''.join('<li><a href="'+purposefile(r['scenario_id'])+'">'+E(sc[r['scenario_id']]['definition']['title'])+'</a>：'+E(STATUS[r['status']])+'</li>' for r in local)+'</ul><p>対象地域全店舗の唯一性ではありません。掲載だけの調査先は除外。</p>')
+        # List every known condition and every unresolved field. Chain rules are never individual facts.
+        coverage_row=coverage['by_store'][i]
+        out_html.append('<h2>サービス別・17項目根拠と未確認欄</h2><p>個店範囲 '+str(coverage_row.get('individual_scope_evidence',0))+'欄、共通・限定情報 '+str(coverage_row.get('limited_common_or_other_evidence',0))+'欄、料金表示のみ '+str(coverage_row.get('fee_marker_only',0))+'欄、根拠なし '+str(coverage_row.get('no_evidence',0))+'欄。<a href="data/condition-coverage-summary.json">全店舗の根拠範囲集計</a>。予約成立・総額と区別する。</p>')
+        for row in matrices[i]:
+            svc=row['service_id'];label=sdata[i]['listings'].get(svc,{}).get('label',svc)
+            out_html.append('<details><summary>'+E(label)+'（'+str(len(row['fields']))+'/17欄に限定根拠）</summary><ul>')
+            for field,values in row['fields'].items():
+                for v in values:
+                    scope=v['scope']
+                    if v.get('rule_id'):
+                        rule=rules[v['rule_id']];links=' '.join('<a href="'+E(rule_sources[x]['url'])+'">公式根拠 '+E(rule_sources[x].get('checked_jst',''))+'</a>' for x in rule['evidence_ids'])
+                        variant='（対象掲載名：'+E('、'.join(rule['raw_names']))+'）' if rule['raw_names'] else ''
+                    else:
+                        link=v.get('source_url','');page_num=v.get('source_page')
+                        links='<a href="'+E(link+('#page='+str(page_num) if page_num and '#' not in link else ''))+'">公式根拠 '+E(v.get('checked_jst',row['source_checked_at']))+'</a>' if link else ''
+                        variant=' PDF p.'+E(page_num) if page_num else ''
+                    label_scope='個店範囲' if scope in DETAIL_SCOPES else '共通・限定情報（実際の個店適用は確認要）' if scope!='store_listing_fee_marker_not_total' else '有料・無料の掲載表示のみ'
+                    out_html.append('<li>'+E(field_labels[field])+'：'+E(v['value'])+'〔'+E(label_scope)+'〕'+variant+' '+links+'</li>')
+            out_html.append('</ul><p>根拠不足：'+E('、'.join(field_labels[x] for x in row['unknown_fields']) or 'なし（利用成立の保証ではない）')+'</p></details>')
         # Detailed evidence first, then comparative matrix. Avoid repeating the same outer ID.
         out_html.extend([c[i],b[i].replace('id="'+i+'"','id="purpose-'+i+'"',1)])
         if hours[i]['dated_exceptions']:
@@ -95,6 +121,9 @@ def build(out):
         if i in supplemental['specialty_facilities']:
             r=supplemental['specialty_facilities'][i];source=supplemental['sources'][r['source']]
             out_html.append('<h2>メーカー公式確認の専門売場</h2><p>'+E(r['name'])+'。専門売場の掲載のみ。修理・レンタル・試用・在庫は未確認。'+E(r.get('note',''))+' <a href="'+E(source['url'])+'">メーカー店舗一覧</a>（確認日2026-12-26）</p>')
+        if i in supplemental.get('new_provider_leads',{}):
+            r=supplemental['new_provider_leads'][i];source=supplemental['sources'][r['source']]
+            out_html.append('<h2>別提供者の公式店舗案内（本体サービス一覧とは別）</h2><p>'+E(r['fact'])+' <a href="'+E(source['url'])+'">専門店公式根拠</a>（確認日2026-12-26）</p>')
         if i in supplemental['historical_leads']:
             r=supplemental['historical_leads'][i];source=supplemental['sources'][r['source']]
             out_html.append('<h2>閉店後の相談先に関する過去の案内（現在未確認）</h2><p>'+E(r['fact'])+' 2025-04-25の公式告知を検索キャッシュで確認、原ページ直接取得は404。<a href="'+E(supplemental['sources']['camp-directory']['url'])+'">現在の店舗窓口</a>へ確認が必要です。一般修理の候補には含めません。</p>')

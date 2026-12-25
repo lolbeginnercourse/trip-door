@@ -39,14 +39,20 @@
             "wood_cut"
           ],
           "rule_ids": [
-            "d_wood"
+            "d_wood",
+            "gap_d_wood_faq"
           ],
           "decision": "conditional_candidate",
-          "reason": "購入木材の直線加工案内。料金・受付確認",
+          "reason": "DCM公式FAQに1カット50円の案内。税区分・個店単価・受付は別確認。",
           "kind": "primary",
           "store_ids": [],
           "raw_requirements": {},
-          "price_example": null,
+          "price_example": {
+            "yen": 500,
+            "unit": "10カットのFAQ参考料金",
+            "formula": "50円 × 10",
+            "scope": "通常木材カットの公式FAQ、税区分記載なし・個店差確認、材料別"
+          },
           "supplemental_required_ids": []
         },
         {
@@ -119,10 +125,11 @@
             "wood_cut"
           ],
           "rule_ids": [
-            "d_wood"
+            "d_wood",
+            "gap_d_wood_faq"
           ],
-          "decision": "listing_only",
-          "reason": "購入材を対象とする案内しかなく、所有材の受入根拠なし",
+          "decision": "condition_excluded",
+          "reason": "通常の木材カットについてDCM公式FAQが持込品の加工不可を明示。特殊工房には一律拡張しない。",
           "kind": "primary",
           "store_ids": [],
           "raw_requirements": {},
@@ -198,7 +205,7 @@
           "supplemental_required_ids": []
         }
       ],
-      "limit": "スタッフ加工とセルフ加工を同じ適合結果にしない。DCM全店の持込不可は未証明。"
+      "limit": "スタッフ加工とセルフ加工を同じ適合結果にしない。DCM通常木材カットの公式FAQは持込不可。特殊加工窓口への一律適用はしない。"
     },
     {
       "id": "staff-custom",
@@ -645,9 +652,11 @@
           "requires": [
             "truck_rental"
           ],
-          "rule_ids": [],
+          "rule_ids": [
+            "gap_d_truck_faq"
+          ],
           "decision": "listing_only",
-          "reason": "無料トラックの掲載。軽トラ種類、購入条件、貸出時間は未確認",
+          "reason": "購入大型・重量品の90分無料貸出・事前予約なし。軽トラ車種と空きは店舗で確認。",
           "kind": "primary",
           "store_ids": [],
           "raw_requirements": {},
@@ -679,9 +688,11 @@
           "requires": [
             "product_delivery"
           ],
-          "rule_ids": [],
-          "decision": "listing_only",
-          "reason": "運転しない別手段。範囲・料金確認",
+          "rule_ids": [
+            "gap_d_delivery_faq"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "運転しない別手段。購入商品配送を公式FAQで案内、料金・到着日・地域は店舗確認。",
           "kind": "alternative",
           "store_ids": [],
           "raw_requirements": {},
@@ -1312,9 +1323,11 @@
           "requires": [
             "pet_hotel"
           ],
-          "rule_ids": [],
-          "decision": "listing_only",
-          "reason": "ペット情報に掲載。運営主体・受付・料金未確認",
+          "rule_ids": [
+            "gap_d_pet_hotel_extra"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "チェーン公式が一泊からの預かりを明示。対象動物・個店条件・料金は提供者確認。",
           "kind": "primary",
           "store_ids": [],
           "raw_requirements": {},
@@ -1475,9 +1488,11 @@
           "requires": [
             "key_making"
           ],
-          "rule_ids": [],
+          "rule_ids": [
+            "gap_d_key_faq"
+          ],
           "decision": "listing_only",
-          "reason": "店別掲載。鍵種・料金・作成可否確認",
+          "reason": "元鍵確認。合鍵・変形・破損キーからの作成不可。種類・料金・当日完了は未確認。",
           "kind": "primary",
           "store_ids": [],
           "raw_requirements": {},
@@ -1658,9 +1673,11 @@
           "requires": [
             "product_delivery"
           ],
-          "rule_ids": [],
-          "decision": "listing_only",
-          "reason": "配送の掲載のみ、組立を含む根拠なし",
+          "rule_ids": [
+            "gap_d_delivery_faq"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "購入商品配送を案内。家具の組立が含まれる根拠はなし。組立なしの別手段。",
           "kind": "alternative",
           "store_ids": [],
           "raw_requirements": {},
@@ -1701,9 +1718,11 @@
           "requires": [
             "living_support"
           ],
-          "rule_ids": [],
-          "decision": "listing_only",
-          "reason": "支援の掲載。具体的作業と訪問範囲は要確認",
+          "rule_ids": [
+            "gap_d_smile_extra"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "DCM購入品の自宅訪問取付交換および小型収納庫組立。商品・作業・対象地域・見積確認。",
           "kind": "primary",
           "store_ids": [],
           "raw_requirements": {},
@@ -1726,9 +1745,11 @@
           "requires": [
             "diy_class"
           ],
-          "rule_ids": [],
+          "rule_ids": [
+            "gap_d_class_faq"
+          ],
           "decision": "listing_only",
-          "reason": "教室掲載。具体的講座・予約・参加費・年齢条件は未確認",
+          "reason": "一部店舗で店頭またはウェブ予約（ウェブ会員登録必要）。個々の講座日程・受入・参加費未確認。",
           "kind": "primary",
           "store_ids": [],
           "raw_requirements": {},
@@ -1975,9 +1996,11 @@
           "requires": [
             "nameplate_making"
           ],
-          "rule_ids": [],
-          "decision": "listing_only",
-          "reason": "店別の表札作成掲載。素材、文字数、料金、納期は未確認",
+          "rule_ids": [
+            "gap_d_nameplate_extra"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "公式専用シミュレーションから店頭注文。対象素材・文字・料金・納期は個店確認。",
           "kind": "primary",
           "store_ids": [],
           "raw_requirements": {},

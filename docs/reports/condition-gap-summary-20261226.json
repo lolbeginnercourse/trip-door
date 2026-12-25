@@ -1,0 +1,1188 @@
+{
+  "data_version": "5b915099f6ec052529a21cbf73ee0b898a451c083ca89cf19dd0b0ebc003ea34",
+  "total_cells": 31739,
+  "scope_counts": {
+    "no_evidence": 18872,
+    "limited_common_or_other_evidence": 10583,
+    "individual_scope_evidence": 2199,
+    "fee_marker_only": 85
+  },
+  "by_field": {
+    "carry_in": {
+      "no_evidence": 1241,
+      "limited_common_or_other_evidence": 609,
+      "individual_scope_evidence": 17
+    },
+    "eligible_user": {
+      "no_evidence": 1328,
+      "limited_common_or_other_evidence": 474,
+      "individual_scope_evidence": 65
+    },
+    "fee": {
+      "no_evidence": 360,
+      "fee_marker_only": 85,
+      "limited_common_or_other_evidence": 1232,
+      "individual_scope_evidence": 190
+    },
+    "prohibited": {
+      "no_evidence": 921,
+      "limited_common_or_other_evidence": 821,
+      "individual_scope_evidence": 125
+    },
+    "reservation": {
+      "no_evidence": 1369,
+      "limited_common_or_other_evidence": 316,
+      "individual_scope_evidence": 182
+    },
+    "same_day": {
+      "limited_common_or_other_evidence": 332,
+      "no_evidence": 1303,
+      "individual_scope_evidence": 232
+    },
+    "worker": {
+      "limited_common_or_other_evidence": 1021,
+      "individual_scope_evidence": 215,
+      "no_evidence": 631
+    },
+    "purchase_condition": {
+      "no_evidence": 885,
+      "limited_common_or_other_evidence": 856,
+      "individual_scope_evidence": 126
+    },
+    "equipment": {
+      "no_evidence": 1413,
+      "limited_common_or_other_evidence": 424,
+      "individual_scope_evidence": 30
+    },
+    "service_hours": {
+      "no_evidence": 1521,
+      "limited_common_or_other_evidence": 154,
+      "individual_scope_evidence": 192
+    },
+    "combination": {
+      "no_evidence": 1423,
+      "limited_common_or_other_evidence": 438,
+      "individual_scope_evidence": 6
+    },
+    "fee_scope": {
+      "no_evidence": 500,
+      "limited_common_or_other_evidence": 1214,
+      "individual_scope_evidence": 153
+    },
+    "procedure": {
+      "no_evidence": 1066,
+      "limited_common_or_other_evidence": 761,
+      "individual_scope_evidence": 40
+    },
+    "bring_items": {
+      "no_evidence": 1211,
+      "limited_common_or_other_evidence": 547,
+      "individual_scope_evidence": 109
+    },
+    "quantities": {
+      "no_evidence": 1151,
+      "limited_common_or_other_evidence": 534,
+      "individual_scope_evidence": 182
+    },
+    "delivery": {
+      "limited_common_or_other_evidence": 798,
+      "no_evidence": 979,
+      "individual_scope_evidence": 90
+    },
+    "provider": {
+      "no_evidence": 1570,
+      "individual_scope_evidence": 245,
+      "limited_common_or_other_evidence": 52
+    }
+  },
+  "by_store": {
+    "dcm:01_0208": {
+      "no_evidence": 187,
+      "limited_common_or_other_evidence": 81,
+      "individual_scope_evidence": 3,
+      "fee_marker_only": 1
+    },
+    "dcm:01_0214": {
+      "no_evidence": 194,
+      "limited_common_or_other_evidence": 66,
+      "fee_marker_only": 3,
+      "individual_scope_evidence": 9
+    },
+    "dcm:01_0251": {
+      "no_evidence": 203,
+      "limited_common_or_other_evidence": 81,
+      "individual_scope_evidence": 3,
+      "fee_marker_only": 2
+    },
+    "dcm:01_0268": {
+      "no_evidence": 174,
+      "limited_common_or_other_evidence": 78,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 2
+    },
+    "dcm:01_0281": {
+      "no_evidence": 176,
+      "limited_common_or_other_evidence": 77,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 1
+    },
+    "dcm:01_0300": {
+      "no_evidence": 171,
+      "limited_common_or_other_evidence": 81,
+      "individual_scope_evidence": 2,
+      "fee_marker_only": 1
+    },
+    "dcm:01_0301": {
+      "no_evidence": 205,
+      "limited_common_or_other_evidence": 80,
+      "individual_scope_evidence": 3,
+      "fee_marker_only": 1
+    },
+    "dcm:01_0302": {
+      "no_evidence": 196,
+      "limited_common_or_other_evidence": 80,
+      "individual_scope_evidence": 10,
+      "fee_marker_only": 3
+    },
+    "dcm:01_0305": {
+      "no_evidence": 161,
+      "limited_common_or_other_evidence": 57,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 2
+    },
+    "dcm:01_0308": {
+      "individual_scope_evidence": 10,
+      "no_evidence": 217,
+      "limited_common_or_other_evidence": 77,
+      "fee_marker_only": 2
+    },
+    "dcm:01_0323": {
+      "no_evidence": 150,
+      "limited_common_or_other_evidence": 69,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 1
+    },
+    "dcm:02_4028": {
+      "individual_scope_evidence": 8,
+      "no_evidence": 125,
+      "limited_common_or_other_evidence": 53,
+      "fee_marker_only": 1
+    },
+    "dcm:02_4063": {
+      "individual_scope_evidence": 13,
+      "no_evidence": 136,
+      "limited_common_or_other_evidence": 53,
+      "fee_marker_only": 2
+    },
+    "dcm:02_4453": {
+      "no_evidence": 157,
+      "individual_scope_evidence": 2,
+      "limited_common_or_other_evidence": 61,
+      "fee_marker_only": 1
+    },
+    "dcm:02_4507": {
+      "no_evidence": 204,
+      "limited_common_or_other_evidence": 81,
+      "individual_scope_evidence": 3,
+      "fee_marker_only": 1
+    },
+    "dcm:02_4562": {
+      "individual_scope_evidence": 8,
+      "no_evidence": 142,
+      "limited_common_or_other_evidence": 53,
+      "fee_marker_only": 1
+    },
+    "dcm:02_4563": {
+      "no_evidence": 250,
+      "limited_common_or_other_evidence": 66,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 6
+    },
+    "dcm:03_0137": {
+      "no_evidence": 142,
+      "limited_common_or_other_evidence": 57,
+      "individual_scope_evidence": 5
+    },
+    "dcm:03_0205": {
+      "no_evidence": 140,
+      "limited_common_or_other_evidence": 61,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 2
+    },
+    "dcm:03_0208": {
+      "no_evidence": 140,
+      "limited_common_or_other_evidence": 60,
+      "individual_scope_evidence": 3,
+      "fee_marker_only": 1
+    },
+    "dcm:03_0706": {
+      "no_evidence": 149,
+      "limited_common_or_other_evidence": 68,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 3
+    },
+    "dcm:03_3002": {
+      "no_evidence": 209,
+      "limited_common_or_other_evidence": 75,
+      "individual_scope_evidence": 4,
+      "fee_marker_only": 1
+    },
+    "dcm:03_3003": {
+      "no_evidence": 213,
+      "limited_common_or_other_evidence": 84,
+      "individual_scope_evidence": 8,
+      "fee_marker_only": 1
+    },
+    "dcm:03_3004": {
+      "no_evidence": 221,
+      "limited_common_or_other_evidence": 74,
+      "individual_scope_evidence": 10,
+      "fee_marker_only": 1
+    },
+    "dcm:03_3005": {
+      "no_evidence": 173,
+      "limited_common_or_other_evidence": 69,
+      "individual_scope_evidence": 11,
+      "fee_marker_only": 2
+    },
+    "dcm:03_3006": {
+      "individual_scope_evidence": 31,
+      "no_evidence": 221,
+      "limited_common_or_other_evidence": 86,
+      "fee_marker_only": 2
+    },
+    "dcm:03_3009": {
+      "no_evidence": 212,
+      "limited_common_or_other_evidence": 83,
+      "individual_scope_evidence": 10,
+      "fee_marker_only": 1
+    },
+    "dcm:03_3011": {
+      "no_evidence": 241,
+      "limited_common_or_other_evidence": 86,
+      "individual_scope_evidence": 28,
+      "fee_marker_only": 2
+    },
+    "dcm:03_3012": {
+      "no_evidence": 244,
+      "limited_common_or_other_evidence": 86,
+      "individual_scope_evidence": 25,
+      "fee_marker_only": 2
+    },
+    "dcm:03_3014": {
+      "no_evidence": 163,
+      "limited_common_or_other_evidence": 70,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 4
+    },
+    "dcm:03_3101": {
+      "no_evidence": 195,
+      "limited_common_or_other_evidence": 73,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 3
+    },
+    "dcm:03_3103": {
+      "no_evidence": 165,
+      "limited_common_or_other_evidence": 69,
+      "individual_scope_evidence": 3,
+      "fee_marker_only": 1
+    },
+    "dcm:03_3108": {
+      "no_evidence": 235,
+      "limited_common_or_other_evidence": 87,
+      "individual_scope_evidence": 17,
+      "fee_marker_only": 1
+    },
+    "dcm:03_3206": {
+      "no_evidence": 248,
+      "limited_common_or_other_evidence": 79,
+      "individual_scope_evidence": 12,
+      "fee_marker_only": 1
+    },
+    "dcm:03_3207": {
+      "no_evidence": 209,
+      "limited_common_or_other_evidence": 76,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 3
+    },
+    "dcm:03_3208": {
+      "no_evidence": 178,
+      "limited_common_or_other_evidence": 73,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 3
+    },
+    "dcm:03_4202": {
+      "no_evidence": 124,
+      "limited_common_or_other_evidence": 61,
+      "individual_scope_evidence": 1,
+      "fee_marker_only": 1
+    },
+    "dcm:03_4203": {
+      "no_evidence": 178,
+      "limited_common_or_other_evidence": 73,
+      "individual_scope_evidence": 3,
+      "fee_marker_only": 1
+    },
+    "dcm:03_4302": {
+      "no_evidence": 158,
+      "limited_common_or_other_evidence": 60,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 2
+    },
+    "dcm:03_6101": {
+      "no_evidence": 40,
+      "limited_common_or_other_evidence": 13,
+      "individual_scope_evidence": 15
+    },
+    "dcm:12_0487": {
+      "no_evidence": 172,
+      "limited_common_or_other_evidence": 63,
+      "fee_marker_only": 1,
+      "individual_scope_evidence": 19
+    },
+    "dcm:13_0297": {
+      "no_evidence": 174,
+      "limited_common_or_other_evidence": 78,
+      "individual_scope_evidence": 2,
+      "fee_marker_only": 1
+    },
+    "dcm:13_0304": {
+      "no_evidence": 189,
+      "limited_common_or_other_evidence": 79,
+      "individual_scope_evidence": 3,
+      "fee_marker_only": 1
+    },
+    "kohnan:100": {
+      "no_evidence": 131,
+      "limited_common_or_other_evidence": 89,
+      "individual_scope_evidence": 18
+    },
+    "kohnan:101": {
+      "no_evidence": 103,
+      "limited_common_or_other_evidence": 79,
+      "individual_scope_evidence": 21,
+      "fee_marker_only": 1
+    },
+    "kohnan:106": {
+      "limited_common_or_other_evidence": 79,
+      "no_evidence": 71,
+      "individual_scope_evidence": 3
+    },
+    "kohnan:121": {
+      "no_evidence": 113,
+      "limited_common_or_other_evidence": 68,
+      "individual_scope_evidence": 23
+    },
+    "kohnan:124": {
+      "no_evidence": 114,
+      "limited_common_or_other_evidence": 84,
+      "individual_scope_evidence": 23
+    },
+    "kohnan:127": {
+      "no_evidence": 115,
+      "limited_common_or_other_evidence": 83,
+      "individual_scope_evidence": 23
+    },
+    "kohnan:144": {
+      "no_evidence": 105,
+      "limited_common_or_other_evidence": 83,
+      "individual_scope_evidence": 15,
+      "fee_marker_only": 1
+    },
+    "kohnan:147": {
+      "no_evidence": 117,
+      "limited_common_or_other_evidence": 85,
+      "individual_scope_evidence": 19
+    },
+    "kohnan:149": {
+      "no_evidence": 109,
+      "limited_common_or_other_evidence": 71,
+      "individual_scope_evidence": 24
+    },
+    "kohnan:151": {
+      "no_evidence": 116,
+      "fee_marker_only": 1,
+      "limited_common_or_other_evidence": 72,
+      "individual_scope_evidence": 15
+    },
+    "kohnan:152": {
+      "no_evidence": 101,
+      "limited_common_or_other_evidence": 84,
+      "individual_scope_evidence": 19
+    },
+    "kohnan:153": {
+      "no_evidence": 166,
+      "limited_common_or_other_evidence": 77,
+      "individual_scope_evidence": 27,
+      "fee_marker_only": 2
+    },
+    "kohnan:154": {
+      "no_evidence": 135,
+      "limited_common_or_other_evidence": 76,
+      "individual_scope_evidence": 26,
+      "fee_marker_only": 1
+    },
+    "kohnan:158": {
+      "no_evidence": 122,
+      "limited_common_or_other_evidence": 76,
+      "individual_scope_evidence": 23
+    },
+    "kohnan:166": {
+      "no_evidence": 125,
+      "limited_common_or_other_evidence": 89,
+      "individual_scope_evidence": 23,
+      "fee_marker_only": 1
+    },
+    "kohnan:168": {
+      "no_evidence": 107,
+      "limited_common_or_other_evidence": 73,
+      "individual_scope_evidence": 24
+    },
+    "kohnan:169": {
+      "no_evidence": 86,
+      "limited_common_or_other_evidence": 64,
+      "individual_scope_evidence": 20
+    },
+    "kohnan:171": {
+      "limited_common_or_other_evidence": 84,
+      "no_evidence": 144,
+      "individual_scope_evidence": 26,
+      "fee_marker_only": 1
+    },
+    "kohnan:180": {
+      "no_evidence": 143,
+      "limited_common_or_other_evidence": 77,
+      "individual_scope_evidence": 17,
+      "fee_marker_only": 1
+    },
+    "kohnan:183": {
+      "no_evidence": 113,
+      "limited_common_or_other_evidence": 83,
+      "individual_scope_evidence": 25
+    },
+    "kohnan:201": {
+      "no_evidence": 109,
+      "limited_common_or_other_evidence": 80,
+      "individual_scope_evidence": 15
+    },
+    "kohnan:204": {
+      "no_evidence": 106,
+      "limited_common_or_other_evidence": 58,
+      "individual_scope_evidence": 23
+    },
+    "kohnan:205": {
+      "no_evidence": 109,
+      "limited_common_or_other_evidence": 71,
+      "individual_scope_evidence": 23,
+      "fee_marker_only": 1
+    },
+    "kohnan:207": {
+      "no_evidence": 130,
+      "limited_common_or_other_evidence": 84,
+      "individual_scope_evidence": 23,
+      "fee_marker_only": 1
+    },
+    "kohnan:211": {
+      "no_evidence": 141,
+      "limited_common_or_other_evidence": 87,
+      "individual_scope_evidence": 27
+    },
+    "kohnan:215": {
+      "no_evidence": 110,
+      "limited_common_or_other_evidence": 71,
+      "individual_scope_evidence": 23
+    },
+    "kohnan:219": {
+      "no_evidence": 132,
+      "limited_common_or_other_evidence": 72,
+      "individual_scope_evidence": 17
+    },
+    "kohnan:221": {
+      "no_evidence": 126,
+      "limited_common_or_other_evidence": 84,
+      "individual_scope_evidence": 28
+    },
+    "kohnan:222": {
+      "no_evidence": 129,
+      "limited_common_or_other_evidence": 73,
+      "individual_scope_evidence": 19
+    },
+    "kohnan:227": {
+      "no_evidence": 129,
+      "fee_marker_only": 1,
+      "limited_common_or_other_evidence": 72,
+      "individual_scope_evidence": 19
+    },
+    "kohnan:229": {
+      "no_evidence": 143,
+      "limited_common_or_other_evidence": 89,
+      "individual_scope_evidence": 23
+    },
+    "kohnan:230": {
+      "limited_common_or_other_evidence": 83,
+      "no_evidence": 117,
+      "individual_scope_evidence": 21
+    },
+    "kohnan:232": {
+      "no_evidence": 110,
+      "limited_common_or_other_evidence": 69,
+      "individual_scope_evidence": 25
+    },
+    "kohnan:234": {
+      "no_evidence": 127,
+      "limited_common_or_other_evidence": 83,
+      "individual_scope_evidence": 28
+    },
+    "kohnan:235": {
+      "no_evidence": 95,
+      "limited_common_or_other_evidence": 83,
+      "individual_scope_evidence": 26
+    },
+    "kohnan:239": {
+      "no_evidence": 82,
+      "limited_common_or_other_evidence": 63,
+      "individual_scope_evidence": 25
+    },
+    "kohnan:245": {
+      "limited_common_or_other_evidence": 73,
+      "no_evidence": 76,
+      "individual_scope_evidence": 21
+    },
+    "kohnan:248": {
+      "no_evidence": 108,
+      "limited_common_or_other_evidence": 72,
+      "individual_scope_evidence": 24
+    },
+    "kohnan:252": {
+      "limited_common_or_other_evidence": 75,
+      "no_evidence": 75,
+      "individual_scope_evidence": 3
+    },
+    "kohnan:253": {
+      "no_evidence": 123,
+      "limited_common_or_other_evidence": 72,
+      "individual_scope_evidence": 26
+    },
+    "kohnan:254": {
+      "no_evidence": 104,
+      "limited_common_or_other_evidence": 68,
+      "individual_scope_evidence": 15
+    },
+    "kohnan:258": {
+      "no_evidence": 84,
+      "limited_common_or_other_evidence": 67,
+      "individual_scope_evidence": 19
+    },
+    "kohnan:259": {
+      "no_evidence": 68,
+      "limited_common_or_other_evidence": 66,
+      "individual_scope_evidence": 2
+    },
+    "kohnan:261": {
+      "no_evidence": 55,
+      "limited_common_or_other_evidence": 62,
+      "individual_scope_evidence": 2
+    },
+    "kohnan:264": {
+      "no_evidence": 105,
+      "limited_common_or_other_evidence": 67,
+      "individual_scope_evidence": 15
+    },
+    "kohnan:265": {
+      "no_evidence": 120,
+      "limited_common_or_other_evidence": 86,
+      "individual_scope_evidence": 15
+    },
+    "kohnan:279": {
+      "no_evidence": 109,
+      "limited_common_or_other_evidence": 73,
+      "individual_scope_evidence": 21,
+      "fee_marker_only": 1
+    },
+    "kohnan:282": {
+      "no_evidence": 101,
+      "limited_common_or_other_evidence": 69,
+      "individual_scope_evidence": 17
+    },
+    "kohnan:286": {
+      "no_evidence": 108,
+      "limited_common_or_other_evidence": 72,
+      "individual_scope_evidence": 24
+    },
+    "kohnan:287": {
+      "limited_common_or_other_evidence": 84,
+      "no_evidence": 114,
+      "individual_scope_evidence": 23
+    },
+    "kohnan:289": {
+      "no_evidence": 114,
+      "limited_common_or_other_evidence": 87,
+      "individual_scope_evidence": 20
+    },
+    "kohnan:302": {
+      "no_evidence": 68,
+      "limited_common_or_other_evidence": 64,
+      "individual_scope_evidence": 4
+    },
+    "kohnan:305": {
+      "no_evidence": 95,
+      "limited_common_or_other_evidence": 70,
+      "individual_scope_evidence": 5
+    },
+    "kohnan:309": {
+      "no_evidence": 96,
+      "limited_common_or_other_evidence": 70,
+      "individual_scope_evidence": 21
+    },
+    "kohnan:310": {
+      "no_evidence": 98,
+      "limited_common_or_other_evidence": 67,
+      "individual_scope_evidence": 22
+    },
+    "kohnan:313": {
+      "no_evidence": 98,
+      "limited_common_or_other_evidence": 68,
+      "individual_scope_evidence": 21
+    },
+    "kohnan:314": {
+      "no_evidence": 140,
+      "limited_common_or_other_evidence": 89,
+      "individual_scope_evidence": 26
+    },
+    "kohnan:321": {
+      "limited_common_or_other_evidence": 82,
+      "no_evidence": 101,
+      "individual_scope_evidence": 21
+    },
+    "kohnan:327": {
+      "no_evidence": 106,
+      "limited_common_or_other_evidence": 77,
+      "individual_scope_evidence": 4
+    },
+    "kohnan:331": {
+      "no_evidence": 89,
+      "fee_marker_only": 1,
+      "limited_common_or_other_evidence": 62,
+      "individual_scope_evidence": 18
+    },
+    "kohnan:335": {
+      "no_evidence": 62,
+      "fee_marker_only": 1,
+      "limited_common_or_other_evidence": 54,
+      "individual_scope_evidence": 2
+    },
+    "kohnan:337": {
+      "no_evidence": 35,
+      "fee_marker_only": 1,
+      "limited_common_or_other_evidence": 13,
+      "individual_scope_evidence": 2
+    },
+    "kohnan:338": {
+      "no_evidence": 62,
+      "limited_common_or_other_evidence": 25,
+      "individual_scope_evidence": 15
+    },
+    "kohnan:339": {
+      "limited_common_or_other_evidence": 82,
+      "no_evidence": 129,
+      "individual_scope_evidence": 26,
+      "fee_marker_only": 1
+    },
+    "kohnan:341": {
+      "no_evidence": 95,
+      "limited_common_or_other_evidence": 69,
+      "individual_scope_evidence": 23
+    },
+    "kohnan:344": {
+      "no_evidence": 102,
+      "limited_common_or_other_evidence": 48,
+      "individual_scope_evidence": 20
+    },
+    "kohnan:345": {
+      "no_evidence": 113,
+      "limited_common_or_other_evidence": 82,
+      "individual_scope_evidence": 25,
+      "fee_marker_only": 1
+    },
+    "kohnan:347": {
+      "no_evidence": 91,
+      "limited_common_or_other_evidence": 67,
+      "individual_scope_evidence": 12
+    },
+    "kohnan:348": {
+      "no_evidence": 96,
+      "limited_common_or_other_evidence": 72,
+      "individual_scope_evidence": 19
+    },
+    "kohnan:350": {
+      "no_evidence": 79,
+      "limited_common_or_other_evidence": 70,
+      "individual_scope_evidence": 4
+    },
+    "kohnan:353": {
+      "no_evidence": 160,
+      "limited_common_or_other_evidence": 90,
+      "individual_scope_evidence": 21,
+      "fee_marker_only": 1
+    },
+    "kohnan:355": {
+      "no_evidence": 94,
+      "limited_common_or_other_evidence": 66,
+      "individual_scope_evidence": 10
+    },
+    "kohnan:356": {
+      "no_evidence": 106,
+      "limited_common_or_other_evidence": 68,
+      "individual_scope_evidence": 13
+    },
+    "kohnan:36": {
+      "no_evidence": 114,
+      "limited_common_or_other_evidence": 83,
+      "individual_scope_evidence": 24
+    },
+    "kohnan:361": {
+      "no_evidence": 86,
+      "limited_common_or_other_evidence": 65,
+      "individual_scope_evidence": 19
+    },
+    "kohnan:370": {
+      "no_evidence": 91,
+      "limited_common_or_other_evidence": 57,
+      "individual_scope_evidence": 4,
+      "fee_marker_only": 1
+    },
+    "kohnan:371": {
+      "limited_common_or_other_evidence": 81,
+      "no_evidence": 102,
+      "individual_scope_evidence": 21
+    },
+    "kohnan:378": {
+      "no_evidence": 67,
+      "limited_common_or_other_evidence": 62,
+      "individual_scope_evidence": 7
+    },
+    "kohnan:38": {
+      "limited_common_or_other_evidence": 83,
+      "no_evidence": 108,
+      "individual_scope_evidence": 13
+    },
+    "kohnan:381": {
+      "no_evidence": 68,
+      "limited_common_or_other_evidence": 64,
+      "individual_scope_evidence": 4
+    },
+    "kohnan:382": {
+      "no_evidence": 55,
+      "individual_scope_evidence": 5,
+      "limited_common_or_other_evidence": 59
+    },
+    "kohnan:383": {
+      "no_evidence": 157,
+      "limited_common_or_other_evidence": 87,
+      "individual_scope_evidence": 27,
+      "fee_marker_only": 1
+    },
+    "kohnan:387": {
+      "limited_common_or_other_evidence": 73,
+      "no_evidence": 69,
+      "individual_scope_evidence": 11
+    },
+    "kohnan:389": {
+      "limited_common_or_other_evidence": 72,
+      "no_evidence": 95,
+      "individual_scope_evidence": 20
+    },
+    "kohnan:41": {
+      "limited_common_or_other_evidence": 85,
+      "no_evidence": 106,
+      "individual_scope_evidence": 13
+    },
+    "kohnan:44": {
+      "no_evidence": 88,
+      "limited_common_or_other_evidence": 69,
+      "individual_scope_evidence": 13
+    },
+    "kohnan:48": {
+      "limited_common_or_other_evidence": 78,
+      "no_evidence": 103,
+      "individual_scope_evidence": 23
+    },
+    "kohnan:504": {
+      "no_evidence": 28,
+      "limited_common_or_other_evidence": 21,
+      "individual_scope_evidence": 2
+    },
+    "kohnan:519": {
+      "no_evidence": 28,
+      "limited_common_or_other_evidence": 21,
+      "individual_scope_evidence": 2
+    },
+    "kohnan:52": {
+      "no_evidence": 112,
+      "limited_common_or_other_evidence": 85,
+      "individual_scope_evidence": 23,
+      "fee_marker_only": 1
+    },
+    "kohnan:571": {
+      "no_evidence": 13,
+      "limited_common_or_other_evidence": 4
+    },
+    "kohnan:573": {
+      "no_evidence": 13,
+      "limited_common_or_other_evidence": 4
+    },
+    "kohnan:574": {
+      "no_evidence": 13,
+      "limited_common_or_other_evidence": 4
+    },
+    "kohnan:575": {
+      "no_evidence": 13,
+      "limited_common_or_other_evidence": 4
+    },
+    "kohnan:576": {
+      "no_evidence": 13,
+      "limited_common_or_other_evidence": 4
+    },
+    "kohnan:63": {
+      "limited_common_or_other_evidence": 82,
+      "no_evidence": 113,
+      "individual_scope_evidence": 26
+    },
+    "kohnan:644": {
+      "no_evidence": 50,
+      "individual_scope_evidence": 4,
+      "limited_common_or_other_evidence": 29,
+      "fee_marker_only": 2
+    },
+    "kohnan:690": {
+      "no_evidence": 13,
+      "limited_common_or_other_evidence": 4
+    },
+    "kohnan:691": {
+      "no_evidence": 13,
+      "limited_common_or_other_evidence": 4
+    },
+    "kohnan:692": {
+      "no_evidence": 13,
+      "limited_common_or_other_evidence": 4
+    },
+    "kohnan:75": {
+      "no_evidence": 127,
+      "limited_common_or_other_evidence": 87,
+      "individual_scope_evidence": 24
+    },
+    "kohnan:76": {
+      "no_evidence": 113,
+      "limited_common_or_other_evidence": 83,
+      "individual_scope_evidence": 25
+    },
+    "kohnan:78": {
+      "no_evidence": 131,
+      "limited_common_or_other_evidence": 89,
+      "individual_scope_evidence": 17,
+      "fee_marker_only": 1
+    },
+    "kohnan:802": {
+      "no_evidence": 137,
+      "limited_common_or_other_evidence": 74,
+      "individual_scope_evidence": 26,
+      "fee_marker_only": 1
+    },
+    "kohnan:803": {
+      "no_evidence": 150,
+      "limited_common_or_other_evidence": 77,
+      "individual_scope_evidence": 27,
+      "fee_marker_only": 1
+    },
+    "kohnan:804": {
+      "individual_scope_evidence": 11,
+      "no_evidence": 28,
+      "limited_common_or_other_evidence": 12
+    },
+    "kohnan:805": {
+      "no_evidence": 100,
+      "limited_common_or_other_evidence": 59,
+      "individual_scope_evidence": 11
+    },
+    "kohnan:806": {
+      "no_evidence": 106,
+      "individual_scope_evidence": 25,
+      "limited_common_or_other_evidence": 55,
+      "fee_marker_only": 1
+    },
+    "kohnan:807": {
+      "no_evidence": 118,
+      "limited_common_or_other_evidence": 58,
+      "individual_scope_evidence": 27,
+      "fee_marker_only": 1
+    },
+    "kohnan:808": {
+      "no_evidence": 62,
+      "limited_common_or_other_evidence": 55,
+      "individual_scope_evidence": 2
+    },
+    "kohnan:820": {
+      "no_evidence": 26,
+      "limited_common_or_other_evidence": 7,
+      "individual_scope_evidence": 1
+    },
+    "kohnan:831": {
+      "no_evidence": 169,
+      "fee_marker_only": 2,
+      "limited_common_or_other_evidence": 73,
+      "individual_scope_evidence": 28
+    },
+    "kohnan:85": {
+      "no_evidence": 139,
+      "limited_common_or_other_evidence": 92,
+      "individual_scope_evidence": 23,
+      "fee_marker_only": 1
+    },
+    "kohnan:89": {
+      "no_evidence": 131,
+      "limited_common_or_other_evidence": 91,
+      "individual_scope_evidence": 15,
+      "fee_marker_only": 1
+    }
+  },
+  "by_chain_service": {
+    "dcm/bike_repair": {
+      "no_evidence": 588,
+      "limited_common_or_other_evidence": 125,
+      "individual_scope_evidence": 1
+    },
+    "dcm/diy_class": {
+      "no_evidence": 284,
+      "limited_common_or_other_evidence": 62,
+      "individual_scope_evidence": 28
+    },
+    "dcm/ink_cartridge_recycling": {
+      "limited_common_or_other_evidence": 123,
+      "no_evidence": 533,
+      "fee_marker_only": 41
+    },
+    "dcm/key_making": {
+      "limited_common_or_other_evidence": 123,
+      "no_evidence": 562,
+      "individual_scope_evidence": 12
+    },
+    "dcm/living_support": {
+      "limited_common_or_other_evidence": 336,
+      "no_evidence": 378
+    },
+    "dcm/nameplate_making": {
+      "no_evidence": 542,
+      "limited_common_or_other_evidence": 168,
+      "individual_scope_evidence": 4
+    },
+    "dcm/pet_grooming": {
+      "no_evidence": 511,
+      "limited_common_or_other_evidence": 31,
+      "individual_scope_evidence": 19
+    },
+    "dcm/pet_hotel": {
+      "no_evidence": 448,
+      "limited_common_or_other_evidence": 92,
+      "individual_scope_evidence": 21
+    },
+    "dcm/plant_wrapping": {
+      "no_evidence": 680
+    },
+    "dcm/product_delivery": {
+      "no_evidence": 492,
+      "limited_common_or_other_evidence": 205
+    },
+    "dcm/remodeling": {
+      "limited_common_or_other_evidence": 272,
+      "no_evidence": 306
+    },
+    "dcm/self_workshop": {
+      "limited_common_or_other_evidence": 216,
+      "no_evidence": 256,
+      "individual_scope_evidence": 55
+    },
+    "dcm/tool_rental": {
+      "no_evidence": 301,
+      "limited_common_or_other_evidence": 428,
+      "individual_scope_evidence": 2
+    },
+    "dcm/truck_rental": {
+      "limited_common_or_other_evidence": 442,
+      "no_evidence": 272
+    },
+    "dcm/watch_battery": {
+      "no_evidence": 226,
+      "individual_scope_evidence": 12
+    },
+    "dcm/wood_cut": {
+      "limited_common_or_other_evidence": 294,
+      "no_evidence": 430,
+      "individual_scope_evidence": 7
+    },
+    "dcm/paper_recycling": {
+      "individual_scope_evidence": 8,
+      "no_evidence": 56,
+      "fee_marker_only": 4
+    },
+    "dcm/used_clothing_recycling_free": {
+      "individual_scope_evidence": 8,
+      "no_evidence": 24,
+      "fee_marker_only": 2
+    },
+    "dcm/certificate_photo": {
+      "no_evidence": 306
+    },
+    "dcm/shoe_repair": {
+      "no_evidence": 76,
+      "individual_scope_evidence": 9
+    },
+    "dcm/auto_in_car_pit": {
+      "individual_scope_evidence": 42,
+      "no_evidence": 60
+    },
+    "dcm/cooking_oil_recycling": {
+      "individual_scope_evidence": 41,
+      "no_evidence": 39,
+      "fee_marker_only": 5
+    },
+    "dcm/kerosene_delivery": {
+      "no_evidence": 17
+    },
+    "dcm/pet_microbubble_shampoo": {
+      "no_evidence": 17
+    },
+    "dcm/photo_print": {
+      "no_evidence": 34
+    },
+    "dcm/tax_free_service": {
+      "no_evidence": 13,
+      "limited_common_or_other_evidence": 4
+    },
+    "dcm/welfare_support_department": {
+      "no_evidence": 49,
+      "limited_common_or_other_evidence": 56,
+      "individual_scope_evidence": 14
+    },
+    "dcm/staff_wood_processing_workshop": {
+      "no_evidence": 182,
+      "limited_common_or_other_evidence": 42,
+      "individual_scope_evidence": 14
+    },
+    "dcm/pet_temporary_care": {
+      "no_evidence": 28,
+      "individual_scope_evidence": 6
+    },
+    "dcm/culture_class": {
+      "no_evidence": 71,
+      "limited_common_or_other_evidence": 18,
+      "individual_scope_evidence": 13
+    },
+    "kohnan/bike_repair": {
+      "no_evidence": 845,
+      "limited_common_or_other_evidence": 195,
+      "individual_scope_evidence": 65
+    },
+    "kohnan/convenience_support": {
+      "limited_common_or_other_evidence": 564,
+      "no_evidence": 235
+    },
+    "kohnan/furniture_assembly_delivery": {
+      "no_evidence": 605,
+      "limited_common_or_other_evidence": 330
+    },
+    "kohnan/hemming": {
+      "no_evidence": 364,
+      "individual_scope_evidence": 56,
+      "limited_common_or_other_evidence": 56
+    },
+    "kohnan/key_making": {
+      "no_evidence": 1356,
+      "limited_common_or_other_evidence": 290,
+      "individual_scope_evidence": 3
+    },
+    "kohnan/pet_hotel": {
+      "no_evidence": 732,
+      "individual_scope_evidence": 719,
+      "limited_common_or_other_evidence": 28
+    },
+    "kohnan/pet_temporary_care": {
+      "no_evidence": 878,
+      "individual_scope_evidence": 119,
+      "limited_common_or_other_evidence": 108
+    },
+    "kohnan/product_delivery": {
+      "no_evidence": 1339,
+      "limited_common_or_other_evidence": 410,
+      "individual_scope_evidence": 2
+    },
+    "kohnan/self_workshop": {
+      "limited_common_or_other_evidence": 851,
+      "no_evidence": 534,
+      "individual_scope_evidence": 128
+    },
+    "kohnan/store_pickup_order": {
+      "no_evidence": 427,
+      "limited_common_or_other_evidence": 1449,
+      "individual_scope_evidence": 11
+    },
+    "kohnan/tax_free_service": {
+      "no_evidence": 169,
+      "limited_common_or_other_evidence": 52
+    },
+    "kohnan/tool_rental": {
+      "no_evidence": 594,
+      "limited_common_or_other_evidence": 1089
+    },
+    "kohnan/truck_rental": {
+      "limited_common_or_other_evidence": 618,
+      "no_evidence": 1040,
+      "individual_scope_evidence": 109,
+      "fee_marker_only": 1
+    },
+    "kohnan/wood_cut": {
+      "limited_common_or_other_evidence": 1372,
+      "no_evidence": 294
+    },
+    "kohnan/bike_share": {
+      "no_evidence": 216,
+      "fee_marker_only": 18,
+      "limited_common_or_other_evidence": 55,
+      "individual_scope_evidence": 17
+    },
+    "kohnan/pet_grooming": {
+      "no_evidence": 749,
+      "individual_scope_evidence": 617,
+      "limited_common_or_other_evidence": 28
+    },
+    "kohnan/remodeling": {
+      "no_evidence": 315,
+      "limited_common_or_other_evidence": 42
+    },
+    "kohnan/pet_self_wash": {
+      "no_evidence": 126,
+      "limited_common_or_other_evidence": 9,
+      "individual_scope_evidence": 18
+    },
+    "kohnan/steel_cut": {
+      "no_evidence": 224,
+      "fee_marker_only": 14
+    },
+    "kohnan/laser_processing": {
+      "individual_scope_evidence": 10,
+      "no_evidence": 7
+    },
+    "kohnan/plant_repotting": {
+      "individual_scope_evidence": 5,
+      "no_evidence": 12
+    },
+    "kohnan/farm_engine_repair": {
+      "no_evidence": 15,
+      "individual_scope_evidence": 2
+    },
+    "kohnan/farm_machine_rental": {
+      "no_evidence": 15,
+      "individual_scope_evidence": 2
+    }
+  },
+  "scope_note": "根拠ありは一部条件の掲載も含む。店舗固有・共通制度・単なる有料無料表示を区別。全条件の利用成立や総額を保証しない。"
+}

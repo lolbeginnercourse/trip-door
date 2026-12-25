@@ -16,7 +16,7 @@
       "query": "DCMの持込木材加工の掲載があれば、どこでも切断できる？",
       "scenario_id": "own-wood",
       "store_id": "dcm:03_3004",
-      "expected_status": "listing_only"
+      "expected_status": "condition_excluded"
     },
     {
       "query": "DCM恵比寿で外から持ってきた木材を切りたい",
@@ -165,8 +165,7 @@
       "scenario_id": "own-wood",
       "expected_chain_counts": {
         "dcm": {
-          "listing_only": 42,
-          "condition_excluded": 1
+          "condition_excluded": 43
         },
         "kohnan": {
           "condition_excluded": 98,
@@ -582,9 +581,8 @@
       "scenario_id": "pet-overnight",
       "expected_chain_counts": {
         "dcm": {
-          "listing_only": 32,
-          "unknown": 10,
-          "conditional_candidate": 1
+          "conditional_candidate": 33,
+          "unknown": 10
         },
         "kohnan": {
           "conditional_candidate": 87,
@@ -767,7 +765,7 @@
       "scenario_id": "home-help",
       "expected_chain_counts": {
         "dcm": {
-          "listing_only": 42,
+          "conditional_candidate": 42,
           "unknown": 1
         },
         "kohnan": {
@@ -892,8 +890,9 @@
           "unknown": 43
         },
         "kohnan": {
-          "conditional_candidate": 103,
+          "conditional_candidate": 102,
           "condition_excluded": 1,
+          "listing_only": 1,
           "unknown": 10
         }
       },
@@ -931,7 +930,7 @@
       "scenario_id": "nameplate",
       "expected_chain_counts": {
         "dcm": {
-          "listing_only": 42,
+          "conditional_candidate": 42,
           "unknown": 1
         },
         "kohnan": {
@@ -1294,9 +1293,9 @@
       "query": "猫を1泊預けたい",
       "condition_question_id": "hotel_cat",
       "expected_counts": {
-        "unknown": 148,
-        "listing_candidate": 6,
-        "condition_excluded": 3
+        "unknown": 139,
+        "condition_excluded": 12,
+        "listing_candidate": 6
       },
       "required_qualifiers": [
         "質問固有の根拠",
@@ -1309,9 +1308,9 @@
       "query": "大型犬を1泊預けたい",
       "condition_question_id": "hotel_large_dog",
       "expected_counts": {
-        "unknown": 151,
+        "unknown": 133,
+        "condition_excluded": 22,
         "listing_candidate": 1,
-        "condition_excluded": 4,
         "conditional_restriction": 1
       },
       "required_qualifiers": [
@@ -1325,9 +1324,9 @@
       "query": "10歳の小型犬を1泊預けたい",
       "condition_question_id": "hotel_age_10",
       "expected_counts": {
-        "unknown": 152,
-        "condition_excluded": 4,
-        "conditional_restriction": 1
+        "unknown": 146,
+        "conditional_restriction": 7,
+        "condition_excluded": 4
       },
       "required_qualifiers": [
         "質問固有の根拠",
@@ -1382,7 +1381,8 @@
       "query": "宿泊中に投薬が必要な犬を預けたい",
       "condition_question_id": "hotel_medication",
       "expected_counts": {
-        "unknown": 156,
+        "unknown": 147,
+        "conditional_restriction": 9,
         "condition_excluded": 1
       },
       "required_qualifiers": [
@@ -1396,8 +1396,8 @@
       "query": "24時間スタッフ常駐のホテルを利用したい",
       "condition_question_id": "hotel_staff_24h",
       "expected_counts": {
-        "unknown": 154,
-        "condition_excluded": 3
+        "unknown": 149,
+        "condition_excluded": 8
       },
       "required_qualifiers": [
         "質問固有の根拠",

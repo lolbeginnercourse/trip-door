@@ -297,6 +297,294 @@
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_service_html",
       "sha256": "d6b7fac5ce74b28ff504725f87630445754dd8895af3ec7e066cd2a02e1dde7a"
+    },
+    {
+      "id": "gap_k_pickup",
+      "url": "https://www.kohnan-eshop.com/shop/pages/uketori.aspx",
+      "title": "ネットで注文、店舗で受取サービス｜ホームセンターコーナンの通販サイト",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "ab7d4064c50ab380b8f56e385da23bb5511b9053d598712de38684e459454064"
+    },
+    {
+      "id": "gap_k_wood",
+      "url": "https://contents.kohnan-eshop.com/service-wood-cutting/",
+      "title": "コーナンの木材カットサービスとは？利用方法・無料クーポンの使い方を解説 | コーナンTips",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "9001914f797c84006eb8c3543369199e2c30f122bd1469aa7ea5a41b9f1f17ed"
+    },
+    {
+      "id": "gap_k_support",
+      "url": "https://www.hc-kohnan.com/service/stores/convenience_support/",
+      "title": "コンビニサポート ｜ 店舗サービス｜サービス｜コーナン商事",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "43e32f20b89d60074afd748cd8d11751cdc5b16272e47b1ad6bf859f908a00ae"
+    },
+    {
+      "id": "gap_k_service",
+      "url": "https://www.hc-kohnan.com/service/stores/",
+      "title": "店舗サービス ｜ サービス｜コーナン商事",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "838b73975d15adea358fe05ac630614a256d011f3d677ffd42559cf32dce5e13"
+    },
+    {
+      "id": "gap_k_faq",
+      "url": "https://www.hc-kohnan.com/contact/qanda/",
+      "title": "よくあるご質問 ｜ お問い合わせ｜コーナン商事",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "7ac823f386841fc1960fa6e32aec26c9148c54a64853bf4702be1bd2a086a9dc"
+    },
+    {
+      "id": "gap_k_tool",
+      "url": "https://www.hc-kohnan.com/service/stores/rental_tool/",
+      "title": "レンタル工具 ｜ 店舗サービス｜サービス｜コーナン商事",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "2b4d53d08f6ce8d59a7a712334806dc05d65db44043a017a01ec4a499e38c844"
+    },
+    {
+      "id": "gap_k_labo",
+      "url": "https://www.hc-kohnan.com/service/stores/diylabo/",
+      "title": "D.I.Y LABO ｜ 店舗サービス｜サービス｜コーナン商事",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "47b6d2c50483c6e0b06205a1feb89c9afd7bf16983a76537ee541536b4e48016"
+    },
+    {
+      "id": "gap_d_smile",
+      "url": "https://reform.dcm-hc.co.jp/pages/service-sumairu",
+      "title": "住まいるヘルパーメニュー\n – DCMリフォーム│ホームセンターDCMのリフォーム専用サイト",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "ec2f2d627339a329e688123783fd88b931e13985b7e3d05c16e59caae625a871"
+    },
+    {
+      "id": "gap_d_service",
+      "url": "https://www.dcm-hc.co.jp/service/",
+      "title": "サービス｜ホームセンター｜ＤＣＭ株式会社",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "d132c46e444d021e36accab10c6618338b3660cc11e1e7acbf7d6017e897fc36"
+    },
+    {
+      "id": "gap_d_refaq",
+      "url": "https://reform.dcm-hc.co.jp/pages/%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E3%81%94%E8%B3%AA%E5%95%8F",
+      "title": "よくあるご質問\n – DCMリフォーム│ホームセンターDCMのリフォーム専用サイト",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "6e9417c6ea4a19c51277783ce46b79b9f319cba47c1aa71d4dc9a9cfc220c367"
+    },
+    {
+      "id": "gap_d_nameplate",
+      "url": "https://www.dcm-hc.co.jp/service/nameplate/",
+      "title": "表札作成｜サービス｜ＤＣＭ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "a511fc800bc6b2becf8c77c852738ab57d43ecadcac7fe412e2d0b872ad41f1e"
+    },
+    {
+      "id": "gap_d_faq_root",
+      "url": "https://faq.dcm-hc.co.jp/kb/",
+      "title": "お問い合わせ | ＤＣＭ株式会社",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "798c341b218fedb2ae9973f22e625564cec3f6548c94a308dcc78aafc52b861a"
+    },
+    {
+      "id": "gap_d_recycle",
+      "url": "https://www.dcm-hc.co.jp/company/environment/activity/20201219161001.html",
+      "title": "店舗での廃棄物の回収・削減、再利用、リサイクルの推進｜ＣＳＲ｜企業情報｜ＤＣＭ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "c9e1bc1f69f5b28d46184034a7697f620ac5e76a598182df112ca914ad705a1d"
+    },
+    {
+      "id": "gap_d_workroom_pdf",
+      "url": "https://www.dcm-hc.co.jp/pdf/service/diy_workshop/20261101.pdf",
+      "title": "工作室利用条件",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "c5354b3409e00fe7fc3b3de3ccaac7dcefadbab348eb5cb953a1e4556a2739b0"
+    },
+    {
+      "id": "gap_d_tool",
+      "url": "https://www.dcm-hc.co.jp/service/rental_tool/",
+      "title": "レンタル電動工具（有料サービス）｜サービス｜ＤＣＭ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "524d693f9786cf6847235e626f767cf1844c76a8c7540597fb6ecdefc8592e34"
+    },
+    {
+      "id": "gap_d_pet",
+      "url": "https://www.dcm-hc.co.jp/service/pet/",
+      "title": "ペットショップ｜サービス｜ＤＣＭ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "a4db1d2d09f6da4cb9b496cddfb9c207a7ff4ba37d01b4036c75ddb3a5e731c9"
+    },
+    {
+      "id": "gap_d_recovery",
+      "url": "https://www.dcm-hc.co.jp/service/recovery/",
+      "title": "使用済み天ぷら油・古着の回収｜サービス｜ＤＣＭ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "162998c327c44c0a15a00eb21fb8dfa39e6e43a801686c2c4895830ae13acdf9"
+    },
+    {
+      "id": "gap_d_welfare",
+      "url": "https://www.dcm-hc.co.jp/service/fukushi/rental-service/",
+      "title": "レンタルサービス｜はぁ～とふるの森｜サービス・専門コーナー｜ＤＣＭ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "d6b7fac5ce74b28ff504725f87630445754dd8895af3ec7e066cd2a02e1dde7a"
+    },
+    {
+      "id": "gap_faq_truck_res",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E8%B2%B8%E5%87%BA%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E3%81%AF%E4%BA%8B%E5%89%8D%E3%81%AB%E4%BA%88%E7%B4%84%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | 貸出トラックは事前に予約できますか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "d8cff563c0ebb4970f66414acdc9742ac422d1686b36342e9753abc6c4c59e18"
+    },
+    {
+      "id": "gap_faq_truck_fee",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E3%81%AE%E8%B2%B8%E3%81%97%E5%87%BA%E3%81%97%E3%81%AF%E7%84%A1%E6%96%99%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | トラックの貸し出しは無料ですか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "dc599d17c6971862f261a3d16bfbd25533bba8f68f46b7c7d89c66d21bd2ff72"
+    },
+    {
+      "id": "gap_faq_truck_scope",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E3%81%AE%E8%B2%B8%E3%81%97%E5%87%BA%E3%81%97%E3%81%AF%E8%A1%8C%E3%81%A3%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | トラックの貸し出しは行っていますか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "b2bf04b3e79693b17068a187a1360f50e6df2879dbe4263656ce7e4b43a4c54c"
+    },
+    {
+      "id": "gap_faq_truck_ins",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E8%B2%B8%E5%87%BA%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E3%81%A7%E4%BA%8B%E6%95%85%E3%81%8C%E3%81%82%E3%81%A3%E3%81%9F%E5%A0%B4%E5%90%88%E3%81%AF%E3%81%A9%E3%81%86%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | 貸出トラックで事故があった場合はどうなりますか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "6724a21b289aa6a66bfd3d895b8e1c185a6129c260824db185907369b5f5c01d"
+    },
+    {
+      "id": "gap_faq_cut",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E6%9C%A8%E6%9D%90%E3%82%AB%E3%83%83%E3%83%88%E3%81%AF%E3%81%84%E3%81%8F%E3%82%89%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%9F%E3%81%BE%E3%81%9F%E6%8C%81%E3%81%A1%E3%81%93%E3%81%BF%E3%81%A7%E3%82%82%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | 木材カットはいくらですか？また持ちこみでもできますか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "66bbcb4b46b758c0bb96d53be1d2f6a5eac227c8f089bc2c22387344243cf292"
+    },
+    {
+      "id": "gap_faq_key",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E5%90%88%E9%8D%B5%E3%81%AE%E4%BD%9C%E6%88%90%E3%81%AF%E8%A1%8C%E3%81%A3%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | 合鍵（スペアキー）の作成は行っていますか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "3225fd9b0c8a989caa5f707423175bc35331c1c30241a5c157c95da3145a1099"
+    },
+    {
+      "id": "gap_faq_padlock",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E5%8D%97%E4%BA%AC%E9%8C%A0%E3%81%AE%E5%90%88%E9%8D%B5%EF%BC%88%E3%82%B9%E3%83%9A%E3%82%A2%E3%82%AD%E3%83%BC%EF%BC%89%E3%81%AF%E4%BD%9C%E6%88%90%E3%81%97%E3%81%A6%E3%82%82%E3%82%89%E3%81%88%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | 南京錠の合鍵（スペアキー）は作成してもらえますか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "60c0fedd2618798dc061682add8650e8c95e3059a928b33894e87092229384c0"
+    },
+    {
+      "id": "gap_faq_delivery",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E5%BA%97%E8%88%97%E3%81%A7%E8%B2%A9%E5%A3%B2%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B%E5%95%86%E5%93%81%E3%82%92%E9%85%8D%E9%80%81%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84%E3%80%82/",
+      "title": "DCM株式会社 | 店舗で販売している商品を配送してほしい。 | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "d5049144619c0bc84094b48bbf6fc181e984d97cc4262bba37af59c19260b949"
+    },
+    {
+      "id": "gap_faq_abroad",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E6%B5%B7%E5%A4%96%E3%81%B8%E3%81%AE%E9%85%8D%E9%80%81%E3%81%AF%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | 海外への配送はできますか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "ed8d6d756bb452d53a65a3353b774195fc6107f03fa6a770036bd4369192e99d"
+    },
+    {
+      "id": "gap_faq_culture",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E3%82%AB%E3%83%AB%E3%83%81%E3%83%A3%E3%83%BC%E6%95%99%E5%AE%A4%E3%83%BB%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%E3%81%AE%E9%96%8B%E5%82%AC%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%84%E3%80%82/",
+      "title": "DCM株式会社 | カルチャー教室・ワークショップの開催について確認したい。 | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "7ee1a72e2117ba9d529461a273b0ed443a461e52f5231bc973d4215d8646d642"
+    },
+    {
+      "id": "gap_faq_ref_fee",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E3%83%AA%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%83%BB%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%86%E3%83%AA%E3%82%A2%E5%B7%A5%E4%BA%8B%E5%A5%91%E7%B4%84%E5%BE%8C%E3%81%AE%E6%94%AF%E6%89%95%E3%81%84%E6%96%B9%E6%B3%95%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82/",
+      "title": "DCM株式会社 | リフォーム・エクステリア工事契約後の支払い方法を教えてください。 | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "2a4243afe4356ef5896cc82056458a1585deb4e4e85ba21dc02b80b7c1436930"
+    },
+    {
+      "id": "gap_faq_ref_contract",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E3%83%AA%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%80%81%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%86%E3%83%AA%E3%82%A2%E5%B7%A5%E4%BA%8B%E3%81%AE%E5%A5%91%E7%B4%84%E3%81%AE%E6%96%B9%E6%B3%95%E3%82%92%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82/",
+      "title": "DCM株式会社 | リフォーム、エクステリア工事の契約の方法を教えてください。 | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ ",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "2aced4bf8f4e04e939837c79e43396a05d9c7ae0a20539be39f38441aefa0d11"
+    },
+    {
+      "id": "gap_security_directory",
+      "url": "https://www.security-center5988.com/company",
+      "title": "会社概要｜愛媛県松山市の防犯専門企業 株式会社セキュリティーセンター",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "90bb74b67438862d853d71080e7c949a4b7a826aecde9d82296109936c2c855a"
+    },
+    {
+      "id": "gap_security_service",
+      "url": "https://www.security-center5988.com/",
+      "title": "愛媛県松山市で合鍵・防犯カメラ・電気錠なら｜株式会社セキュリティーセンター",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "3f3f1117992b9348ef85fcd7acd3a99a4c1b45afd2b7a7bded30a32422516afe"
+    },
+    {
+      "id": "gap_plus_osaka",
+      "url": "https://www.plusone-net.jp/storelist/ex_store.php?area_id=7",
+      "title": "店舗一覧｜靴(くつ)修理 鞄(かばん)修理 合鍵(合カギ) リペア工房　プラスワン",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "fc66f009489ab867b91ed8017fb7c10ccb314182c3d44c376cfb33b0b5e391ad"
+    },
+    {
+      "id": "gap_sapporo_oil",
+      "url": "https://www.city.sapporo.jp/s066/18358.html",
+      "title": "食用油（廃食油）の無料回収／札幌市",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "d3ab5475d78702805d591dd2ed1d0f3aa4781761beae32d321b24af585e505f0"
+    },
+    {
+      "id": "gap_eco_ginan",
+      "url": "https://ecofamily.jp/53/",
+      "title": "エコファミリー公式店舗案内 DCM21岐南",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "7b2f1036356574c1994e1bf586dcad23aa31fd4f1a313866d2b9568f77305455"
+    },
+    {
+      "id": "gap_eco_mizuho",
+      "url": "https://ecofamily.jp/56/",
+      "title": "エコファミリー公式店舗案内 DCM21瑞穂",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "31f76d1748ec0d9d9e3fcba4e917bb21d29f52d500b53eecb13a80bf627a3724"
     }
   ],
   "rules": [
@@ -305,12 +593,13 @@
       "chain": "dcm",
       "service_id": "wood_cut",
       "evidence_ids": [
-        "dcm_diy"
+        "dcm_diy",
+        "gap_faq_cut"
       ],
-      "summary": "購入木材の長さ加工を有料で案内。持参材・個店単価は未確認。",
+      "summary": "通常木材カットは購入材の加工。公式FAQで持込品不可、50円/カット（税区分未記載）。特殊工房別。",
       "fields": {
         "purchase_condition": "DCMで購入した木材が案内対象",
-        "fee": "有料、個店単価未確認",
+        "fee": "有料。公式FAQの通常カット50円/回（税区分未記載、個店確認）。",
         "worker": "スタッフ加工"
       },
       "store_ids": [],
@@ -963,7 +1252,9 @@
         "quantities": "準備の案内2〜10日程度、連絡後14日以内の受取、例外あり"
       },
       "store_ids": [],
-      "raw_names": [],
+      "raw_names": [
+        "ネットで注文、店舗で受取サービス"
+      ],
       "scope": "chain_policy_for_listed_service",
       "limits": "個店の在庫、空き、受付の成立、料金・条件の例外は未確認。"
     },
@@ -1460,6 +1751,700 @@
       ],
       "raw_names": [],
       "limits": "住所不一致の石川店はルール対象外。個別利用資格・介護保険・品目・価格・提供地域は別確認。"
+    },
+    {
+      "id": "gap_k_pickup_regular",
+      "chain": "kohnan",
+      "service_id": "store_pickup_order",
+      "evidence_ids": [
+        "gap_k_pickup"
+      ],
+      "summary": "準備完了メール、ET受注番号、購入履歴のいずれかを提示。ロッカーは出庫パスワード等。。準備完了から14日を過ぎた未受取は取消。1注文につき受取先1店、税込30万円未満。。通常の受取は営業日に店舗営業時間内。店外ロッカー対象は例外。。通常商品準備2〜10日が目安。10日超の場合もあり、当日受取は保証されない。。事前のオンライン注文と準備完了連絡が必要。。店舗スタッフが受取品を引き渡す。ロッカー対象では利用者が取り出す。。店舗受取の送料は無料、商品代金は別。ネット事前決済または店舗払いが可能。。会員登録が必要。原則注文者本人、代理受取は注文コメントまたは受取店への事前連絡。。1注文税込30万円未満・受取先1店舗。準備連絡後14日以内。",
+      "fields": {
+        "bring_items": "準備完了メール、ET受注番号、購入履歴のいずれかを提示。ロッカーは出庫パスワード等。",
+        "prohibited": "準備完了から14日を過ぎた未受取は取消。1注文につき受取先1店、税込30万円未満。",
+        "service_hours": "通常の受取は営業日に店舗営業時間内。店外ロッカー対象は例外。",
+        "same_day": "通常商品準備2〜10日が目安。10日超の場合もあり、当日受取は保証されない。",
+        "reservation": "事前のオンライン注文と準備完了連絡が必要。",
+        "worker": "店舗スタッフが受取品を引き渡す。ロッカー対象では利用者が取り出す。",
+        "fee_scope": "店舗受取の送料は無料、商品代金は別。ネット事前決済または店舗払いが可能。",
+        "eligible_user": "会員登録が必要。原則注文者本人、代理受取は注文コメントまたは受取店への事前連絡。",
+        "quantities": "1注文税込30万円未満・受取先1店舗。準備連絡後14日以内。"
+      },
+      "raw_names": [
+        "ネットで注文、店舗で受取サービス"
+      ],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_k_pickup_bike",
+      "chain": "kohnan",
+      "service_id": "store_pickup_order",
+      "evidence_ids": [
+        "gap_k_pickup"
+      ],
+      "summary": "eショップに店舗受取対象アイコンがある自転車。。店舗受取の配送料は無料。。自転車の配送料が無料。補償代は店頭払い。。組立・点検は店舗スタッフ。。対象自転車を注文、受取店指定、準備完了メール後に案内されたカウンターで受取。。オンライン事前注文と準備完了メール。。指定店の営業時間内。。注文から約1週間〜10日が目安、輸送状況で遅延あり。。購入自転車1台につき旧自転車1台を無料引取。引取場所は各店確認。。店頭引渡し。。購入1台につき旧車1台無料引取。",
+      "fields": {
+        "purchase_condition": "eショップに店舗受取対象アイコンがある自転車。",
+        "fee": "店舗受取の配送料は無料。",
+        "fee_scope": "自転車の配送料が無料。補償代は店頭払い。",
+        "worker": "組立・点検は店舗スタッフ。",
+        "procedure": "対象自転車を注文、受取店指定、準備完了メール後に案内されたカウンターで受取。",
+        "reservation": "オンライン事前注文と準備完了メール。",
+        "service_hours": "指定店の営業時間内。",
+        "same_day": "注文から約1週間〜10日が目安、輸送状況で遅延あり。",
+        "combination": "購入自転車1台につき旧自転車1台を無料引取。引取場所は各店確認。",
+        "delivery": "店頭引渡し。",
+        "quantities": "購入1台につき旧車1台無料引取。"
+      },
+      "raw_names": [
+        "ネットで注文・店舗で受取（自転車）"
+      ],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_k_pickup_locker",
+      "chain": "kohnan",
+      "service_id": "store_pickup_order",
+      "evidence_ids": [
+        "gap_k_pickup"
+      ],
+      "summary": "店外QR決済対応の受取ロッカー（gardens umekita、ドイト西新井の公式対象案内）。。対象ロッカーは24時間。大きさ・数量等で収納できない場合は営業時間内の店頭受取。。準備メールの出庫パスワード、店舗払いならロッカー対応QR決済。。大型商品・多数注文など収納不可時は店頭受取。ロッカーQR決済はレシート非発行、楽天ポイント付与なし。",
+      "fields": {
+        "equipment": "店外QR決済対応の受取ロッカー（gardens umekita、ドイト西新井の公式対象案内）。",
+        "service_hours": "対象ロッカーは24時間。大きさ・数量等で収納できない場合は営業時間内の店頭受取。",
+        "bring_items": "準備メールの出庫パスワード、店舗払いならロッカー対応QR決済。",
+        "prohibited": "大型商品・多数注文など収納不可時は店頭受取。ロッカーQR決済はレシート非発行、楽天ポイント付与なし。"
+      },
+      "raw_names": [
+        "ネットで注文、店舗で受取サービス"
+      ],
+      "store_ids": [
+        "kohnan:804",
+        "kohnan:331"
+      ],
+      "scope": "store_specific",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_k_wood_extra",
+      "chain": "kohnan",
+      "service_id": "wood_cut",
+      "evidence_ids": [
+        "gap_k_wood"
+      ],
+      "summary": "電話等での事前予約は受け付けず、購入後レジスタッフへ申出。。店舗購入後に受付。混雑・加工量によって20〜30分待つ場合あり、完了時刻保証なし。。寸法をmm単位で記載する申込用紙。事前印刷またはレジ・加工室の用紙を使用。。標準案内は厚40mm以下、高1800mm以下。同寸法で合計厚40mm以下なら重ね切りの案内あり。店舗機械差あり。。加工後店頭受取。端材の持帰りまたは無料引取。。購入材加工後の商品配送サービスの案内あり。配送取扱店・区域・料金別確認。。多数店33円/カット税込。アプリ一般10カット/日・月3回、コーナンプラス会員15カット/日・月3回のクーポン案内。利用可否・適用期間確認。。斜め・曲線・穴あけ・途中止め・±0mm高精度加工・既製品・持参材不可。",
+      "fields": {
+        "reservation": "電話等での事前予約は受け付けず、購入後レジスタッフへ申出。",
+        "same_day": "店舗購入後に受付。混雑・加工量によって20〜30分待つ場合あり、完了時刻保証なし。",
+        "bring_items": "寸法をmm単位で記載する申込用紙。事前印刷またはレジ・加工室の用紙を使用。",
+        "quantities": "標準案内は厚40mm以下、高1800mm以下。同寸法で合計厚40mm以下なら重ね切りの案内あり。店舗機械差あり。",
+        "delivery": "加工後店頭受取。端材の持帰りまたは無料引取。",
+        "combination": "購入材加工後の商品配送サービスの案内あり。配送取扱店・区域・料金別確認。",
+        "fee_scope": "多数店33円/カット税込。アプリ一般10カット/日・月3回、コーナンプラス会員15カット/日・月3回のクーポン案内。利用可否・適用期間確認。",
+        "prohibited": "斜め・曲線・穴あけ・途中止め・±0mm高精度加工・既製品・持参材不可。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_k_delivery_coupon",
+      "chain": "kohnan",
+      "service_id": "product_delivery",
+      "evidence_ids": [
+        "gap_k_wood"
+      ],
+      "summary": "コーナンアプリに配達基本料金割引クーポン案内。送料全額無料ではない。適用条件はクーポン・利用店確認。",
+      "fields": {
+        "fee_scope": "コーナンアプリに配達基本料金割引クーポン案内。送料全額無料ではない。適用条件はクーポン・利用店確認。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_k_support_extra",
+      "chain": "kohnan",
+      "service_id": "convenience_support",
+      "evidence_ids": [
+        "gap_k_support"
+      ],
+      "summary": "ホームセンターコーナン購入商品に限る。。他店購入商品はこの制度の対象外。。一般家庭向け。。担当スタッフから電話で施工日を決定。。店内サービスカウンター相談・見積→了承・注文→支払→電話で施工日決定→自宅施工。。税込基本作業費。商品代・追加部材・追加工事費別。現場了承後に追加請求。。例：電球交換1か所4,950円〜（高さ2.8m以内）、組立家具1台5,500円〜、小型収納庫1台8,800円〜。。自社購入品・一般家庭向けの対象外では案内適用なし。。施工日は電話調整。即日施工の案内ではない。",
+      "fields": {
+        "purchase_condition": "ホームセンターコーナン購入商品に限る。",
+        "carry_in": "他店購入商品はこの制度の対象外。",
+        "eligible_user": "一般家庭向け。",
+        "reservation": "担当スタッフから電話で施工日を決定。",
+        "procedure": "店内サービスカウンター相談・見積→了承・注文→支払→電話で施工日決定→自宅施工。",
+        "fee_scope": "税込基本作業費。商品代・追加部材・追加工事費別。現場了承後に追加請求。",
+        "quantities": "例：電球交換1か所4,950円〜（高さ2.8m以内）、組立家具1台5,500円〜、小型収納庫1台8,800円〜。",
+        "prohibited": "自社購入品・一般家庭向けの対象外では案内適用なし。",
+        "same_day": "施工日は電話調整。即日施工の案内ではない。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_k_truck_light_scope",
+      "chain": "kohnan",
+      "service_id": "truck_rental",
+      "evidence_ids": [
+        "gap_k_service",
+        "gap_k_faq"
+      ],
+      "summary": "利用者が購入した大型・大量商品を持ち帰るための貸出。。店頭購入商品の運搬に限定した案内。自己所有品の運搬は確認対象外。",
+      "fields": {
+        "delivery": "利用者が購入した大型・大量商品を持ち帰るための貸出。",
+        "carry_in": "店頭購入商品の運搬に限定した案内。自己所有品の運搬は確認対象外。"
+      },
+      "raw_names": [
+        "軽トラック貸出 (90分)"
+      ],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_k_tool_extra",
+      "chain": "kohnan",
+      "service_id": "tool_rental",
+      "evidence_ids": [
+        "gap_k_tool",
+        "gap_k_service"
+      ],
+      "summary": "運転免許証などの身分証明書の提示が必要。会員割引の対象・適用条件は別。。工具購入前でも利用できるレンタル制度。。対応本体またはヘッド単独貸出も可。ヘッドだけの場合は本体・電池・充電器は付属なし。。本体・ヘッド別（税込各330円/2泊3日、各660円/3泊4日、各990円/4泊5日、各1,320円/5泊6日、7日目以降各440円/日）。Pay会員基本料半額はHC店のみ、2027-01-31終了告知。延長料対象外。。最長5泊6日まで。先端工具なし、超過追加料。",
+      "fields": {
+        "eligible_user": "運転免許証などの身分証明書の提示が必要。会員割引の対象・適用条件は別。",
+        "purchase_condition": "工具購入前でも利用できるレンタル制度。",
+        "combination": "対応本体またはヘッド単独貸出も可。ヘッドだけの場合は本体・電池・充電器は付属なし。",
+        "fee_scope": "本体・ヘッド別（税込各330円/2泊3日、各660円/3泊4日、各990円/4泊5日、各1,320円/5泊6日、7日目以降各440円/日）。Pay会員基本料半額はHC店のみ、2027-01-31終了告知。延長料対象外。",
+        "prohibited": "最長5泊6日まで。先端工具なし、超過追加料。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_k_workshop_tools",
+      "chain": "kohnan",
+      "service_id": "self_workshop",
+      "evidence_ids": [
+        "gap_k_service",
+        "gap_k_labo",
+        "gap_k_wood"
+      ],
+      "summary": "購入材を加工する工作スペース・室内工具を無料案内。D.I.Y LABOでは塗装スペース・エプロンの案内あり。。一部店舗では室内用電動工具の無料借用案内。先端工具は利用者準備、店外持ち出しのレンタル工具は別制度。。店内電動工具を使う場合はドリルビット等の先端工具を用意するとの公式記事。工具の配置・貸出可否は店舗確認。",
+      "fields": {
+        "equipment": "購入材を加工する工作スペース・室内工具を無料案内。D.I.Y LABOでは塗装スペース・エプロンの案内あり。",
+        "combination": "一部店舗では室内用電動工具の無料借用案内。先端工具は利用者準備、店外持ち出しのレンタル工具は別制度。",
+        "bring_items": "店内電動工具を使う場合はドリルビット等の先端工具を用意するとの公式記事。工具の配置・貸出可否は店舗確認。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_smile_extra",
+      "chain": "dcm",
+      "service_id": "living_support",
+      "evidence_ids": [
+        "gap_d_smile",
+        "gap_d_service",
+        "gap_d_refaq"
+      ],
+      "summary": "DCM購入商品の取付・交換工事。メニュー外も見積相談。。DCM購入商品の取付交換案内。持込の他社購入品はリフォームFAQで取付対象外。。訪問スタッフ・施工担当。。公式工事費例：温水洗浄便座取付交換9,000円〜、小型収納庫出張組立8,000円〜、換気扇交換8,000円〜、網戸張替え3,000円〜（税込・商品代別、個店区域確認）。。表示は工事費のみ、商品代・別途部材・オプション・階間重量物運搬費別。。自宅訪問取付・交換、家電配送設置メニュー。。公式メニューから相談・見積。地域によって対象外。。地域・作業条件で対応不可の場合あり。",
+      "fields": {
+        "purchase_condition": "DCM購入商品の取付・交換工事。メニュー外も見積相談。",
+        "carry_in": "DCM購入商品の取付交換案内。持込の他社購入品はリフォームFAQで取付対象外。",
+        "worker": "訪問スタッフ・施工担当。",
+        "fee": "公式工事費例：温水洗浄便座取付交換9,000円〜、小型収納庫出張組立8,000円〜、換気扇交換8,000円〜、網戸張替え3,000円〜（税込・商品代別、個店区域確認）。",
+        "fee_scope": "表示は工事費のみ、商品代・別途部材・オプション・階間重量物運搬費別。",
+        "delivery": "自宅訪問取付・交換、家電配送設置メニュー。",
+        "procedure": "公式メニューから相談・見積。地域によって対象外。",
+        "prohibited": "地域・作業条件で対応不可の場合あり。"
+      },
+      "raw_names": [
+        "住まいるヘルパー"
+      ],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_refaq_extra",
+      "chain": "dcm",
+      "service_id": "remodeling",
+      "evidence_ids": [
+        "gap_d_refaq",
+        "gap_d_service",
+        "gap_faq_ref_fee",
+        "gap_faq_ref_contract"
+      ],
+      "summary": "取付工事はDCM購入商品に限る。。他社購入商品の取付工事は受付不可。。賃貸は大家・管理会社の承認が必要。。賃貸で承認未確認の場合は工事不可。。原則見積無料、一部地域・工事は例外。工事自体の金額は個別見積。。見積無料の対象外あり。取付商品・工事内容により金額異なる。 契約時10万円未満は全額、10万円以上は30%以上内金の案内。。リフォーム対応店舗、ウェブ、公式電話で見積相談可。 公式FAQでは店頭契約。。リフォーム工事担当者。",
+      "fields": {
+        "purchase_condition": "取付工事はDCM購入商品に限る。",
+        "carry_in": "他社購入商品の取付工事は受付不可。",
+        "eligible_user": "賃貸は大家・管理会社の承認が必要。",
+        "prohibited": "賃貸で承認未確認の場合は工事不可。",
+        "fee": "原則見積無料、一部地域・工事は例外。工事自体の金額は個別見積。",
+        "fee_scope": "見積無料の対象外あり。取付商品・工事内容により金額異なる。 契約時10万円未満は全額、10万円以上は30%以上内金の案内。",
+        "procedure": "リフォーム対応店舗、ウェブ、公式電話で見積相談可。 公式FAQでは店頭契約。",
+        "worker": "リフォーム工事担当者。"
+      },
+      "raw_names": [
+        "リフォーム"
+      ],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_nameplate_extra",
+      "chain": "dcm",
+      "service_id": "nameplate_making",
+      "evidence_ids": [
+        "gap_d_nameplate"
+      ],
+      "summary": "専用シミュレーションでシリーズ・商品・文字レイアウトを選び、校正番号を店舗サービスカウンターへ。。シミュレーション校正番号（PDF印刷も可）。。PC・スマホの専用表札シミュレーション。取付位置AR確認機能あり。。シミュレーション非対応商品あり。端末環境によって書体制限あり。",
+      "fields": {
+        "procedure": "専用シミュレーションでシリーズ・商品・文字レイアウトを選び、校正番号を店舗サービスカウンターへ。",
+        "bring_items": "シミュレーション校正番号（PDF印刷も可）。",
+        "equipment": "PC・スマホの専用表札シミュレーション。取付位置AR確認機能あり。",
+        "prohibited": "シミュレーション非対応商品あり。端末環境によって書体制限あり。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_recycle_ink",
+      "chain": "dcm",
+      "service_id": "ink_cartridge_recycling",
+      "evidence_ids": [
+        "gap_d_recycle"
+      ],
+      "summary": "使用済みプリンターインクカートリッジの持込回収案内。。使用済みインクカートリッジ用回収箱。。回収箱への投入。対応メーカー・投入量は個店確認。",
+      "fields": {
+        "carry_in": "使用済みプリンターインクカートリッジの持込回収案内。",
+        "equipment": "使用済みインクカートリッジ用回収箱。",
+        "procedure": "回収箱への投入。対応メーカー・投入量は個店確認。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_workroom_extra",
+      "chain": "dcm",
+      "service_id": "self_workshop",
+      "evidence_ids": [
+        "gap_d_workroom_pdf"
+      ],
+      "summary": "小学生以下は保護者立会い。。1人2時間まで、貸出電動工具同時2台まで。。電動工具の先端パーツ、釘・やすり等の消耗品は利用者用意。。室内手工具、貸出電動工具、清掃道具。。手工具無料、電動工具100円/1工具、DCMカード会員無料（2026-11-01改定規定）。。私物・制作物・材料の預かりや配送なし。。業務・販売目的、油性・スプレー・臭気ある塗料、飲食・火気禁止。水分補給の蓋付きボトル可。。当店購入材料のみ、水性塗料・低臭ニスのみ。",
+      "fields": {
+        "eligible_user": "小学生以下は保護者立会い。",
+        "quantities": "1人2時間まで、貸出電動工具同時2台まで。",
+        "bring_items": "電動工具の先端パーツ、釘・やすり等の消耗品は利用者用意。",
+        "equipment": "室内手工具、貸出電動工具、清掃道具。",
+        "fee_scope": "手工具無料、電動工具100円/1工具、DCMカード会員無料（2026-11-01改定規定）。",
+        "delivery": "私物・制作物・材料の預かりや配送なし。",
+        "prohibited": "業務・販売目的、油性・スプレー・臭気ある塗料、飲食・火気禁止。水分補給の蓋付きボトル可。",
+        "carry_in": "当店購入材料のみ、水性塗料・低臭ニスのみ。"
+      },
+      "raw_names": [
+        "みんなの工作室"
+      ],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_tool_extra",
+      "chain": "dcm",
+      "service_id": "tool_rental",
+      "evidence_ids": [
+        "gap_d_tool"
+      ],
+      "summary": "運転免許証等の身分証明書が必要。DCM会員には税抜料金50%分のポイント還元案内。。2泊3日を超える長期貸出なし。延滞1日ごと基本料金相当。先端ビット非付属。。DCM会員は税抜レンタル料金50%分のポイント還元案内。機種・詳細は個店確認。",
+      "fields": {
+        "eligible_user": "運転免許証等の身分証明書が必要。DCM会員には税抜料金50%分のポイント還元案内。",
+        "prohibited": "2泊3日を超える長期貸出なし。延滞1日ごと基本料金相当。先端ビット非付属。",
+        "fee_scope": "DCM会員は税抜レンタル料金50%分のポイント還元案内。機種・詳細は個店確認。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_pet_hotel_extra",
+      "chain": "dcm",
+      "service_id": "pet_hotel",
+      "evidence_ids": [
+        "gap_d_pet"
+      ],
+      "summary": "チェーン案内では1泊からの預かり。犬猫・うさぎ・小鳥等と記載されるが受入動物種は店舗ごとに異なる。。預かりサービス。宿泊動物・個店受付条件は別途確認。",
+      "fields": {
+        "quantities": "チェーン案内では1泊からの預かり。犬猫・うさぎ・小鳥等と記載されるが受入動物種は店舗ごとに異なる。",
+        "delivery": "預かりサービス。宿泊動物・個店受付条件は別途確認。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_oil_uwajima",
+      "chain": "dcm",
+      "service_id": "cooking_oil_recycling",
+      "evidence_ids": [
+        "gap_d_recovery"
+      ],
+      "summary": "使用済みまたは期限切れの液体植物性食用油。。ペットボトルに入れ、キャップを確実に閉める。。廃食用油回収ボックス。。フライパン料理油、動物性油、固体油脂、エンジン油等は対象外。。家庭の対象油を回収ボックスへ持参。",
+      "fields": {
+        "carry_in": "使用済みまたは期限切れの液体植物性食用油。",
+        "bring_items": "ペットボトルに入れ、キャップを確実に閉める。",
+        "equipment": "廃食用油回収ボックス。",
+        "prohibited": "フライパン料理油、動物性油、固体油脂、エンジン油等は対象外。",
+        "procedure": "家庭の対象油を回収ボックスへ持参。"
+      },
+      "raw_names": [],
+      "store_ids": [
+        "dcm:02_4063"
+      ],
+      "scope": "store_specific",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_welfare_extra",
+      "chain": "dcm",
+      "service_id": "welfare_support_department",
+      "evidence_ids": [
+        "gap_d_welfare"
+      ],
+      "summary": "介護保険利用のレンタルは認定条件あり。65歳以上または40〜64歳の特定疾病・認定。一般販売は別。。専門相談員相談→用具選定→重要事項説明・契約→納品・組立→調整・利用・解約。。福祉用具専門相談員。。貸出は1か月単位。契約16日以降・解約15日以前は半額案内、同月開始終了は1月全額。。介護保険負担割合は資格・制度に従う。公式案内の月単位料金、故意破損・誤使用は別料金。。納品・組立・調整、解約時引上げ。対象市内・近隣市町村、具体域は個店確認。。レンタル品そのものは購入不可。解約後新品購入は別。。一時入院・入所時に請求停止制度あり（対象外用具あり）。",
+      "fields": {
+        "eligible_user": "介護保険利用のレンタルは認定条件あり。65歳以上または40〜64歳の特定疾病・認定。一般販売は別。",
+        "procedure": "専門相談員相談→用具選定→重要事項説明・契約→納品・組立→調整・利用・解約。",
+        "worker": "福祉用具専門相談員。",
+        "quantities": "貸出は1か月単位。契約16日以降・解約15日以前は半額案内、同月開始終了は1月全額。",
+        "fee_scope": "介護保険負担割合は資格・制度に従う。公式案内の月単位料金、故意破損・誤使用は別料金。",
+        "delivery": "納品・組立・調整、解約時引上げ。対象市内・近隣市町村、具体域は個店確認。",
+        "prohibited": "レンタル品そのものは購入不可。解約後新品購入は別。",
+        "combination": "一時入院・入所時に請求停止制度あり（対象外用具あり）。"
+      },
+      "raw_names": [],
+      "store_ids": [
+        "dcm:03_0205",
+        "dcm:03_3003",
+        "dcm:03_3006",
+        "dcm:03_3009",
+        "dcm:03_3011",
+        "dcm:03_3012",
+        "dcm:03_3108"
+      ],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_truck_faq",
+      "chain": "dcm",
+      "service_id": "truck_rental",
+      "evidence_ids": [
+        "gap_faq_truck_res",
+        "gap_faq_truck_fee",
+        "gap_faq_truck_scope",
+        "gap_faq_truck_ins"
+      ],
+      "summary": "店頭購入した大型・重量物・宅配不可商品を持ち帰るための制度。。購入商品の運搬目的。自己所有品の運搬を許可する制度ではない。。原則90分以内無料。。90分以上の貸出は受付しない。。事前予約なし。。事前予約なしの店頭貸出制度。空車は保証されない。。店頭購入品運搬の貸出無料、90分超は受付なし。。購入者自身が運搬。。購入者自身が購入商品を持ち帰る。。90分以上の貸出不可。事故時はFAQ記載の利用者の他車運転危険担保特約利用。契約上の補償は自身の保険会社に確認。",
+      "fields": {
+        "purchase_condition": "店頭購入した大型・重量物・宅配不可商品を持ち帰るための制度。",
+        "carry_in": "購入商品の運搬目的。自己所有品の運搬を許可する制度ではない。",
+        "fee": "原則90分以内無料。",
+        "quantities": "90分以上の貸出は受付しない。",
+        "reservation": "事前予約なし。",
+        "same_day": "事前予約なしの店頭貸出制度。空車は保証されない。",
+        "fee_scope": "店頭購入品運搬の貸出無料、90分超は受付なし。",
+        "worker": "購入者自身が運搬。",
+        "delivery": "購入者自身が購入商品を持ち帰る。",
+        "prohibited": "90分以上の貸出不可。事故時はFAQ記載の利用者の他車運転危険担保特約利用。契約上の補償は自身の保険会社に確認。"
+      },
+      "raw_names": [
+        "トラック貸出（無料）"
+      ],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_wood_faq",
+      "chain": "dcm",
+      "service_id": "wood_cut",
+      "evidence_ids": [
+        "gap_faq_cut"
+      ],
+      "summary": "公式FAQでは持ち込み品のカットは行わない。。持ち込み品のカットは対象外。。FAQの単価は1カット50円（税区分記載なし）。店舗差・加工内容は確認。。通常の木材カット単価のFAQ案内。税区分・追加加工・個店価格は確認。。1カット単位の料金。",
+      "fields": {
+        "carry_in": "公式FAQでは持ち込み品のカットは行わない。",
+        "prohibited": "持ち込み品のカットは対象外。",
+        "fee": "FAQの単価は1カット50円（税区分記載なし）。店舗差・加工内容は確認。",
+        "fee_scope": "通常の木材カット単価のFAQ案内。税区分・追加加工・個店価格は確認。",
+        "quantities": "1カット単位の料金。"
+      },
+      "raw_names": [
+        "木材カット"
+      ],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_key_faq",
+      "chain": "dcm",
+      "service_id": "key_making",
+      "evidence_ids": [
+        "gap_faq_key",
+        "gap_faq_padlock"
+      ],
+      "summary": "南京錠は元鍵を店舗に持参して確認できる製品あり。全種類の作成を保証しない。。南京錠の合鍵相談には元キーを持参。。スペアキー・変形・破損キーからの作成を断る。",
+      "fields": {
+        "carry_in": "南京錠は元鍵を店舗に持参して確認できる製品あり。全種類の作成を保証しない。",
+        "bring_items": "南京錠の合鍵相談には元キーを持参。",
+        "prohibited": "スペアキー・変形・破損キーからの作成を断る。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_delivery_faq",
+      "chain": "dcm",
+      "service_id": "product_delivery",
+      "evidence_ids": [
+        "gap_faq_delivery",
+        "gap_faq_abroad"
+      ],
+      "summary": "DCM購入商品を配送。。購入商品の配送を受け付ける。海外配送は行わない。。海外配送不可。。購入店で配送料金・到着日を問い合わせる。。購入先店舗で配送料・到着日を案内。",
+      "fields": {
+        "purchase_condition": "DCM購入商品を配送。",
+        "delivery": "購入商品の配送を受け付ける。海外配送は行わない。",
+        "prohibited": "海外配送不可。",
+        "procedure": "購入店で配送料金・到着日を問い合わせる。",
+        "fee_scope": "購入先店舗で配送料・到着日を案内。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_class_faq",
+      "chain": "dcm",
+      "service_id": "diy_class",
+      "evidence_ids": [
+        "gap_faq_culture"
+      ],
+      "summary": "一部店舗で店頭またはウェブ予約。ウェブ予約は会員登録が必要。。店頭または公式DIY倶楽部ウェブ予約（対象講座・店舗確認）。。ウェブ予約の場合は会員登録必要。講座年齢条件は別。",
+      "fields": {
+        "reservation": "一部店舗で店頭またはウェブ予約。ウェブ予約は会員登録が必要。",
+        "procedure": "店頭または公式DIY倶楽部ウェブ予約（対象講座・店舗確認）。",
+        "eligible_user": "ウェブ予約の場合は会員登録必要。講座年齢条件は別。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_culture_faq",
+      "chain": "dcm",
+      "service_id": "culture_class",
+      "evidence_ids": [
+        "gap_faq_culture"
+      ],
+      "summary": "一部店舗で店頭/ウェブ予約。ウェブは会員登録要。。公式案内から対象講座の予約方法確認。。ウェブ予約に会員登録が必要、講座条件別。",
+      "fields": {
+        "reservation": "一部店舗で店頭/ウェブ予約。ウェブは会員登録要。",
+        "procedure": "公式案内から対象講座の予約方法確認。",
+        "eligible_user": "ウェブ予約に会員登録が必要、講座条件別。"
+      },
+      "raw_names": [],
+      "store_ids": [],
+      "scope": "chain_policy_for_listed_service",
+      "limits": "明示されたサービス・対象・条件に限定。チェーン案内は個店の適用・空き・総額を確定しない。"
+    },
+    {
+      "id": "gap_d_security",
+      "chain": "dcm",
+      "service_id": "key_making",
+      "evidence_ids": [
+        "gap_security_directory",
+        "gap_security_service"
+      ],
+      "summary": "株式会社セキュリティーセンター直営またはFCとして個店公式に掲載された併設専門窓口。会社の事業に合鍵作成を明示。対象鍵・受付は個別確認。",
+      "fields": {
+        "provider": "株式会社セキュリティーセンター直営またはFCとして個店公式に掲載された併設専門窓口。会社の事業に合鍵作成を明示。対象鍵・受付は個別確認。"
+      },
+      "raw_names": [],
+      "store_ids": [
+        "dcm:01_0208",
+        "dcm:01_0214",
+        "dcm:01_0251",
+        "dcm:01_0268",
+        "dcm:01_0301",
+        "dcm:01_0308",
+        "dcm:02_4507",
+        "dcm:02_4563"
+      ],
+      "scope": "provider_store_specific",
+      "limits": "公式の名前・住所を照合した個店範囲。実際の受付・空き・総額は未確認。"
+    },
+    {
+      "id": "gap_k_plus_higashiosaka",
+      "chain": "kohnan",
+      "service_id": "key_making",
+      "evidence_ids": [
+        "gap_plus_osaka"
+      ],
+      "summary": "プラスワン コーナン東大阪菱江店。専門窓口の合カギサービスに明示、店名と住所照合。。専門窓口10:00〜19:00、無休（不定休あり）、コーナン本体営業時間と別。。併設リペア工房の専門担当。",
+      "fields": {
+        "provider": "プラスワン コーナン東大阪菱江店。専門窓口の合カギサービスに明示、店名と住所照合。",
+        "service_hours": "専門窓口10:00〜19:00、無休（不定休あり）、コーナン本体営業時間と別。",
+        "worker": "併設リペア工房の専門担当。"
+      },
+      "raw_names": [],
+      "store_ids": [
+        "kohnan:76"
+      ],
+      "scope": "provider_store_specific",
+      "limits": "公式の名前・住所を照合した個店範囲。実際の受付・空き・総額は未確認。"
+    },
+    {
+      "id": "gap_d_sapporo_oil",
+      "chain": "dcm",
+      "service_id": "cooking_oil_recycling",
+      "evidence_ids": [
+        "gap_sapporo_oil"
+      ],
+      "summary": "札幌市の家庭から出た使用済みまたは不要の食用油回収。事業者排出は不可。。家庭の廃食油・賞味期限切れ食用油。。市の回収拠点・大容器可の回収ボックス。。500ml〜2Lペットボトル、大容器可の4店は元の販売容器も可（ガラスびん除外）。。冷ました油を水気のない容器へ。天かす等をこし、キャップを締める。。事業者油、動物性油脂、鉱物油、ガラスびん不可。開封済み期限切れ油は期限から5年以内。。対象油を容器に入れ回収ボックスへ容器ごと投入。。各回収拠点が開いている時間内。正月などは店別確認。。札幌市が掲載する回収拠点（4店の名称・所在地照合）。",
+      "fields": {
+        "eligible_user": "札幌市の家庭から出た使用済みまたは不要の食用油回収。事業者排出は不可。",
+        "carry_in": "家庭の廃食油・賞味期限切れ食用油。",
+        "equipment": "市の回収拠点・大容器可の回収ボックス。",
+        "quantities": "500ml〜2Lペットボトル、大容器可の4店は元の販売容器も可（ガラスびん除外）。",
+        "bring_items": "冷ました油を水気のない容器へ。天かす等をこし、キャップを締める。",
+        "prohibited": "事業者油、動物性油脂、鉱物油、ガラスびん不可。開封済み期限切れ油は期限から5年以内。",
+        "procedure": "対象油を容器に入れ回収ボックスへ容器ごと投入。",
+        "service_hours": "各回収拠点が開いている時間内。正月などは店別確認。",
+        "provider": "札幌市が掲載する回収拠点（4店の名称・所在地照合）。"
+      },
+      "raw_names": [],
+      "store_ids": [
+        "dcm:03_3005",
+        "dcm:03_3006",
+        "dcm:03_3011",
+        "dcm:03_3012"
+      ],
+      "scope": "provider_store_specific",
+      "limits": "公式の名前・住所を照合した個店範囲。実際の受付・空き・総額は未確認。"
+    },
+    {
+      "id": "gap_eco_ginan_used_clothing_recycling_free",
+      "chain": "dcm",
+      "service_id": "used_clothing_recycling_free",
+      "evidence_ids": [
+        "gap_eco_ginan"
+      ],
+      "summary": "エコファミリー（運営：株式会社サンウエスパ）の公式回収BOX店舗情報に掲載。。回収BOXの個店掲載時間9:00〜20:00。臨時変更要確認。。エコファミリー資源回収BOX。。古着回収を個店有効品目表示で確認。具体的な受付衣類・状態は規定確認。",
+      "fields": {
+        "provider": "エコファミリー（運営：株式会社サンウエスパ）の公式回収BOX店舗情報に掲載。",
+        "service_hours": "回収BOXの個店掲載時間9:00〜20:00。臨時変更要確認。",
+        "equipment": "エコファミリー資源回収BOX。",
+        "carry_in": "古着回収を個店有効品目表示で確認。具体的な受付衣類・状態は規定確認。"
+      },
+      "raw_names": [],
+      "store_ids": [
+        "dcm:01_0214"
+      ],
+      "scope": "provider_store_specific",
+      "limits": "公式の名前・住所を照合した個店範囲。実際の受付・空き・総額は未確認。"
+    },
+    {
+      "id": "gap_eco_ginan_paper_recycling",
+      "chain": "dcm",
+      "service_id": "paper_recycling",
+      "evidence_ids": [
+        "gap_eco_ginan"
+      ],
+      "summary": "エコファミリー（運営：株式会社サンウエスパ）の公式回収BOX店舗情報に掲載。。回収BOXの個店掲載時間9:00〜20:00。臨時変更要確認。。エコファミリー資源回収BOX。。個店の有効アイコンで確認した品目：新聞、雑誌、段ボール、牛乳パック。",
+      "fields": {
+        "provider": "エコファミリー（運営：株式会社サンウエスパ）の公式回収BOX店舗情報に掲載。",
+        "service_hours": "回収BOXの個店掲載時間9:00〜20:00。臨時変更要確認。",
+        "equipment": "エコファミリー資源回収BOX。",
+        "carry_in": "個店の有効アイコンで確認した品目：新聞、雑誌、段ボール、牛乳パック。"
+      },
+      "raw_names": [],
+      "store_ids": [
+        "dcm:01_0214"
+      ],
+      "scope": "provider_store_specific",
+      "limits": "公式の名前・住所を照合した個店範囲。実際の受付・空き・総額は未確認。"
+    },
+    {
+      "id": "gap_eco_mizuho_used_clothing_recycling_free",
+      "chain": "dcm",
+      "service_id": "used_clothing_recycling_free",
+      "evidence_ids": [
+        "gap_eco_mizuho"
+      ],
+      "summary": "エコファミリー（運営：株式会社サンウエスパ）の公式回収BOX店舗情報に掲載。。回収BOXの個店掲載時間9:00〜20:00。臨時変更要確認。。エコファミリー資源回収BOX。。古着回収を個店有効品目表示で確認。具体的な受付衣類・状態は規定確認。",
+      "fields": {
+        "provider": "エコファミリー（運営：株式会社サンウエスパ）の公式回収BOX店舗情報に掲載。",
+        "service_hours": "回収BOXの個店掲載時間9:00〜20:00。臨時変更要確認。",
+        "equipment": "エコファミリー資源回収BOX。",
+        "carry_in": "古着回収を個店有効品目表示で確認。具体的な受付衣類・状態は規定確認。"
+      },
+      "raw_names": [],
+      "store_ids": [
+        "dcm:01_0302"
+      ],
+      "scope": "provider_store_specific",
+      "limits": "公式の名前・住所を照合した個店範囲。実際の受付・空き・総額は未確認。"
+    },
+    {
+      "id": "gap_eco_mizuho_paper_recycling",
+      "chain": "dcm",
+      "service_id": "paper_recycling",
+      "evidence_ids": [
+        "gap_eco_mizuho"
+      ],
+      "summary": "エコファミリー（運営：株式会社サンウエスパ）の公式回収BOX店舗情報に掲載。。回収BOXの個店掲載時間9:00〜20:00。臨時変更要確認。。エコファミリー資源回収BOX。。個店の有効アイコンで確認した品目：新聞、雑誌、段ボール、牛乳パック。",
+      "fields": {
+        "provider": "エコファミリー（運営：株式会社サンウエスパ）の公式回収BOX店舗情報に掲載。",
+        "service_hours": "回収BOXの個店掲載時間9:00〜20:00。臨時変更要確認。",
+        "equipment": "エコファミリー資源回収BOX。",
+        "carry_in": "個店の有効アイコンで確認した品目：新聞、雑誌、段ボール、牛乳パック。"
+      },
+      "raw_names": [],
+      "store_ids": [
+        "dcm:01_0302"
+      ],
+      "scope": "provider_store_specific",
+      "limits": "公式の名前・住所を照合した個店範囲。実際の受付・空き・総額は未確認。"
     }
   ]
 }

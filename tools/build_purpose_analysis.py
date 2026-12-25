@@ -107,7 +107,7 @@ def build():
             matches=[r for m in q['methods'] if (r:=evaluate_method(m,s,rules)) is not None]
             # Only specifically reviewed, relevant provider evidence can refine a route.
             for route in matches:
-                if q['id']=='pet-overnight' and s['store_id']=='dcm:12_0487' and route['status']=='listing_only':
+                if q['id']=='pet-overnight' and s['store_id']=='dcm:12_0487' and route['status'] in POS:
                     records=detail_by[(s['store_id'],'pet_hotel')]
                     exact=[f for rec in records for f in rec['fields'] if f['source_id']=='provider-extra:inagi' and f['scope']=='store_specific_provider']
                     if {'fee','reservation','eligible_user'}<={f['field'] for f in exact}:
