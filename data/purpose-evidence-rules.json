@@ -196,6 +196,27 @@
       "title": "一蓮水墨画教室の公式講座案内",
       "checked_jst": "2026-12-26",
       "retrieval": "official_page_index"
+    },
+    {
+      "id": "k_farm831",
+      "url": "https://map.hc-kohnan.com/shop/831",
+      "title": "コーナン近江八幡店 ファーマーズカウンター",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_store_description"
+    },
+    {
+      "id": "d_inagi_short",
+      "url": "https://www.pet-kazoku.net/shop/%E3%83%9A%E3%83%83%E3%83%88%E5%AE%B6%E6%97%8F-%E7%A8%B2%E5%9F%8E%E6%8A%BC%E7%AB%8B%E5%BA%97/",
+      "title": "ペット家族稲城押立店 個別料金表",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_provider_html"
+    },
+    {
+      "id": "d_ishikawa_short",
+      "url": "https://www.petland.co.jp/shop/ishikawa.html",
+      "title": "ペットランド石川店 個店案内",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_provider_html"
     }
   ],
   "rules": [
@@ -1085,6 +1106,84 @@
       "raw_names": [],
       "scope": "store_specific",
       "limits": "個店の受付・在庫・料金の適用は未確認。"
+    },
+    {
+      "id": "farm_engine_831",
+      "chain": "kohnan",
+      "service_id": "farm_engine_repair",
+      "evidence_ids": [
+        "k_farm831"
+      ],
+      "summary": "当該店ファーマーズカウンターでエンジン刈払機修理を案内。",
+      "fields": {
+        "worker": "修理受付窓口",
+        "equipment": "エンジン刈払機"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "kohnan:831"
+      ],
+      "raw_names": [],
+      "limits": "機種、受付、空き、追加料金は店舗に確認。掲載条件は実際の予約成立を意味しない。"
+    },
+    {
+      "id": "farm_rental_831",
+      "chain": "kohnan",
+      "service_id": "farm_machine_rental",
+      "evidence_ids": [
+        "k_farm831"
+      ],
+      "summary": "当該店ファーマーズカウンターで農業機械レンタルを案内。",
+      "fields": {
+        "equipment": "農業機械（機種詳細未確認）",
+        "worker": "利用者"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "kohnan:831"
+      ],
+      "raw_names": [],
+      "limits": "機種、受付、空き、追加料金は店舗に確認。掲載条件は実際の予約成立を意味しない。"
+    },
+    {
+      "id": "inagi_short_specific",
+      "chain": "dcm",
+      "service_id": "pet_temporary_care",
+      "evidence_ids": [
+        "d_inagi_short"
+      ],
+      "summary": "ペット家族稲城押立店の一時預かり料金を明示。ROOM S目安〜5kg、1時間1,100円（税込）。",
+      "fields": {
+        "fee": "1時間1,100円（税込）",
+        "quantities": "ROOM S目安〜5kgの料金表区分",
+        "provider": "ペット家族稲城押立店",
+        "fee_scope": "店舗固有料金例、繁忙期等の適用確認"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "dcm:12_0487"
+      ],
+      "raw_names": [],
+      "limits": "機種、受付、空き、追加料金は店舗に確認。掲載条件は実際の予約成立を意味しない。"
+    },
+    {
+      "id": "ishikawa_short_specific",
+      "chain": "dcm",
+      "service_id": "pet_temporary_care",
+      "evidence_ids": [
+        "d_ishikawa_short"
+      ],
+      "summary": "ペットランド石川店のホテル・一時預かりは予約制との個店案内。",
+      "fields": {
+        "provider": "ペットランド石川店",
+        "reservation": "予約制"
+      },
+      "scope": "store_specific_supplement",
+      "store_ids": [
+        "dcm:03_3004"
+      ],
+      "raw_names": [],
+      "limits": "機種、受付、空き、追加料金は店舗に確認。掲載条件は実際の予約成立を意味しない。"
     }
   ]
 }

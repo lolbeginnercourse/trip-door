@@ -7,7 +7,8 @@ import csv, hashlib, html, io, json, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-PATHS=['data/listing-snapshot.json','data/purpose-evidence-rules.json','data/purpose-scenarios.json']
+DETAIL='data/store-detail-additions-20261226.json'
+PATHS=['data/listing-snapshot.json','data/purpose-evidence-rules.json','data/purpose-scenarios.json',DETAIL]
 FIELDS=['carry_in','eligible_user','fee','prohibited','reservation','same_day','worker','purchase_condition','equipment','service_hours','combination','fee_scope','procedure','bring_items','quantities','delivery','provider']
 STATUS={'documented_fit':'店舗固有条件の候補','conditional_candidate':'条件付き候補','listing_only':'掲載候補・条件未確認','condition_excluded':'指定条件と明示規定が不一致','partial_listing':'一部機能のみ掲載確認','brand_policy_only':'ブランド共通制度・個店未確認','unknown':'判定根拠不足'}
 RANK={'documented_fit':5,'conditional_candidate':4,'listing_only':3,'condition_excluded':2,'brand_policy_only':1.5,'partial_listing':1,'unknown':0}
@@ -65,12 +66,18 @@ def evaluate_method(m,s,rules):
 def best(rs):
     return max((r['status'] for r in rs),key=RANK.get,default='unknown')
 def build():
-    snap,ev,sc=map(read,PATHS)
+    snap,ev,sc,detail=map(read,PATHS)
     stores={s['store_id']:s for s in snap['stores']}; rules={r['id']:r for r in ev['rules']}; sources={s['id']:s for s in ev['sources']}
     if len(stores)!=157 or len(rules)!=len(ev['rules']) or len(sources)!=len(ev['sources']):raise ValueError('Duplicate or missing base records')
     for r in rules.values():
         if not set(r['evidence_ids'])<=sources.keys() or not set(r['store_ids'])<=stores.keys() or not set(r['fields'])<=set(FIELDS):raise ValueError('Unresolved rule '+r['id'])
         if r['store_ids'] and any(stores[i]['chain_key']!=r['chain'] for i in r['store_ids']):raise ValueError('Rule chain mismatch')
+    detail_sources={r['id']:r for r in detail['sources']}
+    if len(detail_sources)!=len(detail['sources']) or {r['store_id'] for r in detail['contexts']}!=set(stores):raise ValueError('Unresolved detail source or context')
+    detail_by=defaultdict(list)
+    for r in detail['records']:
+        if r['store_id'] not in stores or any(f['source_id'] not in detail_sources or f['field'] not in FIELDS for f in r['fields']):raise ValueError('Invalid store detail')
+        detail_by[(r['store_id'],r['service_id'])].append(r)
     results=[]; scenario_index={}
     for q in sc['scenarios']:
         if q['id'] in scenario_index:raise ValueError('Duplicate scenario')
@@ -161,14 +168,23 @@ def build():
                         fields[field].append(dict(value=value,scope='direct_store_listing_condition',
                             source_url=s['source_url'],source_line=e.get('source_line'),raw_name=raw))
             # Do not coalesce conflicting variants or convert a chain-wide policy to store-confirmed fact.
+            detail_ids=set()
+            for record in detail_by.get((s['store_id'],service),[]):
+                for f in record['fields']:
+                    source=detail_sources[f['source_id']]
+                    fields[f['field']].append(dict(value=f['value'],scope=f['scope'],source_id=f['source_id'],
+                        source_url=source['url'],source_line=f.get('source_line'),source_page=f.get('source_page'),checked_jst=source['checked_jst']))
+                    detail_ids.add(f['source_id'])
             matrix.append(dict(store_id=s['store_id'],chain=s['chain_key'],service_id=service,
+                detail_source_ids=sorted(detail_ids),
                 source_url=s['source_url'],source_checked_at=s['source_checked_at'],
                 capability_evidence='direct_listing' if listing else 'dedicated_store_page' if service in supplemental else 'brand_policy_only',
                 rule_ids=[r['id'] for r in relevant],fields=dict(fields),unknown_fields=[k for k in FIELDS if k not in fields]))
+    if set(detail_by)-{(r['store_id'],r['service_id']) for r in matrix}:raise ValueError('Unmapped detail row: '+str(set(detail_by)-{(r['store_id'],r['service_id']) for r in matrix}))
     version=sha(enc(dict(inputs={p:sha((ROOT/p).read_bytes()) for p in PATHS},builder=sha(Path(__file__).read_bytes()))))
     return dict(schema='purpose-analysis-1',data_version=version,listing_data_version=snap['data_version'],
         evaluation_date=sc['evaluation_date'],status_definitions=STATUS,store_count=len(stores),sources=ev['sources'],rules=ev['rules'],
-        scenarios=scenario_index,results=results,condition_matrix=matrix,
+        scenarios=scenario_index,results=results,condition_matrix=matrix,detail_source_file=DETAIL,detail_source_count=len(detail_sources),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -184,7 +200,7 @@ def render(payload):
     for row in payload['results']:byq[row['scenario_id']].append(row);bystore[row['store_id']].append(row)
     out=page('利用目的・条件から店舗を比較')
     out+=['<p>選定した157店舗（DCM43・コーナン114）の公式店舗記録と、公式サービス規定を組み合わせて判定。確認日2026年12月26日。チェーン全店を対象とする提供率ではありません。条件が合いそうな候補と受付成立を区別し、根拠不足を不可としません。</p>',
-          '<p><a href="facility-purpose-store-matrix.html">157店舗ごとの目的別判定・代替候補</a> ／ <a href="data/purpose-analysis.json">計算結果JSON</a> ／ <a href="data/purpose-store-matrix.csv">全店舗×目的CSV</a> ／ <a href="data/purpose-condition-matrix.csv">条件根拠CSV</a></p>',
+          '<p><a href="facility-purpose-store-matrix.html">157店舗ごとの目的別判定・代替候補</a> ／ <a href="facility-store-specific-conditions.html">個店別の料金・利用条件・営業時間</a> ／ <a href="data/purpose-analysis.json">計算結果JSON</a> ／ <a href="data/purpose-store-matrix.csv">全店舗×目的CSV</a> ／ <a href="data/purpose-condition-matrix.csv">条件根拠CSV</a></p>',
           '<p>データ版 <code>'+E(payload['data_version'])+'</code></p><h2>目的を選ぶ</h2><div class="cards">']
     for qid,info in payload['scenarios'].items():
         q=info['definition'];out.append('<div class="card"><a href="#'+E(qid)+'">'+E(q['title'])+'</a></div>')
@@ -228,7 +244,7 @@ def render(payload):
     out=page('157店舗の目的別条件・代替候補')
     out.append('<p>店舗ごとの掲載から目的別に判定し、同都道府県の他店候補を照合。未掲載は非対応ではありません。候補は最寄り順でも、利用成立の保証でもありません。別手段は希望条件変更を伴います。<a href="facility-purpose-analysis.html">目的別の比較・根拠</a></p>')
     for i,s in sorted(stores.items(),key=lambda p:(p[1]['prefecture_code'] or '',p[1]['official_name'])):
-        rows=bystore[i];out.append('<section id="'+E(i)+'"><h2>'+E(s['official_name'])+'（'+E(s['prefecture']+' '+s['municipality'])+'）</h2><p><a href="'+E(s['source_url'])+'">公式店舗情報</a>（確認日 '+E(s['source_checked_at'])+'）</p><ul>')
+        rows=bystore[i];out.append('<section id="'+E(i)+'"><h2>'+E(s['official_name'])+'（'+E(s['prefecture']+' '+s['municipality'])+'）</h2><p><a href="'+E(s['source_url'])+'">公式店舗情報</a>（確認日 '+E(s['source_checked_at'])+'） ／ <a href="facility-store-specific-conditions.html#'+E(i)+'">個店別の料金・利用条件</a></p><ul>')
         for row in rows:
             q=payload['scenarios'][row['scenario_id']]['definition']
             hit=[r for r in row['routes'] if r['status'] in POS|{'condition_excluded','brand_policy_only'}]
@@ -252,13 +268,62 @@ def render(payload):
     conditions=[]
     for row in payload['condition_matrix']:
         conditions.append(dict(data_version=payload['data_version'],store_id=row['store_id'],chain=row['chain'],service_id=row['service_id'],
-            capability_evidence=row['capability_evidence'],scope_rule_ids=';'.join(row['rule_ids']),
+            capability_evidence=row['capability_evidence'],scope_rule_ids=';'.join(row['rule_ids']),detail_source_ids=';'.join(row['detail_source_ids']),
             unknown_fields=';'.join(row['unknown_fields']),source_url=row['source_url'],
             **{k:' | '.join(x['scope']+': '+x['value'] for x in v) for k,v in row['fields'].items()}))
-    return {'facility-purpose-analysis.html':index,'facility-purpose-store-matrix.html':matrixhtml,
+    return {'facility-purpose-analysis.html':index,'facility-purpose-store-matrix.html':matrixhtml,'facility-store-specific-conditions.html':render_store_detail(payload),
         'data/purpose-analysis.json':json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n',
         'data/purpose-store-matrix.csv':csvout(matrixrows,['data_version','scenario_id','store_id','official_name','chain','prefecture_code','status','alternative_status','matching_route_ids','alternative_route_ids','sole_candidate_in_selected_prefecture','exclusion_route_ids','same_prefecture_candidates','source_url']),
-        'data/purpose-condition-matrix.csv':csvout(conditions,['data_version','store_id','chain','service_id','capability_evidence','scope_rule_ids','unknown_fields','source_url']+FIELDS)}
+        'data/purpose-condition-matrix.csv':csvout(conditions,['data_version','store_id','chain','service_id','capability_evidence','scope_rule_ids','detail_source_ids','unknown_fields','source_url']+FIELDS)}
+def render_store_detail(payload):
+    d=read(DETAIL);src={s['id']:s for s in d['sources']};store=payload['stores']
+    by=defaultdict(list);prices=[]
+    for r in d['records']:
+        by[r['store_id']].append(r)
+        for p in r['price_examples']:
+            if p['service_id']==r['service_id']:prices.append((r['store_id'],{**p,'detail_status':r['status']}))
+    labels={'pet_hotel':'ペットホテル','pet_grooming':'ペットトリミング','pet_temporary_care':'ペット一時預かり',
+        'pet_self_wash':'ペットセルフウォッシュ','bike_repair':'自転車修理','truck_rental':'トラック貸出',
+        'self_workshop':'工作スペース','hemming':'すそ上げ','watch_battery':'時計電池交換',
+        'shoe_repair':'靴修理','nameplate_making':'表札作成','key_making':'合鍵作成'}
+    FL=dict(carry_in='持込',eligible_user='利用対象・資格',fee='料金例',prohibited='制限・禁止・取消',
+        reservation='予約',same_day='当日受付',worker='作業者',purchase_condition='購入条件',
+        equipment='設備',service_hours='営業時間・受付',combination='併用',fee_scope='料金適用範囲',
+        procedure='手順',bring_items='持参物',quantities='数量・時間',delivery='受取・配送',provider='提供主体')
+    scopes={'store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
+        'direct_store_listing_condition':'公式店舗の掲載条件','store_registered_business_name_not_service_operator':'登録事業所名・サービス担当主体未確認',
+        'provider_policy_for_verified_store':'照合済み提供者の共通案内','provider_page_not_current_directory':'公式予約一覧未掲載の公開ページ',
+        'provider_price_pdf_not_current_directory':'予約一覧未掲載の公開料金表'}
+    out=page('全157店舗の個店別料金・利用条件')
+    out.append('<p>調査対象157店すべてについて公式店舗ページを照合。2026年12月26日確認。店舗営業時間は個別サービス受付時間とは異なります。価格は公式の公開価格例であり、予約成立・実際の支払総額を保証しません。<a href="facility-purpose-analysis.html">目的別判定</a> / <a href="data/store-detail-additions-20261226.json">個店根拠JSON</a></p>')
+    out.append('<h2>店舗別の公開料金例：ペットホテル・トリミング・一時預かり</h2><p>犬種、体重、部屋、泊・日・時間の単位、繁忙期条件は店により異なります。1日料金を1泊料金に換算しません。安さの順位をつけず個店の価格表を確認できるようにしています。</p>')
+    for svc in ('pet_hotel','pet_grooming','pet_temporary_care'):
+        out.append('<details><summary>'+E(labels[svc])+'の料金例</summary><div style="overflow-x:auto"><table><thead><tr><th>店舗・地域</th><th>対象・単位</th><th>料金例</th><th>根拠・条件</th></tr></thead><tbody>')
+        for i,p in sorted([x for x in prices if x[1]['service_id']==svc],key=lambda t:(store[t[0]]['prefecture_code'],store[t[0]]['official_name'],t[1]['label'],t[1]['unit'])):
+            v=store[i];e=src[p['source_id']]
+            amount=f"{p['yen']:,}円"+('〜' if p['lower_bound'] else '')+'（'+p['tax']+'）'
+            out.append('<tr><td><a href="#'+E(i)+'">'+E(v['official_name'])+'</a> '+E(v['prefecture'])+'</td><td>'+E(p['label']+' '+p['unit'])+'</td><td>'+E(amount)+'</td><td><a href="'+E(e['url'])+'">公開料金表</a>'+(' p.'+E(p['page']) if p.get('page') else '')+' '+E(p['condition'])+(' 現行予約一覧未掲載。料金表の現行適用は未確認。' if p['detail_status']=='provider_price_source_not_current_booking_list' else '')+'</td></tr>')
+        out.append('</tbody></table></div></details>')
+    out.append('<h2>店舗ごとの根拠</h2>')
+    for c in sorted(d['contexts'],key=lambda c:(store[c['store_id']]['prefecture_code'],c['official_name'])):
+        i=c['store_id'];s=store[i];e=src[c['source_id']]
+        out.append('<section id="'+E(i)+'"><h3>'+E(c['official_name'])+'（'+E(s['prefecture']+' '+s['municipality'])+'）</h3><p><a href="'+E(e['url'])+'">公式店舗ページ</a>／<a href="facility-purpose-store-matrix.html#'+E(i)+'">目的別比較</a></p>')
+        for h in c['opening_hours']:out.append('<p>取得時の店舗営業時間（サービス受付とは別）：'+E(h['value'])+'</p>')
+        if c.get('holiday'):out.append('<p>掲載休業日：'+E(c['holiday'])+'</p>')
+        if c.get('pet_department_hours'):out.append('<p>ペット部門の掲載時間（個別受付とは別）：'+E(c['pet_department_hours']['value'])+'</p>')
+        if i=='kohnan:327':out.append('<p>公式店舗ページにはトリミング掲載なし。検索で見つかった公開予約ページは公式予約一覧に掲載されていないため、トリミング提供の現行確認として採用していません。ホテル・一時預かりの料金は公開参考表のみ。</p>')
+        if not by[i]:out.append('<p>追加の個店サービス条件の明示根拠を確認できませんでした。店舗営業時間は上記記録。未確認を利用不可とは扱いません。</p>')
+        else:
+            grouped=defaultdict(list)
+            for r in by[i]:grouped[r['service_id']].extend(r['fields'])
+            for k,fs in sorted(grouped.items()):
+                out.append('<details><summary>'+E(labels.get(k,k))+'：'+str(len(fs))+'件の掲載根拠</summary><ul>')
+                for f in fs:
+                    source=src[f['source_id']]
+                    out.append('<li>'+E(FL[f['field']])+'：'+E(f['value'])+'（'+E(scopes.get(f['scope'],f['scope']))+'） <a href="'+E(source['url'])+'">根拠</a>'+(' p.'+E(f['source_page']) if f.get('source_page') else '')+'</li>')
+                out.append('</ul></details>')
+        out.append('</section>')
+    return close(out)
 def main():
     data=build();outputs=render(data)
     for name,content in outputs.items():

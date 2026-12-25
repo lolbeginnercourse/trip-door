@@ -1228,9 +1228,58 @@
           "raw_requirements": {},
           "price_example": null,
           "supplemental_required_ids": []
+        },
+        {
+          "id": "inagi-short",
+          "title": "ペット家族稲城押立店一時預かり",
+          "chain": "dcm",
+          "requires": [
+            "pet_temporary_care"
+          ],
+          "rule_ids": [
+            "inagi_short_specific"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "事業者公式に1時間料金を案内、体重・予約・空き要確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:12_0487"
+          ],
+          "raw_requirements": {},
+          "price_example": {
+            "yen": 1100,
+            "unit": "ROOM S 1時間",
+            "formula": "1,100円 × 1",
+            "scope": "目安5kg以下、税込、繁忙期等の追加条件確認"
+          },
+          "supplemental_required_ids": [
+            "pet_temporary_care"
+          ]
+        },
+        {
+          "id": "ishikawa-short",
+          "title": "ペットランド石川店一時預かり",
+          "chain": "dcm",
+          "requires": [
+            "pet_temporary_care"
+          ],
+          "rule_ids": [
+            "ishikawa_short_specific"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "事業者公式に予約制の一時預かり案内、対象動物・料金要確認",
+          "kind": "primary",
+          "store_ids": [
+            "dcm:03_3004"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "pet_temporary_care"
+          ]
         }
       ],
-      "limit": "宿泊ペットホテル掲載だけでは一時預かり可能としない。"
+      "limit": "宿泊ペットホテル掲載だけでは一時預かり可能としない。DCM2店は個別提供主体の公式根拠で別途追加。"
     },
     {
       "id": "pet-overnight",
@@ -2252,6 +2301,68 @@
         }
       ],
       "limit": "購入時に税抜精算と決めつけない。国の制度と店舗受付を分ける。"
+    },
+    {
+      "id": "repair-brushcutter",
+      "category": "修理・貸出",
+      "title": "エンジン刈払機を修理してもらいたい",
+      "condition": "農機の具体的な種類と条件は個別確認",
+      "methods": [
+        {
+          "id": "repair-brushcutter-831",
+          "title": "近江八幡店ファーマーズカウンター",
+          "chain": "kohnan",
+          "requires": [
+            "farm_engine_repair"
+          ],
+          "rule_ids": [
+            "farm_engine_831"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "ファーマーズカウンターの明示的な修理案内、対象メーカー・機種・持込・料金要確認",
+          "kind": "primary",
+          "store_ids": [
+            "kohnan:831"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "farm_engine_repair"
+          ]
+        }
+      ],
+      "limit": "この調査範囲の店舗固有案内。他店の非対応・全国唯一は意味しない。"
+    },
+    {
+      "id": "farm-rental",
+      "category": "修理・貸出",
+      "title": "農業機械を借りたい",
+      "condition": "農機の具体的な種類と条件は個別確認",
+      "methods": [
+        {
+          "id": "farm-rental-831",
+          "title": "近江八幡店ファーマーズカウンター",
+          "chain": "kohnan",
+          "requires": [
+            "farm_machine_rental"
+          ],
+          "rule_ids": [
+            "farm_rental_831"
+          ],
+          "decision": "conditional_candidate",
+          "reason": "ファーマーズカウンターの明示的なレンタル案内、機種・期間・免許・料金要確認",
+          "kind": "primary",
+          "store_ids": [
+            "kohnan:831"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": [
+            "farm_machine_rental"
+          ]
+        }
+      ],
+      "limit": "この調査範囲の店舗固有案内。他店の非対応・全国唯一は意味しない。"
     }
   ]
 }

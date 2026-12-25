@@ -25,8 +25,8 @@ class PurposeTests(unittest.TestCase):
         cls.rules={r['id']:r for r in cls.p['rules']}
     def test_full_matrix(self):
         self.assertEqual(len(self.p['stores']),157)
-        self.assertEqual(len(self.p['scenarios']),48)
-        self.assertEqual(len(self.rows),7536)
+        self.assertEqual(len(self.p['scenarios']),50)
+        self.assertEqual(len(self.rows),7850)
         for q in self.p['scenarios']:
             self.assertEqual({i for a,i in self.rows if a==q},set(self.base))
         # All service-bearing stores have at least one purpose candidate, and all listed service IDs
@@ -122,18 +122,44 @@ class PurposeTests(unittest.TestCase):
                     self.assertTrue(a.get('scope'))
             # Generic provider policy does not silently become an individual store fact.
             self.assertNotIn('k_petplaza',r['rule_ids'])
-        self.assertEqual(len(seen),1848)
+        self.assertEqual(len(seen),1852)
         self.assertEqual(sum(r['capability_evidence']=='brand_policy_only' for r in self.p['condition_matrix']),8)
         self.assertEqual(len({r['store_id'] for r in self.p['condition_matrix']}),157)
+    def test_all_store_detail_sources(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        self.assertEqual({s['store_id'] for s in d['contexts']},set(self.base))
+        self.assertTrue(all(s['opening_hours'] for s in d['contexts']))
+        src={r['id']:r for r in d['sources']}
+        self.assertEqual(sum(r['retrieval']=='official_linked_provider_page' for r in src.values()),167)
+        self.assertEqual(len(d['provider_failures']),0)
+        self.assertEqual(len(d['dcm_provider_detail_rechecks']),16)
+        self.assertTrue(all(r['status']=='fetch_failed' for r in d['dcm_provider_detail_rechecks']))
+        for r in d['records']:
+            self.assertFalse(r['store_id']=='kohnan:327' and r['service_id']=='pet_grooming')
+            for f in r['fields']:self.assertIn(f['source_id'],src)
+        pp=[(r['store_id'],p) for r in d['records'] for p in r['price_examples'] if p['service_id']==r['service_id']]
+        self.assertEqual(len(pp),207)
+        self.assertEqual(len({i for i,p in pp}),70)
+        self.assertTrue(any(i=='dcm:12_0487' and p['yen']==4950 and p['unit']=='1泊' for i,p in pp))
+        self.assertTrue(any(i=='kohnan:205' and p['yen']==4500 and p['unit']=='1泊2日' for i,p in pp))
+        self.assertTrue(any(i=='kohnan:211' and '換算不可' in p['unit'] for i,p in pp))
+        matrix={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertNotIn(('kohnan:327','pet_grooming'),matrix)
+        for i in ('dcm:12_0487','dcm:03_3004'):self.assertEqual(self.get('pet-short',i),'conditional_candidate')
+        self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
+        self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
+        self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix']),7960)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix']),23524)
     def test_html_and_csv_reproducibility(self):
         generated=render(self.p)
         for k,v in generated.items():self.assertEqual((ROOT/k).read_bytes(),v.encode(),k)
-        for filename in ('facility-purpose-analysis.html','facility-purpose-store-matrix.html'):
+        for filename in ('facility-purpose-analysis.html','facility-purpose-store-matrix.html','facility-store-specific-conditions.html'):
             page=Page((ROOT/filename).read_text());self.assertIn('noindex,follow',page.robots)
         self.assertTrue(set(self.p['scenarios'])<=Page((ROOT/'facility-purpose-analysis.html').read_text()).ids)
         self.assertTrue(set(self.base)<=Page((ROOT/'facility-purpose-store-matrix.html').read_text()).ids)
         with (ROOT/'data/purpose-store-matrix.csv').open(newline='') as f:rows=list(csv.DictReader(f))
-        self.assertEqual(len(rows),7536);self.assertEqual({r['data_version'] for r in rows},{self.p['data_version']})
+        self.assertEqual(len(rows),7850);self.assertEqual({r['data_version'] for r in rows},{self.p['data_version']})
         for r in rows:self.assertEqual(r['status'],self.rows[(r['scenario_id'],r['store_id'])]['status'])
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
