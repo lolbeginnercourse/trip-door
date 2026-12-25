@@ -83,3 +83,20 @@ assert sum(bool(s['service']) for s in review) == 140
 for s in review:
     assert s['url'] == stores[s['store_id']]['source_url']
     assert bool(s['service']) == (s['status'] == 'listed')
+
+# Keep the dated follow-up separate from every generated baseline.
+import hashlib
+manifest = json.loads(Path('facility-analysis-pages-manifest.json').read_text())
+assert all(Path(name).is_file() for name in manifest['pages'])
+for chain in ('dcm', 'kohnan'):
+    baseline = json.loads(Path(f'facility-analysis-{chain}.json').read_text())
+    provenance = baseline['provenance']
+    assert hashlib.sha256(Path(provenance['source_file']).read_bytes()).hexdigest() == provenance['source_sha256']
+    search = json.loads(Path(f'facility-analysis-{chain}-search.json').read_text())
+    assert provenance['data_version'] == search['data_version']
+    def statuses(dataset):
+        return {s['store_id']: s['service_list_status'] for s in dataset['stores']}
+    assert statuses(baseline) == statuses(search)
+    coverage = baseline['aggregates']['service_list_coverage']['total']
+    assert coverage['service_list_rows'] == list(statuses(search).values()).count('listed')
+print(len(manifest['pages']), 'manifest entries checked')
