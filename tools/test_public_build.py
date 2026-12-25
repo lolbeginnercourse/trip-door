@@ -1,0 +1,84 @@
+import json,re,unittest,subprocess,shutil,contextlib,io
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from collections import defaultdict,deque
+from urllib.parse import urljoin,urlsplit
+from tools.build_public import build,verify,LinkCheck,DOMAIN,storefile,purposefile
+from tools.build_purpose_analysis import QUALIFIED
+from tools.supplemental_analysis import hours_review,price_groups
+ROOT=Path(__file__).resolve().parents[1]
+def read(p):return json.loads((ROOT/p).read_text())
+class PublicBuildTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp=TemporaryDirectory();cls.out=Path(cls.temp.name)/'site';cls.manifest=build(cls.out)
+        cls.p=read('data/purpose-analysis.json');cls.d=read('data/store-detail-additions-20261226.json')
+        cls.rows={(r['scenario_id'],r['store_id']):r for r in cls.p['results']}
+    @classmethod
+    def tearDownClass(cls):cls.temp.cleanup()
+    def test_full_build_link_and_metadata(self):
+        with contextlib.redirect_stdout(io.StringIO()):verify(self.out)
+        self.assertEqual(len(list(self.out.rglob('*.html'))),338)
+        self.assertEqual(len(self.manifest['approved_pages']),0)
+        self.assertFalse((self.out/'sitemap.xml').exists())
+    def test_all_current_pages_reachable(self):
+        seen={'index.html'};queue=deque(seen)
+        while queue:
+            f=queue.popleft();parser=LinkCheck();parser.feed((self.out/f).read_text())
+            for link in parser.links:
+                u=urlsplit(urljoin(DOMAIN+f,link));target=u.path.lstrip('/') or 'index.html'
+                if u.hostname=='mainitiworakunisuru.com' and target.endswith('.html') and target not in seen:
+                    seen.add(target);queue.append(target)
+        self.assertTrue({storefile(i) for i in self.p['stores']}<=seen)
+        self.assertTrue({purposefile(i) for i in [*self.p['scenarios'],*self.p['condition_questions']]}<=seen)
+        self.assertTrue({x.relative_to(self.out).as_posix() for x in self.out.glob('facility-analysis-*-service-*.html')}<=seen)
+    def test_candidates_are_not_listing_only(self):
+        for row in self.rows.values():
+            self.assertFalse(row['sole_positive_in_selected_prefecture'] and row['status'] not in QUALIFIED)
+            for x in row['same_prefecture_candidates']:self.assertIn(x['status'],QUALIFIED)
+            for x in row['same_prefecture_research_leads']:self.assertEqual(x['status'],'listing_only')
+        for q in ('own-wood','own-hemming','wood-steel'):
+            self.assertFalse(any(r['same_prefecture_candidates'] for (key,_),r in self.rows.items() if key==q))
+        r=self.rows['pet-overnight','dcm:12_0487'];self.assertEqual(r['status'],'conditional_candidate')
+        self.assertTrue(any('provider-extra:inagi' in x.get('specific_source_ids',[]) for x in r['routes']))
+        self.assertEqual(self.rows['bicycle-share','kohnan:831']['status'],'listing_only')
+    def test_dates_and_service_scope(self):
+        hours=hours_review(self.d);self.assertEqual(len(hours),157)
+        self.assertEqual(sum(h['not_recurring'] for h in hours.values()),114)
+        for dt in ('2027-01-02','2027-01-03'):
+            x=next(x for x in hours['dcm:02_4563']['dated_exceptions'] if x['date']==dt)
+            self.assertIn('10:00～18:00',x['store_statement']);self.assertEqual(x['department_note'],'セキュリティーセンター休業')
+        camp=hours['kohnan:691'];self.assertIsNone(camp['valid_until']);self.assertIn('翌週へ転用しない',camp['scope']);self.assertFalse(camp['dated_exceptions'])
+    def test_honest_supplemental(self):
+        d=read('data/supplemental-store-facts-20261226.json');self.assertEqual(len(d['camp_contacts']),8)
+        self.assertEqual(len(d['specialty_facilities']),7)
+        self.assertEqual(d['sources']['camp-closure-cached']['status'],'historical_search_cache_direct_404')
+        text=(self.out/storefile('kohnan:571')).read_text()
+        self.assertIn('原ページ直接取得は404',text);self.assertIn('一般修理の候補には含めません',text)
+    def test_price_labels_not_total_or_cross_region(self):
+        groups=price_groups(self.d,self.p['stores']);self.assertEqual(len(groups),14)
+        for g in groups:
+            self.assertGreater(g['published_label_difference_yen'],0)
+            self.assertTrue(all(self.p['stores'][x['store_id']]['prefecture_code']==g['prefecture_code'] and x['unit']==g['unit'] and x['tax']==g['tax'] and x['label']==g['label'] and not x['lower_bound'] for x in g['entries']))
+            self.assertIn('支払総額',g['scope'])
+    def test_split_sizes_addresses_canonical_and_archive(self):
+        for file,limit in [('facility-purpose-analysis.html',70000),('facility-purpose-store-matrix.html',65000),('facility-store-specific-conditions.html',200000)]:
+            self.assertLess((self.out/file).stat().st_size,limit)
+        for i,st in self.p['stores'].items():
+            text=(self.out/storefile(i)).read_text();self.assertIn(st['address'],text);self.assertIn('application/ld+json',text)
+        for chain,expected in [('dcm','33/43'),('kohnan','87/114')]:
+            text=(self.out/f'facility-analysis-{chain}-service-pet_hotel.html').read_text();self.assertIn(expected,text);self.assertIn('旧版',text)
+    @unittest.skipUnless(shutil.which('node'),'Node unavailable')
+    def test_search_examples(self):
+        code="""const s=require('./tools/facility-search.js'),rows=require(process.argv[1]);for(const [q,path] of [["コーナン福知山",null],["15インチタイヤ","purpose-tire-carry15.html"],["大阪でペットホテル",null],["DCMなんば","store-dcm-02_4563.html"],["ＣＡＭＰ ＤＥＰＯＴ 大和","store-kohnan-691.html"],["自転車修理",null]]){const r=s.find(rows,q);if(!r.length||path&&!r.some(e=>e.path===path))throw Error(q);}if(s.find(rows,"絶対存在しない施設XYZ").length)throw Error("false positive");"""
+        subprocess.run(['node','-e',code,str(self.out/'data/facility-search-index.json')],cwd=ROOT,check=True)
+    def test_benchmark_manual_assertions(self):
+        cases=read('tools/facility-answer-benchmark.json')
+        self.assertGreaterEqual(len(cases['manual_cases']),16)
+        for c in cases['manual_cases']:
+            if 'scenario_id' in c:
+                self.assertEqual(self.rows[c['scenario_id'],c['store_id']]['status'],c['expected_status'],c['query'])
+            if 'required_text' in c:
+                body=(self.out/c['page']).read_text()
+                for token in c['required_text']:self.assertIn(token,body,c['query'])
+if __name__=='__main__':unittest.main()

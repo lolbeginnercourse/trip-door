@@ -1,20 +1,21 @@
-"""Offline candidate only. Never publish the output before editorial approval."""
+"""Offline review candidate. Publishing a sitemap before approval would contradict noindex."""
+import argparse,json,sys,contextlib
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
-import sys
-
-base = 'https://mainitiworakunisuru.com/'
-topics = ['embroidery', 'laminate', 'photo', 'randoseru', 'tshirt', 'wood']
-approved_scope = {'index.html', 'method.html', 'status.html', 'research.html',
-                  'knowledge.html', 'photo-report.html', 'embroidery-report.html',
-                  'laminate-report.html', *(f'topics/{topic}.html' for topic in topics)}
-root = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-titles = set()
-for path in sorted(approved_scope):
-    html = Path(path).read_text()
-    title = html.split('<title>')[1].split('</title>')[0]
-    assert title.strip() and title not in titles and '<h1' in html and '<main' in html
-    titles.add(title)
-    ET.SubElement(ET.SubElement(root, 'url'), 'loc').text = base + ('' if path == 'index.html' else path)
-ET.indent(root)
-ET.ElementTree(root).write(sys.stdout.buffer, encoding='utf-8', xml_declaration=True)
+from tools.build_public import build,verify,DOMAIN
+def candidate_xml(manifest):
+    root=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for path in manifest['candidate_pages']:
+        node=ET.SubElement(root,'url')
+        ET.SubElement(node,'loc').text=DOMAIN+path
+        ET.SubElement(node,'lastmod').text='2026-12-26'
+    ET.indent(root)
+    return ET.tostring(root,encoding='utf-8',xml_declaration=True)
+if __name__=='__main__':
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--candidate',action='store_true');a=ap.parse_args()
+    if not a.candidate:raise SystemExit('No approved indexable pages. Use --candidate only for private review.')
+    with TemporaryDirectory() as d:
+        target=Path(d)/'site';m=build(target)
+        with contextlib.redirect_stdout(sys.stderr):verify(target)
+        sys.stdout.buffer.write(candidate_xml(m))

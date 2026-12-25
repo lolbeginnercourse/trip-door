@@ -1,0 +1,232 @@
+"""Create a deterministic, allowlisted static deployment. Drafts never become indexable automatically."""
+import argparse, html, json, re, shutil, hashlib
+from pathlib import Path
+from collections import defaultdict, Counter
+from urllib.parse import urlsplit, urljoin, unquote
+from html.parser import HTMLParser
+from xml.etree import ElementTree as ET
+from tools.supplemental_analysis import hours_review, price_groups
+from tools.build_purpose_analysis import STATUS, QUALIFIED, E, page, close, read
+
+ROOT=Path(__file__).resolve().parents[1]
+DOMAIN='https://mainitiworakunisuru.com/'
+PUBLIC_DATA=set('claims.json verified-facts.json decision-examples.json embroidery-calculations.csv knowledge.json kohnan-review.csv laminate-prices.csv laminate-prices.json listing-snapshot-changes.csv listing-snapshot-search.json listing-snapshot.csv listing-snapshot.json photo-cd-calculations.csv photo-comparisons.json photo-delivery-calculations.csv purpose-analysis.json purpose-condition-matrix.csv purpose-store-matrix.csv services.csv services.json source-audit.csv store-detail-additions-20261226.json'.split())
+ARCHIVE_JSON={f'facility-analysis-{ch}{suffix}.json' for ch in ('dcm','kohnan') for suffix in ('','-cooccurrence','-search')}
+SECTION=re.compile(r'<section id="([^"]+)">(.*?)</section>',re.S)
+IDS=re.compile(r'\bid="([^"]+)"')
+def storefile(i):return 'store-'+i.replace(':','-')+'.html'
+def purposefile(i):return 'purpose-'+i.replace('_','-')+'.html'
+def strip_tags(x):return html.unescape(re.sub('<[^>]+>','',x)).strip()
+def write(out,name,value):
+    p=out/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(value,encoding='utf-8')
+def head(body,name,desc=None,structured=None,archive=False):
+    if '</head>' not in body:
+        body=re.sub(r'(<html[^>]*>)',r'\1<head>',body,count=1)
+        body=re.sub(r'(<main\b)',r'</head><body>\1',body,count=1)
+        if '</body>' not in body:body=body.replace('</html>','</body></html>')
+    title=strip_tags(re.search(r'<title>(.*?)</title>',body,re.S).group(1))
+    if archive:
+        body=re.sub(r'<title>(.*?)</title>',r'<title>旧版・履歴｜\1</title>',body,count=1,flags=re.S)
+    if not re.search(r'<meta\s+name="description"',body):
+        desc=desc or title+'。選定店舗と公開情報に基づく比較・根拠・制限。'
+        body=body.replace('</head>','<meta name="description" content="'+E(desc)+'"></head>',1)
+    body=re.sub(r'<link\s+rel="canonical"[^>]*>','',body,flags=re.I)
+    canon=DOMAIN+('' if name=='index.html' else name)
+    extra='<link rel="canonical" href="'+E(canon)+'">'
+    if structured:
+        graph={'@context':'https://schema.org','@graph':[{'@type':'WebPage','name':title,'url':canon,'inLanguage':'ja','description':desc,'dateModified':'2026-12-26'}, {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'ホーム','item':DOMAIN},{'@type':'ListItem','position':2,'name':'店舗比較','item':DOMAIN+'facility-purpose-analysis.html'},{'@type':'ListItem','position':3,'name':title,'item':canon}]}]}
+        extra+='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+    return body.replace('</head>',extra+'</head>',1)
+def nav_stub(match,filename,title):
+    ident,body=match.groups()
+    allids=IDS.findall(body)
+    # Preserve every historic fragment without repeating large stale bodies.
+    return '<section id="'+E(ident)+'"><h2><a href="'+E(filename)+'">'+E(title)+'</a></h2>'+''.join('<span id="'+E(a)+'"><a href="'+E(filename)+'#'+E(a)+'">該当箇所</a></span> ' for a in allids)+'</section>'
+def archive_banner(body,name,snap):
+    m=re.fullmatch(r'facility-analysis-(dcm|kohnan)-service-(.+)\.html',name)
+    change=''
+    if m:
+        chain,key=m.groups();new=next((r for r in snap['chains'][chain]['services'] if r['id']==key),None)
+        if new:change=f' 最新版では名称掲載 {new["P"]}/{new["N"]}店（2026-12-26）。'
+        else:change=' 最新版の分類と一致しない履歴IDです。'
+    notice='<aside class="fa-card"><p><strong>旧版（2026-12-24）・現在の利用判定には使わないでください。</strong>'+E(change)+' <a href="facility-listing-snapshot.html">最新掲載観測</a> ／ <a href="facility-purpose-analysis.html">最新目的別比較</a> ／ <a href="facility-history.html">履歴一覧</a>。掲載数は実利用数ではありません。</p></aside>'
+    if '<!-- listing-snapshot-notice:start -->' in body:
+        return re.sub(r'<!-- listing-snapshot-notice:start -->.*?<!-- listing-snapshot-notice:end -->',lambda _:notice,body,flags=re.S)
+    return re.sub(r'(<main[^>]*>)',lambda m:m[1]+notice,body,count=1)
+def build(out):
+    if out.resolve()==ROOT or ROOT in out.resolve().parents and out.name!='dist':raise ValueError('output must be outside source or dist')
+    if out.exists():shutil.rmtree(out)
+    out.mkdir(parents=True)
+    p=read('data/purpose-analysis.json');snap=read('data/listing-snapshot.json');detail=read('data/store-detail-additions-20261226.json')
+    stores=p['stores'];profiles=p['store_profiles'];sc=p['scenarios'];qs=p['condition_questions']
+    srcs={x['id']:x for x in detail['sources']}
+    sdata={x['store_id']:x for x in snap['stores']}
+    rec=defaultdict(list)
+    for r in detail['records']:rec[r['store_id']].append(r)
+    sr=defaultdict(list);qr=defaultdict(list)
+    for r in p['results']:sr[r['store_id']].append(r);qr[r['scenario_id']].append(r)
+    originals={n:(ROOT/n).read_text() for n in ('facility-purpose-analysis.html','facility-purpose-store-matrix.html','facility-store-specific-conditions.html')}
+    sections={n:{m[1]:m[0] for m in SECTION.finditer(b)} for n,b in originals.items()}
+    a,b,c=sections.values()
+    supplemental=read('data/supplemental-store-facts-20261226.json')
+    hours=hours_review(detail);prices=price_groups(detail,stores)
+    write(out,'data/store-hours-review.json',json.dumps(hours,ensure_ascii=False,separators=(',',':')))
+    write(out,'data/price-label-comparison.json',json.dumps(prices,ensure_ascii=False,separators=(',',':')))
+    write(out,'data/supplemental-store-facts-20261226.json',json.dumps(supplemental,ensure_ascii=False,separators=(',',':')))
+    records=[];candidate_pages=[];archive=[]
+    for i,st in stores.items():
+        name=storefile(i);title=st['official_name']+'の利用条件・サービス比較'
+        pr=profiles[i];qrows=sr[i]
+        qualified=[r for r in qrows if r['status'] in QUALIFIED]
+        leads=[r for r in qrows if r['status']=='listing_only']
+        # Store-specific synthetic comparison is limited to exact predicates, not signature rarity.
+        local=[r for r in qualified if r['sole_positive_in_selected_prefecture']]
+        summary=f'{st["official_name"]}（{st["address"]}）は選定157店中の1店。条件根拠付き目的{len(qualified)}件、掲載のみ{len(leads)}件、個店スコープ条件{pr["individual_scope_field_cells"]}欄。'
+        out_html=page(title)+['<p>'+E(summary)+'</p><p>公式確認日 <time datetime="2026-12-26">2026年12月26日</time>。店の営業とサービス受付は別。実利用保証・全国唯一の意味ではありません。<a href="'+E(st['source_url'])+'">公式店舗</a></p>']
+        if local:
+            out_html.append('<h2>この調査範囲で条件根拠のある候補が当店だけの目的</h2><ul>'+''.join('<li><a href="'+purposefile(r['scenario_id'])+'">'+E(sc[r['scenario_id']]['definition']['title'])+'</a>：'+E(STATUS[r['status']])+'</li>' for r in local)+'</ul><p>対象地域全店舗の唯一性ではありません。掲載だけの調査先は除外。</p>')
+        # Detailed evidence first, then comparative matrix. Avoid repeating the same outer ID.
+        out_html.extend([c[i],b[i].replace('id="'+i+'"','id="purpose-'+i+'"',1)])
+        if hours[i]['dated_exceptions']:
+            out_html.append('<h2>日付指定の特別営業（店舗と部門を区別）</h2><ul>'+''.join('<li><time datetime="'+x['date']+'">'+x['date']+'</time>：'+E(x['store_statement'])+'。<a href="'+E(st['source_url'])+'">公式店舗情報</a></li>' for x in hours[i]['dated_exceptions'])+'</ul>')
+        if i in supplemental['camp_contacts']:
+            r=supplemental['camp_contacts'][i];source=supplemental['sources'][r['source']]
+            out_html.append('<h2>ブランド公式で照合した店舗窓口</h2><p>店舗電話：'+E(r['phone'])+'。通常時間の掲載：'+E(r['ordinary_hours'])+'（特別営業時間・個別サービス受付とは別）。<a href="'+E(source['url'])+'">ブランド店舗一覧</a>（確認日2026-12-26）</p>')
+        if i in supplemental['specialty_facilities']:
+            r=supplemental['specialty_facilities'][i];source=supplemental['sources'][r['source']]
+            out_html.append('<h2>メーカー公式確認の専門売場</h2><p>'+E(r['name'])+'。専門売場の掲載のみ。修理・レンタル・試用・在庫は未確認。'+E(r.get('note',''))+' <a href="'+E(source['url'])+'">メーカー店舗一覧</a>（確認日2026-12-26）</p>')
+        if i in supplemental['historical_leads']:
+            r=supplemental['historical_leads'][i];source=supplemental['sources'][r['source']]
+            out_html.append('<h2>閉店後の相談先に関する過去の案内（現在未確認）</h2><p>'+E(r['fact'])+' 2025-04-25の公式告知を検索キャッシュで確認、原ページ直接取得は404。<a href="'+E(supplemental['sources']['camp-directory']['url'])+'">現在の店舗窓口</a>へ確認が必要です。一般修理の候補には含めません。</p>')
+        related=[(n,g) for n,g in enumerate(prices,1) if any(e['store_id']==i for e in g['entries'])]
+        if related:
+            out_html.append('<h2>同都道府県の公開料金区分比較</h2><ul>'+ ''.join('<li><a href="facility-price-label-comparison.html#group-'+str(n)+'">'+E(g['label']+' '+g['unit'])+'</a>：掲載料金区分の差 '+E(g['published_label_difference_yen'])+'円。条件・追加費用は同一と限りません。</li>' for n,g in related)+'</ul>')
+        write(out,name,head(close(out_html),name,summary,True))
+        records.append({'title':st['official_name'],'path':name,'keywords':st['address']+' '+ ' '.join(v['label'] for v in sdata[i]['listings'].values())+' '+ ' '.join(sc[r['scenario_id']]['definition']['title'] for r in qualified+leads),'summary':summary,'type':'店舗'})
+        if pr['individual_scope_field_cells']>=4 and len(qualified)>=2:candidate_pages.append(name)
+    for i,info in {**sc,**qs}.items():
+        name=purposefile(i);title=info['definition']['title'] if i in sc else info['title']
+        if i in sc:
+            rows=qr[i];counts=Counter(r['status'] for r in rows)
+            summary=f'選定157店舗の比較：条件根拠付き{sum(counts[k] for k in QUALIFIED)}店、掲載のみ{counts["listing_only"]}店、明示不一致{counts["condition_excluded"]}店。残りは部分掲載・共通制度または根拠不足。全国全店の提供率ではありません。'
+            useful=sum(counts[k] for k in QUALIFIED)>0 and (bool(info['price_comparison']) or counts['documented_fit']>0 or counts['condition_excluded']>0)
+            if useful:candidate_pages.append(name)
+        else:
+            counts=info['counts'];summary='選定157店：'+ '、'.join(f'{k} {v}店' for k,v in [('対象料金・受付根拠あり',counts.get('listing_candidate',0)),('条件不一致',counts.get('condition_excluded',0)),('制限・適用確認',counts.get('conditional_restriction',0)),('質問固有の根拠不足',counts.get('unknown',0))])+'。実際の予約・受付は未確認。'
+            if counts.get('condition_excluded',0) or counts.get('conditional_restriction',0):candidate_pages.append(name)
+        content=page(title)+['<p>'+E(summary)+'</p><p>根拠確認日 <time datetime="2026-12-26">2026年12月26日</time>。条件根拠と単なる名称掲載を分け、追加条件は公式で確認してください。</p>',a[i]]
+        # For tyre comparison expose all five actual like-for-like examples, not just endpoints.
+        if i=='tire-carry15':
+            content.append('<h2>同条件の5店舗・明示料金比較</h2><p>持込の新品15インチ国産タイヤ4本・TPMSなしの公開価格例。地域が異なるため最寄りや支払総額の保証ではありません。</p><ul>')
+            for r in sorted(detail['tire_price_examples'],key=lambda r:r['yen']):
+                content.append('<li><a href="'+storefile(r['store_id'])+'">'+E(stores[r['store_id']]['official_name'])+'</a>：'+E(f'{r["yen"]:,}円')+'。<a href="'+E(stores[r['store_id']]['source_url'])+'">公式店舗・個店根拠は店舗ページ</a></li>')
+            content.append('</ul>')
+        write(out,name,head(close(content),name,summary,True))
+        records.append({'title':title,'path':name,'keywords':(info['definition']['condition']+' '+ ' '.join(m['title'] for m in info['definition']['methods']) if i in sc else 'ペットホテル 犬 猫 宿泊 予約'),'summary':summary,'type':'目的'})
+    pricepage=page('同都道府県の公開ペット料金区分比較')+['<p>同じ名称・単位・税込表記の公式料金区分についての差分。部屋、体重、追加費用、適用日、受付条件が同一とは限りません。最安順位や利用保証ではありません。料金表を個別確認してください。</p><p>根拠確認日 <time datetime="2026-12-26">2026-12-26</time>。<a href="data/price-label-comparison.json">比較データ</a></p>']
+    for n,g in enumerate(prices,1):
+        pref=stores[g['entries'][0]['store_id']]['prefecture']
+        pricepage.append('<section id="group-'+str(n)+'"><h2>'+E(pref+'・'+g['label']+' '+g['unit'])+'</h2><p>同区分の公開額の差：'+E(g['published_label_difference_yen'])+'円。'+E(g['scope'])+'</p><ul>')
+        for e in g['entries']:
+            source=srcs[e['source_id']];link=source['url']+('#page='+str(e['page']) if e.get('page') and '#' not in source['url'] else '')
+            pricepage.append('<li><a href="'+storefile(e['store_id'])+'">'+E(stores[e['store_id']]['official_name'])+'</a>：'+E(f'{e["yen"]:,}円（{e["tax"]}・{e["unit"]}）')+' <a href="'+E(link)+'">公式価格表</a> '+E(e['condition'])+'</li>')
+        pricepage.append('</ul></section>')
+    write(out,'facility-price-label-comparison.html',head(close(pricepage),'facility-price-label-comparison.html','選定店舗の同都道府県・公開料金区分の差。総額や受付保証ではありません。',True))
+    if prices:candidate_pages.append('facility-price-label-comparison.html')
+    # Static original hubs remain navigable with old link fragments.
+    for base,body in originals.items():
+        if base=='facility-purpose-analysis.html':
+            body=SECTION.sub(lambda m:nav_stub(m,purposefile(m[1]),sc[m[1]]['definition']['title'] if m[1] in sc else qs[m[1]]['title']),body)
+        else:
+            body=SECTION.sub(lambda m:nav_stub(m,storefile(m[1]),stores[m[1]]['official_name']),body)
+        write(out,base,head(body,base))
+    for f in sorted(list(ROOT.glob('*.html'))+list((ROOT/'topics').glob('*.html'))):
+        relative=f.relative_to(ROOT).as_posix()
+        if relative in originals:continue
+        body=f.read_text();old='<!-- listing-snapshot-notice:start -->' in body or bool(re.fullmatch(r'facility-analysis-(?:dcm|kohnan)-(?:service|region)-.+\.html',relative))
+        if old:
+            archive.append((relative,strip_tags(re.search(r'<title>(.*?)</title>',body,re.S).group(1))))
+            body=archive_banner(body,relative,snap)
+        # Internal unexecuted benchmark is deliberately not a public download.
+        body=re.sub(r'<a\b[^>]*href="(?:\.\./)?data/citation-benchmark\.csv"[^>]*>(.*?)</a>',r'\1（内部評価用、AI検索実測未実施）',body,flags=re.S)
+        if relative=='index.html':
+            body=body.replace('</h1>','</h1><p><a href="facility-price-label-comparison.html">地域の公開料金区分比較</a> ／ <a href="facility-search.html">店舗・利用目的・地域から検索（157店）</a> ／ <a href="method-current.html">現在の調査方法・注意事項</a></p>',1)
+        write(out,relative,head(body,relative,archive=old))
+    history=page('店舗分析の旧版・履歴')+['<p>ここは比較履歴のみ。最新の店舗利用条件は<a href="facility-purpose-analysis.html">現在の比較</a>へ。</p><ul>'+''.join('<li><a href="'+E(n)+'">'+E(t)+'</a></li>' for n,t in archive)+'</ul>']
+    write(out,'facility-history.html',head(close(history),'facility-history.html'))
+    method=page('調査方法・データの範囲と限界')+['<p>この版は2026年12月26日に公開公式ページを取得した選定157店舗（DCM43、コーナン114）の比較記録です。特徴店舗として選定された記録集合で、全店抽出や無作為標本ではありません。全国の割合・最寄り・唯一性・予約成立を示しません。</p><h2>判定の区別</h2><p>店舗固有条件、チェーン共通条件、掲載のみ、条件不一致、根拠不足を区別します。掲載のみは調査先で、条件が合う比較候補ではありません。地域の候補順は根拠・同市区町村を優先し、距離は計算していません。</p><h2>検証と更新</h2><p>確認日と適用日を区別します。特別営業時間は取得週の記録で翌週へ転用せず、日付を越えた情報は公式で確認してください。受入・料金・営業時間は訪問前に提供者へ確認。根拠不足は利用不可ではありません。自動リンク・判定検証と実際のAI引用は別で、後者は未実施です。</p><h2>公開準備</h2><p>運営者情報、正式な訂正窓口、データ利用条件は設定待ちです。検索公開承認まで全ページをnoindexに維持しています。</p><p><a href="facility-listing-snapshot.html">根拠データ</a> ／ <a href="facility-history.html">旧版履歴</a></p>']
+    write(out,'method-current.html',head(close(method),'method-current.html'))
+    search=page('店舗・利用目的検索')+['<p>選定157店舗および64目的・個別条件を検索できます。候補は利用保証ではありません。</p><form id="facility-search-form"><label for="facility-query">店舗名・地域・目的</label> <input id="facility-query" type="search" placeholder="例：コーナン 福知山 ペットホテル"><button>検索</button></form><p id="facility-count" role="status"></p><ul id="facility-results"></ul><noscript>JavaScriptなしでも次の一覧から選択できます。</noscript><h2>全店舗・目的一覧</h2><ul>'+''.join('<li><a href="'+E(r['path'])+'">'+E(r['title'])+'</a></li>' for r in records)+'</ul><script src="facility-search.js" defer></script>']
+    write(out,'facility-search.html',head(close(search),'facility-search.html'))
+    write(out,'data/facility-search-index.json',json.dumps(records,ensure_ascii=False,separators=(',',':')))
+    shutil.copyfile(ROOT/'tools/facility-search.js',out/'facility-search.js')
+    for name in ('style.css','site.js',*ARCHIVE_JSON):
+        shutil.copyfile(ROOT/name,out/name)
+    for name in PUBLIC_DATA:shutil.copyfile(ROOT/'data'/name,out/'data'/name)
+    shutil.copytree(ROOT/'assets',out/'assets')
+    # Resolve current anchor links to the independent canonical pages; retain archive links.
+    targets={}
+    for key,section in a.items():
+        for anchor in IDS.findall(section):targets[('facility-purpose-analysis.html',anchor)]=purposefile(key)+'#'+anchor
+    for key,section in b.items():
+        for anchor in IDS.findall(section):targets[('facility-purpose-store-matrix.html',anchor)]=storefile(key)+'#'+('purpose-'+anchor if anchor==key else anchor)
+    for key,section in c.items():
+        for anchor in IDS.findall(section):targets[('facility-store-specific-conditions.html',anchor)]=storefile(key)+'#'+anchor
+    for f in out.glob('*.html'):
+        body=f.read_text()
+        body=re.sub(r'href="(facility-purpose-analysis\.html|facility-purpose-store-matrix\.html|facility-store-specific-conditions\.html)#([^"]+)"',lambda m:'href="'+E(targets.get((m[1],m[2]),m[1]+'#'+m[2]))+'"',body)
+        # Same-document matrix candidate links originated on the shared hub; now point to the store.
+        if f.name.startswith('store-'):
+            body=re.sub(r'href="#((?:dcm|kohnan):[^"#]+)"',lambda m:'href="'+E(storefile(m[1]))+'#'+E(m[1])+'"' if m[1] in stores else m[0],body)
+        f.write_text(body)
+    # Site remains unindexed pending explicit publication review. No contradictory generic disallow.
+    shutil.copyfile(ROOT/'robots.txt',out/'robots.txt')
+    # This is a private candidate manifest, not a public sitemap. Approved pages are currently zero.
+    manifest={'price_label_group_count':len(prices),'dated_exception_count':sum(len(x['dated_exceptions']) for x in hours.values()),'mode':'review_noindex','candidate_pages':sorted(candidate_pages),'approved_pages':[],'blocked_by':['運営者・訂正窓口・データ利用条件未設定','公開承認未実施','実クローラー・検索掲載未検証'],'data_version':p['data_version']}
+    settings=read('tools/publication-settings.json')
+    if settings['publication_approved']:
+        # Do not infer approval, operator identity, policies or contact from private user information.
+        required=('operator_name','correction_contact_url','data_terms_url','privacy_policy_url','approved_data_version')
+        if not all(str(settings.get(k,'')).strip() for k in required):raise ValueError('Missing verified publication information')
+        if settings['approved_data_version']!=p['data_version']:raise ValueError('Publication approval refers to a different dataset')
+        approved=set(settings['approved_paths'])
+        if not approved or not approved<=set(candidate_pages):raise ValueError('Only reviewed candidates may be approved')
+        # Actual release requires verified on-site policy/contact pages and an editorial review,
+        # not just flipping a boolean. This review build intentionally refuses production indexing.
+        raise ValueError('Indexing release requires separate verified operator/policy/contact integration and approval')
+    return manifest
+
+class LinkCheck(HTMLParser):
+    def __init__(self):super().__init__();self.ids=set();self.links=[];self.robots=[];self.canonical=[];self.duplicates=[]
+    def handle_starttag(self,tag,atts):
+        a=dict(atts)
+        if 'id' in a:
+            if a['id'] in self.ids:self.duplicates.append(a['id'])
+            self.ids.add(a['id'])
+        for k in ('href','src','action'):
+            if a.get(k):self.links.append(a[k])
+        if tag=='meta' and a.get('name')=='robots':self.robots.append(a.get('content'))
+        if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
+def verify(out):
+    pages={}
+    for f in out.rglob('*.html'):
+        n=f.relative_to(out).as_posix();x=LinkCheck();x.feed(f.read_text());pages[n]=x
+        assert not x.duplicates,(n,x.duplicates)
+        assert x.robots==['noindex,follow'],(n,x.robots)
+        assert x.canonical==[DOMAIN+('' if n=='index.html' else n)],(n,x.canonical)
+    errors=[]
+    for n,x in pages.items():
+        for link in x.links:
+            u=urlsplit(urljoin(DOMAIN+n,link))
+            if u.hostname!='mainitiworakunisuru.com':continue
+            target=unquote(u.path.lstrip('/')) or 'index.html'
+            if not (out/target).is_file() or u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
+                errors.append((n,link))
+    assert not errors,errors[:30]
+    assert not (out/'tools').exists() and not (out/'docs').exists() and not (out/'data/citation-benchmark.csv').exists()
+    print('deployable HTML',len(pages),'links',sum(len(x.links) for x in pages.values()),'errors',len(errors),'indexable',0)
+if __name__=='__main__':
+    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,default=ROOT/'dist');ap.add_argument('--manifest',type=Path);a=ap.parse_args()
+    manifest=build(a.out);verify(a.out)
+    if a.manifest:a.manifest.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+    print('publication candidates (NOT approved)',len(manifest['candidate_pages']))

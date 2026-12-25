@@ -1,2 +1,11 @@
+# Search crawlers can read the per-page noindex directives in the review version.
 User-agent: *
+Allow: /
+User-agent: GPTBot
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: CCBot
 Disallow: /

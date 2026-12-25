@@ -1,0 +1,28 @@
+{
+  "checked_jst": "2026-12-26",
+  "sources": {
+    "camp-directory": {"url": "https://www.camp-depot.com/shop/", "sha256": "184fe5e519666071e38598f78ec450ac48af3be348332a63aa47b53fd6b57448", "scope": "ブランド公式の店舗名・住所・電話を照合。通常営業時間表記は特別営業時間を上書きしない。"},
+    "captain-directory": {"url": "https://www.captainstag.net/shop/", "sha256": "4782c10c618350c70b7098e00f4ff4b01215e27938a3fafa324fbe8aaf4dc059", "scope": "メーカー公式店舗一覧。店舗内の専門売場のみ。レンタル・修理・試用・在庫の根拠ではない。"},
+    "camp-closure-cached": {"url": "https://www.camp-depot.com/%E3%80%90campdepot%E6%A9%BF%E5%8E%9F%E9%A6%99%E4%B9%85%E5%B1%B1%E5%BA%97%E3%80%91%E9%96%89%E5%BA%97%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/", "published": "2025-04-25", "status": "historical_search_cache_direct_404", "scope": "過去の公式告知は検索キャッシュで確認。原ページ直接取得404、現在受付は未確認。ブランド一覧のHTMLコメントは公開案内として採用しない。"}
+  },
+  "camp_contacts": {
+    "kohnan:571": {"phone":"072-272-5757","ordinary_hours":"10:00–19:00","source":"camp-directory"},
+    "kohnan:573": {"phone":"087-876-6605","ordinary_hours":"10:00–19:00","source":"camp-directory"},
+    "kohnan:574": {"phone":"077-574-5700","ordinary_hours":"10:00–19:00","source":"camp-directory"},
+    "kohnan:575": {"phone":"059-382-5705","ordinary_hours":"10:00–19:00","source":"camp-directory"},
+    "kohnan:576": {"phone":"072-430-5715","ordinary_hours":"10:00–19:00","source":"camp-directory"},
+    "kohnan:690": {"phone":"079-271-5700","ordinary_hours":"10:00–19:00","source":"camp-directory"},
+    "kohnan:691": {"phone":"046-200-5761","ordinary_hours":"10:00–19:00","source":"camp-directory"},
+    "kohnan:692": {"phone":"045-348-0057","ordinary_hours":"日・祝10:00–21:00。月〜土の公式表記に誤記があり未確定","source":"camp-directory"}
+  },
+  "specialty_facilities": {
+    "dcm:01_0208":{"source":"captain-directory","name":"CAPTAIN STAG STAND"},
+    "dcm:01_0268":{"source":"captain-directory","name":"CAPTAIN STAG STAND","note":"メーカーの住所表記は旧行政区（東区）。店舗と町名・番地は一致。現住所は店舗公式を優先。"},
+    "dcm:03_3108":{"source":"captain-directory","name":"CAPTAIN STAG STAND"},
+    "kohnan:571":{"source":"captain-directory","name":"CAPTAIN STAG STAND","note":"メーカーの郵便番号は店舗公式と不一致。店舗名・市区町村・町名番地が一致。郵便番号は採用しない。"},
+    "kohnan:573":{"source":"captain-directory","name":"CAPTAIN STAG STAND"},
+    "kohnan:574":{"source":"captain-directory","name":"CAPTAIN STAG STAND"},
+    "kohnan:575":{"source":"captain-directory","name":"CAPTAIN STAG STAND"}
+  },
+  "historical_leads": {"kohnan:571":{"source":"camp-closure-cached","fact":"2025年5月18日閉店のCAMP DEPOT橿原香久山店で購入した商品の返品・交換・修理の相談先として、鳳東町店が当時案内されていた。現在の受付、他店購入品、店頭修理は確認できていない。"}}
+}

@@ -1,0 +1,1410 @@
+{
+  "scope": "内部の回答検証。実AI検索の掲載・引用評価は全件未実施。掲載確認と利用可否を区別する。",
+  "manual_cases": [
+    {
+      "query": "コーナン亀岡大井店で他店購入の板を切ってくれる？",
+      "scenario_id": "own-wood",
+      "store_id": "kohnan:63",
+      "expected_status": "condition_excluded",
+      "page": "purpose-own-wood.html",
+      "required_text": [
+        "掲載のみ",
+        "条件根拠付き"
+      ]
+    },
+    {
+      "query": "DCMの持込木材加工の掲載があれば、どこでも切断できる？",
+      "scenario_id": "own-wood",
+      "store_id": "dcm:03_3004",
+      "expected_status": "listing_only"
+    },
+    {
+      "query": "DCM恵比寿で外から持ってきた木材を切りたい",
+      "scenario_id": "own-wood",
+      "store_id": "dcm:03_6101",
+      "expected_status": "condition_excluded"
+    },
+    {
+      "query": "コーナンで木材と鉄材の両方を同日に切れる？",
+      "scenario_id": "wood-steel",
+      "store_id": "dcm:03_3004",
+      "expected_status": "partial_listing"
+    },
+    {
+      "query": "DCM稲城押立に犬を一晩預けられる？",
+      "scenario_id": "pet-overnight",
+      "store_id": "dcm:12_0487",
+      "expected_status": "conditional_candidate",
+      "page": "store-dcm-12_0487.html",
+      "required_text": [
+        "4,950円",
+        "繁忙期30%"
+      ]
+    },
+    {
+      "query": "近江八幡のシェア自転車はどのアプリで借りる？",
+      "scenario_id": "bicycle-share",
+      "store_id": "kohnan:831",
+      "expected_status": "listing_only"
+    },
+    {
+      "query": "コーナンのシェアサイクルの個店運営主体は確認済み？",
+      "scenario_id": "bicycle-share",
+      "store_id": "kohnan:227",
+      "expected_status": "conditional_candidate"
+    },
+    {
+      "query": "新品純正15インチタイヤ4本を持ち込みたい。DCM南生駒の金額は？",
+      "scenario_id": "tire-carry15",
+      "store_id": "dcm:02_4453",
+      "expected_status": "unknown"
+    },
+    {
+      "query": "DCMで中古タイヤの持込交換をしたい",
+      "scenario_id": "tire-used",
+      "store_id": "dcm:03_3006",
+      "expected_status": "condition_excluded"
+    },
+    {
+      "query": "レーザーで金属を加工したい",
+      "scenario_id": "laser-metal",
+      "store_id": "kohnan:331",
+      "expected_status": "condition_excluded"
+    },
+    {
+      "query": "店で買った植木鉢ではなく手持ちの鉢を持ち込みたい",
+      "scenario_id": "repot-own",
+      "store_id": "kohnan:804",
+      "expected_status": "condition_excluded"
+    },
+    {
+      "query": "CAMP DEPOT大和で通常のネット注文店舗受取はできる？",
+      "scenario_id": "online-pickup",
+      "store_id": "kohnan:691",
+      "expected_status": "unknown"
+    },
+    {
+      "query": "CAMP DEPOT大和でメーカー直送受取はできる？",
+      "scenario_id": "manufacturer-pickup",
+      "store_id": "kohnan:691",
+      "expected_status": "brand_policy_only"
+    },
+    {
+      "query": "2027年1月2日と3日、DCMなんばの鍵関連窓口の受付は？",
+      "page": "store-dcm-02_4563.html",
+      "required_text": [
+        "2027-01-02",
+        "2027-01-03",
+        "セキュリティーセンター休業",
+        "10:00～18:00"
+      ]
+    },
+    {
+      "query": "CAMP DEPOT大和店は毎週金曜休み？",
+      "page": "store-kohnan-691.html",
+      "required_text": [
+        "翌週へ転用しない",
+        "特別営業時間",
+        "10:00–19:00"
+      ]
+    },
+    {
+      "query": "橿原香久山CAMP DEPOT閉店後の修理相談は？",
+      "page": "store-kohnan-571.html",
+      "required_text": [
+        "現在の受付",
+        "直接取得は404",
+        "一般修理の候補には含めません"
+      ]
+    },
+    {
+      "query": "15インチ持込タイヤの比較金額差は？",
+      "page": "purpose-tire-carry15.html",
+      "required_text": [
+        "880円",
+        "11,880円",
+        "12,760円",
+        "最寄り"
+      ]
+    },
+    {
+      "query": "ペットホテルの同じ料金区分なら支払総額も同じ？",
+      "page": "facility-price-label-comparison.html",
+      "required_text": [
+        "体重",
+        "追加費用",
+        "最安順位",
+        "利用保証"
+      ]
+    }
+  ],
+  "generated_question_coverage": [
+    {
+      "query": "購入する木材をスタッフに10カットしてもらいたい",
+      "scenario_id": "wood-10",
+      "expected_chain_counts": {
+        "dcm": {
+          "conditional_candidate": 42,
+          "documented_fit": 1
+        },
+        "kohnan": {
+          "conditional_candidate": 98,
+          "unknown": 16
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "自宅・他店で購入した木材をスタッフに切ってもらいたい",
+      "scenario_id": "own-wood",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 42,
+          "condition_excluded": 1
+        },
+        "kohnan": {
+          "condition_excluded": 98,
+          "unknown": 16
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "直線以外の加工やオーダーメイドをスタッフに相談したい",
+      "scenario_id": "staff-custom",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 29,
+          "conditional_candidate": 14
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "購入した材料を店内で自分で工作したい",
+      "scenario_id": "workroom-purchased",
+      "expected_chain_counts": {
+        "dcm": {
+          "conditional_candidate": 30,
+          "unknown": 12,
+          "documented_fit": 1
+        },
+        "kohnan": {
+          "conditional_candidate": 89,
+          "unknown": 25
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "自宅の材料を店内の工作室に持ち込みたい",
+      "scenario_id": "workroom-own",
+      "expected_chain_counts": {
+        "dcm": {
+          "condition_excluded": 12,
+          "unknown": 12,
+          "listing_only": 19
+        },
+        "kohnan": {
+          "condition_excluded": 89,
+          "unknown": 25
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "電動ドリルを2泊3日借りたい",
+      "scenario_id": "drill-2n",
+      "expected_chain_counts": {
+        "dcm": {
+          "conditional_candidate": 43
+        },
+        "kohnan": {
+          "conditional_candidate": 99,
+          "condition_excluded": 1,
+          "unknown": 14
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "電動ドリルを4泊5日借りたい",
+      "scenario_id": "drill-4n",
+      "expected_chain_counts": {
+        "dcm": {
+          "condition_excluded": 43
+        },
+        "kohnan": {
+          "conditional_candidate": 99,
+          "condition_excluded": 1,
+          "unknown": 14
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "店で買った大型商品を軽トラックで持ち帰りたい",
+      "scenario_id": "large-transport",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 42,
+          "unknown": 1
+        },
+        "kohnan": {
+          "conditional_candidate": 103,
+          "unknown": 11
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "1.5t超の車両を借りたい",
+      "scenario_id": "heavy-truck",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 109,
+          "conditional_candidate": 5
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "購入木材をカットして自分で運びたい",
+      "scenario_id": "wood-transport",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 42,
+          "unknown": 1
+        },
+        "kohnan": {
+          "conditional_candidate": 97,
+          "partial_listing": 7,
+          "unknown": 10
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "木材と鋼材を同じ店舗で切断したい",
+      "scenario_id": "wood-steel",
+      "expected_chain_counts": {
+        "dcm": {
+          "partial_listing": 42,
+          "unknown": 1
+        },
+        "kohnan": {
+          "partial_listing": 84,
+          "listing_only": 14,
+          "unknown": 16
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "鋼材の切断をスタッフに相談したい",
+      "scenario_id": "steel-cut",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 100,
+          "listing_only": 14
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "購入した木材やアクリルをレーザーでスタッフ加工したい",
+      "scenario_id": "laser-staff",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 113,
+          "documented_fit": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "持参した適合素材をレーザー加工機で自分で加工したい",
+      "scenario_id": "laser-own-self",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 113,
+          "documented_fit": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "2027年1月にレーザー加工を使いたい",
+      "scenario_id": "laser-jan",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 113,
+          "condition_excluded": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "レーザーで金属を切断したい",
+      "scenario_id": "laser-metal",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 113,
+          "condition_excluded": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "データを持たずにアクリルをレーザー切断したい",
+      "scenario_id": "laser-no-data",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 113,
+          "condition_excluded": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "今日中に自転車の簡単な修理をしたい",
+      "scenario_id": "bike-today",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 42,
+          "unknown": 1
+        },
+        "kohnan": {
+          "listing_only": 65,
+          "unknown": 49
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "購入した自転車を自分で運びたい",
+      "scenario_id": "bike-home",
+      "expected_chain_counts": {
+        "dcm": {
+          "conditional_candidate": 22,
+          "partial_listing": 20,
+          "unknown": 1
+        },
+        "kohnan": {
+          "listing_only": 103,
+          "unknown": 11
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "ペットのトリミングをスタッフに依頼したい",
+      "scenario_id": "pet-groom",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 33,
+          "unknown": 10
+        },
+        "kohnan": {
+          "unknown": 32,
+          "conditional_candidate": 82
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "買物中だけ数時間ペットを預けたい",
+      "scenario_id": "pet-short",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 41,
+          "conditional_candidate": 2
+        },
+        "kohnan": {
+          "conditional_candidate": 65,
+          "unknown": 49
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "旅行でペットを一泊預けたい",
+      "scenario_id": "pet-overnight",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 32,
+          "unknown": 10,
+          "conditional_candidate": 1
+        },
+        "kohnan": {
+          "conditional_candidate": 87,
+          "unknown": 27
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "自分でペットを洗える設備を使いたい",
+      "scenario_id": "pet-wash",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 105,
+          "conditional_candidate": 9
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "購入する衣類のすそ上げを無料でしてほしい",
+      "scenario_id": "bought-hemming",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "conditional_candidate": 28,
+          "unknown": 86
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "手持ちのズボンをすそ上げしてほしい",
+      "scenario_id": "own-hemming",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "listing_only": 28,
+          "unknown": 86
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "合鍵を作りたい",
+      "scenario_id": "duplicate-key",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 41,
+          "unknown": 2
+        },
+        "kohnan": {
+          "listing_only": 97,
+          "unknown": 16,
+          "condition_excluded": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "腕時計の電池交換を依頼したい",
+      "scenario_id": "battery",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 14,
+          "unknown": 29
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "靴を持ち込んで修理したい",
+      "scenario_id": "shoe",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 38,
+          "listing_only": 5
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "便利屋ベンベンで靴修理を相談したい",
+      "scenario_id": "benben-shoe",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 39,
+          "listing_only": 3,
+          "condition_excluded": 1
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "購入した家具を自宅まで届けて組み立ててほしい",
+      "scenario_id": "furniture-delivery",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "conditional_candidate": 55,
+          "unknown": 59
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "自宅まで来てもらい電球交換や収納庫組立を頼みたい",
+      "scenario_id": "home-help",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 42,
+          "unknown": 1
+        },
+        "kohnan": {
+          "conditional_candidate": 47,
+          "unknown": 67
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "DIY初心者向けの教室に参加したい",
+      "scenario_id": "diy-lesson",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 20,
+          "unknown": 21,
+          "conditional_candidate": 2
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "証明写真を撮影したい",
+      "scenario_id": "photo-id",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 25,
+          "listing_only": 18
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "写真を現地でプリントしたい",
+      "scenario_id": "photo-print",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 41,
+          "listing_only": 2
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "使い終えたインクカートリッジを無料で回収してほしい",
+      "scenario_id": "ink-recycling",
+      "expected_chain_counts": {
+        "dcm": {
+          "conditional_candidate": 41,
+          "unknown": 2
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "灯油を自宅に配達してほしい",
+      "scenario_id": "kerosene-delivery",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 42,
+          "listing_only": 1
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "ネット注文の商品を店頭で受け取りたい",
+      "scenario_id": "online-pickup",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "conditional_candidate": 103,
+          "condition_excluded": 1,
+          "unknown": 10
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "メーカー直送品をキャンプデポや店舗で受け取りたい",
+      "scenario_id": "manufacturer-pickup",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 105,
+          "brand_policy_only": 8,
+          "condition_excluded": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "表札を作ってもらいたい",
+      "scenario_id": "nameplate",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 42,
+          "unknown": 1
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "購入する植物を贈答用に包装したい",
+      "scenario_id": "plant-wrap",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 40,
+          "unknown": 3
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "ペットのマイクロバブルシャンプーを利用したい",
+      "scenario_id": "pet-microbubble",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 42,
+          "listing_only": 1
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "使用済みの食用油を回収してほしい",
+      "scenario_id": "oil-recycling",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 38,
+          "listing_only": 5
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "古紙を回収してほしい",
+      "scenario_id": "paper-recycling",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 39,
+          "listing_only": 4
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "不要衣類を回収してほしい",
+      "scenario_id": "clothes-recycling",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 41,
+          "listing_only": 2
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "住宅設備のリフォームを相談したい",
+      "scenario_id": "remodel-home",
+      "expected_chain_counts": {
+        "dcm": {
+          "listing_only": 34,
+          "unknown": 9
+        },
+        "kohnan": {
+          "unknown": 93,
+          "conditional_candidate": 21
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "定期的なカルチャー教室に参加したい",
+      "scenario_id": "culture-class",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 37,
+          "conditional_candidate": 4,
+          "listing_only": 2
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "店からシェアサイクルで移動したい",
+      "scenario_id": "bicycle-share",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 96,
+          "conditional_candidate": 17,
+          "listing_only": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "旅行者向け免税制度の対象店舗を探したい",
+      "scenario_id": "tax-refund",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 42,
+          "listing_only": 1
+        },
+        "kohnan": {
+          "listing_only": 13,
+          "unknown": 101
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "エンジン刈払機を修理してもらいたい",
+      "scenario_id": "repair-brushcutter",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 113,
+          "conditional_candidate": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "農業機械を借りたい",
+      "scenario_id": "farm-rental",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 113,
+          "conditional_candidate": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "購入した植物を店で植え替えてもらいたい",
+      "scenario_id": "repot-purchased",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 113,
+          "conditional_candidate": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "自宅の植物・鉢を持ち込んで植え替えてもらいたい",
+      "scenario_id": "repot-own",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 43
+        },
+        "kohnan": {
+          "unknown": 113,
+          "condition_excluded": 1
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "車のタイヤを交換してもらいたい",
+      "scenario_id": "tire-general",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 37,
+          "conditional_candidate": 6
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "ネット購入した新品純正15インチタイヤ4本を持ち込み交換したい",
+      "scenario_id": "tire-carry15",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 38,
+          "conditional_candidate": 5
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "中古タイヤを持ち込んで交換してもらいたい",
+      "scenario_id": "tire-used",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 38,
+          "condition_excluded": 5
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "福祉用具のレンタルを店頭で相談したい",
+      "scenario_id": "welfare-rental",
+      "expected_chain_counts": {
+        "dcm": {
+          "unknown": 36,
+          "conditional_candidate": 7
+        },
+        "kohnan": {
+          "unknown": 114
+        }
+      },
+      "required_qualifiers": [
+        "選定157店舗",
+        "掲載のみ",
+        "実利用保証なし"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "猫を1泊預けたい",
+      "condition_question_id": "hotel_cat",
+      "expected_counts": {
+        "unknown": 148,
+        "listing_candidate": 6,
+        "condition_excluded": 3
+      },
+      "required_qualifiers": [
+        "質問固有の根拠",
+        "未確認は不可ではない"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "大型犬を1泊預けたい",
+      "condition_question_id": "hotel_large_dog",
+      "expected_counts": {
+        "unknown": 151,
+        "listing_candidate": 1,
+        "condition_excluded": 4,
+        "conditional_restriction": 1
+      },
+      "required_qualifiers": [
+        "質問固有の根拠",
+        "未確認は不可ではない"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "10歳の小型犬を1泊預けたい",
+      "condition_question_id": "hotel_age_10",
+      "expected_counts": {
+        "unknown": 152,
+        "condition_excluded": 4,
+        "conditional_restriction": 1
+      },
+      "required_qualifiers": [
+        "質問固有の根拠",
+        "未確認は不可ではない"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "初めてホテルを利用する際にネットだけで予約したい",
+      "condition_question_id": "hotel_new_online",
+      "expected_counts": {
+        "unknown": 155,
+        "condition_excluded": 2
+      },
+      "required_qualifiers": [
+        "質問固有の根拠",
+        "未確認は不可ではない"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "初めて犬を預ける際に事前の試し預かりなしで利用したい",
+      "condition_question_id": "hotel_first_no_trial",
+      "expected_counts": {
+        "unknown": 153,
+        "condition_excluded": 4
+      },
+      "required_qualifiers": [
+        "質問固有の根拠",
+        "未確認は不可ではない"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "犬を8泊預けたい",
+      "condition_question_id": "hotel_8_nights",
+      "expected_counts": {
+        "unknown": 155,
+        "condition_excluded": 2
+      },
+      "required_qualifiers": [
+        "質問固有の根拠",
+        "未確認は不可ではない"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "宿泊中に投薬が必要な犬を預けたい",
+      "condition_question_id": "hotel_medication",
+      "expected_counts": {
+        "unknown": 156,
+        "condition_excluded": 1
+      },
+      "required_qualifiers": [
+        "質問固有の根拠",
+        "未確認は不可ではない"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    },
+    {
+      "query": "24時間スタッフ常駐のホテルを利用したい",
+      "condition_question_id": "hotel_staff_24h",
+      "expected_counts": {
+        "unknown": 154,
+        "condition_excluded": 3
+      },
+      "required_qualifiers": [
+        "質問固有の根拠",
+        "未確認は不可ではない"
+      ],
+      "status": "not_run_on_external_ai",
+      "independence": "derived_snapshot_regression_not_independent_ground_truth"
+    }
+  ]
+}
