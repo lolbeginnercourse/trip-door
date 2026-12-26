@@ -18,7 +18,7 @@ POS=QUALIFIED|{'listing_only'}
 SCOPE_LABEL={'chain_policy_for_listed_service':'チェーン共通案内（掲載店舗への個別適用は確認要）',
  'store_specific_supplement':'店舗固有の専用公式案内','store_specific':'店舗固有の公式条件',
  'provider_store_specific':'対象店舗の提供主体別条件','provider_policy_not_store_confirmed':'提供主体共通規約・個店適用未確認',
- 'purpose_limited_chain_policy':'目的が限定されたチェーン共通案内','brand_common_store_candidates':'ブランド共通制度（個店確認なし）','national_policy_not_store_confirmed':'国・自治体の制度・公的利用条件（店舗運用未確認）'}
+ 'purpose_limited_chain_policy':'目的が限定されたチェーン共通案内','brand_common_store_candidates':'ブランド共通制度（個店確認なし）','national_policy_not_store_confirmed':'国・自治体の制度・公的利用条件（店舗運用未確認）','dated_store_official_reference':'日付付き個店公式の過去案内（現行条件未確認）'}
 QUESTION_DEFS={
  'hotel_cat':'猫を1泊預けたい',
  'hotel_large_dog':'大型犬を1泊預けたい',
@@ -354,6 +354,7 @@ def build(evaluation_date=None):
         bike_registration_support_routes=detail.get('bike_registration_support_review',{}),
         tool_reform_outlet_routes=detail.get('tool_reform_outlet_review',{}),
         pet_specialist_tire_routes=detail.get('pet_specialist_tire_review',{}),
+        pet_registry_care_routes=detail.get('pet_registry_care_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -507,6 +508,19 @@ def render(payload):
             out.append('<div class="card" id="tire-cost-break-even-'+E(qid)+'"><h4>新品純正15インチ4本：店頭購入・ネット購入持込の工賃差</h4><p>国産乗用車・TPMSなしの適合する新品純正サイズについて、同じ組替・バランス調整、廃タイヤ処分、バルブ交換の税込掲載額を比較。タイヤ本体と配送費、現車の追加費用は別。店頭タイヤ4本の見積とネット配送込み4本の見積の差が下表の工賃差を超えた場合のみ、追加費用が同額ならネット購入持込の合計が安くなります。</p>')
             out.append(table(['店舗','店頭購入区分','店頭工賃4本','持込工賃4本','必要なネット購入価格差','17インチ持込掲載額（適用未確定）'],[(stores[i]['official_name'],v['in_store_category'],f"{v['in_store']['four_yen']:,}円",f"{v['bring_15']['four_yen']:,}円",f"{v['break_even_yen']:,}円超",f"{v['published_17_bring_unconfirmed']['four_yen']:,}円・要確認") for i,v in pst['tire_comparison'].items()]))
             out.append('<p>例：豊田店は8,360円対12,320円。ネット配送込みのセット見積が店頭より3,500円安くても工賃差3,960円のため総額で460円高い。4,500円安ければ540円安い（追加費用が同じ場合）。3,960円差なら同額。17インチの料金欄があっても持込共通条件は新品純正16インチまで、17インチの適用は個店確認。中古・輸入車・TPMS装着車、異なる作業範囲・車種にはこの比較を転用しません。南生駒は提供者・料金が未確認のため表に含めません。'+official_links([x['source_id'] for x in pst['tire_comparison'].values()])+'</p></div>')
+        pcs=payload.get('pet_registry_care_routes',{})
+        if qid in ('pet-overnight','pet-short') and pcs.get('national'):
+            n=pcs['national']
+            out.append('<div class="card" id="pet-public-care-standards-'+E(qid)+'"><h4>宿泊・短時間預かり：公的飼養管理基準と個店の実設備を区別</h4><p>犬猫の飼養施設では、国の基準が温湿度計の備付け・適切な環境管理を求めます。犬だけの場合は飼養保管従事職員1人当たり20頭、猫だけの場合30頭が上限。犬猫両方は別表、販売員は単純加算せず常勤換算・業種ごと算定。これらは法令上の管理基準であり、店舗の実スタッフ数・ケージ数・宿泊可能数ではありません。</p><p>'+E(n['scope'])+official_links(n['source_ids'])+'</p></div>')
+            out.append('<div class="card" id="pet-registered-counts-'+E(qid)+'"><h4>個店の自治体保管登録に記載された動物の種類・数</h4><p>店舗公式の登録番号と自治体の保管業行を照合。登録上主として取り扱う動物の数量は、今日の空き枠・ホテル専用定員・短時間専用定員や、全種類の受付可否ではありません。</p>')
+            for i,registry_rows in pcs['registry'].items():
+                for x in registry_rows:out.append('<p>'+E(stores[i]['official_name'])+'：'+E(x['register_date'])+'の登録 '+E(x['register_number'])+'、'+E(x['counts'])+official_links([x['source_id']])+'</p>')
+            out.append('</div>')
+        if qid in ('pet-groom','pet-overnight') and pcs.get('specialist_additions'):
+            out.append('<div class="card" id="pet-dated-specialist-'+E(qid)+'"><h4>個店の別資料：日付・登録名義・サービス条件の区別</h4>')
+            for i,x in pcs['specialist_additions'].items():
+                out.append('<p><strong>'+E(x['title'])+'</strong>。'+E(x['details'])+official_links(x['source_ids'])+'</p>')
+            out.append('</div>')
         separate=payload.get('separate_service_routes',{})
         if qid=='bike-today' and separate.get('aftercare'):
             k=separate['aftercare'];d=separate['dcm_aftercare']
@@ -643,7 +657,7 @@ def render_store_detail(payload):
         reservation='予約',same_day='当日受付',worker='作業者',purchase_condition='購入条件',
         equipment='設備',service_hours='営業時間・受付',combination='併用',fee_scope='料金適用範囲',
         procedure='手順',bring_items='持参物',quantities='数量・時間',delivery='受取・配送',provider='提供主体')
-    scopes={'national_policy_not_store_confirmed':'国・自治体の制度・公的利用条件（個店の受付・規約は未確認）','purpose_limited_chain_policy':'利用目的限定の共通制度・通常サービスとは別','chain_policy_for_listed_service':'チェーン共通案内・個店適用確認要','chain_staff_role_example_for_listed_service':'採用業務例・個店の受付確約なし','store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
+    scopes={'national_policy_not_store_confirmed':'国・自治体の制度・公的利用条件（個店の受付・規約は未確認）','dated_store_official_reference':'日付付き個店公式の過去案内（現行条件未確認）','purpose_limited_chain_policy':'利用目的限定の共通制度・通常サービスとは別','chain_policy_for_listed_service':'チェーン共通案内・個店適用確認要','chain_staff_role_example_for_listed_service':'採用業務例・個店の受付確約なし','store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
         'direct_store_listing_condition':'公式店舗の掲載条件','store_registered_business_name_not_service_operator':'登録事業所名・サービス担当主体未確認',
         'provider_policy_for_verified_store':'照合済み提供者の共通案内','provider_page_not_current_directory':'公式予約一覧未掲載の公開ページ',
         'provider_price_pdf_not_current_directory':'予約一覧未掲載の公開料金表','store_specific_provider_reviewed':'個店公式受付条件・精査済み','store_specific_provider_pdf_service_reviewed':'個店PDFの該当サービス区分・精査済み','store_specific_official_directory':'個店公式案内・店舗IDと住所照合'}

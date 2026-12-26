@@ -197,8 +197,22 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19964)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11775)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20104)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11635)
+    def test_registry_quantity_and_public_care_scope(self):
+        v=self.p['pet_registry_care_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(v['registry']),13)
+        self.assertNotIn('kohnan:75',v['registry'])
+        self.assertIn('quantities',m['kohnan:75','pet_hotel']['unknown_fields'])
+        self.assertEqual(v['registry']['kohnan:154'][0]['register_number'],'230039')
+        self.assertEqual(v['registry']['kohnan:154'][0]['counts'],'犬12、ネコ2')
+        self.assertEqual(v['registry']['kohnan:309'][0]['register_number'],'260033')
+        self.assertTrue(any('ホテル専用定員' in x['value'] and x['scope']=='store_specific_official_directory' for x in m['kohnan:309','pet_hotel']['fields']['quantities']))
+        self.assertEqual(sum(len(x['fields']) for x in v['national']['applied']),125)
+        self.assertTrue(any(x['scope']=='national_policy_not_store_confirmed' and '個店' not in x['value'] and '未確認' in x['value'] for r in self.p['condition_matrix'] for x in r['fields'].get('equipment',[]) if x.get('source_id')=='pcs:moe_dogcat'))
+        self.assertTrue(any(x['scope']=='dated_store_official_reference' and '2024-08-31' in x['value'] for x in m['dcm:13_0304','pet_hotel']['fields']['fee']))
+        self.assertTrue(any('2026-12-20' in x['value'] for x in m['kohnan:227','pet_hotel']['fields']['combination']))
+        self.assertIn('旧マリー料金',v['specialist_additions']['kohnan:309']['details'])
     def test_independent_pet_providers_and_tire_purchase_comparison(self):
         from tools.extend_pet_specialist_and_tire_comparison import tire_break_even
         v=self.p['pet_specialist_tire_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
