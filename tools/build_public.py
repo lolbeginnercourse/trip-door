@@ -13,6 +13,10 @@ from tools.purpose_artifact import PURPOSE_JSON, purpose_bytes
 
 ROOT=Path(__file__).resolve().parents[1]
 DOMAIN='https://mainitiworakunisuru.com/'
+OPERATOR_ID=DOMAIN+'operator.html#operator'
+WEBSITE_ID=DOMAIN+'#website'
+EDITOR_NAME='山田亜紀'
+JSONLD=re.compile(r'(<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>)(.*?)(</script>)',re.I|re.S)
 PUBLIC_DATA=set('claims.json verified-facts.json decision-examples.json embroidery-calculations.csv knowledge.json kohnan-review.csv laminate-prices.csv laminate-prices.json listing-snapshot-changes.csv listing-snapshot-search.json listing-snapshot.csv listing-snapshot.json photo-cd-calculations.csv photo-comparisons.json photo-delivery-calculations.csv purpose-analysis.json purpose-condition-matrix.csv purpose-store-matrix.csv services.csv services.json source-audit.csv store-detail-additions-20261226.json'.split())
 ARCHIVE_JSON={f'facility-analysis-{ch}{suffix}.json' for ch in ('dcm','kohnan') for suffix in ('','-cooccurrence','-search')}
 SECTION=re.compile(r'<section id="([^"]+)">(.*?)</section>',re.S)
@@ -40,6 +44,70 @@ def head(body,name,desc=None,structured=None,archive=False):
         graph={'@context':'https://schema.org','@graph':[{'@type':'WebPage','name':title,'url':canon,'inLanguage':'ja','description':desc,'dateModified':'2026-12-26'}, {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'ホーム','item':DOMAIN},{'@type':'ListItem','position':2,'name':'店舗比較','item':DOMAIN+'facility-purpose-analysis.html'},{'@type':'ListItem','position':3,'name':title,'item':canon}]}]}
         extra+='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')+'</script>'
     return body.replace('</head>',extra+'</head>',1)
+def publisher():
+    # The user supplied the operator identity. Editorial responsibility is not
+    # a claim that this person authored every original source or performed fieldwork.
+    return {'@type':'Person','@id':OPERATOR_ID,'name':EDITOR_NAME,'url':DOMAIN+'operator.html'}
+def link_editorial_entities(body,relative):
+    """Connect each *own* page to the same site/publisher; retain existing article
+    author, historical dates, dataset metadata and breadcrumb information."""
+    canon=DOMAIN+('' if relative=='index.html' else relative)
+    page_id=canon+'#webpage'
+    page_types={'WebPage','AboutPage','ProfilePage','ContactPage'}
+    own_types=page_types|{'Article','NewsArticle','BlogPosting','Dataset','WebSite'}
+    has_page=False
+    def edit(m):
+        nonlocal has_page
+        data=json.loads(m[2])
+        nodes=data if isinstance(data,list) else data.get('@graph',[data])
+        for node in nodes:
+            if not isinstance(node,dict) or node.get('@type') not in own_types:continue
+            typ=node['@type']
+            old=node.get('publisher')
+            # Existing publisher is the website label or the verified editorial
+            # entity, not a third-party source. Never rewrite an unrelated publisher.
+            if old and (not isinstance(old,dict) or not (old.get('@id')==OPERATOR_ID or old.get('name') in (EDITOR_NAME,'できること百科'))):
+                raise ValueError('Unrecognized publisher on '+relative)
+            node['publisher']=publisher()
+            if typ in page_types:
+                has_page=True
+                node.setdefault('@id',page_id);node.setdefault('url',canon)
+                node['isPartOf']={'@id':WEBSITE_ID}
+            elif typ in {'Article','NewsArticle','BlogPosting'}:
+                node.setdefault('@id',canon+'#article');node.setdefault('url',canon)
+                node.setdefault('mainEntityOfPage',{'@id':page_id})
+                node.setdefault('isPartOf',{'@id':WEBSITE_ID})
+            elif typ=='Dataset':
+                node.setdefault('@id',canon+'#dataset')
+                node.setdefault('isPartOf',{'@id':WEBSITE_ID})
+        return m[1]+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+m[3]
+    body=JSONLD.sub(edit,body)
+    if not has_page:
+        title=strip_tags(re.search(r'<title>(.*?)</title>',body,re.S).group(1))
+        meta={'@context':'https://schema.org','@type':'WebPage','@id':page_id,'url':canon,'name':title,'inLanguage':'ja','publisher':publisher(),'isPartOf':{'@id':WEBSITE_ID}}
+        script='<script type="application/ld+json">'+json.dumps(meta,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
+        assert '</head>' in body,relative
+        body=body.replace('</head>',script+'</head>',1)
+    return body
+def operator_coverage(p,coverage):
+    """Generate visible statistics from exactly the same summary served as JSON."""
+    c=coverage['scope_counts'];n=len(p['stores']);rows=len(p['condition_matrix'])
+    total=coverage['total_cells'];unknown=c.get('no_evidence',0);individual=c.get('individual_scope_evidence',0)
+    common=c.get('limited_common_or_other_evidence',0);fee=c.get('fee_marker_only',0);known=total-unknown
+    assert rows*len(FIELDS)==total and known==individual+common+fee
+    assert coverage['data_version']==p['data_version']
+    date=p['evaluation_date'];day=date.split('-');label=f'{int(day[0])}年{int(day[1])}月{int(day[2])}日'
+    counts=Counter(x['chain_key'] for x in p['stores'].values());chain='・'.join(f'{name}{counts.get(k,0):,}店' for k,name in [('dcm','DCM'),('kohnan','コーナン')] if counts.get(k))
+    return (
+        f'<p>評価基準日：<time datetime="{E(date)}">{E(label)}</time>。現在掲載・分析している選定店舗は<strong>{n:,}店</strong>（{E(chain)}）、<strong>{rows:,}の店舗×サービス行、各{len(FIELDS)}条件、合計{total:,}欄</strong>です。全店舗を代表する標本ではなく、店舗の全数・全国の利用可能数・現在の予約成立を示しません。</p>'
+        '<table class="operator-table" aria-label="根拠の範囲別の調査集計"><thead><tr><th scope="col">根拠の範囲</th><th scope="col">条件欄数</th></tr></thead><tbody>'
+        f'<tr><th scope="row">根拠あり（限定情報・料金表示を含む）</th><td>{known:,}欄</td></tr>'
+        f'<tr><th scope="row">うち個店範囲の根拠</th><td>{individual:,}欄</td></tr>'
+        f'<tr><th scope="row">うち共通・限定等の根拠</th><td>{common:,}欄</td></tr>'
+        f'<tr><th scope="row">うち有料／無料の表示のみ</th><td>{fee:,}欄</td></tr>'
+        f'<tr><th scope="row">根拠不足</th><td>{unknown:,}欄</td></tr></tbody></table>'
+        '<p>個店範囲の根拠、共通・限定的な根拠、単なる料金表示を分けて集計しています。根拠ありの欄も利用可否や料金総額を無条件に保証するものではなく、根拠不足を利用不可とは判断しません。確認日や適用条件は個々の根拠をご確認ください。</p>'
+        '<p><a href="data/condition-coverage-summary.json">根拠範囲の集計（JSON）</a> ／ <a href="facility-purpose-analysis.html">利用目的別の比較</a> ／ <a href="facility-store-specific-conditions.html">店舗固有の条件</a> ／ <a href="method-current.html">調査方法と限界</a></p>')
 def nav_stub(match,filename,title):
     ident,body=match.groups()
     allids=IDS.findall(body)
@@ -209,10 +277,13 @@ def build(out):
         if relative=='operator.html':
             # Generated destinations exist only in the assembled public tree.
             body=body.replace('href="facility-analysis.html">店舗分析','href="facility-search.html">店舗検索').replace('href="method.html"','href="method-current.html"')
+            body,n=re.subn(r'<!-- operator-coverage:start -->.*?<!-- operator-coverage:end -->',lambda _:operator_coverage(p,coverage),body,flags=re.S)
+            assert n==1
+
         write(out,relative,head(body,relative,archive=old))
     history=page('店舗分析の旧版・履歴')+['<p>ここは比較履歴のみ。最新の店舗利用条件は<a href="facility-purpose-analysis.html">現在の比較</a>へ。</p><ul>'+''.join('<li><a href="'+E(n)+'">'+E(t)+'</a></li>' for n,t in archive)+'</ul>']
     write(out,'facility-history.html',head(close(history),'facility-history.html'))
-    method=page('調査方法・データの範囲と限界')+['<p>この版は2026年12月26日に公開公式ページを取得した選定157店舗（DCM43、コーナン114）の比較記録です。特徴店舗として選定された記録集合で、全店抽出や無作為標本ではありません。全国の割合・最寄り・唯一性・予約成立を示しません。</p><h2>判定の区別</h2><p>店舗固有条件、チェーン共通条件、掲載のみ、条件不一致、根拠不足を区別します。掲載のみは調査先で、条件が合う比較候補ではありません。地域の候補順は根拠・同市区町村を優先し、距離は計算していません。</p><h2>検証と更新</h2><p>確認日と適用日を区別します。特別営業時間は取得週の記録で翌週へ転用せず、日付を越えた情報は公式で確認してください。受入・料金・営業時間は訪問前に提供者へ確認。根拠不足は利用不可ではありません。自動リンク・判定検証と実際のAI引用は別で、後者は未実施です。</p><h2>公開準備</h2><p>運営・編集責任者は山田亜紀です。<a href="operator.html">運営者情報と編集方針</a>を掲載しています。正式な訂正窓口、データ利用条件、プライバシーポリシーは設定待ちです。検索公開承認まで全ページをnoindexに維持しています。</p><p><a href="facility-listing-snapshot.html">根拠データ</a> ／ <a href="facility-history.html">旧版履歴</a></p>']
+    method=page('調査方法・データの範囲と限界')+['<p>この版は2026年12月26日に公開公式ページを取得した選定157店舗（DCM43、コーナン114）の比較記録です。特徴店舗として選定された記録集合で、全店抽出や無作為標本ではありません。全国の割合・最寄り・唯一性・予約成立を示しません。</p><h2>判定の区別</h2><p>店舗固有条件、チェーン共通条件、掲載のみ、条件不一致、根拠不足を区別します。掲載のみは調査先で、条件が合う比較候補ではありません。地域の候補順は根拠・同市区町村を優先し、距離は計算していません。</p><h2>検証と更新</h2><p>確認日と適用日を区別します。特別営業時間は取得週の記録で翌週へ転用せず、日付を越えた情報は公式で確認してください。受入・料金・営業時間は訪問前に提供者へ確認。根拠不足は利用不可ではありません。自動リンク・判定検証と実際のAI引用は別で、後者は未実施です。</p><h2>公開準備</h2><p>運営・編集責任者は山田亜紀です。<a href="operator.html">運営者情報と編集方針</a>を掲載しています。<a href="privacy.html">現行サイトのプライバシー説明</a>を掲載しています。正式な訂正窓口、データ利用条件、プライバシーポリシーの承認は設定待ちです。検索公開承認まで全ページをnoindexに維持しています。</p><p><a href="facility-listing-snapshot.html">根拠データ</a> ／ <a href="facility-history.html">旧版履歴</a></p>']
     write(out,'method-current.html',head(close(method),'method-current.html'))
     search=page('店舗・利用目的検索')+['<p>選定157店舗および64目的・個別条件を検索できます。候補は利用保証ではありません。</p><form id="facility-search-form"><label for="facility-query">店舗名・地域・目的</label> <input id="facility-query" type="search" placeholder="例：コーナン 福知山 ペットホテル"><button>検索</button></form><p id="facility-count" role="status"></p><ul id="facility-results"></ul><noscript>JavaScriptなしでも次の一覧から選択できます。</noscript><h2>全店舗・目的一覧</h2><ul>'+''.join('<li><a href="'+E(r['path'])+'">'+E(r['title'])+'</a></li>' for r in records)+'</ul><script src="facility-search.js" defer></script>']
     write(out,'facility-search.html',head(close(search),'facility-search.html'))
@@ -245,10 +316,12 @@ def build(out):
     # shared large condition hub comfortably below its existing size limit.
     for f in out.rglob('*.html'):
         rel=f.relative_to(out)
-        link='../'*max(0,len(rel.parts)-1)+'operator.html'
-        if rel.as_posix()=='operator.html':continue
-        body=f.read_text()
-        ref='<p class="operator-ref">運営・編集責任者：山田亜紀｜<a href="'+link+'">運営者情報・編集方針</a>｜<a href="'+link+'#contact">お問い合わせ</a></p>'
+        prefix='../'*max(0,len(rel.parts)-1)
+        link=prefix+'operator.html'
+        body=link_editorial_entities(f.read_text(),rel.as_posix())
+        if rel.as_posix()=='operator.html':
+            f.write_text(body);continue
+        ref='<p class="operator-ref">運営・編集責任者：山田亜紀｜<a href="'+link+'">運営者情報・編集方針</a>｜<a href="'+link+'#contact">お問い合わせ</a>｜<a href="'+prefix+'privacy.html">プライバシー</a></p>'
         if '</footer>' in body:
             body=body.replace('</footer>',ref+'</footer>',1)
         else:
@@ -258,7 +331,7 @@ def build(out):
     # Site remains unindexed pending explicit publication review. No contradictory generic disallow.
     shutil.copyfile(ROOT/'robots.txt',out/'robots.txt')
     # This is a private candidate manifest, not a public sitemap. Approved pages are currently zero.
-    manifest={'price_label_group_count':len(prices),'dated_exception_count':sum(len(x['dated_exceptions']) for x in hours.values()),'mode':'review_noindex','candidate_pages':sorted(candidate_pages),'approved_pages':[],'blocked_by':['正式な訂正窓口・データ利用条件・プライバシーポリシー未設定','公開承認未実施','実クローラー・検索掲載未検証'],'data_version':p['data_version']}
+    manifest={'price_label_group_count':len(prices),'dated_exception_count':sum(len(x['dated_exceptions']) for x in hours.values()),'mode':'review_noindex','candidate_pages':sorted(candidate_pages),'approved_pages':[],'blocked_by':['正式な訂正窓口・データ利用条件・プライバシーポリシー承認待ち（現行実装の説明は掲載）','公開承認未実施','実クローラー・検索掲載未検証'],'data_version':p['data_version']}
     settings=read('tools/publication-settings.json')
     if settings['publication_approved']:
         # Do not infer approval, operator identity, policies or contact from private user information.

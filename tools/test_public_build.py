@@ -18,7 +18,7 @@ class PublicBuildTests(unittest.TestCase):
     def tearDownClass(cls):cls.temp.cleanup()
     def test_full_build_link_and_metadata(self):
         with contextlib.redirect_stdout(io.StringIO()):verify(self.out)
-        self.assertEqual(len(list(self.out.rglob('*.html'))),339)
+        self.assertEqual(len(list(self.out.rglob('*.html'))),340)
         self.assertEqual(len(self.manifest['approved_pages']),0)
         self.assertFalse((self.out/'sitemap.xml').exists())
     def test_operator_transparency_and_contact_status(self):
@@ -43,6 +43,53 @@ class PublicBuildTests(unittest.TestCase):
         self.assertEqual(read('tools/publication-settings.json')['operator_name'],'山田亜紀')
         self.assertFalse(read('tools/publication-settings.json')['publication_approved'])
         self.assertFalse(read('tools/publication-settings.json')['correction_contact_url'])
+    def test_operator_coverage_matches_live_data(self):
+        from tools.condition_gap_queue import summarize
+        coverage,_=summarize(self.p)
+        counts=coverage['scope_counts']
+        rendered=(self.out/'operator.html').read_text()
+        for number in (len(self.p['stores']),len(self.p['condition_matrix']),coverage['total_cells'],coverage['total_cells']-counts['no_evidence'],counts['individual_scope_evidence'],counts['limited_common_or_other_evidence'],counts['fee_marker_only'],counts['no_evidence']):
+            self.assertIn(f'{number:,}',rendered)
+        self.assertIn('data/condition-coverage-summary.json',rendered)
+        self.assertIn('全店舗を代表する標本ではなく',rendered)
+        self.assertIn('データ連動',rendered)
+        self.assertNotIn('operator-coverage:start',rendered)
+        self.assertEqual(json.loads((self.out/'data/condition-coverage-summary.json').read_text()),coverage)
+    def test_all_pages_consistent_publisher_and_real_dates(self):
+        from tools.build_public import JSONLD,OPERATOR_ID,WEBSITE_ID
+        page_types={'WebPage','AboutPage','ContactPage','ProfilePage'}
+        for f in self.out.rglob('*.html'):
+            nodes=[]
+            for m in JSONLD.finditer(f.read_text()):
+                x=json.loads(m[2]);nodes.extend(x if isinstance(x,list) else x.get('@graph',[x]))
+            page=[n for n in nodes if n.get('@type') in page_types]
+            self.assertEqual(len(page),1,f)
+            pub=page[0]['publisher']
+            self.assertEqual(pub['@id'],OPERATOR_ID,f)
+            self.assertEqual(pub['name'],'山田亜紀',f)
+            self.assertEqual(page[0]['isPartOf']['@id'],WEBSITE_ID,f)
+            for n in nodes:
+                if n.get('@type') in ('Article','Dataset'):
+                    self.assertEqual(n['publisher']['@id'],OPERATOR_ID)
+                    self.assertNotIn('author',n) # editorial responsibility != authorship
+        o=next(n for m in JSONLD.finditer((self.out/'operator.html').read_text()) for n in json.loads(m[2]).get('@graph',[]) if n.get('@type')=='AboutPage')
+        self.assertEqual(o['dateCreated'],'2026-12-27')
+        self.assertEqual(o['dateModified'],'2026-12-27')
+        self.assertNotIn('datePublished',o)
+        for f in ('store-dcm-02_4507.html','purpose-tire-carry15.html'):
+            web=next(n for m in JSONLD.finditer((self.out/f).read_text()) for n in json.loads(m[2]).get('@graph',[]) if n.get('@type')=='WebPage')
+            self.assertEqual(web['dateModified'],'2026-12-26')
+    def test_privacy_notice_does_not_claim_approved_contact(self):
+        privacy=(self.out/'privacy.html').read_text()
+        self.assertIn('正式なポリシーとしての承認',privacy)
+        self.assertIn('未設定',privacy)
+        self.assertNotIn('<form',privacy)
+        self.assertIn('プライバシー・利用者データの取り扱い',privacy)
+        self.assertIn('href="privacy.html"',(self.out/'operator.html').read_text())
+        self.assertIn('href="../privacy.html"',(self.out/'topics/photo.html').read_text())
+        self.assertFalse(read('tools/publication-settings.json')['privacy_policy_url'])
+        self.assertFalse(read('tools/publication-settings.json')['publication_approved'])
+        self.assertFalse((self.out/'sitemap.xml').exists())
     def test_public_purpose_json_exact_and_archive_not_exposed(self):
         self.assertEqual((self.out/PURPOSE_JSON).read_bytes(),purpose_bytes(ROOT))
         self.assertFalse((self.out/PURPOSE_GZIP).exists())
