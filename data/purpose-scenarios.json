@@ -1951,9 +1951,34 @@
           "raw_requirements": {},
           "price_example": null,
           "supplemental_required_ids": []
+        },
+        {
+          "id": "camp-marked",
+          "title": "キャンプデポ対象マーク商品の店舗受取",
+          "chain": "kohnan",
+          "requires": [],
+          "rule_ids": [
+            "k_camp_marked_pickup"
+          ],
+          "decision": "brand_policy_only",
+          "reason": "通常商品とは別にキャンプデポ対象品を選択。商品別の公式受取選択情報を取得した店舗のみ候補",
+          "kind": "alternative",
+          "store_ids": [
+            "kohnan:571",
+            "kohnan:573",
+            "kohnan:574",
+            "kohnan:575",
+            "kohnan:576",
+            "kohnan:690",
+            "kohnan:691",
+            "kohnan:692"
+          ],
+          "raw_requirements": {},
+          "price_example": null,
+          "supplemental_required_ids": []
         }
       ],
-      "limit": "メーカー直送、通常受取、自転車専用受取、ロッカー受取は別条件。東向島店は通常受取終了の告知あり。"
+      "limit": "メーカー直送、通常受取、自転車専用受取、ロッカー受取・キャンプデポ対象商品は別条件。東向島店は通常受取終了の告知あり。綾川店は2027年1月24日閉店・先行受取サービス停止の告知（停止具体日は未公表）。"
     },
     {
       "id": "manufacturer-pickup",
@@ -2005,7 +2030,7 @@
           "supplemental_required_ids": []
         }
       ],
-      "limit": "キャンプデポ8店は個店にサービス欄がなくブランド条件のみ。メーカー直送の対象店・商品は注文画面で要確認。"
+      "limit": "キャンプデポのメーカー直送は業態共通対象でも対象店・商品は注文画面で要確認。通常キャンプデポ対象マーク品での個店確認をメーカー直送受付の証拠に転用しない。綾川店の先行停止告知に注意。"
     },
     {
       "id": "nameplate",

@@ -137,6 +137,25 @@ def build():
                         route['status']='listing_only'
                     else:
                         route['specific_source_ids']=sorted({f['source_id'] for rec in detail_by[(s['store_id'],'bike_share')] for f in rec['fields'] if f['scope']=='store_specific_official_directory'})
+                camp=detail.get('camp_pickup_garden_review',{})
+                review=camp.get('verified_camp_products',{}).get(s['store_id'])
+                notice=camp.get('ayagawa_notice',{})
+                if route['method_id']=='camp-marked' and review and review['api_source_id'] in detail_sources:
+                    # Only an item-specific public selection check, not a reservation or live stock promise.
+                    route['status']='conditional_candidate'
+                    route['matched']=['store_pickup_order']
+                    route['specific_source_ids']=[review['directory_source_id'],review['product_source_id'],review['api_source_id']]
+                if q['id'] in ('online-pickup','manufacturer-pickup') and notice.get('store_id')==s['store_id']:
+                    route['availability_notice']=notice['notice']
+                    route['availability_notice_source_id']=notice['source_id']
+                    route['specific_source_ids']=[notice['source_id']]
+                    route['availability_notice_service_id']='store_pickup_order'
+                    # No precise prior cessation date is stated. Do not assert an earlier effective day.
+                    if date.fromisoformat(sc['evaluation_date'])>=date.fromisoformat(notice['confirmed_unavailable_from_jst']):
+                        route['status']='condition_excluded'
+                        route['explicit_store_exclusion']=[dict(service_id='store_pickup_order',effective_date=notice['confirmed_unavailable_from_jst'],source_id=notice['source_id'])]
+                    else:
+                        route['status']='unknown'
             primary=[r for r in matches if r['kind']=='primary']
             alt=[r for r in matches if r['kind']=='alternative']
             rows.append(dict(scenario_id=q['id'],store_id=s['store_id'],chain=s['chain_key'],
@@ -240,10 +259,17 @@ def build():
                     fields[f['field']].append(dict(value=f['value'],scope=f['scope'],source_id=f['source_id'],
                         source_url=source['url'],source_line=f.get('source_line'),source_page=f.get('source_page'),checked_jst=source['checked_jst']))
                     detail_ids.add(f['source_id'])
+            capability='direct_listing' if listing else 'dedicated_store_page' if service in supplemental else 'brand_policy_only'
+            if service=='store_pickup_order':
+                camp=detail.get('camp_pickup_garden_review',{})
+                if s['store_id'] in camp.get('verified_camp_products',{}):
+                    capability='product_specific_pickup_candidate'
+                if s['store_id']==camp.get('ayagawa_notice',{}).get('store_id'):
+                    capability='brand_policy_with_closure_notice'
             matrix.append(dict(store_id=s['store_id'],chain=s['chain_key'],service_id=service,
                 detail_source_ids=sorted(detail_ids),
                 source_url=s['source_url'],source_checked_at=s['source_checked_at'],
-                capability_evidence='direct_listing' if listing else 'dedicated_store_page' if service in supplemental else 'brand_policy_only',
+                capability_evidence=capability,
                 rule_ids=[r['id'] for r in relevant],fields=dict(fields),unknown_fields=[k for k in FIELDS if k not in fields]))
     if set(detail_by)-{(r['store_id'],r['service_id']) for r in matrix}:raise ValueError('Unmapped detail row: '+str(set(detail_by)-{(r['store_id'],r['service_id']) for r in matrix}))
     matrix_index={(r['store_id'],r['service_id']):r for r in matrix}
@@ -359,7 +385,7 @@ def render(payload):
             out.append('<p><strong>'+E(after['expired_from_jst'])+'以降：</strong>旧Pay特典は終了。'+E(f"割引なし公開標準例{after['standard_yen']:,}円（税込、確認日{spec['checked_jst']}）。")+ '料金改定・別クーポンは別確認。</p>')
             out.append('<p>'+E(spec['eligibility'])+E(spec['caveat'])+' <a href="'+E(src[spec['source_id']]['url'])+'">公式料金表・終了告知</a>。</p></div>')
         for m in q['methods']:
-            matches=[(row,r) for row in rows for r in row['routes'] if r['method_id']==m['id'] and r['status'] in (POS|{'condition_excluded','brand_policy_only'})]
+            matches=[(row,r) for row in rows for r in row['routes'] if r['method_id']==m['id'] and (r['status'] in (POS|{'condition_excluded','brand_policy_only'}) or r.get('availability_notice'))]
             c=info['route_counts'][m['id']]
             title=('別手段（条件変更）' if m['kind']=='alternative' else '希望条件の手段')+'：'+m['title']
             out.append('<div class="card"><h4 id="'+E(qid+'-'+m['id'])+'">'+E(title)+'</h4>')
@@ -373,7 +399,7 @@ def render(payload):
                 out.append('<details><summary>'+str(len(matches))+'店の根拠・比較候補</summary><ul>')
                 for row,r in sorted(matches,key=lambda item:(stores[item[0]['store_id']]['prefecture_code'] or '',stores[item[0]['store_id']]['official_name'])):
                     s=stores[row['store_id']]
-                    out.append('<li><a href="'+E(s['source_url'])+'">'+E(s['official_name'])+'</a>（'+E(s['prefecture']+' '+s['municipality'])+'）：'+E(STATUS[r['status']])+('（公式終了：'+E('、'.join(v['service_id']+' '+v['effective_date'] for v in r.get('explicit_store_exclusion',[])))+'）' if r.get('explicit_store_exclusion') else '')+'。'+''.join('<a href="'+E(ds[sid]['url'])+'">個店公式根拠（'+E(ds[sid]['checked_jst'])+'）</a> ' for sid in r.get('specific_source_ids',[]))+'<a href="facility-purpose-store-matrix.html#'+E(row['store_id'])+'">店舗の目的別比較</a>'+detail_links(row['store_id'],r.get('store_condition_service_ids',[]))+'。</li>')
+                    out.append('<li><a href="'+E(s['source_url'])+'">'+E(s['official_name'])+'</a>（'+E(s['prefecture']+' '+s['municipality'])+'）：'+E(STATUS[r['status']])+('（公式終了：'+E('、'.join(v['service_id']+' '+v['effective_date'] for v in r.get('explicit_store_exclusion',[])))+'）' if r.get('explicit_store_exclusion') else '')+'。'+(E(r.get('availability_notice',''))+'。' if r.get('availability_notice') else '')+''.join('<a href="'+E(ds[sid]['url'])+'">個店公式根拠（'+E(ds[sid]['checked_jst'])+'）</a> ' for sid in r.get('specific_source_ids',[]))+'<a href="facility-purpose-store-matrix.html#'+E(row['store_id'])+'">店舗の目的別比較</a>'+detail_links(row['store_id'],r.get('store_condition_service_ids',[]))+'。</li>')
                 out.append('</ul></details>')
             else:out.append('<p>この調査範囲では該当根拠を持つ候補なし。全国で不可という意味ではありません。</p>')
             out.append('</div>')
@@ -393,11 +419,13 @@ def render(payload):
         for row in rows:
             q=payload['scenarios'][row['scenario_id']]['definition']
             hit=[r for r in row['routes'] if r['status'] in POS|{'condition_excluded','brand_policy_only'}]
-            if row['status']=='unknown' and row['alternative_status']=='unknown' and not row['same_prefecture_candidates']:continue
+            if row['status']=='unknown' and row['alternative_status']=='unknown' and not row['same_prefecture_candidates'] and not any(r.get('availability_notice') for r in row['routes']):continue
             if row['status']=='partial_listing' and not hit and not row['same_prefecture_candidates']:continue
             out.append('<li><a href="facility-purpose-analysis.html#'+E(q['id'])+'">'+E(q['title'])+'</a>：'+E(STATUS[row['status']]))
             if row['sole_positive_in_selected_prefecture']:out.append('。選定した同都道府県の店舗記録内ではこの目的の条件根拠付き候補がこの店舗のみ（地域全店や実利用の唯一性ではない）')
             if row['alternative_status'] in QUALIFIED:out.append('。条件変更の別手段：'+E(STATUS[row['alternative_status']]))
+            notices={r['availability_notice']:r['availability_notice_source_id'] for r in row['routes'] if r.get('availability_notice')}
+            for msg,sid in notices.items():out.append('。'+E(msg)+' <a href="'+E(ds[sid]['url'])+'">公式終了告知</a>')
             if row['status'] not in ('documented_fit','conditional_candidate') and row['same_prefecture_candidates']:
                 out.append('。同都道府県の条件根拠付き比較候補：'+', '.join('<a href="#'+E(c['store_id'])+'">'+E(stores[c['store_id']]['official_name'])+'</a>（'+E(STATUS[c['status']])+'）' for c in row['same_prefecture_candidates']))
             if row['same_prefecture_research_leads']:
@@ -421,7 +449,7 @@ def render(payload):
             chain=r['chain'],prefecture_code=r['prefecture_code'],status=r['status'],alternative_status=r['alternative_status'],
             matching_route_ids=';'.join(m['method_id'] for m in r['routes'] if m['status'] in QUALIFIED and m['kind']=='primary'),alternative_route_ids=';'.join(m['method_id'] for m in r['routes'] if m['status'] in QUALIFIED and m['kind']=='alternative'),sole_candidate_in_selected_prefecture=r['sole_positive_in_selected_prefecture'],
             exclusion_route_ids=';'.join(m['method_id'] for m in r['routes'] if m['status']=='condition_excluded'),
-            same_prefecture_candidates=';'.join(c['store_id'] for c in r['same_prefecture_candidates']),same_prefecture_research_leads=';'.join(c['store_id'] for c in r['same_prefecture_research_leads']),primary_detail_service_ids=';'.join(r['primary_detail_service_ids']),alternative_detail_service_ids=';'.join(r['alternative_detail_service_ids']),source_url=stores[r['store_id']]['source_url']))
+            same_prefecture_candidates=';'.join(c['store_id'] for c in r['same_prefecture_candidates']),same_prefecture_research_leads=';'.join(c['store_id'] for c in r['same_prefecture_research_leads']),primary_detail_service_ids=';'.join(r['primary_detail_service_ids']),alternative_detail_service_ids=';'.join(r['alternative_detail_service_ids']),source_url=stores[r['store_id']]['source_url'],availability_notice=' | '.join(sorted({m['availability_notice'] for m in r['routes'] if m.get('availability_notice')}))))
     conditions=[]
     for row in payload['condition_matrix']:
         conditions.append(dict(data_version=payload['data_version'],store_id=row['store_id'],chain=row['chain'],service_id=row['service_id'],
@@ -430,7 +458,7 @@ def render(payload):
             **{k:' | '.join(x['scope']+': '+x['value'] for x in v) for k,v in row['fields'].items()}))
     return {'facility-purpose-analysis.html':index,'facility-purpose-store-matrix.html':matrixhtml,'facility-store-specific-conditions.html':render_store_detail(payload),
         'data/purpose-analysis.json':json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n',
-        'data/purpose-store-matrix.csv':csvout(matrixrows,['data_version','scenario_id','store_id','official_name','chain','prefecture_code','status','alternative_status','matching_route_ids','alternative_route_ids','sole_candidate_in_selected_prefecture','exclusion_route_ids','same_prefecture_candidates','same_prefecture_research_leads','primary_detail_service_ids','alternative_detail_service_ids','source_url']),
+        'data/purpose-store-matrix.csv':csvout(matrixrows,['data_version','scenario_id','store_id','official_name','chain','prefecture_code','status','alternative_status','matching_route_ids','alternative_route_ids','sole_candidate_in_selected_prefecture','exclusion_route_ids','same_prefecture_candidates','same_prefecture_research_leads','primary_detail_service_ids','alternative_detail_service_ids','source_url','availability_notice']),
         'data/purpose-condition-matrix.csv':csvout(conditions,['data_version','store_id','chain','service_id','capability_evidence','scope_rule_ids','detail_source_ids','unknown_fields','source_url']+FIELDS)}
 def render_store_detail(payload):
     d=read(DETAIL);src={s['id']:s for s in d['sources']};store=payload['stores']

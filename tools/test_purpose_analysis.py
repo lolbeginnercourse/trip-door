@@ -111,8 +111,21 @@ class PurposeTests(unittest.TestCase):
         for i,s in self.base.items():
             if 'CAMP DEPOT' in s['official_name']:
                 self.assertEqual(self.get('online-pickup',i),'unknown')
-                self.assertEqual(self.get('manufacturer-pickup',i),'brand_policy_only')
+                self.assertEqual(self.get('manufacturer-pickup',i),'unknown' if i=='kohnan:573' else 'brand_policy_only')
                 self.assertFalse('store_pickup_order' in s['listings'])
+                r=self.rows['online-pickup',i]
+                self.assertEqual(r['alternative_status'],'unknown' if i=='kohnan:573' else 'conditional_candidate')
+                alt=next(a for a in r['routes'] if a['method_id']=='camp-marked')
+                if i=='kohnan:573':
+                    self.assertIn('先行終了',alt['availability_notice'])
+                    self.assertIn('2027年1月24日',alt['availability_notice'])
+                else:
+                    self.assertTrue(any(s.startswith('cpg:camp_stock') for s in alt['specific_source_ids']))
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertTrue(any('税込15万円未満' in f['value'] and f.get('source_id')=='cpg:small' for f in m['kohnan:361','store_pickup_order']['fields']['prohibited']))
+        self.assertTrue(any('芝刈り機・草刈り機' in f['value'] and '貸出' in f['value'] for f in m['dcm:01_0208','living_support']['fields']['equipment']))
+        self.assertTrue(any('植木' in f['value'] and '一般商品配送とは区別' in f['value'] for f in m['dcm:01_0281','product_delivery']['fields']['combination']))
+        self.assertIn('equipment',m['dcm:03_3004','living_support']['unknown_fields'])
     def test_explicit_store_ending_not_other_stores(self):
         for q in ('online-pickup','duplicate-key','drill-2n'):
             self.assertEqual(self.get(q,'kohnan:337'),'condition_excluded')
@@ -157,7 +170,8 @@ class PurposeTests(unittest.TestCase):
             # Generic provider policy does not silently become an individual store fact.
             self.assertNotIn('k_petplaza',r['rule_ids'])
         self.assertEqual(len(seen),1867)
-        self.assertEqual(sum(r['capability_evidence']=='brand_policy_only' for r in self.p['condition_matrix']),8)
+        self.assertEqual(sum(r['capability_evidence']=='product_specific_pickup_candidate' for r in self.p['condition_matrix']),7)
+        self.assertEqual(sum(r['capability_evidence']=='brand_policy_with_closure_notice' for r in self.p['condition_matrix']),1)
         self.assertEqual(len({r['store_id'] for r in self.p['condition_matrix']}),157)
     def test_all_store_detail_sources(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
@@ -183,8 +197,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),17893)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),13846)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),18129)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),13610)
     def test_shortcare_reform_scopes(self):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('0138-47-3100' in f['value'] for f in m['dcm:03_3004','pet_temporary_care']['fields']['procedure']))
@@ -598,7 +612,10 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('welfare-rental','dcm:03_3004'),'unknown')
         self.assertEqual(self.get('diy-lesson','dcm:03_0137'),'conditional_candidate')
         self.assertTrue(any(r['store_id']=='kohnan:504' and 'くらし館サービスカウンター' in str(r['fields']) for r in d['records']))
-        self.assertEqual({i for i,v in self.p['store_profiles'].items() if not v['additional_detail_service_ids']},{i for i,s in self.base.items() if 'CAMP DEPOT' in s['official_name']})
+        self.assertFalse({i for i,v in self.p['store_profiles'].items() if not v['additional_detail_service_ids']})
+        for i,s in self.base.items():
+            if 'CAMP DEPOT' in s['official_name']:
+                self.assertEqual(self.p['store_profiles'][i]['additional_detail_service_ids'],['store_pickup_order'])
     def test_linked_conditions_and_profiles(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         pairs={(r['store_id'],r['service_id']) for r in d['records']}
@@ -610,7 +627,7 @@ class PurposeTests(unittest.TestCase):
                     self.assertIn((r['store_id'],k),pairs)
                     self.assertIn(k,route['matched'])
         self.assertEqual(set(self.p['store_profiles']),set(self.base))
-        self.assertEqual(sum(bool(v['additional_detail_service_ids']) for v in self.p['store_profiles'].values()),149)
+        self.assertEqual(sum(bool(v['additional_detail_service_ids']) for v in self.p['store_profiles'].values()),157)
         self.assertEqual(sum(v['selected_chain_service_composition_count']==1 for v in self.p['store_profiles'].values()),95)
         for i,v in self.p['store_profiles'].items():
             for k in v['selected_prefecture_only_service_ids']:
