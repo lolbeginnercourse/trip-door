@@ -271,8 +271,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20537)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11202)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20694)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11045)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -1078,6 +1078,29 @@ class PurposeTests(unittest.TestCase):
         self.assertTrue(any('2027/1/24' in x['value'] for x in m['dcm:03_3103','diy_class']['fields']['combination']))
         self.assertTrue(any('ショールーム' in x['value'] and '型番・在庫' in x['value'] for x in m['kohnan:180','remodeling']['fields']['equipment']))
         self.assertTrue(any('トウユクル' in x['value'] for x in m['kohnan:348','product_delivery']['fields']['combination']))
+    def test_tool_handoff_tax_archive(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())['tool_handoff_tax_archive_review']
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual([len(d['tool_store_ids'][c]) for c in ('kohnan','dcm')],[99,43])
+        for c,ids in d['tool_store_ids'].items():
+            for i in ids:
+                r=m[i,'tool_rental']
+                sid,limit=('tha:k_wood','明示なし') if c=='kohnan' else ('tha:d_rental','未確認')
+                self.assertTrue(any(x.get('source_id')==sid and '配送' in x['value'] and limit in x['value'] and x['scope']=='chain_policy_for_listed_service' for x in r['fields']['delivery']))
+                self.assertIn('reservation',r['unknown_fields'])
+                self.assertIn('same_day',r['unknown_fields'])
+        self.assertEqual(set(d['historic_railway_stores']),{'kohnan:89','kohnan:52','kohnan:345','kohnan:183'})
+        for i in d['historic_railway_stores']:
+            for f in ('service_hours','quantities'):
+                self.assertTrue(all(x['scope']=='third_party_store_reference_not_official' and '2022/2/4' in x['value'] for x in m[i,'self_workshop']['fields'][f]))
+            self.assertIn('same_day',m[i,'self_workshop']['unknown_fields'])
+            self.assertTrue(any(x.get('source_id')=='tha:enkachi' and '現行の同時利用' in x['value'] for x in m[i,'truck_rental']['fields']['combination']))
+        self.assertTrue(all(x['scope']=='dated_store_official_reference' for x in m['kohnan:89','tax_free_service']['fields']['equipment']))
+        for i in d['tax_store_ids']:
+            self.assertTrue(any('日本人不可' in x['value'] and x['scope']=='national_policy_not_store_confirmed' for x in m[i,'tax_free_service']['fields']['procedure']))
+            if i!='kohnan:89':
+                self.assertIn('equipment',m[i,'tax_free_service']['unknown_fields'])
+        self.assertTrue(any('2018年10月' in x['value'] for x in m['dcm:03_3206','wood_cut']['fields']['procedure']))
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:
