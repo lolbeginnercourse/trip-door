@@ -5,6 +5,7 @@ Usage: python tools/build_purpose_analysis.py [--check]
 """
 import csv, hashlib, html, io, json, sys
 from collections import Counter, defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DETAIL='data/store-detail-additions-20261226.json'
@@ -78,6 +79,24 @@ def evaluate_method(m,s,rules):
     return dict(method_id=m['id'],kind=m['kind'],status=status,matched=matched,missing=[],rule_ids=exact_rules)
 def best(rs):
     return max((r['status'] for r in rs),key=RANK.get,default='unknown')
+def dated_price_outcome(spec,standard_yen,base_yen,as_of_jst):
+    """Historical, date-qualified reference, not a confirmed store quote.
+    The observed start is the evidence date, not an asserted programme start.
+    """
+    observed=date.fromisoformat(spec['checked_jst'])
+    end=date.fromisoformat(spec['valid_through_jst'])
+    as_of=date.fromisoformat(as_of_jst)
+    percent=spec['base_discount_percent']
+    if not (0<=base_yen<=standard_yen and 0<percent<=100 and (base_yen*percent)%100==0 and observed<=end):
+        raise ValueError('Invalid dated price benefit')
+    extension=standard_yen-base_yen
+    discount=base_yen*percent//100
+    state='outside_observed_period' if as_of<observed else 'expired' if as_of>end else 'eligible_reference'
+    return dict(as_of_jst=as_of_jst,status=state,standard_yen=standard_yen,base_yen=base_yen,
+        extension_yen=extension,eligible_reference_yen=standard_yen-discount if state=='eligible_reference' else None,
+        discount_yen=discount if state=='eligible_reference' else 0,
+        expired_from_jst=(end+timedelta(days=1)).isoformat())
+
 def build():
     snap,ev,sc,detail=map(read,PATHS)
     stores={s['store_id']:s for s in snap['stores']}; rules={r['id']:r for r in ev['rules']}; sources={s['id']:s for s in ev['sources']}
@@ -158,7 +177,25 @@ def build():
             if not a['price_example'] or not b['price_example'] or a['kind']!='primary' or b['kind']!='primary':raise ValueError('Invalid comparable price pair')
             price_comparison={**spec,'examples':[a['price_example'],b['price_example']],
                 'difference_yen':abs(a['price_example']['yen']-b['price_example']['yen'])}
-        scenario_index[q['id']]=dict(definition=q,price_comparison=price_comparison,chain_counts={k:dict(v) for k,v in summary.items()},
+        dated_benefit=None
+        if q.get('dated_price_benefit'):
+            spec=q['dated_price_benefit']
+            methods={m['id']:m for m in q['methods']}
+            current=methods[spec['method_id']]
+            base_q=next(x for x in sc['scenarios'] if x['id']==spec['base_method_scenario_id'])
+            base=next(x for x in base_q['methods'] if x['id']==spec['base_method_id'])
+            if (current['chain']!='kohnan' or base['chain']!=current['chain'] or current['kind']!='primary' or base['kind']!='primary' or
+                spec['source_id'] not in sources or not any(spec['source_id'] in rules[x]['evidence_ids'] for x in current['rule_ids'])):
+                raise ValueError('Invalid benefit scope '+q['id'])
+            standard=current['price_example']['yen'];base_yen=base['price_example']['yen']
+            window=dated_price_outcome(spec,standard,base_yen,spec['checked_jst'])
+            after=dated_price_outcome(spec,standard,base_yen,window['expired_from_jst'])
+            dated_benefit=dict(spec=spec,observed_period=window,after_expiry=after,
+                at_evaluation_date=dated_price_outcome(spec,standard,base_yen,q.get('scenario_date',sc['evaluation_date'])))
+            if price_comparison:
+                other=next(m for m in (a,b) if m['id']!=spec['method_id'])
+                dated_benefit['comparison_to_other_standard_yen']=other['price_example']['yen']-window['eligible_reference_yen']
+        scenario_index[q['id']]=dict(definition=q,price_comparison=price_comparison,dated_price_benefit=dated_benefit,chain_counts={k:dict(v) for k,v in summary.items()},
             regional_counts=[dict(prefecture_code=k[0],chain=k[1],counts=dict(v)) for k,v in sorted(regions.items())],
             route_counts=route_counts)
         results.extend(rows)
@@ -312,6 +349,15 @@ def render(payload):
         if info['price_comparison']:
             pc=info['price_comparison']
             out.append('<p id="'+E(qid)+'-price"><strong>独自の料金試算：</strong>'+E(pc['comparison_label'])+'は'+E(f"{pc['difference_yen']:,}円")+'。'+E(pc['caveat'])+'</p>')
+        if info.get('dated_price_benefit'):
+            d=info['dated_price_benefit'];spec=d['spec'];w=d['observed_period'];after=d['after_expiry']
+            out.append('<div class="card" id="'+E(qid)+'-pay-benefit"><h4>日付・会員条件で異なる参考料金（標準料金とは別）</h4>')
+            out.append('<p><strong>'+E(spec['checked_jst'])+'確認・'+E(spec['valid_through_jst'])+'までのPay会員特典：</strong>'+E(f"{w['eligible_reference_yen']:,}円（税込、本体＋ヘッド）")+ '。'+E(f"基本料金{w['base_yen']:,}円から{w['discount_yen']:,}円を割引し、延長料金{w['extension_yen']:,}円は割引しない。")+'</p>')
+            if 'comparison_to_other_standard_yen' in d:
+                v=d['comparison_to_other_standard_yen']
+                out.append('<p>'+E(f"同じ2泊3日・先端工具別のDCM公式標準例に対し、対象条件を満たすコーナン特典例は{v:,}円低い（対象条件・期間内のみ、機種は同一とは限らない）。")+'</p>')
+            out.append('<p><strong>'+E(after['expired_from_jst'])+'以降：</strong>旧Pay特典は終了。'+E(f"割引なし公開標準例{after['standard_yen']:,}円（税込、確認日{spec['checked_jst']}）。")+ '料金改定・別クーポンは別確認。</p>')
+            out.append('<p>'+E(spec['eligibility'])+E(spec['caveat'])+' <a href="'+E(src[spec['source_id']]['url'])+'">公式料金表・終了告知</a>。</p></div>')
         for m in q['methods']:
             matches=[(row,r) for row in rows for r in row['routes'] if r['method_id']==m['id'] and r['status'] in (POS|{'condition_excluded','brand_policy_only'})]
             c=info['route_counts'][m['id']]

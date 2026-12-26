@@ -311,7 +311,7 @@
             "d_self_workroom"
           ],
           "decision": "conditional_candidate",
-          "reason": "DCM購入材・手工具無料。設備・受入条件を確認",
+          "reason": "DCM購入材・室内手工具無料。セルフ型は利用申込不要。席・工具の空き、事前予約の可否、当日利用成立は未確認",
           "kind": "primary",
           "store_ids": [],
           "raw_requirements": {
@@ -560,6 +560,18 @@
         ],
         "comparison_label": "同じ2泊3日の本体・必要ヘッドの基本料金の参考差",
         "caveat": "公式掲載機種例と標準料金表の比較。実際の機種・先端工具・クーポン・条件は異なる。"
+      },
+      "dated_price_benefit": {
+        "method_id": "k-tool",
+        "base_method_scenario_id": "drill-2n",
+        "base_method_id": "k-tool",
+        "name": "コーナンPay会員特典（旧制度）",
+        "checked_jst": "2026-12-26",
+        "valid_through_jst": "2027-01-31",
+        "base_discount_percent": 50,
+        "source_id": "k_tool",
+        "eligibility": "対象ホームセンターでPay会員証（プラスチックカードまたはアプリのモバイルカード）を店頭提示し、対象機種・割引条件を満たす場合。PRO・ホームストック・キャンプデポは対象外、ビーバートザンは別料金表。",
+        "caveat": "税込本体＋ヘッドの公開標準例のみ。延長料は割引対象外。先端工具代・店舗・機種・在庫・日程を別確認。終了日をまたぐ貸出の適用は店頭確認。2月1日以降は旧特典を適用しない。別のアプリクーポンは計算に含めない。"
       }
     },
     {
@@ -610,7 +622,19 @@
           "supplemental_required_ids": []
         }
       ],
-      "limit": "予約・延長が成立するかは確認が必要。"
+      "limit": "予約・延長が成立するかは確認が必要。",
+      "dated_price_benefit": {
+        "method_id": "k-long",
+        "base_method_scenario_id": "drill-2n",
+        "base_method_id": "k-tool",
+        "name": "コーナンPay会員特典（旧制度）",
+        "checked_jst": "2026-12-26",
+        "valid_through_jst": "2027-01-31",
+        "base_discount_percent": 50,
+        "source_id": "k_tool",
+        "eligibility": "対象ホームセンターでPay会員証（プラスチックカードまたはアプリのモバイルカード）を店頭提示し、対象機種・割引条件を満たす場合。PRO・ホームストック・キャンプデポは対象外、ビーバートザンは別料金表。",
+        "caveat": "税込本体＋ヘッドの公開標準例のみ。延長料は割引対象外。先端工具代・店舗・機種・在庫・日程を別確認。終了日をまたぐ貸出の適用は店頭確認。2月1日以降は旧特典を適用しない。別のアプリクーポンは計算に含めない。"
+      }
     },
     {
       "id": "large-transport",

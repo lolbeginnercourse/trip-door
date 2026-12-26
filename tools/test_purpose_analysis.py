@@ -3,7 +3,7 @@ import csv,json,unittest
 from collections import Counter
 from pathlib import Path
 from html.parser import HTMLParser
-from tools.build_purpose_analysis import build,render,POS,STATUS,FIELDS,QUESTION_DEFS,QUESTION_STATUS,detail_anchor
+from tools.build_purpose_analysis import build,render,POS,STATUS,FIELDS,QUESTION_DEFS,QUESTION_STATUS,detail_anchor,dated_price_outcome
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
     def __init__(self,body):
@@ -56,6 +56,40 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.p['scenarios']['drill-2n']['price_comparison']['difference_yen'],60)
         self.assertEqual(self.get('drill-4n','dcm:03_3004'),'condition_excluded')
         self.assertEqual(self.get('drill-4n','kohnan:63'),'conditional_candidate')
+    def test_rental_benefit_not_extension_and_expiry(self):
+        for q,standard,extension,eligible in [('drill-2n',660,0,330),('drill-4n',1980,1320,1650)]:
+            d=self.p['scenarios'][q]['dated_price_benefit']
+            self.assertEqual(d['observed_period']['eligible_reference_yen'],eligible)
+            self.assertEqual(d['observed_period']['extension_yen'],extension)
+            self.assertEqual(d['observed_period']['standard_yen'],standard)
+            self.assertEqual(d['observed_period']['discount_yen'],330)
+            for dt in ('2026-12-26','2027-01-31'):
+                self.assertEqual(dated_price_outcome(d['spec'],standard,660,dt)['eligible_reference_yen'],eligible)
+            for dt in ('2027-02-01','2028-03-21'):
+                out=dated_price_outcome(d['spec'],standard,660,dt)
+                self.assertEqual(out['status'],'expired')
+                self.assertIsNone(out['eligible_reference_yen'])
+                self.assertEqual(out['discount_yen'],0)
+                self.assertEqual(out['standard_yen'],standard)
+            self.assertIsNone(dated_price_outcome(d['spec'],standard,660,'2026-12-25')['eligible_reference_yen'])
+            self.assertIn('ホームストック',d['spec']['eligibility'])
+            self.assertIn('終了日をまたぐ貸出',d['spec']['caveat'])
+        self.assertEqual(self.p['scenarios']['drill-2n']['dated_price_benefit']['comparison_to_other_standard_yen'],270)
+        self.assertEqual(self.p['scenarios']['drill-2n']['price_comparison']['difference_yen'],60)
+        self.assertIsNone(self.p['scenarios']['wood-10']['dated_price_benefit'])
+        text=render(self.p)['facility-purpose-analysis.html']
+        self.assertIn('1,650円（税込、本体＋ヘッド）',text)
+        self.assertIn('2027-02-01以降',text)
+        self.assertIn('基本料金660円から330円を割引し、延長料金1,320円は割引しない',text)
+    def test_self_workroom_application_not_booking_or_availability(self):
+        rows=[r for r in self.p['condition_matrix'] if r['chain']=='dcm' and r['service_id']=='self_workshop' and
+            any('申込不要' in f['value'] for f in r['fields'].get('procedure',[]))]
+        self.assertEqual(len(rows),18)
+        for r in rows:
+            self.assertIn('reservation',r['unknown_fields'])
+        methods=[m for q in self.p['scenarios'].values() for m in q['definition']['methods'] if 'd_self_workroom' in m['rule_ids'] and m['decision']=='conditional_candidate']
+        self.assertTrue(methods)
+        self.assertTrue(all('利用申込不要' in m['reason'] and '事前予約の可否' in m['reason'] and '未確認' in m['reason'] for m in methods))
     def test_wood_and_steel_not_combined_from_single(self):
         self.assertEqual(self.get('wood-steel','dcm:03_3004'),'partial_listing')
         self.assertEqual(self.p['scenarios']['wood-steel']['chain_counts']['kohnan']['listing_only'],14)
