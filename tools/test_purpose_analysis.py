@@ -183,8 +183,28 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),17166)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),14573)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),17484)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),14255)
+    def test_installation_diy_and_municipal_conditions(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['installation_diy_review']
+        self.assertEqual(len(v['helper_ids']),42)
+        self.assertEqual(len(v['appliance_delivery_ids']),41)
+        self.assertEqual(len(v['diy_rental_ids']),16)
+        self.assertEqual(len(v['k_furniture_ids']),55)
+        self.assertEqual(len(v['k_convenience_ids']),47)
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for i in v['helper_ids']:
+            self.assertIn('reservation',m[i,'living_support']['unknown_fields'])
+            self.assertTrue(any('個店の配置人数' in f['value'] for f in m[i,'living_support']['fields']['provider']))
+        for i in v['appliance_delivery_ids']:
+            self.assertTrue(any('一般配送の日程' in f['value'] and '2～3日' in f['value'] for f in m[i,'product_delivery']['fields']['same_day']))
+        for i in v['diy_rental_ids']:
+            self.assertTrue(any('DIYリフォーム相談' in f['value'] and '一般レンタル' in f['value'] for f in m[i,'tool_rental']['fields']['purchase_condition']))
+        for i in v['k_furniture_ids']:
+            self.assertTrue(any('他店購入家具' in f['value'] and '未確認' in f['value'] for f in m[i,'furniture_assembly_delivery']['fields']['carry_in']))
+        self.assertTrue(any('令和8年12月' in f['value'] and '受領委任払' in f['value'] for f in m['dcm:03_3009','welfare_support_department']['fields']['provider']))
+        self.assertFalse(any(r['store_id']!='dcm:03_3009' and r['source_id'].startswith('inst:welfare_asahikawa') for r in d['records']))
     def test_manufacturer_warranty_and_rare_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['manufacturer_rare_review']
@@ -381,7 +401,9 @@ class PurposeTests(unittest.TestCase):
         for svc,group in [('living_support','living_support'),('remodeling','remodeling')]:
             for i in v[group]:
                 self.assertTrue(any('0120-178-053' in x['value'] and '1月1日・2日' in x['value'] and '個店窓口' in x['value'] and x['scope']=='chain_policy_for_listed_service' for x in rows[i,svc]['fields']['service_hours']))
-                self.assertIn('same_day',rows[i,svc]['unknown_fields'])
+                if svc=='remodeling':self.assertIn('same_day',rows[i,svc]['unknown_fields'])
+                else:
+                    self.assertTrue(any('2～3日' in f['value'] and '工事完了日ではなく' in f['value'] for f in rows[i,svc]['fields']['same_day']))
         for i in v['living_support']:
             row=rows[i,'living_support']
             self.assertTrue(any('受付番号' in x['value'] and '必須物とは断定しない' in x['value'] for x in row['fields']['bring_items']))
