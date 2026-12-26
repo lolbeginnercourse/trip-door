@@ -348,6 +348,7 @@ def build(evaluation_date=None):
         scenarios=scenario_index,results=results,condition_matrix=matrix,detail_source_file=DETAIL,detail_source_count=len(detail_sources),condition_questions=questions,store_profiles=profiles,
         pickup_wood_cross_service=dict(conditional_text=pickup_wood.get('conditional_text'),source_ids=pickup_wood.get('source_ids',[]),store_ids=sorted(pickup_wood.get('stores',{}))),
         separate_service_routes=detail.get('benben_aftercare_review',{}),
+        reform_product_routes=detail.get('reform_product_route_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -420,6 +421,21 @@ def render(payload):
             out.append('<div class="card" id="photo-online-alternative"><h4>別の手段：オンライン写真プリントを注文して店舗で受け取る</h4><p>提供事業者：'+E(v['provider'])+'。会員登録とログインが必要。'+E(v['payment'])+' '+E(v['image_conditions'])+'</p>')
             out.append('<p>'+E(v['holiday_notice'])+' '+E(v['standard_notice'])+'。同じサイズ（L・カード・DSC・ましかく）1回の注文で1～29枚は掲載税込単価36円、30枚以上は20円。単価×枚数の参考：29枚'+E(f"{pr['example_29_yen']:,}円")+'、30枚'+E(f"{pr['example_30_yen']:,}円")+'。料金の実際の計算は注文画面で確認。</p>')
             out.append('<p>選定2店の通常写真プリントの料金・納期・機種の根拠には採用しません。'+''.join(' <a href="'+E(ds[sid]['url'])+'">公式別経路の根拠</a>' for sid in v['source_ids'])+'</p></div>')
+        reform=payload.get('reform_product_routes',{})
+        if qid=='remodel-home' and reform.get('dcm_product_forms'):
+            out.append('<div class="card" id="reform-exact-product-routes"><h4>DCM：対象製品のWeb仮受付から店頭本受付へ</h4><p>公開製品ごとのフォームに掲載された店舗名・地域の選択肢を照合。発行受付番号を選択店で提示する手続であり、契約成立・当日施工・出張先の適合は未確認。42店舗の対象経路（DIY placeは対象選択肢に未確認）。</p>')
+            f=reform['dcm_product_forms'];out.append(table(['工種・対象例','個店選択確認','追加費用例（フォーム上）','根拠・条件'],[(k+' '+v['product_model'],str(len(v['matched_store_ids']))+'店','／'.join(x['label']+' '+f"{x['option_yen']:,}円" for z in v['conditional_priced_options'] for x in z['values']) or '別途確認',v['eligibility_gate']) for k,v in f.items()]))
+            out.append('<p>フォーム上の加算額は製品仕様と入力条件に対応する場合のみ適用候補。別用途・機種に転用せず、実際の支払総額・税扱い・適用を保証しません。'+''.join(' <a href="'+E(ds[v['source_id']]['url'])+'">'+E(k)+'の公式製品情報</a>' for k,v in f.items())+'</p>')
+            out.append('<details><summary>選定店舗ごとの照合済み工種</summary>'+table(['店舗','選択肢を確認した工種'],[(stores[i]['official_name'],'、'.join(v)) for i,v in sorted(reform['dcm_store_routes'].items())])+'</details></div>')
+            out.append('<div class="card" id="reform-kohnan-work-examples"><h4>コーナン：工事時間と費用の具体的な公開商品例</h4><p>工事時間は現場での作業時間目安。受付から工事日までの日数や即日工事を意味しません。表示価格には有効期限があるものがあり、後日利用できるとは限りません。</p>')
+            out.append(table(['工種・製品例','掲載税込価格・期限','標準費用の範囲','工事時間目安','単純合計参考額'],[(k+' '+v['product'],f"{v['listed_taxin_yen']:,}円／{v['valid_through']}まで",v['price_scope'],v['work_duration'],f"{v['simple_sum_reference_yen']:,}円（追加工事別）") for k,v in reform['kohnan_product_examples'].items()]))
+            out.append('<p>'+''.join(' <a href="'+E(ds[v['source_id']]['url'])+'">'+E(k)+'の公式商品条件</a>' for k,v in reform['kohnan_product_examples'].items())+'</p>')
+            out.append('<p>工種別市区町村表8種に21店の所在地（20市区町村）を目視照合。工事する住所の町村・現地条件は別確認であり、個店の取扱や申込成立を保証しません。'+''.join(' <a href="'+E(ds[sid]['url'])+'">'+E(k)+'の施工対応地域表</a>' for k,sid in reform['kohnan_area_sources'].items())+'</p>')
+            out.append('<details><summary>所在地・工種照合済みの店舗</summary>'+table(['店舗','所在地','公式表で確認した工種'],[(stores[i]['official_name'],v['prefecture']+' '+v['municipality'],'、'.join(v['visual_menu_matches'])) for i,v in sorted(reform['kohnan_area_store_matches'].items())])+'</details></div>')
+            out.append('<div class="card" id="reform-hometech"><h4>部分設備交換と大規模リフォームを同じ店舗で比較できる2店</h4><p>DCM新船橋店・唐木田店にはホームテックのリフォームプライスが併設。設備交換のDCM窓口、間取り変更等の専門窓口を区別しながら、両方に相談可能との公式発表。間取り図や写真は専門窓口で詳しい提案を受けたい場合の参考資料（必須ではない）。</p>')
+            for i,v in reform['dcm_specialist_showrooms'].items():
+                out.append('<p><a href="facility-store-specific-conditions.html#'+E(detail_anchor(i,'remodeling'))+'">'+E(stores[i]['official_name'])+'</a>：'+E(v['phone'])+'、'+E(v['hours'])+'（専門窓口、本体営業時間と別） <a href="'+E(ds[v['source_id']]['url'])+'">専門店公式</a> <a href="'+E(ds[v['release_source_id']]['url'])+'">DCM公式発表</a></p>')
+            out.append('</div>')
         if info['price_comparison']:
             pc=info['price_comparison']
             out.append('<p id="'+E(qid)+'-price"><strong>独自の料金試算：</strong>'+E(pc['comparison_label'])+'は'+E(f"{pc['difference_yen']:,}円")+'。'+E(pc['caveat'])+'</p>')

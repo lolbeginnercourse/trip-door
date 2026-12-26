@@ -197,8 +197,31 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19176)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12563)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19253)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12486)
+    def test_reform_exact_form_product_routes(self):
+        v=self.p['reform_product_routes']
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(v['dcm_product_forms']),7)
+        self.assertEqual(len(v['dcm_store_routes']),42)
+        self.assertTrue(all(len(q['matched_store_ids'])==42 for q in v['dcm_product_forms'].values()))
+        self.assertTrue(all(q['not_matched_store_ids']==['dcm:03_6101'] for q in v['dcm_product_forms'].values()))
+        self.assertIn('背面型または隅付型',v['dcm_product_forms']['温水洗浄便座']['eligibility_gate'])
+        self.assertEqual(len(v['dcm_store_routes']['dcm:03_3012']['ドアホン']['paths']),2)
+        self.assertTrue(any('発行受付番号' in f['value'] for f in m['dcm:03_3012','remodeling']['fields']['bring_items']))
+        self.assertIn('same_day',m['dcm:03_3012','remodeling']['unknown_fields'])
+        self.assertEqual(len(v['kohnan_area_store_matches']),21)
+        self.assertEqual(len(v['kohnan_area_sources']),8)
+        self.assertEqual(len(v['kohnan_product_examples']),7)
+        self.assertEqual(v['kohnan_product_examples']['洗面化粧台']['simple_sum_reference_yen'],94380)
+        self.assertEqual(v['kohnan_product_examples']['洗浄便座']['valid_through'],'2027-01-06')
+        self.assertEqual(v['kohnan_product_examples']['システムキッチン']['work_duration'],'約３日')
+        self.assertIn('kohnan:803',v['kohnan_area_store_matches'])
+        self.assertEqual(v['dcm_specialist_showrooms']['dcm:13_0297']['phone'],'047-413-7321')
+        self.assertTrue(any('体感型空間展示' in f['value'] for f in m['dcm:13_0297','remodeling']['fields']['equipment']))
+        self.assertIn('same_day',m['dcm:13_0297','remodeling']['unknown_fields'])
+        h=(ROOT/'facility-purpose-analysis.html').read_text()
+        for k in ('reform-exact-product-routes','reform-kohnan-work-examples','reform-hometech'):self.assertIn('id="'+k+'"',h)
     def test_separate_benben_aftercare_and_photo_routes(self):
         v=self.p['separate_service_routes']
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
