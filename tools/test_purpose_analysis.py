@@ -183,8 +183,18 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),17484)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),14255)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),17607)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),14132)
+    def test_pet_hotel_detail_evidence(self):
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertTrue(any('1頭ごと' in f['value'] and f['scope']=='store_specific_provider_reviewed' for f in m['kohnan:121','pet_grooming']['fields']['quantities']))
+        self.assertIn('quantities',m['kohnan:254','pet_grooming']['unknown_fields'])
+        self.assertTrue(any('1回分ずつ' in f['value'] for f in m['kohnan:121','pet_hotel']['fields']['carry_in']))
+        self.assertTrue(any('必須とは記載されていない' in f['value'] for f in m['kohnan:258','pet_hotel']['fields']['carry_in']))
+        self.assertTrue(any('ケン＆1' in f['value'] and '旧株式会社mahalo' in f['value'] for f in m['kohnan:254','pet_temporary_care']['fields']['provider']))
+        self.assertTrue(any('14-松健福267-7' in f['value'] for f in m['kohnan:282','pet_temporary_care']['fields']['provider']))
+        self.assertTrue(any('14日以内' in f['value'] for f in m['kohnan:219','pet_hotel']['fields']['quantities']))
+        self.assertTrue(any('1～7歳' in f['value'] for f in m['kohnan:313','pet_temporary_care']['fields']['eligible_user']))
     def test_installation_diy_and_municipal_conditions(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['installation_diy_review']
