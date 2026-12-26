@@ -271,8 +271,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20434)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11305)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20537)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11202)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -398,7 +398,7 @@ class PurposeTests(unittest.TestCase):
         self.assertIn('procedure',m['kohnan:831','furniture_assembly_delivery']['unknown_fields'])
         o=v['outlet_and_storage'];self.assertTrue(o['kawanishi']['stedia']['price_conflict'])
         self.assertEqual((o['kawanishi']['stedia']['list_taxin_yen'],o['kawanishi']['stedia']['detail_taxin_yen']),(1059300,767800))
-        self.assertIn('equipment',m['kohnan:180','remodeling']['unknown_fields'])
+        self.assertTrue(all(x.get('source_id')=='ptd:reform_180_13584' and x['scope']=='dated_store_official_reference' for x in m['kohnan:180','remodeling']['fields']['equipment']))
         self.assertNotIn('equipment',m['kohnan:124','remodeling']['unknown_fields'])
         self.assertEqual([x['simple_sum_reference_yen'] for x in o['storage_reform_examples']],[70180,92180])
         self.assertEqual(v['recall']['published_jst'],'2026-08-19')
@@ -1060,6 +1060,24 @@ class PurposeTests(unittest.TestCase):
             self.assertTrue(any('当日の新規受付はできない' in f['value'] and '直接来店での当日枠は未確認' in f['value'] for f in m[i,'culture_class']['fields']['same_day']))
         self.assertTrue(any('エプロン' in f['value'] for f in m['dcm:03_3206','culture_class']['fields']['bring_items']))
         self.assertIn('carry_in',m['dcm:03_3206','culture_class']['unknown_fields'])
+    def test_pickup_takeback_and_dated_workshop_routes(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())['pickup_takeback_diy_review']
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(d['routes']),97)
+        for i in d['routes']:
+            f=m[i,'store_pickup_order']['fields']['carry_in']
+            self.assertTrue(any(x.get('source_id')=='ptd:k_eshop_order' and '領収証' in x['value'] and '配送車による回収' in x['value'] and '保証しない' in x['value'] and x['scope']=='chain_policy_for_listed_service' for x in f))
+        for i in d['excluded_special_routes']+['kohnan:573']:
+            self.assertIn('carry_in',m[i,'store_pickup_order']['unknown_fields'])
+        for r in m.values():
+            if r['service_id']=='product_delivery':
+                self.assertFalse(any(x.get('source_id')=='ptd:k_eshop_order' for x in r['fields'].get('carry_in',[])))
+        for name in ('fee','fee_scope','equipment','quantities'):
+            self.assertTrue(all(x['scope']=='dated_store_official_reference' and '現在の開催予定' in x['value'] for x in m['dcm:03_3002','diy_class']['fields'][name]))
+        self.assertIn('service_hours',m['dcm:03_3002','diy_class']['unknown_fields'])
+        self.assertTrue(any('2027/1/24' in x['value'] for x in m['dcm:03_3103','diy_class']['fields']['combination']))
+        self.assertTrue(any('ショールーム' in x['value'] and '型番・在庫' in x['value'] for x in m['kohnan:180','remodeling']['fields']['equipment']))
+        self.assertTrue(any('トウユクル' in x['value'] for x in m['kohnan:348','product_delivery']['fields']['combination']))
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:
