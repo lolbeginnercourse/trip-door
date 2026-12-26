@@ -383,6 +383,7 @@ def build(evaluation_date=None):
         dcm_delivery_repair_pit_routes=detail.get('dcm_delivery_repair_pit_review',{}),
         pro_flyer_union_routes=detail.get('pro_flyer_union_review',{}),
         kowa_groom_trial_routes=detail.get('kowa_groom_trial_review',{}),
+        independent_pet_policy_routes=detail.get('independent_pet_policies_review',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
@@ -466,6 +467,11 @@ def render(payload):
         np=payload.get('nameplate_lead_time',{})
         if qid=='nameplate' and np.get('models'):
             out.append('<div class="card" id="nameplate-maker-lead-time"><h4>表札の製作実稼働日とカタログ別の参考価格</h4><p>'+E(np['scope'])+'。メーカー年末年始休業：2026年12月29日〜2027年1月4日。'+official_links(np['source_ids'])+'</p>'+table(['製品記号','区分','メーカー税込掲載価格','製作実稼働日','サイズ・変更条件'],[(x['model'],'・'.join(x['badges']),f"{x['price_yen']:,}円",str(x['days'])+'日',x['size']+'／'+x['detail']) for x in np['models']])+official_links([x['source_id'] for x in np['models']])+'<details><summary>DCMメーカー取扱店区分 '+str(len(np['dcm_dealers']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']]+([x['address_source_id']] if x.get('address_source_id') else []))+'</p>' for i,x in np['dcm_dealers'].items())+'</details><details><summary>コーナン・メーカー取扱店一覧照合 '+str(len(np['kohnan_directory_candidates']))+'店（比較表とは別）</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']])+'</p>' for i,x in np['kohnan_directory_candidates'].items())+'</details><p>製作初日を12/28または1/5と仮定した稼働日計算。土日、年末年始休業、1/11の祝日を除く。完成日や店頭受取の約束ではなく、校正・正式発注・出荷・配送は別。</p>'+table(['製品記号','12/28製作開始例','1/5製作開始例'],[(x['model'],x['example_dec28'],x['example_jan05']) for x in np['models']])+'</div>')
+        ip53=payload.get('independent_pet_policy_routes',{})
+        if qid in ('pet-groom','pet-overnight') and ip53.get('kitakami'):
+            for key,title in (('kitakami','北上藤沢：運営ホテル規約と美容の受付・料金'),('inada','稲田：生体販売の猫専門と犬猫美容・宿泊の区別'),('hasunuma','さいたま蓮沼：実際の提供者と担当業務の確認先'),('onedo','三和こどもの国：運営の美容規約とホテルの世話方針')):
+                x=ip53[key]
+                out.append('<div class="card" id="independent-pet-'+E(key)+'-'+E(qid)+'"><h4>'+E(title)+'</h4><p>'+E(x['note'])+'</p>'+official_links(x['source_ids'])+'</div>')
         kg52=payload.get('kowa_groom_trial_routes',{})
         if qid=='pet-groom' and kg52.get('groom'):
             out.append('<div class="card" id="kowa-groom-role-options"><h4>トリマーの担当内容と美容オプションの確認先</h4><p>'+E(kg52['groom_note'])+'</p>'+official_links(kg52['groom_sources']+[kg52['promo_source_id']])+'<details><summary>犬美容を掲載する運営照合済みDCM '+str(len(kg52['groom']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['phone'])+official_links([x['source_id']])+'</p>' for i,x in kg52['groom'].items())+'</details><p>コーナン鎌倉大船の提供者公式求人も体調確認、シャンプー・ブロー、カット、カルテ記入の職務を掲載。現在のスタッフ配置や予約枠とは別。'+official_links([kg52['job_source_id']])+'</p></div>')

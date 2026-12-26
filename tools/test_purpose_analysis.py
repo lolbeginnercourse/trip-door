@@ -261,7 +261,7 @@ class PurposeTests(unittest.TestCase):
             self.assertFalse(r['store_id']=='kohnan:327' and r['service_id']=='pet_grooming')
             for f in r['fields']:self.assertIn(f['source_id'],src)
         pp=[(r['store_id'],p) for r in d['records'] for p in r['price_examples'] if p['service_id']==r['service_id']]
-        self.assertEqual(len(pp),276)
+        self.assertEqual(len(pp),284)
         self.assertEqual(len({i for i,p in pp}),77)
         self.assertTrue(any(i=='dcm:12_0487' and p['yen']==4950 and p['unit']=='1泊' for i,p in pp))
         self.assertTrue(any(i=='kohnan:205' and p['yen']==4500 and p['unit']=='1泊2日' for i,p in pp))
@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21343)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10396)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21358)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10381)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -1397,6 +1397,26 @@ class PurposeTests(unittest.TestCase):
         page=Page(render(self.p)['facility-purpose-analysis.html'])
         self.assertIn('kowa-groom-role-options',page.ids)
         self.assertIn('kowa-purchase-dog-trial',page.ids)
+    def test_independent_pet_provider_terms_are_limited(self):
+        v=self.p['independent_pet_policy_routes']
+        self.assertEqual(len(v['new_keys']),15)
+        self.assertEqual(v['known_field_updates'],16)
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        r=m['dcm:03_3103','pet_hotel']
+        self.assertTrue(any(x.get('source_id')=='ip53:club_service' and '一年以上' in x['value'] and '一年以内' in x['value'] for x in r['fields']['eligible_user']))
+        self.assertTrue(any(x.get('source_id')=='ip53:club_service' and '前払い' in x['value'] for x in r['fields']['procedure']))
+        self.assertTrue(any(x.get('source_id')=='ip53:kitakami_trimtrim' and x['scope']=='third_party_store_reference_not_official' for x in r['fields']['worker']))
+        self.assertIn('fee',r['unknown_fields'])
+        self.assertIn('same_day',r['unknown_fields'])
+        self.assertTrue(any(x.get('source_id')=='ip53:smile_hp' and '予約成立' in x['value'] for x in m['dcm:03_3003','pet_hotel']['fields']['procedure']))
+        self.assertTrue(any(x.get('source_id')=='ip53:hasunuma_job' and '終了済' in x['value'] for x in m['dcm:03_4203','pet_hotel']['fields']['worker']))
+        self.assertIn('delivery',m['dcm:03_4203','pet_grooming']['unknown_fields'])
+        self.assertTrue(any(x.get('source_id')=='ip53:onedo_bank' and '散歩は原則' in x['value'] and x['source_page']==15 for x in m['kohnan:356','pet_hotel']['fields']['combination']))
+        self.assertFalse(any(x.get('source_id','').startswith('ip53:') for r in self.p['condition_matrix'] if r['service_id']=='pet_temporary_care' for xs in r['fields'].values() for x in xs))
+        page=Page(render(self.p)['facility-purpose-analysis.html'])
+        for k in ('kitakami','inada','hasunuma','onedo'):
+            for q in ('pet-groom','pet-overnight'):
+                self.assertIn('independent-pet-'+k+'-'+q,page.ids)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:

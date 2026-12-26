@@ -20901,6 +20901,142 @@
       "sha256": "1ec0a0ae02544113014393578a2bcbbe0482cc2c0dc657687da84f54b16c8200",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ip53:club_current",
+      "url": "http://petclub-lovepet.com/pcp-kitakami/",
+      "title": "ペットコミュニティプラザ北上藤沢店｜岩手県・宮城県のペット情報",
+      "sha256": "d53c3fbb1edcda241651da526a2d14d6ad53d97964346c4e2c81a56eaeec7432",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ip53:club_service",
+      "url": "http://petclub-lovepet.com/service/",
+      "title": "サービス｜岩手県・宮城県のペット情報",
+      "sha256": "e844f3062a95d823dee95d8ec10d496da82d6984c007387e44514fbcac3433bb",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ip53:kitakami_trimtrim",
+      "url": "https://trimtrim.jp/hotel-detail/6461",
+      "title": "ペットコミュニティープラザ北上藤沢店 | アニカルトリムトリム - アニカルトリムトリム",
+      "sha256": "d7b61db6bd24d9fc91b73aba73fb2fad9bbacabaf3d8e822b69176d1a7f912cd",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_profile_scope_limited"
+    },
+    {
+      "id": "ip53:smile_map",
+      "url": "http://www.petshop-smile.com/map.html",
+      "title": "帯広・猫・犬専門ペットショップ　スマイル",
+      "sha256": "e32d87d381b250875a5b5ee4d65568f093787750aa944b2397409975f38ba41e",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ip53:smile_hp",
+      "url": "http://www.petshop-smile.com/index.html",
+      "title": "帯広・猫・犬専門ペットショップ　スマイル",
+      "sha256": "a6b6fec235b07b41631731679280976d8a01f7965e97bb1e4f2e578183fb869d",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ip53:inada_dcm",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_3003.html",
+      "title": "ＤＣＭ稲田店（DCMホーマック 稲田店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "e36f256a9ce34e5de0d20bc5d04514496fc0d64c58ed4c19480dd621825a45ce",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ip53:smile_inada_job",
+      "url": "https://petshop-smile-recruit.com/recruit/014690002189-u9.html",
+      "title": "未経験からプロへ!|専門知識習得!猫好きな方!|猫専門店でのペットショップスタッフ|正社員|帯広市稲田町 | 募集情報 | Smile Share株式会社 採用サイト",
+      "sha256": "84cddc6d50f3b6b4f8a09cb881d8c4b496e148c9c27523037be1182a0e485b38",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ip53:hasunuma_dcm",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_4203.html",
+      "title": "ＤＣＭさいたま蓮沼店（DCMホーマック さいたま蓮沼店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "0d466e3b5464f0ccaa67b081c8c23aa8578dfa8055d91d6ac3e5d25dd3e5c77c",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ip53:salon_association",
+      "url": "https://www.japanpetsalon.org/salon/list.php?p=6&pref=11",
+      "title": "埼玉県｜会員サロン検索｜日本ペットサロン協会",
+      "sha256": "050e84089d19e45d2e069db742cc543df153e355e784bfa9dd08e37cf23f12f1",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_professional_association_member_directory"
+    },
+    {
+      "id": "ip53:city_reg",
+      "url": "https://www.city.saitama.lg.jp/008/004/003/007/p042136_d/fil/tourokubo260731.pdf",
+      "title": "さいたま市 第一種動物取扱業者登録簿（2026年7月31日現在）",
+      "sha256": "5babd957543b565652814beb45fb3c26e0bc949cac671124cef1bfd5d209f881",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_municipal_registration_pdf"
+    },
+    {
+      "id": "ip53:hasunuma_job",
+      "url": "https://pet-recruit.com/detail.html&id=17702",
+      "title": "トロピカルファーム〜べべのしっぽ〜｜ショップトリマーパート｜動物病院・ペット業界の求人転職サイト｜ペットリクルート",
+      "sha256": "00449e5994941cf67f669bd04b5dbbd30c331d0bff35b563aae13723b492fa36",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_employer_authored_expired_recruitment_listing"
+    },
+    {
+      "id": "ip53:hasunuma_new",
+      "url": "https://jp.stanby.com/jobs/71b160f85fc20d90dfa24d3605ebea7b22b8c394e9657b311cb9172ef6ce73c9?preview=",
+      "title": "ペットショップスタッフ・トリマー／正社員／ブランクOK／小規模サロン-トロピカルファーム べべのしっぽの求人｜スタンバイ",
+      "sha256": "14a246ffbcc6c22e994360ff9b5c449db121291d331512ce0aa1bc622c3d27c0",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_employer_attributed_job_directory_current_publication_date_unverified"
+    },
+    {
+      "id": "ip53:onedo_store",
+      "url": "https://onedo.co.jp/store/%E3%80%80%E3%80%80%E3%83%9A%E3%83%83%E3%83%88%E3%83%97%E3%83%A9%E3%82%B6%E4%B8%89%E5%92%8C%E3%81%93%E3%81%A9%E3%82%82%E3%81%AE%E5%9B%BD%E5%BA%97%E3%80%80%E3%80%80%E3%80%80",
+      "title": "ペットプラザ三和こどもの国店　　　 – OneDo Group",
+      "sha256": "4f3a3c296eca21f2790c4e4d4a97b5e303c8aa277cbca1ff7be7fae1fb023967",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ip53:onedo_trim",
+      "url": "https://onedo.co.jp/company/trimming/",
+      "title": "トリミング – OneDo Group",
+      "sha256": "071551bcdee4795eb3867aca53abdd23b0231e8059f155e5e8fe001fcf304d02",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ip53:onedo_job",
+      "url": "https://job-gear.net/onedo2/AE1215391138/MDkyujin_d.htm",
+      "title": "採用情報｜株式会社One Do/Japan Pets Trading株式会社 / 株式会社　One Do ペットプラザ三和こどもの国店（神奈川県横浜市青葉区） | OneDo Group 採用ホームページ【公式】",
+      "sha256": "812980c704ddcb16faa7f122a5f907e1aed6d8205e1b054787db7150ade1e91b",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_provider_recruitment_location_matched"
+    },
+    {
+      "id": "ip53:onedo_hotel",
+      "url": "https://onedo.co.jp/service/hotel/",
+      "title": "ペットホテルサービス – OneDo Group",
+      "sha256": "24813ac813d598e4d46cc78ec0d3a55a1563c72a8bfbf0d4463049fa232891a0",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ip53:onedo_bank",
+      "url": "https://pdf.irpocket.com/C0060/Z6af/ISYv/JDli.pdf",
+      "title": "OneDo ポジティブ・インパクト・ファイナンス評価書",
+      "sha256": "78399af4655ebe58614a6ddb6c4d42a3e8dacc253a18bcd9004973401ffc8f3a",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_bank_published_company_interview_based_dated_evaluation"
     }
   ],
   "records": [
@@ -242804,6 +242940,463 @@
       ],
       "price_examples": [],
       "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3103",
+      "service_id": "pet_grooming",
+      "source_id": "ip53:club_service",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "北上藤沢店は現行個店公式掲載のS&R/PET CLUB。運営公式共通案内ではプロのトリマーが犬猫を施術、飼い主の注文に合わせる。人数、資格・担当指名、当日枠は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:club_service",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "運営公式共通案内では毛量・サイズ・状態によって追加料金の可能性、部分お手入れのみ・薬用シャンプー等のオプションも案内。個店料金表を優先、別のマイクロバブルの個店実施・金額未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:club_service",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "dcm:03_3103",
+      "service_id": "pet_hotel",
+      "source_id": "ip53:club_service",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "PET CLUB運営公式ホテル規約は混合ワクチン証明書を求める。接種時期の原文は「一年以上」と記載する一方、外部店紹介は一年以内、個店美容料金表も初回一年以内と記載。ホテルの正確な期限、犬猫・その他動物・年齢制限は必ず個店確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:club_service",
+          "source_page": null
+        },
+        {
+          "field": "bring_items",
+          "value": "運営公式ホテル規約：混合ワクチン証明書、首輪、リード、フード、おもちゃ等を用意。証明書の時期は公式共通と外部店紹介で表記不一致、ホテル受付時に確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:club_service",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "PET CLUBホテルの公式持ち物一覧ではフード、おもちゃ、首輪・リードの持参を案内。個別フード管理、投薬、他の用品可否は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:club_service",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "PET CLUB公式ホテル規約：宿泊料金は前払い、預け・迎えは各店営業時間内、飼い主と常に連絡が取れること。DCM個店のペットサービス18時までを優先。予約・当日空き・個別迎え時刻は確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:club_service",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "運営ホテル案内には散歩付きの宿泊と別の一時預かりの提供を掲載。散歩の回数、預かり中の美容・その他同時利用は未確認。個店の短時間預かり固定行は追加しない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:club_service",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "宿泊前金、緊急時に延泊料金や病院治療費を利用者負担とする運営案内。具体的な通常料金・追加額、契約上の扱いは利用前に個店確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:club_service",
+          "source_page": null
+        },
+        {
+          "field": "equipment",
+          "value": "PET CLUB共通ホテル案内は冷暖房完備、同店名・住所・電話の外部店舗紹介も空調を記載。夜間監視、具体的機種、ケージ寸法や現在の設備運用は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:club_service",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "dcm:03_3103",
+      "service_id": "pet_hotel",
+      "source_id": "ip53:kitakami_trimtrim",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "同一住所・電話の店紹介ページで、当店スタッフが預かった犬を世話し散歩も行う旨を記載。運営公式ホテルの散歩付き説明と照合。外部紹介の更新日不明、現在の人員・夜間常駐・散歩時刻は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:kitakami_trimtrim",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "dcm:03_3103",
+      "service_id": "pet_grooming",
+      "source_id": "pst:kitakami_fee",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "同じ個店公式料金表の追加例：長毛猫シャンプー9,000円〜/カット13,000円〜、ゴールデン10,000円〜/14,000円〜。薬用シャンプーは猫小型1,100円〜・中型1,650円〜・大型2,200円〜のオプション。税込、実額は個店確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pst:kitakami_fee",
+          "source_page": null
+        }
+      ],
+      "price_examples": [
+        {
+          "service_id": "pet_grooming",
+          "label": "長毛猫（シャンプー）",
+          "unit": "1頭",
+          "yen": 9000,
+          "lower_bound": true,
+          "tax": "税込",
+          "page": null,
+          "condition": "公式個店掲載料金表の下限例。オプションは通常コースと別、体格・毛玉等および現行価格は個店確認。",
+          "source_id": "pst:kitakami_fee"
+        },
+        {
+          "service_id": "pet_grooming",
+          "label": "長毛猫（シャンプー・カット）",
+          "unit": "1頭",
+          "yen": 13000,
+          "lower_bound": true,
+          "tax": "税込",
+          "page": null,
+          "condition": "公式個店掲載料金表の下限例。オプションは通常コースと別、体格・毛玉等および現行価格は個店確認。",
+          "source_id": "pst:kitakami_fee"
+        },
+        {
+          "service_id": "pet_grooming",
+          "label": "短毛猫（シャンプー・カット）",
+          "unit": "1頭",
+          "yen": 10000,
+          "lower_bound": true,
+          "tax": "税込",
+          "page": null,
+          "condition": "公式個店掲載料金表の下限例。オプションは通常コースと別、体格・毛玉等および現行価格は個店確認。",
+          "source_id": "pst:kitakami_fee"
+        },
+        {
+          "service_id": "pet_grooming",
+          "label": "ゴールデンレトリバー（シャンプー）",
+          "unit": "1頭",
+          "yen": 10000,
+          "lower_bound": true,
+          "tax": "税込",
+          "page": null,
+          "condition": "公式個店掲載料金表の下限例。オプションは通常コースと別、体格・毛玉等および現行価格は個店確認。",
+          "source_id": "pst:kitakami_fee"
+        },
+        {
+          "service_id": "pet_grooming",
+          "label": "ゴールデンレトリバー（シャンプー・カット）",
+          "unit": "1頭",
+          "yen": 14000,
+          "lower_bound": true,
+          "tax": "税込",
+          "page": null,
+          "condition": "公式個店掲載料金表の下限例。オプションは通常コースと別、体格・毛玉等および現行価格は個店確認。",
+          "source_id": "pst:kitakami_fee"
+        },
+        {
+          "service_id": "pet_grooming",
+          "label": "猫・小型犬（薬用シャンプー）",
+          "unit": "1頭",
+          "yen": 1100,
+          "lower_bound": true,
+          "tax": "税込",
+          "page": null,
+          "condition": "公式個店掲載料金表の下限例。オプションは通常コースと別、体格・毛玉等および現行価格は個店確認。",
+          "source_id": "pst:kitakami_fee"
+        },
+        {
+          "service_id": "pet_grooming",
+          "label": "中型犬（薬用シャンプー）",
+          "unit": "1頭",
+          "yen": 1650,
+          "lower_bound": true,
+          "tax": "税込",
+          "page": null,
+          "condition": "公式個店掲載料金表の下限例。オプションは通常コースと別、体格・毛玉等および現行価格は個店確認。",
+          "source_id": "pst:kitakami_fee"
+        },
+        {
+          "service_id": "pet_grooming",
+          "label": "大型犬（薬用シャンプー）",
+          "unit": "1頭",
+          "yen": 2200,
+          "lower_bound": true,
+          "tax": "税込",
+          "page": null,
+          "condition": "公式個店掲載料金表の下限例。オプションは通常コースと別、体格・毛玉等および現行価格は個店確認。",
+          "source_id": "pst:kitakami_fee"
+        }
+      ],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "pet_hotel",
+      "source_id": "ip53:smile_map",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "現在の提供者Smile Share公式店舗案内とDCM個店の稲田店住所、電話0155-65-5717、保管登録122520344の一致。旧フランチャイズ一覧電話との差は現行窓口を優先。生体販売の猫専門という表記を犬美容・犬宿泊の不可に転用しない。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "ip53:smile_map",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "pet_hotel",
+      "source_id": "ip53:smile_hp",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "Smile Shareの公式サイトは各店舗への質問窓口としてInstagram DMを案内、稲田店の個店電話も公式掲載。美容・ホテルの予約成立、受付時間・DM予約の可否は別途個店確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:smile_hp",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "pet_grooming",
+      "source_id": "ip53:smile_map",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "現在の提供者Smile Share公式店舗案内とDCM個店の稲田店住所、電話0155-65-5717、保管登録122520344の一致。旧フランチャイズ一覧電話との差は現行窓口を優先。生体販売の猫専門という表記を犬美容・犬宿泊の不可に転用しない。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "ip53:smile_map",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "pet_grooming",
+      "source_id": "ip53:smile_hp",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "Smile Shareの公式サイトは各店舗への質問窓口としてInstagram DMを案内、稲田店の個店電話も公式掲載。美容・ホテルの予約成立、受付時間・DM予約の可否は別途個店確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:smile_hp",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "dcm:03_4203",
+      "service_id": "pet_grooming",
+      "source_id": "ip53:hasunuma_dcm",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "DCM個店の現行犬猫サービス欄と保管961にトロピカルファームべべのしっぽ（さいたま蓮沼店）を掲載、業界協会の同住所会員情報とも整合。担当者数・現行受付条件は別確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "ip53:hasunuma_dcm",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "dcm:03_4203",
+      "service_id": "pet_hotel",
+      "source_id": "ip53:hasunuma_dcm",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "DCM個店の現行犬猫サービス欄と保管961にトロピカルファームべべのしっぽ（さいたま蓮沼店）を掲載、業界協会の同住所会員情報とも整合。担当者数・現行受付条件は別確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "ip53:hasunuma_dcm",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "dcm:03_4203",
+      "service_id": "pet_hotel",
+      "source_id": "ip53:hasunuma_job",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "提供者が掲載した同住所の終了済求人はトリマー職の兼務にホテル動物の世話・清掃等を明記。現行DCM個店・協会のサービス掲載に照合した過去のスタッフ担当例。現在の担当人数・夜間常駐・資格・世話時間は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:hasunuma_job",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "dcm:03_4203",
+      "service_id": "pet_grooming",
+      "source_id": "ip53:hasunuma_new",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "同所在地・同提供者名の求人掲載では犬の施術、受付・カウンセリング、カルテ入力を職務とする。掲載日・現行の人員/資格/担当指名は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:hasunuma_new",
+          "source_page": null
+        },
+        {
+          "field": "eligible_user",
+          "value": "提供者名・所在地の一致した求人に犬のトリミングを具体的に掲載。現行DCMの美容掲載との限定照合。猫や大型犬、年齢・接種等個別受付基準は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:hasunuma_new",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "求人上の担当業務には受付、カウンセリング、カルテ記入がある。現在の実際の受付順序・予約成立は個店に確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:hasunuma_new",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "kohnan:356",
+      "service_id": "pet_grooming",
+      "source_id": "ip53:onedo_trim",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "OneDo公式共通美容案内では病気・怪我による体調不良やひどい咬み癖の場合に受付を断る場合あり。ワクチン・狂犬病証明提示を案内。個店の受入例外と現在の可否は別確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:onedo_trim",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "OneDo公式共通美容料金は犬種・成長・大きさ等で差があり、提供内容・料金も店舗別。シャンプー／全身カットのコース内容は別であり、当店の基本額・追加額は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:onedo_trim",
+          "source_page": null
+        },
+        {
+          "field": "reservation",
+          "value": "OneDo公式共通案内は事前予約・予約優先、希望日の空きは未確定。当店の公式予約画面・当日相談と合わせて確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ip53:onedo_trim",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "kohnan:356",
+      "service_id": "pet_grooming",
+      "source_id": "ip53:onedo_job",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "2026年12月21日更新のOneDo公式採用ページは三和こどもの国店のシャンプー・カットと健康状態の管理を担当するトリマー職。資格者優遇の求人であり実際の全スタッフ資格、人数、当日枠は不明。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "ip53:onedo_job",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "kohnan:356",
+      "service_id": "pet_grooming",
+      "source_id": "ip53:onedo_bank",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "2025年3月の足利銀行によるOneDoへのヒアリング評価書では接種証明がない犬猫へのトリミング受入を行わないとの説明。現行OneDo公式の証明提示条件に符合。接種時期・個店例外は要確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:onedo_bank",
+          "source_page": 14
+        },
+        {
+          "field": "combination",
+          "value": "同評価書の全国店舗案内では商業施設の買物中の施術利用例とオゾンバブリング風呂の取扱例。個店での機器導入、組合せ料金、当日施術・完了を確約しない。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:onedo_bank",
+          "source_page": 14
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "kohnan:356",
+      "service_id": "pet_hotel",
+      "source_id": "ip53:onedo_bank",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "2025年3月のOneDo企業ヒアリング評価書では預かる際に癖や特徴を聞き取り、従業員に犬猫の様子の観察を指導するホテル運営を説明。現行の当店の人数・夜間常駐・見守り間隔は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:onedo_bank",
+          "source_page": 15
+        },
+        {
+          "field": "combination",
+          "value": "同評価書では大型犬受付が難しい店舗は別施設「犬の牧場」と連携する運営例、通常店舗の散歩は原則行わず、犬の牧場はドッグラン利用例。現在の三和こどもの国の個別紹介・移送・大型犬受入は未確認、別施設の料金・サービスを当店に転用しない。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:onedo_bank",
+          "source_page": 15
+        },
+        {
+          "field": "prohibited",
+          "value": "2025年3月の企業ヒアリング評価では店舗型ホテルは安全配慮により散歩を原則実施しないと説明。犬の牧場のドッグランは別。現行個店の散歩例外・追加対応は要確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:onedo_bank",
+          "source_page": 15
+        },
+        {
+          "field": "carry_in",
+          "value": "銀行評価の運営例では持参の普段のフード・毛布等を利用。個店料金表の持ち物を優先し、投薬や他用品の受入は要確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:onedo_bank",
+          "source_page": 15
+        },
+        {
+          "field": "procedure",
+          "value": "企業ヒアリング評価により癖や特徴の聞取り、異変を観察する指導等を確認。個店の予約成立・実際の個別対応は要確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ip53:onedo_bank",
+          "source_page": 15
+        }
+      ],
+      "price_examples": [],
+      "status": "independent_pet_policies_20261226"
     }
   ],
   "supplemental_services": [
@@ -269405,5 +269998,127 @@
     },
     "groom_note": "コーワペッツ・ペッツフレンズの公式職務・美容案内を、運営確認・犬美容掲載を照合したDCM9店に限定。トリマーが洗浄・カット、愛犬の状態と飼い主の希望を聞く業務。ペットエステ（アロマ・タラソ等）の提供例もあるが、各店の実施有無・組合せ・追加費用・当日枠は未確認。個店への相談先を掲載する。瀬戸2026年10月購入特典の初回50%・2/3回30%割引券は過去例で、通常の購入必須条件や現在の料金ではない。",
     "trial_note": "自分のペットを店舗に預けるホテルとは逆方向。提供者の対象10店の在籍犬について自宅1泊2日（延泊不可）の迎入れ前体験。固定店舗との照合5店のみ別カードに掲載しホテル・短時間預かりの件数や可否を変えない。税込11,000円、購入成立時は生体代へ充当、不成立時は利用料。原則平日、翌日18時までに同店へ戻す、猫不可・1頭のみ、飼育可能な住居と写真付き身分証を用意。ケージ・フード・トイレ用品・食器等を準備（在庫により無料貸出相談）。店頭相談または来店予約、体調等により利用できない場合あり。接種未完了犬の散歩・先住犬との接触は不可。実際の対象犬・空き・予約成立は未確認。"
+  },
+  "independent_pet_policies_review": {
+    "new_keys": [
+      [
+        "dcm:03_3003",
+        "pet_hotel",
+        "procedure"
+      ],
+      [
+        "dcm:03_3103",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:03_3103",
+        "pet_hotel",
+        "bring_items"
+      ],
+      [
+        "dcm:03_3103",
+        "pet_hotel",
+        "carry_in"
+      ],
+      [
+        "dcm:03_3103",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "dcm:03_3103",
+        "pet_hotel",
+        "eligible_user"
+      ],
+      [
+        "dcm:03_3103",
+        "pet_hotel",
+        "procedure"
+      ],
+      [
+        "dcm:03_3103",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "dcm:03_4203",
+        "pet_grooming",
+        "eligible_user"
+      ],
+      [
+        "dcm:03_4203",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:03_4203",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:356",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:356",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:356",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:356",
+        "pet_hotel",
+        "worker"
+      ]
+    ],
+    "known_field_updates": 16,
+    "kitakami": {
+      "store_id": "dcm:03_3103",
+      "source_ids": [
+        "ip53:club_current",
+        "ip53:club_service",
+        "ip53:kitakami_trimtrim",
+        "pst:kitakami_fee"
+      ],
+      "note": "運営公式ホテル規約は混合ワクチン証明を求め、前金、首輪/リード/フード/おもちゃ、緊急時連絡、受付は各店営業時間内。公式共通の接種時期表記「一年以上」と外部店紹介「一年以内」が相違、現行個店美容表は一年以内（ホテルに自動転用しない）。18時までのDCM個店窓口案内を優先し詳細は確認。共通案内の散歩付き/冷暖房、外部店紹介のスタッフ世話は個店実施・人員未確定。緊急時の追加宿泊や治療費の条件・金額は相談。美容料金表の猫・大型犬・薬用シャンプーの追加下限例8件はホテル料金ではない。"
+    },
+    "inada": {
+      "store_id": "dcm:03_3003",
+      "source_ids": [
+        "ip53:smile_map",
+        "ip53:smile_hp",
+        "ip53:inada_dcm",
+        "ip53:smile_inada_job"
+      ],
+      "note": "Smile Share現行個店住所・電話・保管登録番号一致。猫専門の生体販売と、DCM公式が明記する犬猫の美容・宿泊は別。運営公式の個店電話と公式サイトのInstagram DMは質問の経路であり予約受付を保証しない。求人の販売動物のお世話は宿泊中の業務へ転用しない。"
+    },
+    "hasunuma": {
+      "store_id": "dcm:03_4203",
+      "source_ids": [
+        "ip53:hasunuma_dcm",
+        "ip53:salon_association",
+        "ip53:city_reg",
+        "ip53:hasunuma_job",
+        "ip53:hasunuma_new"
+      ],
+      "note": "現行DCMの保管961と業界協会登録、2026年7月市登録簿の名称・所在地一致。提供者掲載の終了済求人では美容担当が宿泊動物の世話もする職務例、別求人掲載に犬の美容・受付・カルテ等。現在の人員や送迎・移動美容のサービス条件は未確認。"
+    },
+    "onedo": {
+      "store_id": "kohnan:356",
+      "source_ids": [
+        "ip53:onedo_store",
+        "ip53:onedo_trim",
+        "ip53:onedo_job",
+        "ip53:onedo_bank",
+        "ip53:onedo_hotel"
+      ],
+      "note": "OneDo公式店・保管登録82-0376を確認。美容の体調不良や咬み癖、証明書、体格別追加料金を共通案内から確認。2025年3月の銀行企業ヒアリング評価書14/15ページによる店舗型ホテルは原則散歩なし・特徴聞取と観察指導、大型犬が難しい場合は別施設犬の牧場との連携例。現在の個店の散歩・大型犬紹介は未確認。犬の牧場の送迎料金500円〜は別施設公式の料金で当店へ適用しない。"
+    }
   }
 }
