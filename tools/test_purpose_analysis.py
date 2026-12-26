@@ -3,7 +3,7 @@ import csv,json,unittest
 from collections import Counter
 from pathlib import Path
 from html.parser import HTMLParser
-from tools.build_purpose_analysis import build,render,POS,STATUS,FIELDS,QUESTION_DEFS,QUESTION_STATUS,detail_anchor,dated_price_outcome,pickup_to_wood_cut_outcome,compact_purpose_payload
+from tools.build_purpose_analysis import build,render,POS,STATUS,FIELDS,QUESTION_DEFS,QUESTION_STATUS,detail_anchor,dated_price_outcome,pickup_to_wood_cut_outcome,compact_purpose_payload,independent_farm_reference_total
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
     def __init__(self,body):
@@ -71,6 +71,32 @@ class PurposeTests(unittest.TestCase):
         self.assertIn('bring_items',m['kohnan:804','product_delivery']['unknown_fields'])
         self.assertTrue(any(x['scope']=='dated_local_service_directory_reference' and '2022年8月' in x['value'] for x in m['kohnan:44','product_delivery']['fields']['same_day']))
         self.assertTrue(any(x['scope']=='purpose_limited_chain_policy' and '通常配達の必要書類は未確認' in x['value'] for x in m['kohnan:121','product_delivery']['fields']['bring_items']))
+    def test_friendy_private_provider_scope(self):
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        h=m['kohnan:264','pet_hotel']['fields']
+        self.assertTrue(any('犬のみ' in x['value'] and '8歳以下' in x['value'] for x in h['prohibited']))
+        for q in ('hotel_cat','hotel_large_dog','hotel_age_10'):
+            self.assertEqual(next(r['status'] for r in self.p['condition_questions'][q]['results'] if r['store_id']=='kohnan:264'),'condition_excluded')
+        self.assertIn('equipment',m['kohnan:264','pet_temporary_care']['unknown_fields'])
+        self.assertIn('bring_items',m['kohnan:264','pet_temporary_care']['unknown_fields'])
+        self.assertTrue(any('記載差' in x['value'] for x in m['kohnan:36','pet_self_wash']['fields']['quantities']))
+        self.assertIn('same_day',m['kohnan:36','pet_self_wash']['unknown_fields'])
+        self.assertIn('service_hours',m['dcm:01_0251','ink_cartridge_recycling']['unknown_fields'])
+        self.assertTrue(any('毎営業日' in x['value'] for x in m['dcm:01_0208','ink_cartridge_recycling']['fields']['service_hours']))
+    def test_independent_farm_reference_separate_from_matrix(self):
+        spec=self.p['independent_farm_rental_reference']
+        self.assertEqual(spec['store_context'],'kohnan:831')
+        self.assertIn('別事業者',spec['scope'])
+        self.assertEqual(independent_farm_reference_total(spec,1,10,2)['total_yen'],9300)
+        self.assertEqual(independent_farm_reference_total(spec,1,10.01,2)['total_yen'],12300)
+        self.assertEqual(independent_farm_reference_total(spec,1,10,1)['total_yen'],6300)
+        self.assertEqual(independent_farm_reference_total(spec,1,None,0)['total_yen'],3300)
+        self.assertIsNone(independent_farm_reference_total(spec,1,50.01,2)['total_yen'])
+        with self.assertRaises(ValueError):independent_farm_reference_total(spec,1,-1,2)
+        m=next(r for r in self.p['condition_matrix'] if r['store_id']=='kohnan:831' and r['service_id']=='farm_machine_rental')
+        self.assertIn('fee',m['unknown_fields'])
+        self.assertIn('delivery',m['unknown_fields'])
+        self.assertFalse(any('ナカエ' in f['value'] for fs in m['fields'].values() for f in fs))
     def test_full_matrix(self):
         self.assertEqual(len(self.p['stores']),157)
         self.assertEqual(len(self.p['scenarios']),56)
@@ -234,8 +260,8 @@ class PurposeTests(unittest.TestCase):
             self.assertFalse(r['store_id']=='kohnan:327' and r['service_id']=='pet_grooming')
             for f in r['fields']:self.assertIn(f['source_id'],src)
         pp=[(r['store_id'],p) for r in d['records'] for p in r['price_examples'] if p['service_id']==r['service_id']]
-        self.assertEqual(len(pp),249)
-        self.assertEqual(len({i for i,p in pp}),75)
+        self.assertEqual(len(pp),258)
+        self.assertEqual(len({i for i,p in pp}),76)
         self.assertTrue(any(i=='dcm:12_0487' and p['yen']==4950 and p['unit']=='1泊' for i,p in pp))
         self.assertTrue(any(i=='kohnan:205' and p['yen']==4500 and p['unit']=='1泊2日' for i,p in pp))
         self.assertTrue(any(i=='kohnan:211' and '換算不可' in p['unit'] for i,p in pp))
@@ -245,8 +271,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20310)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11429)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20331)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11408)
     def test_registry_quantity_and_public_care_scope(self):
         v=self.p['pet_registry_care_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertEqual(len(v['registry']),13)

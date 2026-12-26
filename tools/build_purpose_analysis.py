@@ -3,7 +3,7 @@ Conservative: matched public terms are not actual service reservation/availabili
 No store is 'unavailable' merely because a listing or condition is missing.
 Usage: python tools/build_purpose_analysis.py [--check]
 """
-import csv, hashlib, html, io, json, sys
+import csv, hashlib, html, io, json, sys, math
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
@@ -108,6 +108,17 @@ def pickup_to_wood_cut_outcome(fulfilment, services_confirmed, identical_local_s
     # Even affirmative item stock does not guarantee acceptable material or work slot.
     return 'conditional_candidate'
 
+def independent_farm_reference_total(spec, days, road_km=None, delivery_legs=0):
+    """Arithmetic on provider-published values, not a quote or a store condition."""
+    if type(days) is not int or days<1 or type(delivery_legs) is not int or delivery_legs not in (0,1,2):
+        raise ValueError('Invalid days or transport legs')
+    rental=spec['daily_price_yen']*days
+    if delivery_legs==0:return dict(status='published_amount_reference',rental_yen=rental,delivery_yen=0,total_yen=rental)
+    if type(road_km) not in (int,float) or not math.isfinite(road_km) or road_km<0:raise ValueError('Invalid road distance')
+    band=next((b for b in spec['delivery_bands'] if road_km<=b['max_road_km']),None)
+    if band is None:return dict(status='delivery_quote_required',rental_yen=rental,delivery_yen=None,total_yen=None)
+    delivery=delivery_legs*band['one_way_yen']
+    return dict(status='published_amount_reference',rental_yen=rental,delivery_yen=delivery,total_yen=rental+delivery)
 def build(evaluation_date=None):
     snap,ev,sc,detail=map(read,PATHS)
     if evaluation_date is not None:
@@ -355,6 +366,7 @@ def build(evaluation_date=None):
         tool_reform_outlet_routes=detail.get('tool_reform_outlet_review',{}),
         pet_specialist_tire_routes=detail.get('pet_specialist_tire_review',{}),
         pet_registry_care_routes=detail.get('pet_registry_care_review',{}),
+        independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -422,6 +434,16 @@ def render(payload):
         spe=payload.get('soil_photo_equipment_routes',{})
         def official_links(ids):
             return ''.join(' <a href="'+E(ds[sid]['url'])+'">'+E(ds[sid]['title'])+'</a>' for sid in ids)
+        farm=payload.get('independent_farm_rental_reference',{})
+        if qid=='farm-rental' and farm:
+            out.append('<div class="card" id="independent-farm-rental-reference"><h4>近江八幡で貸出機種・料金を相談する別事業者</h4><p>'+E(farm['scope'])+'</p>')
+            out.append('<p>'+E(farm['provider'])+'（'+E(farm['address'])+'）：'+E(farm['machine'])+'、1日'+E(f"{farm['daily_price_yen']:,}円（税込）")+'の掲載例。作業面積約'+E(farm['reference_plot_area_m2'])+'㎡までの目安、掲載機種・仕様は参考で実物・空きは要確認。</p>')
+            farm_rows=[]
+            for title,km,legs in [('店頭で引取と返却（運搬費なし）',None,0),('道路距離10km以下、片道1便',10,1),('道路距離10km以下、配達・引取2便',10,2),('道路距離10km超15km以下、配達・引取2便',15,2)]:
+                ref=independent_farm_reference_total(farm,1,km,legs)
+                farm_rows.append((title,f"{ref['rental_yen']:,}円",f"{ref['delivery_yen']:,}円",f"{ref['total_yen']:,}円"))
+            out.append(table(['小型1日参考例','貸出料金','配送掲載額','掲載額の単純合計'],farm_rows))
+            out.append('<p>'+E(farm['tax'])+'。'+E(farm['delivery_note'])+'。'+E(farm['process'])+'。1便だけの依頼や最終額は個別確認。'+official_links(farm['source_ids'])+'</p></div>')
         if qid=='online-pickup' and spe.get('dcm_online_closure'):
             v=spe['dcm_online_closure']
             out.append('<div class="card" id="dcm-old-online-closure"><h4>DCM旧オンライン通販の閉店と別経路の区別</h4><p>'+E(v['details'])+official_links([v['source_id']])+'</p></div>')
