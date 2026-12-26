@@ -183,8 +183,29 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),17039)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),14700)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),17166)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),14573)
+    def test_manufacturer_warranty_and_rare_scope(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['manufacturer_rare_review']
+        self.assertEqual(len(v['panasonic_warranty_store_ids']),35)
+        self.assertEqual(len(v['panasonic_eshop_phone_matches']),4)
+        self.assertEqual(v['panasonic_address_without_matching_host_phone'],['dcm:03_3206'])
+        self.assertEqual(len(v['photo_old_brand_ids']),2)
+        self.assertEqual(len(v['selfwash_store_ids']),7)
+        records=[r for r in d['records'] if r.get('status')=='manufacturer_rare_20261226']
+        warranty=[r for r in records if r['source_id']=='mrare:pana_warranty']
+        self.assertEqual({r['store_id'] for r in warranty},set(v['panasonic_warranty_store_ids']))
+        for r in warranty:
+            for f in r['fields']:
+                self.assertEqual(f['scope'],'provider_policy_for_verified_store')
+                self.assertIn('当店で購入したパナソニック',f['value'])
+                self.assertIn('他店購入車',f['value'])
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for i in v['photo_old_brand_ids']:
+            self.assertTrue(any('美肌' in f['value'] for f in m[i,'certificate_photo']['fields']['equipment']))
+            self.assertIn('delivery',m[i,'certificate_photo']['unknown_fields'])
+        self.assertTrue(any('夏季・冬季' in f['value'] for f in m['kohnan:804','plant_repotting']['fields']['prohibited']))
     def test_specialty_desk_exact_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['specialty_desk_review']
