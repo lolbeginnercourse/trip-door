@@ -21573,6 +21573,59 @@
       "checked_jst": "2026-12-27",
       "sha256": "c1dba3d356299c3d74e1c7a5841dd09dd7b2e90d9b60136a5dbfb52641178518",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ppr63:noah_feature",
+      "url": "https://www.petnoah.co.jp/feature/",
+      "title": "ノアズアーク｜京都、大阪、滋賀のペットショップ・子犬、子猫、観賞魚、小動物はノアズアークまで  \nノアズアークの特徴 | 京都、大阪、滋賀のペットショップ・子犬、子猫、観賞魚、小動物はノアズアークまで        ",
+      "sha256": "c071d0b8c3abbf9decbb40403f4ae1a7f7f9ab4e6a7031bda8fa45b501f4664b",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ppr63:ken_job_101",
+      "url": "https://www.froma.com/viewjob/a92868da9582ede7/",
+      "title": "株式会社ケン＆1名義 関目店 店舗スタッフ募集",
+      "sha256": "6dd685c77a0b3f556add12e05b505d3e65d45adc6d151053670c180cf1531adb",
+      "sha256_scope": "retrieved_web_page_text_excerpts_not_original_html",
+      "checked_jst": "2026-12-27",
+      "retrieval": "public_employer_authored_posting_reviewed_via_web_extraction"
+    },
+    {
+      "id": "ppr63:ken_job_149",
+      "url": "https://townwork.net/viewjob/jobid_3d94bddb300f98d9/",
+      "title": "株式会社ケン＆1名義 倉敷北浜店 店舗スタッフ募集",
+      "sha256": "d181734a00b333497aba1eb698c3077d65fbd959508c588e389bc3b26ac41a29",
+      "sha256_scope": "retrieved_web_page_text_excerpts_not_original_html",
+      "checked_jst": "2026-12-27",
+      "retrieval": "public_employer_authored_posting_reviewed_via_web_extraction"
+    },
+    {
+      "id": "ppr63:ken_job_166",
+      "url": "https://townwork.net/viewjob/jobid_9afdb9f87f313bc7/",
+      "title": "株式会社ケン＆1名義 JR今宮駅前店 店舗スタッフ募集",
+      "sha256": "b802a63353060fbf945c0d734a1764698613f454aa30f0dae52ae3a142b5af69",
+      "sha256_scope": "retrieved_web_page_text_excerpts_not_original_html",
+      "checked_jst": "2026-12-27",
+      "retrieval": "public_employer_authored_posting_reviewed_via_web_extraction"
+    },
+    {
+      "id": "ppr63:ken_job_245",
+      "url": "https://toranet.jp/viewjob/bd7e150bdca97c9b/",
+      "title": "株式会社ケン＆1名義 加西店 店舗スタッフ募集",
+      "sha256": "6d13cfed46acf5365559898ffecf03523ad786094453a7b4147fc526fef46b21",
+      "sha256_scope": "retrieved_web_page_text_excerpts_not_original_html",
+      "checked_jst": "2026-12-27",
+      "retrieval": "public_employer_authored_posting_reviewed_via_web_extraction"
+    },
+    {
+      "id": "ppr63:ken_job_52",
+      "url": "https://townwork.net/viewjob/jobid_a4cdc138614bf19a/",
+      "title": "株式会社ケン＆1名義 灘大石川店 店舗スタッフ募集",
+      "sha256": "d2204a8ba3b0b4ac83451f5ab04b65a771acfd963a680355abe2082f69baede7",
+      "sha256_scope": "retrieved_web_page_text_excerpts_not_original_html",
+      "checked_jst": "2026-12-27",
+      "retrieval": "public_employer_authored_posting_reviewed_via_web_extraction"
     }
   ],
   "records": [
@@ -247898,6 +247951,134 @@
       ],
       "price_examples": [],
       "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:207",
+      "service_id": "pet_hotel",
+      "source_id": "ppr63:noah_feature",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ノアズアークの生体購入時すくすく安心パック税込33,000円には購入日から1年の美容・ホテル優待パスポート（料金表から10〜最大50%引の案内）がある。購入店のみ利用可との注記と全店利用可との本文が矛盾し、当該店の適用条件・実際の割引率は確認要。通常ホテルに生体購入が必須とはしない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ppr63:noah_feature",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_provider_research_20261227"
+    },
+    {
+      "store_id": "kohnan:229",
+      "service_id": "pet_hotel",
+      "source_id": "ppr63:noah_feature",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ノアズアークの生体購入時すくすく安心パック税込33,000円には購入日から1年の美容・ホテル優待パスポート（料金表から10〜最大50%引の案内）がある。購入店のみ利用可との注記と全店利用可との本文が矛盾し、当該店の適用条件・実際の割引率は確認要。通常ホテルに生体購入が必須とはしない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ppr63:noah_feature",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_provider_research_20261227"
+    },
+    {
+      "store_id": "kohnan:235",
+      "service_id": "pet_hotel",
+      "source_id": "ppr63:noah_feature",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ノアズアークの生体購入時すくすく安心パック税込33,000円には購入日から1年の美容・ホテル優待パスポート（料金表から10〜最大50%引の案内）がある。購入店のみ利用可との注記と全店利用可との本文が矛盾し、当該店の適用条件・実際の割引率は確認要。通常ホテルに生体購入が必須とはしない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ppr63:noah_feature",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_provider_research_20261227"
+    },
+    {
+      "store_id": "kohnan:101",
+      "service_id": "pet_hotel",
+      "source_id": "ppr63:ken_job_101",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "同住所の株式会社ケン＆1名義の店舗求人はホテル預かりペットへの食事・遊びの支援、スタッフ間の申し送り、飼い主向けの様子の報告を担当業務として案内。求人記載の職務であり、実際の在店人数・夜間常駐・個別報告の確約は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ppr63:ken_job_101",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_provider_research_20261227"
+    },
+    {
+      "store_id": "kohnan:149",
+      "service_id": "pet_hotel",
+      "source_id": "ppr63:ken_job_149",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "同住所の株式会社ケン＆1名義の店舗求人はホテル預かりペットへの食事・遊びの支援、スタッフ間の申し送り、飼い主向けの様子の報告を担当業務として案内。求人記載の職務であり、実際の在店人数・夜間常駐・個別報告の確約は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ppr63:ken_job_149",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_provider_research_20261227"
+    },
+    {
+      "store_id": "kohnan:166",
+      "service_id": "pet_hotel",
+      "source_id": "ppr63:ken_job_166",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "同住所の株式会社ケン＆1名義の店舗求人はホテル預かりペットへの食事・遊びの支援、スタッフ間の申し送り、飼い主向けの様子の報告を担当業務として案内。求人記載の職務であり、実際の在店人数・夜間常駐・個別報告の確約は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ppr63:ken_job_166",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_provider_research_20261227"
+    },
+    {
+      "store_id": "kohnan:245",
+      "service_id": "pet_hotel",
+      "source_id": "ppr63:ken_job_245",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "同住所の株式会社ケン＆1名義の店舗求人はホテル預かりペットへの食事・遊びの支援、スタッフ間の申し送り、飼い主向けの様子の報告を担当業務として案内。求人記載の職務であり、実際の在店人数・夜間常駐・個別報告の確約は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ppr63:ken_job_245",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_provider_research_20261227"
+    },
+    {
+      "store_id": "kohnan:52",
+      "service_id": "pet_hotel",
+      "source_id": "ppr63:ken_job_52",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "同住所の株式会社ケン＆1名義の店舗求人はホテル預かりペットへの食事・遊びの支援、スタッフ間の申し送り、飼い主向けの様子の報告を担当業務として案内。求人記載の職務であり、実際の在店人数・夜間常駐・個別報告の確約は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ppr63:ken_job_52",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_provider_research_20261227"
     }
   ],
   "supplemental_services": [
@@ -276494,6 +276675,131 @@
       "一般商品クーポン除外を購入必須・サービス不可・他割引不可に転用しない",
       "犬猫ホテルと小動物予約を混同しない",
       "ピースワンの優待2択を両券確約にしない"
+    ]
+  },
+  "priority_provider_review": {
+    "new_keys": [
+      [
+        "kohnan:101",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:149",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:166",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:207",
+        "pet_hotel",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:229",
+        "pet_hotel",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:235",
+        "pet_hotel",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:245",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:52",
+        "pet_hotel",
+        "worker"
+      ]
+    ],
+    "priority_new_keys": [
+      [
+        "kohnan:101",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:149",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:166",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:207",
+        "pet_hotel",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:229",
+        "pet_hotel",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:235",
+        "pet_hotel",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:245",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:52",
+        "pet_hotel",
+        "worker"
+      ]
+    ],
+    "verified": {
+      "ppr63:noah_feature": {
+        "hash": "c071d0b8c3abbf9decbb40403f4ae1a7f7f9ab4e6a7031bda8fa45b501f4664b",
+        "scope": "direct_html"
+      },
+      "ppr63:ken_job_101": {
+        "hash": "6dd685c77a0b3f556add12e05b505d3e65d45adc6d151053670c180cf1531adb",
+        "scope": "web_page_text_excerpts_not_original_html",
+        "matched_store_address": "関目1丁目4-1"
+      },
+      "ppr63:ken_job_149": {
+        "hash": "d181734a00b333497aba1eb698c3077d65fbd959508c588e389bc3b26ac41a29",
+        "scope": "web_page_text_excerpts_not_original_html",
+        "matched_store_address": "北浜町3-6"
+      },
+      "ppr63:ken_job_166": {
+        "hash": "b802a63353060fbf945c0d734a1764698613f454aa30f0dae52ae3a142b5af69",
+        "scope": "web_page_text_excerpts_not_original_html",
+        "matched_store_address": "浪速東3丁目1-20"
+      },
+      "ppr63:ken_job_245": {
+        "hash": "6d13cfed46acf5365559898ffecf03523ad786094453a7b4147fc526fef46b21",
+        "scope": "web_page_text_excerpts_not_original_html",
+        "matched_store_address": "北条町北条110-1"
+      },
+      "ppr63:ken_job_52": {
+        "hash": "d2204a8ba3b0b4ac83451f5ab04b65a771acfd963a680355abe2082f69baede7",
+        "scope": "web_page_text_excerpts_not_original_html",
+        "matched_store_address": "下河原通5丁目1-8"
+      }
+    },
+    "excluded": [
+      "Noah共通パスポートの購入店のみ／全店矛盾を断定しない",
+      "短時間預かりへの宿泊条件転用なし",
+      "求人の勤務時間から営業時間や常駐を推論しない",
+      "Kowa販売求人は販売生体のお世話でホテル職務とは明示なし",
+      "HappyBell宿泊求人を短時間預かりへ転用しない",
+      "EC予約サイト利用規約を個店サービス料金に転用しない"
     ]
   }
 }

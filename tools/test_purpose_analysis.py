@@ -278,7 +278,7 @@ class PurposeTests(unittest.TestCase):
         for i in ('kohnan:207','kohnan:229','kohnan:235'):
             f=m[i,'pet_grooming']['fields']['purchase_condition']
             self.assertTrue(any('通常の美容利用に購入必須との意味ではなく' in x['value'] for x in f))
-            self.assertIn('purchase_condition',m[i,'pet_hotel']['unknown_fields'])
+            self.assertTrue(all(f.get('source_id')=='ppr63:noah_feature' for f in m[i,'pet_hotel']['fields'].get('purchase_condition',[])))
         for i in ('kohnan:180','kohnan:803','kohnan:75'):
             f=m[i,'pet_hotel']['fields']['combination']
             self.assertTrue(all(x['scope']=='provider_policy_for_verified_store' for x in f))
@@ -368,8 +368,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21565)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10174)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21573)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10166)
     def test_phone_verified_tariff_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         review=d['phone_verified_tariff_review']
@@ -417,6 +417,19 @@ class PurposeTests(unittest.TestCase):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('生体購入が必須とはしない' in f['value'] for f in m['kohnan:38','pet_hotel']['fields']['purchase_condition']))
         self.assertTrue(any('犬猫ホテルの予約手続' in f['value'] for f in m['kohnan:36','pet_hotel']['fields']['procedure']))
+    def test_priority_provider_scope(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        review=d['priority_provider_review']
+        self.assertEqual(len(review['new_keys']),8)
+        self.assertEqual(review['new_keys'],review['priority_new_keys'])
+        rows=[r for r in d['records'] if r.get('status')=='priority_provider_research_20261227']
+        self.assertEqual(sum(r['source_id'].startswith('ppr63:ken_job_') for r in rows),5)
+        for r in rows:
+            if r['source_id'].startswith('ppr63:ken_job_'):
+                self.assertTrue(all(f['field']=='worker' and '夜間常駐' in f['value'] and '未確認' in f['value'] for f in r['fields']))
+        sources={s['id']:s for s in d['sources']}
+        self.assertTrue(all(sources[r['source_id']]['sha256_scope']=='retrieved_web_page_text_excerpts_not_original_html' for r in rows if r['source_id'].startswith('ppr63:ken_job_')))
+        self.assertTrue(all('矛盾' in f['value'] for r in rows if r['source_id']=='ppr63:noah_feature' for f in r['fields']))
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
