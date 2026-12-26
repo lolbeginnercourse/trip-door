@@ -368,8 +368,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21579)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10160)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21597)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10142)
     def test_phone_verified_tariff_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         review=d['phone_verified_tariff_review']
@@ -417,6 +417,25 @@ class PurposeTests(unittest.TestCase):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('生体購入が必須とはしない' in f['value'] for f in m['kohnan:38','pet_hotel']['fields']['purchase_condition']))
         self.assertTrue(any('犬猫ホテルの予約手続' in f['value'] for f in m['kohnan:36','pet_hotel']['fields']['procedure']))
+    def test_current_pet_booking_routes(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        review=d['current_pet_booking_review']
+        self.assertEqual(len(review['priority_new_keys']),18)
+        self.assertEqual(review['priority_new_keys'],review['new_keys'])
+        rows=[r for r in d['records'] if r.get('status')=='current_pet_booking_routes_20261227']
+        procedures=[r for r in rows if r['fields'][0]['field']=='procedure']
+        self.assertEqual(len(procedures),10)
+        for r in procedures:
+            self.assertEqual(r['service_id'],'pet_hotel')
+            self.assertIn('短時間預かり',r['fields'][0]['value'])
+            self.assertIn('予約完了',r['fields'][0]['value'])
+            self.assertIn('未確認',r['fields'][0]['value'])
+        offers=[r for r in rows if r['fields'][0]['field']=='purchase_condition']
+        self.assertEqual({r['store_id'] for r in offers},{'kohnan:154','kohnan:254','kohnan:371','kohnan:389','kohnan:806'})
+        self.assertTrue(all('必須とはしない' in r['fields'][0]['value'] for r in offers))
+        self.assertTrue(any(r['store_id']=='kohnan:254' and r['fields'][0]['field']=='quantities' and '1回につき1頭' in r['fields'][0]['value'] for r in rows))
+        self.assertFalse(any(r['store_id'] in ('kohnan:258','kohnan:279','kohnan:282','kohnan:348') for r in procedures))
+
     def test_photo_reprint_and_dated_workshop(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         review=d['photo_reprint_wood_review']
@@ -747,7 +766,10 @@ class PurposeTests(unittest.TestCase):
     def test_pet_hotel_detail_evidence(self):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('1頭ごと' in f['value'] and f['scope']=='store_specific_provider_reviewed' for f in m['kohnan:121','pet_grooming']['fields']['quantities']))
-        self.assertIn('quantities',m['kohnan:254','pet_grooming']['unknown_fields'])
+        # Former suspended booking endpoint is not the current official directory route.
+        # The newly verified public route specifies one pet per procedure, not capacity.
+        self.assertNotIn('quantities',m['kohnan:254','pet_grooming']['unknown_fields'])
+        self.assertTrue(all(x['source_id']=='cpbr65:dr254trim' and '受付上限' in x['value'] and '未確認' in x['value'] for x in m['kohnan:254','pet_grooming']['fields']['quantities']))
         self.assertTrue(any('1回分ずつ' in f['value'] for f in m['kohnan:121','pet_hotel']['fields']['carry_in']))
         self.assertTrue(any('必須とは記載されていない' in f['value'] for f in m['kohnan:258','pet_hotel']['fields']['carry_in']))
         self.assertTrue(any('ケン＆1' in f['value'] and '旧株式会社mahalo' in f['value'] for f in m['kohnan:254','pet_temporary_care']['fields']['provider']))
