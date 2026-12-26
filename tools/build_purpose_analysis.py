@@ -351,6 +351,7 @@ def build(evaluation_date=None):
         reform_product_routes=detail.get('reform_product_route_review',{}),
         soil_photo_equipment_routes=detail.get('soil_photo_equipment_review',{}),
         truck_road_pet_directory_routes=detail.get('truck_road_pet_directory_review',{}),
+        bike_registration_support_routes=detail.get('bike_registration_support_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -446,6 +447,28 @@ def render(payload):
             for i,x in road['welfare_municipal_purchase_documents'].items():
                 out.append('<p>'+E(stores[i]['official_name'])+'（'+E(x['city'])+'）：'+E(x['requirements'])+official_links(x['source_ids'])+'</p>')
             out.append('</div>')
+        brs=payload.get('bike_registration_support_routes',{})
+        if qid=='bike-today' and brs.get('registration_stores'):
+            v=brs['registration_stores'];r=brs['recall'];a=brs['aftercare_details']
+            out.append('<div class="card" id="bike-security-registration-directory"><h4>自転車防犯登録の指定店一覧と修理掲載を照合</h4><p>選定店のうち28店の店舗名称・所在地・電話を独立した指定団体一覧で照合（うち通常自転車修理掲載19店）。防犯登録は通常修理・TS点検整備と異なる手続。同時受付、当日完了、他店購入車の修理、現行指定と個店条件の確認は別です。京都の2店は電話が一致せず確定対象から除外しました。</p>')
+            out.append('<details><summary>登録所一覧と選定店の一致</summary>'+table(['店舗','都道府県','登録所電話','通常修理掲載'],[(stores[i]['official_name'],x['prefecture'],x['phone'],'あり（受付条件別）' if x['bike_repair_listed'] else '未確認') for i,x in v.items()])+'</details>')
+            for name,g in brs['region_guides'].items():
+                out.append('<p>'+E(name)+'：防犯登録料'+E(str(g['fee_yen'])+'円（'+g['tax']+'）')+(E('／有効'+str(g['valid_years'])+'年') if g['valid_years'] else '')+'。'+E(g['conditions'])+official_links([g['source_id']]+([g['supporting_source_id']] if g.get('supporting_source_id') else []))+'</p>')
+            out.append('<p>登録所一覧：'+official_links(list(dict.fromkeys([x['source_id'] for x in v.values()]+[brs['kanagawa_directory_page_source_id']])))+'。</p></div>')
+            out.append('<div class="card" id="bike-repair-membership-exclusions"><h4>コーナンの新車購入当日加入プラン：現地で作業できない場合</h4><p>対象地域の所在地を照合した61店。'+E(a['scope'])+E(a['restriction'])+official_links([a['source_id']])+'</p></div>')
+            out.append('<div class="card" id="dcm-electric-cycle-recall"><h4>故障相談の前に：2026年8月公表の対象電動アシスト自転車の回収</h4><p>DCM販売分の対象候補は'+E('・'.join(r['dcm_names']))+'、販売期間'+E(r['dcm_sales_from'])+'〜'+E(r['dcm_sales_through'])+'。大日産業の対象候補型式'+E('、'.join(r['manufacturer_models']))+'（メーカー出荷期間'+E(r['manufacturer_shipping_from'])+'〜'+E(r['manufacturer_shipping_through'])+'）。販売店と製造元の期間は同一ではありません。'+E(r['details'])+official_links(r['source_ids'])+'</p></div>')
+        if qid=='bike-home' and brs.get('registration_stores'):
+            out.append('<p><a href="facility-purpose-analysis.html#bike-security-registration-directory">防犯登録指定店の照合・地域料金（修理とは別）</a>／<a href="facility-purpose-analysis.html#dcm-electric-cycle-recall">対象電動アシスト自転車の回収情報</a></p>')
+        if qid=='home-help' and brs.get('convenience_support'):
+            v=brs['convenience_support'];s=brs['outlet_and_storage']['storage_reform_examples']
+            out.append('<div class="card" id="convenience-support-fixture-conditions"><h4>購入した家の設備・収納庫の取付・組立：具体的な作業例</h4><p>コーナンのコンビニサポート掲載47店。一般家庭向け、購入商品限定、基本作業税込。実際の作業・現地エリア・追加費用は個店見積。</p>'+table(['対象','基本作業料の目安','条件'],[(x['name'],str(x['yen'])+'円〜/'+x['unit'],x['condition']) for x in v['fixtures']])+official_links(v['source_ids'])+'</div>')
+            out.append('<div class="card" id="furniture-delivery-vs-home-support"><h4>組立配送と自宅施工の別手段を同一店舗で比較できる39店</h4><p>家具組立配送は購入家具の配送＋組立。本ページの自宅施工の基本費用を家具配送込みの料金に転用しません。セット注文可否、対象品・配送/施工料金を店頭で確認。</p><details><summary>両サービスの公式掲載がある39店</summary><p>'+E('、'.join(stores[i]['official_name'] for i in v['both_furniture_delivery_store_ids']))+'</p></details></div>')
+            out.append('<div class="card" id="small-shed-product-examples"><h4>コンビニサポートと専用リフォーム工事の小型収納庫例を区別する</h4><p>コンビニサポートの基本組立（8,800円〜）とは別。下表はリフォームの特定商品・組立費、いずれもアンカー工事費別、税込で単純加算した参考値。期限・追加費用・個店受付の確認が必要。</p>'+table(['機種','本体','組立基本','単純合計例','必要ブロック（工事注文サービス）','本体掲載価格期限'],[(x['model'],f"{x['product_taxin_yen']:,}円",f"{x['base_assembly_taxin_yen']:,}円〜",f"{x['simple_sum_reference_yen']:,}円〜",x['blocks'],x['valid_through']) for x in s])+'<p>本体組立約60分、アンカー工事目安コンクリート30分・土60分・アスファルト90分。現場状況で変動し、注文から施工までの日数ではありません。'+official_links([x['source_id'] for x in s])+'</p></div>')
+        if qid=='furniture-delivery' and brs.get('convenience_support'):
+            out.append('<p><a href="facility-purpose-analysis.html#furniture-delivery-vs-home-support">家具配送組立と購入家具の自宅施工の相違・両方掲載店舗39店</a></p>')
+        if qid=='remodel-home' and brs.get('outlet_and_storage'):
+            v=brs['outlet_and_storage']['kawanishi'];c=brs['outlet_and_storage']['kamakura'];tt=v['treasia'];ss=v['stedia']
+            out.append('<div class="card" id="kohnan-exhibit-price-conflict"><h4>川西久代店の展示処分品の公式価格差</h4><p>展示品トレーシアは商品一覧・詳細とも商品代'+E(f"{tt['detail_taxin_yen']:,}円（税込）")+'、一覧上2027年2月28日まで。STEDIAは一覧と詳細の公開価格が異なります。</p>'+table(['機種','商品一覧（商品代）','個別ページ（商品代）','判定'],[(ss['model'],f"{ss['list_taxin_yen']:,}円",f"{ss['detail_taxin_yen']:,}円",'不一致・店舗確認')])+'<p>'+E(v['details'])+official_links(v['source_ids'])+'</p><p>鎌倉大船店：'+E(c['details'])+official_links(c['source_ids'])+'</p></div>')
         separate=payload.get('separate_service_routes',{})
         if qid=='bike-today' and separate.get('aftercare'):
             k=separate['aftercare'];d=separate['dcm_aftercare']
