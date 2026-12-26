@@ -21,6 +21,49 @@ class PublicBuildTests(unittest.TestCase):
         self.assertEqual(len(list(self.out.rglob('*.html'))),340)
         self.assertEqual(len(self.manifest['approved_pages']),0)
         self.assertFalse((self.out/'sitemap.xml').exists())
+    def test_meta_description_dedup_and_original_retention(self):
+        from tools.build_public import head,meta_descriptions
+        sample='<html><head><title>Test</title><meta content="specific &amp; useful" name="description"/><meta name="description" content="duplicate"></head><body></body></html>'
+        self.assertEqual([v for _,v in meta_descriptions(head(sample,'test.html'))],['specific & useful'])
+        descriptions=[]
+        for f in self.out.rglob('*.html'):
+            values=meta_descriptions(f.read_text())
+            self.assertEqual(len(values),1,f)
+            descriptions.append(values[0][1])
+        self.assertEqual(len(descriptions),len(set(descriptions)))
+        for name in ('index.html','method.html','photo-report.html','topics/wood.html'):
+            self.assertEqual(meta_descriptions((self.out/name).read_text())[0][1],meta_descriptions((ROOT/name).read_text())[0][1],name)
+    def test_editorial_policy_and_distinct_article_editor(self):
+        from tools.build_public import JSONLD,POLICY_URL,OPERATOR_ID
+        articles=[]
+        for f in self.out.rglob('*.html'):
+            text=f.read_text()
+            for m in JSONLD.finditer(text):
+                data=json.loads(m[2]);nodes=data if isinstance(data,list) else data.get('@graph',[data])
+                for n in nodes:
+                    if n.get('@type') in ('WebPage','AboutPage','Article','Dataset','WebSite','Person'):
+                        self.assertEqual(n['publishingPrinciples'],POLICY_URL,f)
+                    if n.get('@type')=='Article':
+                        articles.append(f)
+                        self.assertEqual(n['editor']['@id'],OPERATOR_ID,f)
+                        self.assertNotIn('author',n)
+                        self.assertIn('class="editorial-byline"',text)
+                        self.assertIn('個別の執筆者・現地調査者を示すものではありません',text)
+        self.assertEqual(len(articles),9)
+        operator=(self.out/'operator.html').read_text()
+        self.assertIn('id="operator"',operator)
+        self.assertIn('id="data-use"',operator)
+        self.assertIn('新たな利用許諾を付与するものではありません',operator)
+    def test_current_and_historical_methods_differentiated(self):
+        old=(self.out/'method.html').read_text()
+        self.assertIn('12月20日基準の6テーマ・旧版サービス調査',old)
+        self.assertIn('href="method-current.html"',old)
+        current=(self.out/'method-current.html').read_text()
+        self.assertIn('個々の根拠の取得日・適用日は別途記録',current)
+        self.assertIn('operator.html#data-use',current)
+        operator=(self.out/'operator.html').read_text()
+        self.assertIn('href="method-current.html">現在の店舗調査方法',operator)
+        self.assertIn('href="method.html#method">12月20日版サービス調査方法',operator)
     def test_operator_transparency_and_contact_status(self):
         from html.parser import HTMLParser
         with open(self.out/'operator.html',encoding='utf-8') as f:body=f.read()

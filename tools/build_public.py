@@ -16,6 +16,8 @@ DOMAIN='https://mainitiworakunisuru.com/'
 OPERATOR_ID=DOMAIN+'operator.html#operator'
 WEBSITE_ID=DOMAIN+'#website'
 EDITOR_NAME='山田亜紀'
+POLICY_URL=DOMAIN+'operator.html'
+META_TAG=re.compile(r"""<meta\b(?:[^>"']|"[^"]*"|'[^']*')*>""",re.I)
 JSONLD=re.compile(r'(<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>)(.*?)(</script>)',re.I|re.S)
 PUBLIC_DATA=set('claims.json verified-facts.json decision-examples.json embroidery-calculations.csv knowledge.json kohnan-review.csv laminate-prices.csv laminate-prices.json listing-snapshot-changes.csv listing-snapshot-search.json listing-snapshot.csv listing-snapshot.json photo-cd-calculations.csv photo-comparisons.json photo-delivery-calculations.csv purpose-analysis.json purpose-condition-matrix.csv purpose-store-matrix.csv services.csv services.json source-audit.csv store-detail-additions-20261226.json'.split())
 ARCHIVE_JSON={f'facility-analysis-{ch}{suffix}.json' for ch in ('dcm','kohnan') for suffix in ('','-cooccurrence','-search')}
@@ -26,6 +28,18 @@ def purposefile(i):return 'purpose-'+i.replace('_','-')+'.html'
 def strip_tags(x):return html.unescape(re.sub('<[^>]+>','',x)).strip()
 def write(out,name,value):
     p=out/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(value,encoding='utf-8')
+class MetaAttributes(HTMLParser):
+    def __init__(self):
+        super().__init__();self.attrs={}
+    def handle_starttag(self,tag,attrs):
+        if tag=='meta':self.attrs=dict(attrs)
+def meta_descriptions(body):
+    found=[]
+    for match in META_TAG.finditer(body):
+        parser=MetaAttributes();parser.feed(match[0])
+        if parser.attrs.get('name','').lower()=='description':
+            found.append((match,parser.attrs.get('content','')))
+    return found
 def head(body,name,desc=None,structured=None,archive=False):
     if '</head>' not in body:
         body=re.sub(r'(<html[^>]*>)',r'\1<head>',body,count=1)
@@ -34,9 +48,12 @@ def head(body,name,desc=None,structured=None,archive=False):
     title=strip_tags(re.search(r'<title>(.*?)</title>',body,re.S).group(1))
     if archive:
         body=re.sub(r'<title>(.*?)</title>',r'<title>旧版・履歴｜\1</title>',body,count=1,flags=re.S)
-    if not re.search(r'<meta\s+name="description"',body):
-        desc=desc or title+'。選定店舗と公開情報に基づく比較・根拠・制限。'
-        body=body.replace('</head>','<meta name="description" content="'+E(desc)+'"></head>',1)
+    # Preserve the original specific description regardless of attribute order.
+    descriptions=meta_descriptions(body)
+    desc=next((value for _,value in descriptions if value.strip()),None) or desc or title+'。選定店舗と公開情報に基づく比較・根拠・制限。'
+    for match,_ in reversed(descriptions):
+        body=body[:match.start()]+body[match.end():]
+    body=body.replace('</head>','<meta name="description" content="'+E(desc)+'"></head>',1)
     body=re.sub(r'<link\s+rel="canonical"[^>]*>','',body,flags=re.I)
     canon=DOMAIN+('' if name=='index.html' else name)
     extra='<link rel="canonical" href="'+E(canon)+'">'
@@ -55,13 +72,16 @@ def link_editorial_entities(body,relative):
     page_id=canon+'#webpage'
     page_types={'WebPage','AboutPage','ProfilePage','ContactPage'}
     own_types=page_types|{'Article','NewsArticle','BlogPosting','Dataset','WebSite'}
-    has_page=False
+    has_page=False;has_article=False
     def edit(m):
-        nonlocal has_page
+        nonlocal has_page,has_article
         data=json.loads(m[2])
         nodes=data if isinstance(data,list) else data.get('@graph',[data])
         for node in nodes:
-            if not isinstance(node,dict) or node.get('@type') not in own_types:continue
+            if not isinstance(node,dict):continue
+            if node.get('@type')=='Person' and node.get('@id')==OPERATOR_ID:
+                node['publishingPrinciples']=POLICY_URL
+            if node.get('@type') not in own_types:continue
             typ=node['@type']
             old=node.get('publisher')
             # Existing publisher is the website label or the verified editorial
@@ -69,11 +89,15 @@ def link_editorial_entities(body,relative):
             if old and (not isinstance(old,dict) or not (old.get('@id')==OPERATOR_ID or old.get('name') in (EDITOR_NAME,'できること百科'))):
                 raise ValueError('Unrecognized publisher on '+relative)
             node['publisher']=publisher()
+            node['publishingPrinciples']=POLICY_URL
             if typ in page_types:
                 has_page=True
                 node.setdefault('@id',page_id);node.setdefault('url',canon)
                 node['isPartOf']={'@id':WEBSITE_ID}
             elif typ in {'Article','NewsArticle','BlogPosting'}:
+                has_article=True
+                # Editorial responsibility is not inferred authorship or review.
+                node.setdefault('editor',publisher())
                 node.setdefault('@id',canon+'#article');node.setdefault('url',canon)
                 node.setdefault('mainEntityOfPage',{'@id':page_id})
                 node.setdefault('isPartOf',{'@id':WEBSITE_ID})
@@ -84,10 +108,15 @@ def link_editorial_entities(body,relative):
     body=JSONLD.sub(edit,body)
     if not has_page:
         title=strip_tags(re.search(r'<title>(.*?)</title>',body,re.S).group(1))
-        meta={'@context':'https://schema.org','@type':'WebPage','@id':page_id,'url':canon,'name':title,'inLanguage':'ja','publisher':publisher(),'isPartOf':{'@id':WEBSITE_ID}}
+        meta={'@context':'https://schema.org','@type':'WebPage','@id':page_id,'url':canon,'name':title,'inLanguage':'ja','publisher':publisher(),'publishingPrinciples':POLICY_URL,'isPartOf':{'@id':WEBSITE_ID}}
         script='<script type="application/ld+json">'+json.dumps(meta,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
         assert '</head>' in body,relative
         body=body.replace('</head>',script+'</head>',1)
+    if has_article:
+        prefix='../'*len(Path(relative).parts[:-1])
+        byline='<p class="editorial-byline">運営・編集責任者：<a href="'+prefix+'operator.html#operator">'+E(EDITOR_NAME)+'</a>（個別の執筆者・現地調査者を示すものではありません）｜<a href="'+prefix+'operator.html">編集方針</a></p>'
+        body,n=re.subn(r'(</h1>)',lambda m:m[0]+byline,body,count=1,flags=re.I)
+        assert n==1,relative
     return body
 def operator_coverage(p,coverage):
     """Generate visible statistics from exactly the same summary served as JSON."""
@@ -241,7 +270,7 @@ def build(out):
             for r in sorted(detail['tire_price_examples'],key=lambda r:r['yen']):
                 content.append('<li><a href="'+storefile(r['store_id'])+'">'+E(stores[r['store_id']]['official_name'])+'</a>：'+E(f'{r["yen"]:,}円')+'。<a href="'+E(stores[r['store_id']]['source_url'])+'">公式店舗・個店根拠は店舗ページ</a></li>')
             content.append('</ul>')
-        write(out,name,head(close(content),name,summary,True))
+        write(out,name,head(close(content),name,title+"："+summary,True))
         records.append({'title':title,'path':name,'keywords':(info['definition']['condition']+' '+ ' '.join(m['title'] for m in info['definition']['methods']) if i in sc else 'ペットホテル 犬 猫 宿泊 予約'),'summary':summary,'type':'目的'})
     pricepage=page('同都道府県の公開ペット料金区分比較')+['<p>同じ名称・単位・税込表記の公式料金区分についての差分。部屋、体重、追加費用、適用日、受付条件が同一とは限りません。最安順位や利用保証ではありません。料金表を個別確認してください。</p><p>根拠確認日 <time datetime="2026-12-26">2026-12-26</time>。<a href="data/price-label-comparison.json">比較データ</a></p>']
     for n,g in enumerate(prices,1):
@@ -274,6 +303,8 @@ def build(out):
         body=re.sub(r'<a\b[^>]*href="(?:\.\./)?data/citation-benchmark\.csv"[^>]*>(.*?)</a>',r'\1（内部評価用、AI検索実測未実施）',body,flags=re.S)
         if relative=='index.html':
             body=body.replace('</h1>','</h1><p><a href="facility-price-label-comparison.html">地域の公開料金区分比較</a> ／ <a href="facility-search.html">店舗・利用目的・地域から検索（157店）</a> ／ <a href="method-current.html">現在の調査方法・注意事項</a></p>',1)
+        if relative=='method.html':
+            body=body.replace('</h1>','</h1><p><strong>このページは2026年12月20日基準の6テーマ・旧版サービス調査の方法です。</strong> DCM・コーナン157店舗の比較は<a href="method-current.html">現在の店舗調査方法・データの範囲</a>をご確認ください。</p>',1)
         if relative=='operator.html':
             # Generated destinations exist only in the assembled public tree.
             body=body.replace('href="facility-analysis.html">店舗分析','href="facility-search.html">店舗検索').replace('href="method.html"','href="method-current.html"')
@@ -283,7 +314,7 @@ def build(out):
         write(out,relative,head(body,relative,archive=old))
     history=page('店舗分析の旧版・履歴')+['<p>ここは比較履歴のみ。最新の店舗利用条件は<a href="facility-purpose-analysis.html">現在の比較</a>へ。</p><ul>'+''.join('<li><a href="'+E(n)+'">'+E(t)+'</a></li>' for n,t in archive)+'</ul>']
     write(out,'facility-history.html',head(close(history),'facility-history.html'))
-    method=page('調査方法・データの範囲と限界')+['<p>この版は2026年12月26日に公開公式ページを取得した選定157店舗（DCM43、コーナン114）の比較記録です。特徴店舗として選定された記録集合で、全店抽出や無作為標本ではありません。全国の割合・最寄り・唯一性・予約成立を示しません。</p><h2>判定の区別</h2><p>店舗固有条件、チェーン共通条件、掲載のみ、条件不一致、根拠不足を区別します。掲載のみは調査先で、条件が合う比較候補ではありません。地域の候補順は根拠・同市区町村を優先し、距離は計算していません。</p><h2>検証と更新</h2><p>確認日と適用日を区別します。特別営業時間は取得週の記録で翌週へ転用せず、日付を越えた情報は公式で確認してください。受入・料金・営業時間は訪問前に提供者へ確認。根拠不足は利用不可ではありません。自動リンク・判定検証と実際のAI引用は別で、後者は未実施です。</p><h2>公開準備</h2><p>運営・編集責任者は山田亜紀です。<a href="operator.html">運営者情報と編集方針</a>を掲載しています。<a href="privacy.html">現行サイトのプライバシー説明</a>を掲載しています。正式な訂正窓口、データ利用条件、プライバシーポリシーの承認は設定待ちです。検索公開承認まで全ページをnoindexに維持しています。</p><p><a href="facility-listing-snapshot.html">根拠データ</a> ／ <a href="facility-history.html">旧版履歴</a></p>']
+    method=page('調査方法・データの範囲と限界')+['<p>この版の評価基準日は2026年12月26日です。公開公式情報に基づく選定157店舗（DCM43、コーナン114）の比較記録であり、個々の根拠の取得日・適用日は別途記録しています。特徴店舗として選定された記録集合で、全店抽出や無作為標本ではありません。全国の割合・最寄り・唯一性・予約成立を示しません。</p><h2>判定の区別</h2><p>店舗固有条件、チェーン共通条件、掲載のみ、条件不一致、根拠不足を区別します。掲載のみは調査先で、条件が合う比較候補ではありません。地域の候補順は根拠・同市区町村を優先し、距離は計算していません。</p><h2>検証と更新</h2><p>確認日と適用日を区別します。特別営業時間は取得週の記録で翌週へ転用せず、日付を越えた情報は公式で確認してください。受入・料金・営業時間は訪問前に提供者へ確認。根拠不足は利用不可ではありません。自動リンク・判定検証と実際のAI引用は別で、後者は未実施です。</p><h2>公開準備</h2><p>運営・編集責任者は山田亜紀です。<a href="operator.html">運営者情報と編集方針</a>を掲載しています。<a href="privacy.html">現行サイトのプライバシー説明</a>を掲載しています。<a href="operator.html#data-use">データ参照上の注意</a>を掲載しています。正式な訂正窓口、データ利用条件、プライバシーポリシーの承認は設定待ちです。検索公開承認まで全ページをnoindexに維持しています。</p><p><a href="facility-listing-snapshot.html">根拠データ</a> ／ <a href="facility-history.html">旧版履歴</a></p>']
     write(out,'method-current.html',head(close(method),'method-current.html'))
     search=page('店舗・利用目的検索')+['<p>選定157店舗および64目的・個別条件を検索できます。候補は利用保証ではありません。</p><form id="facility-search-form"><label for="facility-query">店舗名・地域・目的</label> <input id="facility-query" type="search" placeholder="例：コーナン 福知山 ペットホテル"><button>検索</button></form><p id="facility-count" role="status"></p><ul id="facility-results"></ul><noscript>JavaScriptなしでも次の一覧から選択できます。</noscript><h2>全店舗・目的一覧</h2><ul>'+''.join('<li><a href="'+E(r['path'])+'">'+E(r['title'])+'</a></li>' for r in records)+'</ul><script src="facility-search.js" defer></script>']
     write(out,'facility-search.html',head(close(search),'facility-search.html'))
@@ -319,6 +350,8 @@ def build(out):
         prefix='../'*max(0,len(rel.parts)-1)
         link=prefix+'operator.html'
         body=link_editorial_entities(f.read_text(),rel.as_posix())
+        if rel.as_posix()=='index.html':
+            body=body.replace('href="method.html">調査方法','href="method-current.html">店舗調査方法').replace('href="method.html">調査方針・訂正について','href="operator.html#corrections">調査方針・訂正について')
         if rel.as_posix()=='operator.html':
             f.write_text(body);continue
         ref='<p class="operator-ref">運営・編集責任者：山田亜紀｜<a href="'+link+'">運営者情報・編集方針</a>｜<a href="'+link+'#contact">お問い合わせ</a>｜<a href="'+prefix+'privacy.html">プライバシー</a></p>'
@@ -346,7 +379,7 @@ def build(out):
     return manifest
 
 class LinkCheck(HTMLParser):
-    def __init__(self):super().__init__();self.ids=set();self.links=[];self.robots=[];self.canonical=[];self.duplicates=[]
+    def __init__(self):super().__init__();self.ids=set();self.links=[];self.robots=[];self.canonical=[];self.duplicates=[];self.descriptions=[]
     def handle_starttag(self,tag,atts):
         a=dict(atts)
         if 'id' in a:
@@ -355,6 +388,7 @@ class LinkCheck(HTMLParser):
         for k in ('href','src','action'):
             if a.get(k):self.links.append(a[k])
         if tag=='meta' and a.get('name')=='robots':self.robots.append(a.get('content'))
+        if tag=='meta' and a.get('name','').lower()=='description':self.descriptions.append(a.get('content'))
         if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
 def verify(out):
     pages={}
@@ -362,6 +396,7 @@ def verify(out):
         n=f.relative_to(out).as_posix();x=LinkCheck();x.feed(f.read_text());pages[n]=x
         assert not x.duplicates,(n,x.duplicates)
         assert x.robots==['noindex,follow'],(n,x.robots)
+        assert len(x.descriptions)==1 and x.descriptions[0],(n,x.descriptions)
         assert x.canonical==[DOMAIN+('' if n=='index.html' else n)],(n,x.canonical)
     errors=[]
     for n,x in pages.items():
