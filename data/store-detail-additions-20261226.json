@@ -21189,6 +21189,190 @@
       "sha256": "c34703d01a5f08c36e197599c06693ba5c7615ebba1e916fcd0b8209c9c50297",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_dated_user_observation_not_official"
+    },
+    {
+      "id": "kenpack57:support",
+      "url": "https://www.ken-one.net/supportpack/",
+      "title": "安心のサポートパック - ペットショップ ケン & ワン",
+      "sha256": "07bfe57ed20d9b9b84e0e98934902a848f2b941f815cb13fdb2da4f07a720845",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productdcm_03_3014_0",
+      "url": "https://www.ken-one.net/pet/26-3138/",
+      "title": "26-3138 - ペットショップ ケン & ワン",
+      "sha256": "82d737abebdc2c5c15cfbee0770c99bfdaa151791cddc51ec6d19f0847e91564",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_101_0",
+      "url": "https://www.ken-one.net/pet/26-3164a/",
+      "title": "26-3164a - ペットショップ ケン & ワン",
+      "sha256": "672bed573f76fb505e5973bc9a1fbc7eb4af7b8de6333ce7b710ba40e0b05bc6",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:k149",
+      "url": "https://www.ken-one.net/pet/26-2979/",
+      "title": "26-2979 - ペットショップ ケン & ワン",
+      "sha256": "54f2f3a3ac648001699de35c1c2443eda7746ea86127d385bbed83cdf4cba2e4",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:k158",
+      "url": "https://www.ken-one.net/pet/l26-2664/",
+      "title": "L26-2664 - ペットショップ ケン & ワン",
+      "sha256": "cc3a33a1799d7fda613a2f98fc998c51457b8e11c524c9e5bed55406356cbe9b",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_166_0",
+      "url": "https://www.ken-one.net/pet/26-3070-2/",
+      "title": "26-3070 - ペットショップ ケン & ワン",
+      "sha256": "c66ac07969e46ea18b42124da687a3e1b0268447eeca8178005f2b629975827a",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_171_0",
+      "url": "https://www.ken-one.net/pet/26-3064/",
+      "title": "26-3064 - ペットショップ ケン & ワン",
+      "sha256": "c5d3f5afda8888259eb63963c346a61577516ec7434fbe4203cd97ca3f719e00",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_211_0",
+      "url": "https://www.ken-one.net/pet/i-6048/",
+      "title": "I-6048 - ペットショップ ケン & ワン",
+      "sha256": "541633423ee7a56d372df60c8ce1ff5c563ce4062ea88e484e44947918cc907e",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:k221",
+      "url": "https://www.ken-one.net/pet/26-3050/",
+      "title": "26-3050 - ペットショップ ケン & ワン",
+      "sha256": "8206f29e34a7a440be6d95a44d22b21c75e616ed0e380ffe2b0e45b155f49110",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_230_0",
+      "url": "https://www.ken-one.net/pet/l26-2992/",
+      "title": "L26-2992 - ペットショップ ケン & ワン",
+      "sha256": "2a12a9718f734449d434c9b43d054f7495d4f671ac4fd9aca8195300d83b2d98",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_232_0",
+      "url": "https://www.ken-one.net/pet/26-3220/",
+      "title": "26-3220 - ペットショップ ケン & ワン",
+      "sha256": "01430c3db33eb4da4a576f01ef0734e0c121b48be3bf6a18f7952630b09ce657",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_234_0",
+      "url": "https://www.ken-one.net/pet/26-3201/",
+      "title": "26-3201 - ペットショップ ケン & ワン",
+      "sha256": "4e4e92af3ed3e4c6d9915182337d5c69274f36125c9fc14ece67fa7f8559f9c9",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_245_0",
+      "url": "https://www.ken-one.net/pet/26-3178/",
+      "title": "26-3178 - ペットショップ ケン & ワン",
+      "sha256": "40b40a11d96b79b5b77512d947e23600d6755361dee9b9eac7c9b9fd5cf72d64",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_287_0",
+      "url": "https://www.ken-one.net/pet/26-3242/",
+      "title": "26-3242 - ペットショップ ケン & ワン",
+      "sha256": "894a44a1010a0d9d37f8b7be0af4b05e6097f8ed5060cfdbae906912fe3fc636",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_314_0",
+      "url": "https://www.ken-one.net/pet/26-3150/",
+      "title": "26-3150 - ペットショップ ケン & ワン",
+      "sha256": "fe5b4c3efad047deb7aaf6e2fca5417dfb8e59ead7e29aded7cdda1fd040044c",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_339_0",
+      "url": "https://www.ken-one.net/pet/l26-2987/",
+      "title": "L26-2987 - ペットショップ ケン & ワン",
+      "sha256": "b58ff18655f72753ec3ee43b5d46eb83d59f6aff18ff8c73a5b784a4c81b07c9",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_345_0",
+      "url": "https://www.ken-one.net/pet/26-2936/",
+      "title": "26-2936 - ペットショップ ケン & ワン",
+      "sha256": "b8c94f6f072c71099120209a0a067c204f95ff6c9163a83a60282f74d00df494",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:k353",
+      "url": "https://www.ken-one.net/pet/l26-2912/",
+      "title": "L26-2912 - ペットショップ ケン & ワン",
+      "sha256": "794bd044cc68ea1cc1167ccaa4d45ab5bb8a2cca853920ec95854c80151602dc",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_387_0",
+      "url": "https://www.ken-one.net/pet/26-3205/",
+      "title": "26-3205 - ペットショップ ケン & ワン",
+      "sha256": "92fa7f75e417be7a497d7b4abda45b89461fd6e2e84d196fb8bca9a286d85c52",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_48_0",
+      "url": "https://www.ken-one.net/pet/26-3166/",
+      "title": "26-3166 - ペットショップ ケン & ワン",
+      "sha256": "fae747c5dc9a43f94d0bb711b0dcbb13fcdaf63d8754f5a0d7ec38abbdb848ab",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_52_0",
+      "url": "https://www.ken-one.net/pet/26-3167/",
+      "title": "26-3167 - ペットショップ ケン & ワン",
+      "sha256": "83a665e36f8a726366e014266f270a239866a2722a7a507eec9c3305176a8069",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:productkohnan_63_0",
+      "url": "https://www.ken-one.net/pet/l26-2938/",
+      "title": "L26-2938 - ペットショップ ケン & ワン",
+      "sha256": "e2784c3fb165f24b1e8bef3e0a9b01d8564570645a00cde92a5472eb9c6e9d5c",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kenpack57:k807",
+      "url": "https://www.ken-one.net/pet/26-3031/",
+      "title": "26-3031 - ペットショップ ケン & ワン",
+      "sha256": "6dc2ef5cc184473ba296b8e4e06054c1a41db9d28139b60f64c49096078d9002",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -244270,6 +244454,358 @@
       ],
       "price_examples": [],
       "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:03_3014",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productdcm_03_3014_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productdcm_03_3014_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:101",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_101_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_101_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:149",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:k149",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:k149",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:158",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:k158",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:k158",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:166",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_166_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_166_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:171",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_171_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_171_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:211",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_211_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_211_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:221",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:k221",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:k221",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:230",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_230_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_230_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:232",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_232_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_232_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:234",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_234_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_234_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:245",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_245_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_245_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:287",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_287_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_287_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:314",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_314_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_314_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:339",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_339_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_339_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:345",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_345_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_345_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:353",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:k353",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:k353",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:387",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_387_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_387_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:48",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_48_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_48_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:52",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_52_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_52_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:63",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:productkohnan_63_0",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:productkohnan_63_0",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:807",
+      "service_id": "pet_grooming",
+      "source_id": "kenpack57:k807",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ケン＆ワンの当該併設店の生体販売個別ページで、別料金の購入サポートパックにトリミング割引チケットが含まれる掲載を確認（2026-12-27時点）。その購入特典に限る。通常の美容利用に生体購入が必須とは確認できない。対象施術・割引額・期限・利用店舗・実際の受付・担当者は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kenpack57:k807",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "kenone_purchase_benefit_20261227"
     }
   ],
   "supplemental_services": [
@@ -271241,6 +271777,265 @@
       "玉野・宇和島北・なんばの写真機提供者",
       "2018年の料金・工作室時間制限なし",
       "店舗名を伏せたトラック貸出票"
+    ]
+  },
+  "kenone_purchase_benefit_review": {
+    "new_keys": [
+      [
+        "dcm:03_3014",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:101",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:149",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:158",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:166",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:171",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:211",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:221",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:230",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:232",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:234",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:245",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:287",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:314",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:339",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:345",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:353",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:387",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:48",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:52",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:63",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:807",
+        "pet_grooming",
+        "purchase_condition"
+      ]
+    ],
+    "support_source_id": "kenpack57:support",
+    "source_ids": [
+      "kenpack57:k149",
+      "kenpack57:k158",
+      "kenpack57:k221",
+      "kenpack57:k353",
+      "kenpack57:k807",
+      "kenpack57:productdcm_03_3014_0",
+      "kenpack57:productkohnan_101_0",
+      "kenpack57:productkohnan_166_0",
+      "kenpack57:productkohnan_171_0",
+      "kenpack57:productkohnan_211_0",
+      "kenpack57:productkohnan_230_0",
+      "kenpack57:productkohnan_232_0",
+      "kenpack57:productkohnan_234_0",
+      "kenpack57:productkohnan_245_0",
+      "kenpack57:productkohnan_287_0",
+      "kenpack57:productkohnan_314_0",
+      "kenpack57:productkohnan_339_0",
+      "kenpack57:productkohnan_345_0",
+      "kenpack57:productkohnan_387_0",
+      "kenpack57:productkohnan_48_0",
+      "kenpack57:productkohnan_52_0",
+      "kenpack57:productkohnan_63_0"
+    ],
+    "not_transferred": [
+      "通常のトリミング利用に購入必須",
+      "割引額・有効期限・対象店・対象施術",
+      "生体販売価格やパック料金を美容料金に転用",
+      "担当事業者の同一性",
+      "商品一覧なしの高槻城西店",
+      "固定対象外の別店"
+    ],
+    "store_matches": [
+      {
+        "store_id": "dcm:03_3014",
+        "provider_location": "北海道恵庭市恵み野里美2丁目15番地",
+        "provider_phone": "0123-25-8808"
+      },
+      {
+        "store_id": "kohnan:101",
+        "provider_location": "大阪府大阪市城東区関目1-4-1",
+        "provider_phone": "06-6935-4044"
+      },
+      {
+        "store_id": "kohnan:149",
+        "provider_location": "岡山県倉敷市北浜町3-6",
+        "provider_phone": "086-435-3580"
+      },
+      {
+        "store_id": "kohnan:158",
+        "provider_location": "京都府相楽郡精華町精華台6丁目2",
+        "provider_phone": "0774-95-9700"
+      },
+      {
+        "store_id": "kohnan:166",
+        "provider_location": "大阪府大阪市浪速区浪速東3-1-20",
+        "provider_phone": "06-4392-2266"
+      },
+      {
+        "store_id": "kohnan:171",
+        "provider_location": "兵庫県神戸市垂水区名谷町3487-2",
+        "provider_phone": "078-794-7911"
+      },
+      {
+        "store_id": "kohnan:211",
+        "provider_location": "兵庫県神戸市垂水区多聞町868-939",
+        "provider_phone": "078-797-6788"
+      },
+      {
+        "store_id": "kohnan:221",
+        "provider_location": "大阪府堺市北区中百舌鳥町3-428-2",
+        "provider_phone": "072-240-2050"
+      },
+      {
+        "store_id": "kohnan:230",
+        "provider_location": "京都府亀岡市篠町野条井ホラ9-1",
+        "provider_phone": "0771-25-4177"
+      },
+      {
+        "store_id": "kohnan:232",
+        "provider_location": "広島県廿日市市陽光台4丁目3-3",
+        "provider_phone": "082-938-2522"
+      },
+      {
+        "store_id": "kohnan:234",
+        "provider_location": "大阪府堺市堺区石津北町90-3",
+        "provider_phone": "072-241-5557"
+      },
+      {
+        "store_id": "kohnan:245",
+        "provider_location": "兵庫県加西市北条町北条110-1",
+        "provider_phone": "0790-42-1121"
+      },
+      {
+        "store_id": "kohnan:287",
+        "provider_location": "大阪府羽曳野市西浦1547",
+        "provider_phone": "072-958-9942"
+      },
+      {
+        "store_id": "kohnan:314",
+        "provider_location": "大阪府堺市堺区高須町1-1-38",
+        "provider_phone": "072-275-9488"
+      },
+      {
+        "store_id": "kohnan:339",
+        "provider_location": "滋賀県大津市瀬田1-1-1",
+        "provider_phone": "077-545-0003"
+      },
+      {
+        "store_id": "kohnan:345",
+        "provider_location": "兵庫県神戸市東灘区本山南町6丁目6-27",
+        "provider_phone": "078-862-6161"
+      },
+      {
+        "store_id": "kohnan:353",
+        "provider_location": "京都府向日市森本町佃15番地",
+        "provider_phone": "075-922-2522"
+      },
+      {
+        "store_id": "kohnan:387",
+        "provider_location": "大阪府富田林市錦織北二丁目14番55号",
+        "provider_phone": "0721-69-7746"
+      },
+      {
+        "store_id": "kohnan:48",
+        "provider_location": "大阪府八尾市服部川1丁目101-1",
+        "provider_phone": "072-975-6433"
+      },
+      {
+        "store_id": "kohnan:52",
+        "provider_location": "兵庫県神戸市灘区下河原通5-1-8",
+        "provider_phone": "078-803-2010"
+      },
+      {
+        "store_id": "kohnan:63",
+        "provider_location": "京都府亀岡市大井町北金岐柿木原4-1",
+        "provider_phone": "0771-25-6560"
+      },
+      {
+        "store_id": "kohnan:807",
+        "provider_location": "東京都八王子市東浅川町546番地20",
+        "provider_phone": "042-669-0062"
+      }
     ]
   }
 }

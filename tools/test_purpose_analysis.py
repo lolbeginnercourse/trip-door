@@ -248,6 +248,24 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(sum(r['capability_evidence']=='product_specific_pickup_candidate' for r in self.p['condition_matrix']),7)
         self.assertEqual(sum(r['capability_evidence']=='brand_policy_with_closure_notice' for r in self.p['condition_matrix']),1)
         self.assertEqual(len({r['store_id'] for r in self.p['condition_matrix']}),157)
+    def test_kenone_purchase_benefit_only(self):
+        from tools.extend_kenone_purchase_benefit import LOC
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        records=[r for r in d['records'] if r['status']=='kenone_purchase_benefit_20261227']
+        self.assertEqual(len(records),22)
+        self.assertEqual({r['store_id'] for r in records},set(LOC))
+        for r in records:
+            self.assertEqual(r['service_id'],'pet_grooming')
+            self.assertEqual(r['price_examples'],[])
+            self.assertEqual(len(r['fields']),1)
+            f=r['fields'][0]
+            self.assertEqual(f['field'],'purchase_condition')
+            self.assertEqual(f['scope'],'provider_policy_for_verified_store')
+            self.assertIn('通常の美容利用に生体購入が必須とは確認できない',f['value'])
+            self.assertIn('割引額・期限・利用店舗',f['value'])
+            self.assertTrue(any(x['source_id']==f['source_id'] for x in m[r['store_id'],'pet_grooming']['fields']['purchase_condition']))
+        self.assertIn('purchase_condition',m['kohnan:152','pet_grooming']['unknown_fields'])
     def test_legacy_photo_nishio_scope_and_limits(self):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         o=m['dcm:02_4507','certificate_photo']
@@ -311,8 +329,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21395)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10344)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21417)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10322)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
