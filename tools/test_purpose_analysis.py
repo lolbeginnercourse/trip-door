@@ -24,6 +24,29 @@ class PurposeTests(unittest.TestCase):
         cls.snap=json.loads((ROOT/'data/listing-snapshot.json').read_text())
         cls.base={s['store_id']:s for s in cls.snap['stores']}
         cls.rules={r['id']:r for r in cls.p['rules']}
+    def test_editorial_publication_exclusions_preserve_evidence(self):
+        from tools.build_purpose_analysis import publication_scope, PUBLICATION_EXCLUSIONS
+        public=publication_scope(self.p)
+        with (ROOT/PUBLICATION_EXCLUSIONS).open(newline='',encoding='utf-8') as f:
+            omit={(r['store_id'],r['service_id'],r['field']) for r in csv.DictReader(f)}
+        self.assertEqual(len(omit),2572)
+        self.assertEqual(public['results'],self.p['results'])
+        self.assertEqual(public['condition_questions'],self.p['condition_questions'])
+        actual=set()
+        for raw,row in zip(self.p['condition_matrix'],public['condition_matrix'],strict=True):
+            self.assertEqual(raw['fields'],row['fields'])
+            self.assertEqual(raw['rule_ids'],row['rule_ids'])
+            diff=set(raw['unknown_fields'])-set(row['unknown_fields'])
+            actual.update((row['store_id'],row['service_id'],k) for k in diff)
+            self.assertEqual(len(diff),row['omitted_field_count'])
+            self.assertEqual(len(row['fields'])+len(row['unknown_fields'])+row['omitted_field_count'],17)
+        self.assertEqual(actual,omit)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in public['condition_matrix']),7561)
+        self.assertEqual(public['condition_publication_scope']['active_field_cells'],29167)
+        self.assertEqual(sum(s['field_cells'] for s in public['store_profiles'].values()),29167)
+        self.assertEqual(sum(s['omitted_field_count'] for s in public['store_profiles'].values()),2572)
+        self.assertEqual(publication_scope(public),public)
+
     def test_compact_payload_is_lossless_except_null_locators(self):
         packed=compact_purpose_payload(self.p)
         self.assertIn('null',packed['provenance_locator_note'])

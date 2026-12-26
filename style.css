@@ -81,3 +81,14 @@ main.v10-main:has(>nav[aria-label="情報ネットワーク"]):not(:has(.ai-answ
 .operator-footer{max-width:1060px;margin:2rem auto 0;padding:1rem;border-top:1px solid #ddd}
 .operator-ref{font-size:.9rem;line-height:1.7;overflow-wrap:anywhere;color:var(--text, #33443b)}
 .operator-ref a{display:inline-block;text-decoration:underline;text-underline-offset:.15em}
+
+/* Independent decision comparisons: keep cell contents readable on mobile. */
+.decision-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.decision-scroll table{min-width:36rem}
+#decision-form{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0}
+#decision-form select{max-width:100%;min-width:0}
+
+#plan-form,#wood-price-form,#fee-form{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0}
+#plan-form select,#wood-price-form select,#fee-form select{max-width:100%;min-width:0}
+
+.purpose code{overflow-wrap:anywhere}

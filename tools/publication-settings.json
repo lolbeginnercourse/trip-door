@@ -1,9 +1,16 @@
 {
   "publication_approved": false,
   "operator_name": "山田亜紀",
-  "correction_contact_url": "",
-  "data_terms_url": "",
-  "privacy_policy_url": "",
+  "correction_contact_url": "mailto:lolbeginnercourse@gmail.com",
+  "data_terms_url": "https://mainitiworakunisuru.com/operator.html#data-use",
+  "privacy_policy_url": "https://mainitiworakunisuru.com/privacy.html",
   "approved_paths": [],
-  "approved_data_version": ""
+  "approved_data_version": "",
+  "contact_verified": true,
+  "policies_approved": false,
+  "contact_data_handling_notice": "お寄せいただいた内容は掲載情報の確認、訂正の検討、必要な返信のために利用する方針です。返信に必要な情報以外の個人情報・機密情報は送信しないでください。メールの保管・削除や取り扱いに関するお問い合わせは同じ窓口へご連絡ください。",
+  "contact_verification_method": "operator_supplied_public_address; syntactic and mailto validation, no test delivery",
+  "source_rights_review_approved": false,
+  "source_rights_review_note": "公開物と参照URL集合の版を固定し、引用・事実整理・利用条件の適用範囲を実際に確認する。未審査のまま本番公開しない。",
+  "source_rights_review": null
 }

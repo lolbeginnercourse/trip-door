@@ -18,9 +18,105 @@ class PublicBuildTests(unittest.TestCase):
     def tearDownClass(cls):cls.temp.cleanup()
     def test_full_build_link_and_metadata(self):
         with contextlib.redirect_stdout(io.StringIO()):verify(self.out)
-        self.assertEqual(len(list(self.out.rglob('*.html'))),340)
+        self.assertEqual(len(list(self.out.rglob('*.html'))),343)
         self.assertEqual(len(self.manifest['approved_pages']),0)
         self.assertFalse((self.out/'sitemap.xml').exists())
+    def test_editorial_scope_is_consistent_across_public_artifacts(self):
+        import csv
+        from tools.condition_gap_queue import summarize
+        from tools.build_purpose_analysis import PUBLICATION_EXCLUSIONS,build
+        with (ROOT/PUBLICATION_EXCLUSIONS).open(newline='',encoding='utf-8') as f:
+            excluded={(r['store_id'],r['service_id'],r['field']) for r in csv.DictReader(f)}
+        coverage,queue=summarize(self.p)
+        self.assertEqual(len(queue),7561)
+        self.assertEqual(coverage['original_field_cells'],31739)
+        self.assertEqual(coverage['total_cells'],29167)
+        self.assertEqual(coverage['omitted_field_cells'],2572)
+        self.assertEqual(coverage['total_cells']-coverage['scope_counts']['no_evidence'],21606)
+        self.assertTrue(excluded.isdisjoint((r['store_id'],r['service_id'],r['field']) for r in queue))
+        self.assertFalse((self.out/PUBLICATION_EXCLUSIONS).exists())
+        with (self.out/'data/purpose-condition-matrix.csv').open(newline='',encoding='utf-8') as f:
+            rows=list(csv.DictReader(f))
+        self.assertEqual(sum(int(r['omitted_field_count']) for r in rows),2572)
+        self.assertTrue(excluded.isdisjoint((r['store_id'],r['service_id'],k) for r in rows for k in r['unknown_fields'].split(';') if k))
+        self.assertEqual(self.p['results'],build()['results'])
+        self.assertIn('掲載対象外', (self.out/'operator.html').read_text())
+
+    def test_release_gate_and_sitemap_validation(self):
+        from tools.build_public import publication_release,RELEASE_FOUNDATIONS
+        from xml.etree import ElementTree as ET
+        with TemporaryDirectory() as tmp:
+            target=Path(tmp)/'site'
+            shutil.copytree(self.out,target)
+            settings={'publication_approved':True,'operator_name':'山田亜紀',
+                      'correction_contact_url':'https://example.test/contact',
+                      'data_terms_url':DOMAIN+'operator.html#data-use',
+                      'privacy_policy_url':DOMAIN+'privacy.html',
+                      'approved_data_version':self.manifest['data_version'],
+                      'approved_paths':sorted(RELEASE_FOUNDATIONS|{'facility-price-label-comparison.html'}),
+                      'contact_data_handling_notice':'テスト用の仮データ。実運用の窓口ではない。'}
+            with self.assertRaises(ValueError):publication_release(target,self.manifest,settings)
+            self.assertFalse((target/'sitemap.xml').exists())
+            settings.update(contact_verified=True,policies_approved=True)
+            with self.assertRaisesRegex(ValueError,'Source rights'):
+                publication_release(target,self.manifest,settings)
+            settings['source_rights_review_approved']=True
+            with self.assertRaisesRegex(ValueError,'Source rights review missing'):
+                publication_release(target,self.manifest,settings)
+            # Test-only simulated review. Never store real approval or infer permission.
+            inv=self.manifest['source_rights_inventory']
+            settings['source_rights_review']={'review_artifact_sha256':inv['review_artifact_sha256'],
+                'source_set_sha256':inv['source_set_sha256'],'hosts':{h:{
+                    'url_set_sha256':r['url_set_sha256'],'review_status':'approved',
+                    'reviewed_by':'TEST ONLY','reviewed_on':'TEST ONLY','basis':'TEST ONLY','permitted_scope':'TEST ONLY'
+                } for h,r in inv['hosts'].items()}}
+            from copy import deepcopy
+            stale=deepcopy(settings);stale['source_rights_review']['source_set_sha256']='stale'
+            with self.assertRaisesRegex(ValueError,'different source set'):
+                publication_release(target,self.manifest,stale)
+            missing=deepcopy(settings);missing['source_rights_review']['hosts'].pop(next(iter(inv['hosts'])))
+            with self.assertRaisesRegex(ValueError,'all referenced hosts'):
+                publication_release(target,self.manifest,missing)
+            with self.assertRaises(ValueError):
+                publication_release(target,self.manifest,dict(settings,approved_data_version='obsolete'))
+            approved=publication_release(target,self.manifest,settings)
+            self.assertEqual(approved['mode'],'approved_indexing')
+            self.assertEqual(set(approved['approved_pages']),set(settings['approved_paths']))
+            with contextlib.redirect_stdout(io.StringIO()):verify(target,approved['approved_pages'])
+            urls={x.text for x in ET.parse(target/'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+            self.assertIn(DOMAIN,urls)
+            urls_meta={x.find('s:loc',{'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}).text:x.findtext('s:lastmod',namespaces={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}) for x in ET.parse(target/'sitemap.xml').getroot()}
+            self.assertEqual(urls_meta[DOMAIN],'2026-12-27')
+            self.assertNotIn(DOMAIN+'facility-history.html',urls)
+            self.assertIn('https://example.test/contact',(target/'operator.html').read_text())
+            self.assertNotIn('お問い合わせフォームは準備中です。',(target/'operator.html').read_text())
+            self.assertIn('noindex,follow',(target/'facility-history.html').read_text())
+            self.assertFalse((self.out/'sitemap.xml').exists())
+
+    def test_operator_release_preserves_incomplete_review_status(self):
+        from tools.build_public import publication_release,RELEASE_FOUNDATIONS
+        from copy import deepcopy
+        with TemporaryDirectory() as tmp:
+            target=Path(tmp)/'release';shutil.copytree(self.out,target)
+            settings=read('tools/production-release-20261227.json')
+            self.assertFalse(settings['source_rights_review_approved'])
+            self.assertFalse(settings['policies_approved'])
+            self.assertIsNone(settings['source_rights_review'])
+            self.assertEqual(len(settings['approved_paths']),173)
+            bad=deepcopy(settings);bad['operator_release_decision']['review_artifact_sha256']='old'
+            with self.assertRaisesRegex(ValueError,'exact reviewed artifact'):
+                publication_release(target,self.manifest,bad)
+            self.assertFalse((target/'sitemap.xml').exists())
+            approved=publication_release(target,self.manifest,settings)
+            self.assertEqual(approved['release_basis'],'explicit_operator_deployment_instruction')
+            self.assertFalse(approved['source_rights_review_completed'])
+            self.assertFalse(approved['policies_review_completed'])
+            self.assertEqual(set(approved['approved_pages']),set(settings['approved_paths']))
+            self.assertTrue(approved['advisories'])
+            self.assertIn('正式なデータ利用条件は承認待ちです',(target/'operator.html').read_text())
+            self.assertIn('正式なポリシーとしての承認',(target/'privacy.html').read_text())
+            self.assertNotIn('検索公開承認まで全ページをnoindex',(target/'method-current.html').read_text())
+            with contextlib.redirect_stdout(io.StringIO()):verify(target,approved['approved_pages'])
     def test_meta_description_dedup_and_original_retention(self):
         from tools.build_public import head,meta_descriptions
         sample='<html><head><title>Test</title><meta content="specific &amp; useful" name="description"/><meta name="description" content="duplicate"></head><body></body></html>'
@@ -67,11 +163,13 @@ class PublicBuildTests(unittest.TestCase):
     def test_operator_transparency_and_contact_status(self):
         from html.parser import HTMLParser
         with open(self.out/'operator.html',encoding='utf-8') as f:body=f.read()
-        for token in ('山田亜紀','個人運営の独立系情報メディア','情報の確認状態','AI技術・自動化技術の活用','お問い合わせフォームは準備中です。','現在はこのサイトからお問い合わせを送信できません。'):
+        for token in ('山田亜紀','個人運営の独立系情報メディア','情報の確認状態','AI技術・自動化技術の活用','mailto:lolbeginnercourse@gmail.com','メールソフトが開きます'):
             self.assertIn(token,body)
         data=json.loads(re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>',body,re.S).group(1))
         graph={x['@type']:x for x in data['@graph']}
         self.assertEqual(graph['Person']['name'],'山田亜紀')
+        self.assertEqual(graph['Person']['contactPoint']['email'],'lolbeginnercourse@gmail.com')
+        self.assertEqual(graph['Person']['contactPoint']['contactType'],'訂正・お問い合わせ')
         self.assertEqual(graph['AboutPage']['mainEntity']['@id'],graph['Person']['@id'])
         self.assertEqual(graph['WebSite']['publisher']['@id'],graph['Person']['@id'])
         self.assertNotIn('<form',body)
@@ -81,11 +179,12 @@ class PublicBuildTests(unittest.TestCase):
             self.assertIn('運営・編集責任者：山田亜紀',page)
             self.assertIn('operator.html#contact',page)
         for f in ('method.html','method-current.html','index.html'):
-            self.assertIn('準備中' if f!='method-current.html' else '設定待ち',(self.out/f).read_text())
+            self.assertNotIn('お問い合わせ窓口は準備中です。',(self.out/f).read_text())
             self.assertNotIn('運営者情報・訂正窓口は未掲載',(self.out/f).read_text())
         self.assertEqual(read('tools/publication-settings.json')['operator_name'],'山田亜紀')
         self.assertFalse(read('tools/publication-settings.json')['publication_approved'])
-        self.assertFalse(read('tools/publication-settings.json')['correction_contact_url'])
+        self.assertEqual(read('tools/publication-settings.json')['correction_contact_url'],'mailto:lolbeginnercourse@gmail.com')
+        self.assertFalse(read('tools/publication-settings.json')['policies_approved'])
     def test_operator_coverage_matches_live_data(self):
         from tools.condition_gap_queue import summarize
         coverage,_=summarize(self.p)
@@ -121,19 +220,22 @@ class PublicBuildTests(unittest.TestCase):
         self.assertNotIn('datePublished',o)
         for f in ('store-dcm-02_4507.html','purpose-tire-carry15.html'):
             web=next(n for m in JSONLD.finditer((self.out/f).read_text()) for n in json.loads(m[2]).get('@graph',[]) if n.get('@type')=='WebPage')
-            self.assertEqual(web['dateModified'],'2026-12-26')
+            self.assertEqual(web['dateModified'],'2026-12-27')
     def test_privacy_notice_does_not_claim_approved_contact(self):
         privacy=(self.out/'privacy.html').read_text()
         self.assertIn('正式なポリシーとしての承認',privacy)
-        self.assertIn('未設定',privacy)
+        self.assertIn('mailto:lolbeginnercourse@gmail.com',privacy)
+        self.assertIn('id="contact-data-handling"',privacy)
+        self.assertNotIn('問い合わせの送信先は未設定です。',privacy)
         self.assertNotIn('<form',privacy)
         self.assertIn('プライバシー・利用者データの取り扱い',privacy)
         self.assertIn('href="privacy.html"',(self.out/'operator.html').read_text())
         self.assertIn('href="../privacy.html"',(self.out/'topics/photo.html').read_text())
-        self.assertFalse(read('tools/publication-settings.json')['privacy_policy_url'])
+        self.assertEqual(read('tools/publication-settings.json')['privacy_policy_url'],DOMAIN+'privacy.html')
+        self.assertFalse(read('tools/publication-settings.json')['policies_approved'])
         self.assertFalse(read('tools/publication-settings.json')['publication_approved'])
         self.assertFalse((self.out/'sitemap.xml').exists())
-    def test_evidence_slices_preserve_matrix_and_raw_records(self):
+    def test_evidence_slices_preserve_matrix_prices_and_source_references(self):
         import hashlib
         m=json.loads((self.out/'data/evidence-slices.json').read_text())
         self.assertEqual(m['data_version'],self.p['data_version'])
@@ -148,7 +250,12 @@ class PublicBuildTests(unittest.TestCase):
             name=storefile(sid)
             x=json.loads((self.out/'data/stores'/name.replace('.html','.json')).read_text())
             self.assertEqual(x['condition_matrix'],[r for r in self.p['condition_matrix'] if r['store_id']==sid])
-            self.assertEqual(x['raw_detail_records'],[r for r in self.d['records'] if r['store_id']==sid])
+            self.assertNotIn('raw_detail_records',x)
+            self.assertEqual(x['price_examples'],[v for r in self.d['records'] if r['store_id']==sid for v in r['price_examples']])
+            for src in x['sources'].values():
+                self.assertIn('url',src)
+                self.assertIn('checked_jst',src)
+                self.assertNotIn('raw_html',src)
             self.assertIn('data/stores/',(self.out/name).read_text())
         for key in self.p['scenarios']:
             x=json.loads((self.out/'data/purposes'/purposefile(key).replace('.html','.json')).read_text())
@@ -171,13 +278,94 @@ class PublicBuildTests(unittest.TestCase):
         self.assertIn('電話受付不可',body)
         self.assertIn('https://gardens.hc-kohnan.com/service/',body)
         self.assertIn('data/stores/store-kohnan-804.json',(self.out/storefile('kohnan:804')).read_text())
-    def test_public_purpose_json_exact_and_archive_not_exposed(self):
-        self.assertEqual((self.out/PURPOSE_JSON).read_bytes(),purpose_bytes(ROOT))
+    def test_public_purpose_json_retains_analysis_without_research_record(self):
         self.assertFalse((self.out/PURPOSE_GZIP).exists())
         data=json.loads((self.out/PURPOSE_JSON).read_bytes())
+        self.assertEqual(data['detail_source_file'],'data/source-reference-index.json')
+        data.pop('publication_note');data['detail_source_file']=self.p['detail_source_file']
         self.assertEqual(data,self.p)
+        self.assertFalse((self.out/'data/store-detail-additions-20261226.json').exists())
+        sources=json.loads((self.out/'data/source-reference-index.json').read_text())['sources']
+        for src in self.d['sources']:
+            self.assertEqual(sources[src['id']]['url'],src['url'])
+            self.assertEqual(sources[src['id']]['checked_jst'],src['checked_jst'])
         self.assertEqual(len(data['condition_matrix']),1867)
         self.assertEqual(len(data['results']),8792)
+    def test_independent_regional_answers_and_scope_limits(self):
+        from collections import Counter
+        for q in self.p['scenarios']:
+            body=(self.out/purposefile(q)).read_text()
+            pref=Counter(self.p['stores'][r['store_id']]['prefecture'] for r in self.p['results'] if r['scenario_id']==q and r['status'] in QUALIFIED)
+            if pref:
+                self.assertIn('条件根拠付き候補がある地域（調査対象内）',body)
+                from tools.build_purpose_analysis import E
+                self.assertIn(E('、'.join(f'{k} {v}店' for k,v in sorted(pref.items()))),body)
+                self.assertIn('地域全店舗の提供状況や利用保証ではありません',body)
+            else:self.assertIn('根拠不足や名称掲載のみは利用不可と同一ではありません',body)
+        self.assertFalse(read('tools/publication-settings.json')['source_rights_review_approved'])
+        inv=self.manifest['source_rights_inventory']
+        self.assertIn('www.dcm-hc.co.jp',inv['hosts'])
+        self.assertIn('www.kohnan-eshop.com',inv['hosts'])
+        self.assertTrue(all(r['review_status']=='unreviewed' for r in inv['hosts'].values()))
+    def test_decision_insights_public_pages_and_data_consistent(self):
+        from tools.decision_insights import build_insights,HUB,DATA
+        actual=json.loads((self.out/DATA).read_text())
+        self.assertEqual(actual,build_insights(self.p))
+        self.assertEqual(self.manifest['decision_insights_stats'],actual['stats'])
+        hub=(self.out/HUB).read_text()
+        self.assertIn(HUB,self.manifest['candidate_pages'])
+        self.assertIn('同時利用',hub)
+        self.assertIn('id="decision-form"',hub)
+        self.assertIn('src="facility-decision.js"',hub)
+        self.assertLess(len(hub.encode()),200000)
+        for c in actual['comparisons']:
+            self.assertIn('id="'+c['id']+'"',hub)
+            self.assertIn(c['label'],hub)
+        for q,info in actual['questions'].items():
+            body=(self.out/purposefile(q)).read_text()
+            self.assertEqual(body.count('id="answer-summary"'),1)
+            self.assertIn('都道府県別の判定内訳',body)
+            self.assertIn('根拠不足は利用不可ではありません',body)
+            self.assertIn('関連する利用目的・条件',body) if info['related_ids'] else None
+        for sid in actual['stores']:
+            body=(self.out/storefile(sid)).read_text()
+            self.assertEqual(body.count('id="decision-insights"'),1)
+            self.assertIn('サービス品質の評価ではありません',body)
+        self.assertFalse(read('tools/publication-settings.json')['source_rights_review_approved'])
+    def test_practical_insights_public_claims_sources_and_scope(self):
+        from tools.practical_insights import build_practical,DATA,HUB,HOURS,claim_anchor,field_anchor,claim_path
+        from tools.build_purpose_analysis import DETAIL_SCOPES
+        actual=json.loads((self.out/DATA).read_text())
+        self.assertEqual(actual,build_practical(self.p,self.d,hours_review(self.d)))
+        self.assertEqual(actual['stats'],self.manifest['practical_insights_stats'])
+        self.assertTrue({HUB,HOURS}<=set(self.manifest['candidate_pages']))
+        hub=(self.out/HUB).read_text();holiday=(self.out/HOURS).read_text()
+        self.assertIn('id="plan-form"',hub);self.assertIn('id="wood-price-form"',hub);self.assertIn('id="fee-form"',hub)
+        self.assertIn('自動換算しません',hub)
+        self.assertIn('2026年12月26日確認',holiday)
+        self.assertIn('休業の明示 42店',holiday)
+        self.assertIn('休業の明示 3店',holiday)
+        qids=[*self.p['scenarios'],*self.p['condition_questions']]
+        count=0
+        for sid in self.p['stores']:
+            name=storefile(sid);body=(self.out/name).read_text()
+            ids=set(re.findall(r'id="([^"]+)"',body))
+            self.assertTrue({claim_anchor(q) for q in qids}<=ids,sid)
+            data=json.loads((self.out/'data/stores'/name.replace('.html','.json')).read_text())
+            self.assertEqual(data['claim_links'],{q:claim_path(sid,q) for q in qids})
+            for row in data['condition_matrix']:
+                for f,values in row['fields'].items():
+                    if any(v['scope'] in DETAIL_SCOPES for v in values):
+                        self.assertIn(field_anchor(row['service_id'],f),ids);count+=1
+            for q,reason in data['primary_claim_reasons'].items():
+                self.assertEqual(reason['status'],self.rows[q,sid]['status'])
+                self.assertTrue(reason['reason'])
+                self.assertTrue(set(reason['source_ids'])<=set(data['sources']))
+        self.assertEqual(count,4991)
+        for q in qids:
+            name=purposefile(q);data=json.loads((self.out/'data/purposes'/name.replace('.html','.json')).read_text())
+            self.assertEqual(data['claim_links'],{sid:claim_path(sid,q) for sid in self.p['stores']})
+        self.assertFalse(read('tools/publication-settings.json')['source_rights_review_approved'])
     def test_all_current_pages_reachable(self):
         seen={'index.html'};queue=deque(seen)
         while queue:

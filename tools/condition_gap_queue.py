@@ -11,6 +11,8 @@ def summarize(payload):
     for row in payload['condition_matrix']:
         i=row['store_id'];sid=row['service_id'];st=payload['stores'][i]
         for field in FIELDS:
+            if field not in row['fields'] and field not in row['unknown_fields']:
+                continue  # editorially excluded, not evidence and not an active gap
             vals=row['fields'].get(field,[])
             scopes={v['scope'] for v in vals}
             if not vals:
@@ -21,7 +23,7 @@ def summarize(payload):
             else:status='limited_common_or_other_evidence'
             totals[status]+=1;by_field[field][status]+=1;by_store[i][status]+=1;by_service[row['chain']+'/'+sid][status]+=1
     queue.sort(key=lambda q:(q['priority'],-by_service[q['chain']+'/'+q['service_id']]['no_evidence'],q['chain'],q['service_id'],q['store_id'],q['field']))
-    return {'data_version':payload['data_version'],'total_cells':sum(totals.values()),'scope_counts':dict(totals),'by_field':{k:dict(v) for k,v in by_field.items()},'by_store':{k:dict(v) for k,v in by_store.items()},'by_chain_service':{k:dict(v) for k,v in by_service.items()},'scope_note':'根拠ありは一部条件の掲載も含む。店舗固有・共通制度・単なる有料無料表示を区別。全条件の利用成立や総額を保証しない。'},queue
+    return {'data_version':payload['data_version'],'total_cells':sum(totals.values()),'omitted_field_cells':sum(r.get('omitted_field_count',0) for r in payload['condition_matrix']),'original_field_cells':len(payload['condition_matrix'])*len(FIELDS),'scope_counts':dict(totals),'by_field':{k:dict(v) for k,v in by_field.items()},'by_store':{k:dict(v) for k,v in by_store.items()},'by_chain_service':{k:dict(v) for k,v in by_service.items()},'scope_note':'根拠ありは一部条件の掲載も含む。店舗固有・共通制度・単なる有料無料表示を区別。全条件の利用成立や総額を保証しない。編集上の対象外欄は集計・追加調査対象から除外し、確認済みとは扱わない。'},queue
 def balanced_queue(queue):
     """Round-robin each priority level by store, in deterministic store order.
     Keeps the same unresolved keys; does not invent a completion or mark absence.

@@ -13,6 +13,8 @@ else:
     from purpose_artifact import PURPOSE_JSON, PURPOSE_GZIP, read_purpose, save_purpose, verify_purpose
 ROOT=Path(__file__).resolve().parents[1]
 DETAIL='data/store-detail-additions-20261226.json'
+PUBLICATION_EXCLUSIONS='tools/condition-publication-exclusions-20261227.csv'
+PUBLICATION_EXCLUSION_SHA='4b4055b73e6ac40b53c5ea978c8859ade6eed31431bc8818485086e2f94ca57e'
 PATHS=['data/listing-snapshot.json','data/purpose-evidence-rules.json','data/purpose-scenarios.json',DETAIL]
 FIELDS=['carry_in','eligible_user','fee','prohibited','reservation','same_day','worker','purchase_condition','equipment','service_hours','combination','fee_scope','procedure','bring_items','quantities','delivery','provider']
 STATUS={'documented_fit':'店舗固有条件の候補','conditional_candidate':'条件付き候補','listing_only':'掲載のみ・条件未確認（調査先）','condition_excluded':'指定条件と明示規定が不一致','partial_listing':'一部機能のみ掲載確認','brand_policy_only':'ブランド共通制度・個店未確認','unknown':'判定根拠不足'}
@@ -357,7 +359,7 @@ def build(evaluation_date=None):
                 route['store_condition_service_ids']=sorted(set(keys))
         row['primary_detail_service_ids']=sorted({k for route in row['routes'] if route['kind']=='primary' for k in route.get('store_condition_service_ids',[])})
         row['alternative_detail_service_ids']=sorted({k for route in row['routes'] if route['kind']=='alternative' for k in route.get('store_condition_service_ids',[])})
-    version=sha(enc(dict(inputs={p:sha((ROOT/p).read_bytes()) for p in PATHS},builder=sha(Path(__file__).read_bytes()),evaluation_date=sc['evaluation_date'])))
+    version=sha(enc(dict(inputs={p:sha((ROOT/p).read_bytes()) for p in PATHS+[PUBLICATION_EXCLUSIONS]},builder=sha(Path(__file__).read_bytes()),evaluation_date=sc['evaluation_date'])))
     return dict(schema='purpose-analysis-1',data_version=version,listing_data_version=snap['data_version'],
         evaluation_date=sc['evaluation_date'],status_definitions=STATUS,store_count=len(stores),sources=ev['sources'],rules=ev['rules'],
         scenarios=scenario_index,results=results,condition_matrix=matrix,detail_source_file=DETAIL,detail_source_count=len(detail_sources),condition_questions=questions,store_profiles=profiles,
@@ -400,7 +402,46 @@ def compact_purpose_payload(payload):
     return dict(payload, provenance_locator_note='source_line/source_page の省略は null と同義（位置不明）。根拠URL・確認日・値・既知位置は保持。',
         condition_matrix=[dict(row, fields={k:[{a:b for a,b in f.items() if not (a in ('source_line','source_page') and b is None)} for f in vals]
             for k,vals in row['fields'].items()}) for row in payload['condition_matrix']])
+def publication_scope(payload):
+    """Reversible editorial scope, not new evidence or a negative finding.
+    The complete model stays in build(); the public artifact excludes only
+    specifically approved unknown keys. A later sourced value is never hidden.
+    """
+    path=ROOT/PUBLICATION_EXCLUSIONS
+    if sha(path.read_bytes())!=PUBLICATION_EXCLUSION_SHA:
+        raise ValueError('Editorial exclusion list differs from approved snapshot')
+    with path.open(encoding='utf-8',newline='') as f:
+        rows=list(csv.DictReader(f))
+    keys={(r['store_id'],r['service_id'],r['field']) for r in rows}
+    if len(rows)!=2572 or len(keys)!=len(rows):
+        raise ValueError('Editorial exclusion count or uniqueness mismatch')
+    if 'condition_publication_scope' in payload:
+        return payload
+    matrix=[];per_store=Counter();seen=set()
+    for row in payload['condition_matrix']:
+        known=set(row['fields']);unknown=set(row['unknown_fields'])
+        if known&unknown or known|unknown!=set(FIELDS):
+            raise ValueError('Expected complete internal condition matrix')
+        pair=(row['store_id'],row['service_id'])
+        removed=[k for k in row['unknown_fields'] if (*pair,k) in keys]
+        seen.update((*pair,k) for k in FIELDS if (*pair,k) in keys)
+        per_store[row['store_id']]+=len(removed)
+        matrix.append(dict(row,unknown_fields=[k for k in row['unknown_fields'] if k not in removed],
+                           omitted_field_count=len(removed)))
+    if seen!=keys:
+        raise ValueError('Editorial scope references an unmapped field')
+    omitted=sum(per_store.values())
+    profiles={i:dict(v,unknown_fields=v['unknown_fields']-per_store[i],
+                     field_cells=v['field_cells']-per_store[i],omitted_field_count=per_store[i])
+              for i,v in payload['store_profiles'].items()}
+    total=len(matrix)*len(FIELDS)
+    return dict(payload,condition_matrix=matrix,store_profiles=profiles,
+                condition_publication_scope={
+                    'original_field_cells':total,'active_field_cells':total-omitted,
+                    'omitted_field_cells':omitted,'decision_date_jst':'2026-12-27',
+                    'note':'根拠のない一部条件欄は編集上の掲載・調査対象から除外。確認済みの根拠は保持し、非掲載を利用不可・確認済みとはみなさない。'})
 def render(payload):
+    payload=publication_scope(payload)
     stores=payload['stores']; rules={r['id']:r for r in payload['rules']}; src={r['id']:r for r in payload['sources']}
     details=read(DETAIL);ds={x['id']:x for x in details['sources']}
     dby=defaultdict(list)
@@ -438,7 +479,7 @@ def render(payload):
             out.append('<li>'+E(st['official_name'])+'（'+E(st['prefecture'])+'）：'+E(QUESTION_STATUS[row['status']])+'。')
             for item in row['evidence']:
                 e=ds[item['source_id']]
-                out.append(E(item['reason'])+' <a href="'+E(e['url'])+'">公式根拠</a>'+(' p.'+E(item['source_page']) if item.get('source_page') else ''))
+                out.append(E(item['reason'])+' <a href="'+E(e['url'])+'">参照根拠</a>'+(' p.'+E(item['source_page']) if item.get('source_page') else ''))
             out.append('<a href="facility-store-specific-conditions.html#'+E(detail_anchor(i,v['service_id']))+'">個店の条件</a></li>')
         out.append('</ul><details><summary>質問固有の根拠不足の店舗</summary><p>'+ '、'.join('<a href="facility-purpose-store-matrix.html#'+E(r['store_id'])+'">'+E(stores[r['store_id']]['official_name'])+'</a>' for r in v['results'] if r['status']=='unknown')+'</p></details></section>')
     out.append('<h2>目的別の比較</h2>')
@@ -778,7 +819,7 @@ def render(payload):
             out.append('。</li>')
         out.append('</ul>')
         profile=payload['store_profiles'][i]
-        out.append('<p>選定した同チェーン内で同じ掲載サービス構成：'+str(profile['selected_chain_service_composition_count'])+'店（自店含む）。個店スコープの条件欄 '+str(profile['individual_scope_field_cells'])+'、未確認 '+str(profile['unknown_fields'])+'（全'+str(profile['field_cells'])+'欄）。共通制度・掲載内容は実際の受付とは異なります。</p>')
+        out.append('<p>選定した同チェーン内で同じ掲載サービス構成：'+str(profile['selected_chain_service_composition_count'])+'店（自店含む）。個店スコープの条件欄 '+str(profile['individual_scope_field_cells'])+'、未確認 '+str(profile['unknown_fields'])+'（掲載対象'+str(profile['field_cells'])+'欄、対象外'+str(profile.get('omitted_field_count',0))+'欄）。共通制度・掲載内容は実際の受付とは異なります。</p>')
         relevant=[(q,x) for q,v in payload['condition_questions'].items() for x in v['results'] if x['store_id']==i and x['status']!='unknown']
         if relevant:
             out.append('<h3>個店の具体条件判定</h3><ul>')
@@ -797,12 +838,12 @@ def render(payload):
     for row in payload['condition_matrix']:
         conditions.append(dict(data_version=payload['data_version'],store_id=row['store_id'],chain=row['chain'],service_id=row['service_id'],
             capability_evidence=row['capability_evidence'],scope_rule_ids=';'.join(row['rule_ids']),detail_source_ids=';'.join(row['detail_source_ids']),
-            unknown_fields=';'.join(row['unknown_fields']),source_url=row['source_url'],
+            unknown_fields=';'.join(row['unknown_fields']),omitted_field_count=row.get('omitted_field_count',0),source_url=row['source_url'],
             **{k:' | '.join(x['scope']+': '+x['value'] for x in v) for k,v in row['fields'].items()}))
     return {'facility-purpose-analysis.html':index,'facility-purpose-store-matrix.html':matrixhtml,'facility-store-specific-conditions.html':render_store_detail(payload),
         'data/purpose-analysis.json':json.dumps(compact_purpose_payload(payload),ensure_ascii=False,separators=(',',':'))+'\n',
         'data/purpose-store-matrix.csv':csvout(matrixrows,['data_version','scenario_id','store_id','official_name','chain','prefecture_code','status','alternative_status','matching_route_ids','alternative_route_ids','sole_candidate_in_selected_prefecture','exclusion_route_ids','same_prefecture_candidates','same_prefecture_research_leads','primary_detail_service_ids','alternative_detail_service_ids','source_url','pickup_to_wood_cut','availability_notice']),
-        'data/purpose-condition-matrix.csv':csvout(conditions,['data_version','store_id','chain','service_id','capability_evidence','scope_rule_ids','detail_source_ids','unknown_fields','source_url']+FIELDS)}
+        'data/purpose-condition-matrix.csv':csvout(conditions,['data_version','store_id','chain','service_id','capability_evidence','scope_rule_ids','detail_source_ids','unknown_fields','omitted_field_count','source_url']+FIELDS)}
 def render_store_detail(payload):
     d=read(DETAIL);src={s['id']:s for s in d['sources']};store=payload['stores']
     by=defaultdict(list);prices=[]
@@ -845,7 +886,7 @@ def render_store_detail(payload):
         if c.get('pet_department_hours'):out.append('<p>ペット部門の掲載時間（個別受付とは別）：'+E(c['pet_department_hours']['value'])+'</p>')
         if i=='kohnan:327':out.append('<p>公式店舗ページにはトリミング掲載なし。検索で見つかった公開予約ページは公式予約一覧に掲載されていないため、トリミング提供の現行確認として採用していません。ホテル・一時預かりの料金は公開参考表のみ。</p>')
         profile=payload['store_profiles'][i]
-        out.append('<p>選定内の掲載サービス '+str(profile['listed_service_count'])+'件／同都道府県比較対象 '+str(profile['same_prefecture_comparison_count'])+'店。個店スコープ根拠欄 '+str(profile['individual_scope_field_cells'])+'／未確認 '+str(profile['unknown_fields'])+'（全'+str(profile['field_cells'])+'欄）。</p>')
+        out.append('<p>選定内の掲載サービス '+str(profile['listed_service_count'])+'件／同都道府県比較対象 '+str(profile['same_prefecture_comparison_count'])+'店。個店スコープ根拠欄 '+str(profile['individual_scope_field_cells'])+'／未確認 '+str(profile['unknown_fields'])+'（掲載対象'+str(profile['field_cells'])+'欄、対象外'+str(profile.get('omitted_field_count',0))+'欄）。</p>')
         if profile['selected_prefecture_only_service_ids']:
             out.append('<p>この比較対象内で当店だけに掲載確認：'+E('、'.join(labels.get(k,k) for k in profile['selected_prefecture_only_service_ids']))+'。地域全店舗で唯一・実利用可とは意味しません。</p>')
         if not by[i]:
@@ -861,7 +902,7 @@ def render_store_detail(payload):
                 out.append('<details id="'+E(detail_anchor(i,k))+'"><summary>'+E(labels.get(k,k))+'：'+str(len(fs))+'件の掲載根拠</summary><ul>')
                 for f in fs:
                     source=src[f['source_id']]
-                    out.append('<li>'+E(FL[f['field']])+'：'+E(f['value'])+'（'+E(scopes.get(f['scope'],f['scope']))+'） <a href="'+E(source['url']+('#page='+str(f['source_page']) if f.get('source_page') and '#' not in source['url'] else ''))+'">'+('外部参考情報' if f['scope']=='third_party_store_reference_not_official' else '地域資料（掲載時点）' if f['scope']=='dated_local_service_directory_reference' else '公式根拠')+'</a>（確認日 '+E(source['checked_jst'])+'）'+(' p.'+E(f['source_page']) if f.get('source_page') else '（原文行 '+E(f['source_line'])+'）' if f.get('source_line') else '')+'</li>')
+                    out.append('<li>'+E(FL[f['field']])+'：'+E(f['value'])+'（'+E(scopes.get(f['scope'],f['scope']))+'） <a href="'+E(source['url']+('#page='+str(f['source_page']) if f.get('source_page') and '#' not in source['url'] else ''))+'">'+('外部参考情報' if f['scope']=='third_party_store_reference_not_official' else '地域資料（掲載時点）' if f['scope']=='dated_local_service_directory_reference' else '参照根拠')+'</a>（確認日 '+E(source['checked_jst'])+'）'+(' p.'+E(f['source_page']) if f.get('source_page') else '（原文行 '+E(f['source_line'])+'）' if f.get('source_line') else '')+'</li>')
                 out.append('</ul></details>')
         out.append('</section>')
     return close(out)
