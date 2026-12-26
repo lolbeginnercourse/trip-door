@@ -248,6 +248,22 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(sum(r['capability_evidence']=='product_specific_pickup_candidate' for r in self.p['condition_matrix']),7)
         self.assertEqual(sum(r['capability_evidence']=='brand_policy_with_closure_notice' for r in self.p['condition_matrix']),1)
         self.assertEqual(len({r['store_id'] for r in self.p['condition_matrix']}),157)
+    def test_legacy_photo_nishio_scope_and_limits(self):
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        o=m['dcm:02_4507','certificate_photo']
+        self.assertTrue(any('DAIKI EX岡山店' in f['value'] and f['scope']=='store_specific_official_directory' for f in o['fields']['provider']))
+        self.assertTrue(any('美肌' in f['value'] and '直接申請の対応は未確認' in f['value'] for f in o['fields']['equipment']))
+        self.assertTrue({'fee','reservation','service_hours','delivery','carry_in'}<=set(o['unknown_fields']))
+        for i in ('dcm:02_4028','dcm:02_4063','dcm:02_4563'):
+            self.assertIn('provider',m[i,'certificate_photo']['unknown_fields'])
+        n=m['dcm:01_0305','nameplate_making']
+        self.assertTrue(any('杢座/杢左' in f['value'] and f['scope']=='provider_policy_for_verified_store' for f in n['fields']['provider']))
+        self.assertIn('fee',m['dcm:02_4562','nameplate_making']['unknown_fields'])
+        self.assertIn('reservation',n['unknown_fields'])
+        k=m['kohnan:152','self_workshop']
+        self.assertTrue(any('2018/11/6' in f['value'] and '確約はない' in f['value'] for f in k['fields']['same_day']))
+        self.assertIn('service_hours',k['unknown_fields'])
+        self.assertIn('same_day',m['kohnan:152','tool_rental']['unknown_fields'])
     def test_kutchan_hachioji_dated_evidence_separation(self):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         k=m['dcm:03_0706','self_workshop']
@@ -295,8 +311,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21368)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10371)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21395)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10344)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -314,7 +330,7 @@ class PurposeTests(unittest.TestCase):
         for i in ('dcm:01_0281','dcm:01_0305','dcm:01_0308'):
             self.assertTrue(any('未公表' in f['value'] and f['scope']=='provider_policy_for_verified_store' for f in m[i,'certificate_photo']['fields']['fee']))
         self.assertTrue(any(f['scope']=='third_party_store_reference_not_official' for f in m['dcm:02_4507','certificate_photo']['fields']['equipment']))
-        self.assertIn('provider',m['dcm:02_4507','certificate_photo']['unknown_fields'])
+        self.assertTrue(any(f['scope']=='store_specific_official_directory' and 'DAIKI EX岡山店' in f['value'] for f in m['dcm:02_4507','certificate_photo']['fields']['provider']))
         self.assertIn('bring_items',m['dcm:02_4453','certificate_photo']['unknown_fields'])
         self.assertIn('purchase_condition',m['kohnan:831','bike_share']['unknown_fields'])
         self.assertIn('purchase_condition',m['kohnan:101','bike_share']['unknown_fields'])
@@ -791,7 +807,7 @@ class PurposeTests(unittest.TestCase):
         for i in v['linked_stores']:
             has(i,'nameplate_making','bring_items','4週間','chain_policy_for_listed_service')
             has(i,'nameplate_making','combination','工事は別途相談','chain_policy_for_listed_service')
-            if i not in [*v['matched_dealers'],'dcm:03_3207']:
+            if i not in [*v['matched_dealers'],'dcm:03_3207','dcm:01_0305']:
                 self.assertIn('same_day',rows[i,'nameplate_making']['unknown_fields'])
         for i in v['matched_dealers']:
             has(i,'nameplate_making','provider','公式取扱店舗一覧','store_specific_official_directory')
@@ -800,7 +816,10 @@ class PurposeTests(unittest.TestCase):
         has('dcm:02_4507','nameplate_making','provider','リフォーム岡山店名','store_specific_official_directory')
         for i in [*v['address_conflicts'],*v['unmatched_stores']]:
             self.assertFalse(any(x.get('source_id','').startswith('nameplate:dealer_') for x in rows[i,'nameplate_making']['fields']['provider']))
-            self.assertFalse(any(x.get('source_id')=='nameplate:mhs_faq' for x in rows[i,'nameplate_making']['fields'].get('fee',[])))
+            if i=='dcm:01_0305':
+                has(i,'nameplate_making','fee','杢座/杢左','provider_policy_for_verified_store')
+            else:
+                self.assertFalse(any(x.get('source_id')=='nameplate:mhs_faq' for x in rows[i,'nameplate_making']['fields'].get('fee',[])))
         for i in v['installation_candidates']:
             has(i,'living_support','combination','15,000円','chain_policy_for_listed_service')
             has(i,'living_support','eligible_user','管理会社承認','chain_policy_for_listed_service')

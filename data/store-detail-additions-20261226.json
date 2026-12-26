@@ -21117,6 +21117,78 @@
       "sha256": "ff902bea5987bfd81035837c531d14e20b3e68c2d3ab8066f7d323f57186e4fd",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_dated_salon_profile_registration_discrepancy"
+    },
+    {
+      "id": "lpn56:host_okayama",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/02_4507.html",
+      "title": "ＤＣＭ岡山店（DCMダイキ 岡山店）｜店舗・チラシ｜ＤＣＭ（DCMダイキ）",
+      "sha256": "97a1e6a67563989bddab42cf81759045de801f2abe18cbd428c3dd40138b8e7e",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "lpn56:daiki_alt",
+      "url": "https://locator.me-group.jp/api/Machines/KenMapSitesAll?KenID=00&AddrPart=&RBSearchType=2&SrvOption=0&optAll=1&optMyNo=1&optCloudSave=1&optCloudSaveRepr=1&optBihada=1&optOrange=0&optApple=0&optNames=0&SearchTxt=%EF%BC%A4%EF%BC%A1%EF%BC%A9%EF%BC%AB%EF%BC%A9",
+      "title": "ME Group Japan公式設置名検索 ＤＡＩＫＩ",
+      "sha256": "4ae01b998ea440e0e8443b1d4abc27c51040e567d6e1abbae3190ff666b49e55",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_locator_data"
+    },
+    {
+      "id": "lpn56:okayama_city",
+      "url": "https://locator.me-group.jp/api/Machines/KenMapSitesAll?KenID=33&AddrPart=%E5%B2%A1%E5%B1%B1%E5%B8%82%E5%8D%97%E5%8C%BA&RBSearchType=1&SrvOption=0&optAll=1&optMyNo=1&optCloudSave=1&optCloudSaveRepr=1&optBihada=1&optOrange=0&optApple=0&optNames=0&SearchTxt=",
+      "title": "ME Group Japan公式設置場所 岡山市南区",
+      "sha256": "4537d1645ac5f1a55618a6590f2477f98f8262e58515554fd7d90e1102af981b",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_locator_data"
+    },
+    {
+      "id": "lpn56:okayama_pref",
+      "url": "https://locator.me-group.jp/api/Machines/KenMapSitesAll?KenID=33&AddrPart=&RBSearchType=1&SrvOption=0&optAll=1&optMyNo=1&optCloudSave=1&optCloudSaveRepr=1&optBihada=1&optOrange=0&optApple=0&optNames=0&SearchTxt=",
+      "title": "ME Group Japan公式設置場所 岡山県",
+      "sha256": "a9bb6181421a2a7c33cea750c489fdf568e27d16d875102de843bb09b9691e1a",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_locator_data"
+    },
+    {
+      "id": "lpn56:yahoo_okayama",
+      "url": "https://map.yahoo.co.jp/v3/place/2qK0rFZOXMo",
+      "title": "Photo-Me DAIKI EX 岡山店 - 岡山市南区藤田/証明写真機 | Yahoo!マップ",
+      "sha256": "09910718432e35a384350829383433fc2d6c0253286efa74fa07506155f4ae21",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_dated_user_observation_not_official"
+    },
+    {
+      "id": "lpn56:nishio",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/01_0305.html",
+      "title": "ＤＣＭ西尾店（DCMカーマ 西尾店）｜店舗・チラシ｜ＤＣＭ（DCMカーマ）",
+      "sha256": "3814d7722d8a9147b0a52ffb0ccdf78f2d98c0b8cd83c3aa8e0618ff818c646d",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "lpn56:nishio_dealer",
+      "url": "https://www.marusantakagi.co.jp/diy/shop/23b/",
+      "title": "愛知県（名古屋市外）の店舗一覧｜表札・ポスト・看板なら株式会社丸三タカギ",
+      "sha256": "c1418c47a0a6b385c1bbe91e76617cd36d80aac0f1558086c799588fda73ed56",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "lpn56:nishio_police",
+      "url": "https://www.pref.aichi.jp/police/koutsu/koureisha/documents/sugakiya.pdf",
+      "title": "愛知県警掲載 スガキヤ愛知県内店舗一覧",
+      "sha256": "454d0b3009cb26dc37f9caea2a7fa5eb8f966e008e1047af244be871235c4458",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "lpn56:iwata_labo",
+      "url": "https://iwatakumiko2018.blogspot.com/2018/11/diydiylabo.html",
+      "title": "イワタ日記: DIY　コーナンのDIYLABO利用してみた",
+      "sha256": "c34703d01a5f08c36e197599c06693ba5c7615ebba1e916fcd0b8209c9c50297",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_dated_user_observation_not_official"
     }
   ],
   "records": [
@@ -243708,6 +243780,496 @@
       ],
       "price_examples": [],
       "status": "kutchan_hachioji_provider_20261226"
+    },
+    {
+      "store_id": "dcm:02_4507",
+      "service_id": "certificate_photo",
+      "source_id": "lpn56:daiki_alt",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "ME Group Japan公式設置検索の旧屋号DAIKI EX岡山店と現DCM岡山店は岡山市南区藤田560-236・電話086-296-0303一致。",
+          "scope": "store_specific_official_directory",
+          "source_id": "lpn56:daiki_alt",
+          "source_page": null
+        },
+        {
+          "field": "equipment",
+          "value": "自動証明写真機Photo ME、公式設置データの機能表示「美肌」。具体機種・現時点の稼働、クラウド・マイナンバー直接申請の対応は未確認。",
+          "scope": "store_specific_official_directory",
+          "source_id": "lpn56:daiki_alt",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:02_4507",
+      "service_id": "certificate_photo",
+      "source_id": "lpn56:okayama_city",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "提供者の岡山市南区の設置一覧でも同名・同住所・電話・機能を照合。",
+          "scope": "store_specific_official_directory",
+          "source_id": "lpn56:okayama_city",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:02_4507",
+      "service_id": "certificate_photo",
+      "source_id": "lpn56:okayama_pref",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "提供者の岡山県の全255件の設置一覧でも当該旧屋号レコードと住所・電話を照合。",
+          "scope": "store_specific_official_directory",
+          "source_id": "lpn56:okayama_pref",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:02_4507",
+      "service_id": "certificate_photo",
+      "source_id": "lpn56:yahoo_okayama",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "2025/9/12の利用者投稿に屋外の宝くじ売場横・屋根付きの設置記述。現行の配置・屋根・24時間稼働は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "lpn56:yahoo_okayama",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:02_4507",
+      "service_id": "certificate_photo",
+      "source_id": "notephoto:photo_policy",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "Photo ME共通の自動証明写真機は利用者自身で撮影する方式。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "notephoto:photo_policy",
+          "source_page": null
+        },
+        {
+          "field": "quantities",
+          "value": "公式参考サイズは履歴書40×30mm 6枚・運転免許30×25mm 3枚・パスポート45×35mm 4枚など。モデルによって異なるため当該機のメニューは要確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "notephoto:photo_policy",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:02_4507",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "提供者の一般案内では外出時に立ち寄って撮影できる。機器稼働・待ち時間・当日完了の確約はない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:02_4453",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:02_4453",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "Photo ME共通案内では撮影機で3回の撮影機会から写真を選ぶ方式。モデル・メニューごとの回数や決済方法は個別確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:02_4507",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:02_4507",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "Photo ME共通案内では撮影機で3回の撮影機会から写真を選ぶ方式。モデル・メニューごとの回数や決済方法は個別確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:02_4562",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:02_4562",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "Photo ME共通案内では撮影機で3回の撮影機会から写真を選ぶ方式。モデル・メニューごとの回数や決済方法は個別確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:03_0205",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:03_3002",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:03_3004",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:03_3009",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:03_3009",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "Photo ME共通案内では撮影機で3回の撮影機会から写真を選ぶ方式。モデル・メニューごとの回数や決済方法は個別確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:03_3012",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:03_3101",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:03_3206",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:03_3207",
+      "service_id": "certificate_photo",
+      "source_id": "tdpc:me_license",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ME Group Japanの利用者向け公式案内では運転免許証の申請用写真の撮影用途を紹介。年齢、車いすでの入室、保護者同伴や通常写真の機種別制約は確認が必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "tdpc:me_license",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:01_0305",
+      "service_id": "nameplate_making",
+      "source_id": "lpn56:nishio_dealer",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "丸三タカギのGRAND取扱店名簿にDCM西尾店を掲載。メーカー名簿は同名・郵便番号・地番28一致、字名が杢座/杢左の1字差。県警掲載資料も現DCM所在地を支持。個店の取扱・現行受付は確認要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "lpn56:nishio_dealer",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:01_0305",
+      "service_id": "nameplate_making",
+      "source_id": "lpn56:nishio_police",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "愛知県警掲載の同店併設先一覧p.1で旧DCMカーマ西尾店と445-0062 丁田町杢左28を照合。メーカー名簿の字名差は残る。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "lpn56:nishio_police",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:01_0305",
+      "service_id": "nameplate_making",
+      "source_id": "nameplate:mhs_faq",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "丸三タカギ公式のレイアウト作成は3案まで無料、4案目以降1案税込1,100円。対象品の貫通穴開け（4か所まで）は税込550円追加のメーカー案内。個店販売価格・最終見積は未確認。 メーカー名簿は同名・郵便番号・地番28一致、字名が杢座/杢左の1字差。県警掲載資料も現DCM所在地を支持。個店の取扱・現行受付は確認要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nameplate:mhs_faq",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "丸三タカギ製品の校正・対象品加工のメーカー条件。接着剤・両面テープ別売。色数を増やさないワンポイント追加などは無料の案内、実際の店頭価格・総額は別。 メーカー名簿は同名・郵便番号・地番28一致、字名が杢座/杢左の1字差。県警掲載資料も現DCM所在地を支持。個店の取扱・現行受付は確認要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nameplate:mhs_faq",
+          "source_page": null
+        },
+        {
+          "field": "quantities",
+          "value": "メーカーの校正無料上限3案、4案目以降有料。サイズ変更可能商品の対象品のみ、貫通穴開け4か所まで。 メーカー名簿は同名・郵便番号・地番28一致、字名が杢座/杢左の1字差。県警掲載資料も現DCM所在地を支持。個店の取扱・現行受付は確認要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nameplate:mhs_faq",
+          "source_page": null
+        },
+        {
+          "field": "purchase_condition",
+          "value": "カタログのシミュレーション対応QR掲載商品が対象。サイズ変更は対応を明示した型番のみ、シミュレーター自体のサイズ変更不可。 メーカー名簿は同名・郵便番号・地番28一致、字名が杢座/杢左の1字差。県警掲載資料も現DCM所在地を支持。個店の取扱・現行受付は確認要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nameplate:mhs_faq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:01_0305",
+      "service_id": "nameplate_making",
+      "source_id": "nplt:grand_fast",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "メーカーGRAND掲載例NSMD-S-は製作5実稼働日（2色以上7日・別寸10日）。店頭の即日受取・製作開始・店着日は保証なし。メーカー名簿は同名・郵便番号・地番28一致、字名が杢座/杢左の1字差。県警掲載資料も現DCM所在地を支持。個店の取扱・現行受付は確認要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nplt:grand_fast",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "dcm:01_0305",
+      "service_id": "nameplate_making",
+      "source_id": "nplt:nameplate_article",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "メーカーのホームセンター注文案内は完成連絡後に店頭受取または自宅直送を選ぶ例。送料・店の対象品・確約日は未確認。メーカー名簿は同名・郵便番号・地番28一致、字名が杢座/杢左の1字差。県警掲載資料も現DCM所在地を支持。個店の取扱・現行受付は確認要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nplt:nameplate_article",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
+    },
+    {
+      "store_id": "kohnan:152",
+      "service_id": "self_workshop",
+      "source_id": "lpn56:iwata_labo",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "2018/11/6の利用者記録は高槻城西店で材料購入後、木材カットを依頼し、そのまま店内で工作を開始した例。現在も公式D.I.Y LABO掲載はあるが当日利用枠・予約不要の確約はない。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "lpn56:iwata_labo",
+          "source_page": null
+        },
+        {
+          "field": "equipment",
+          "value": "2018/11/6の同店利用記録では電動工具・大工道具とエプロン貸出の観察。現行工具台数・在庫・使用可否は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "lpn56:iwata_labo",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "legacy_photo_nishio_20261226"
     }
   ],
   "supplemental_services": [
@@ -270507,5 +271069,178 @@
       "kh55:hachi_dogbeauty"
     ],
     "notes": "古い運営情報と現行公式を区別。倶知安ブース現存・現行台数不明、八王子旧登録・営業時間・無予約を現行条件に転用せず。"
+  },
+  "legacy_photo_nishio_review": {
+    "new_keys": [
+      [
+        "dcm:01_0305",
+        "nameplate_making",
+        "delivery"
+      ],
+      [
+        "dcm:01_0305",
+        "nameplate_making",
+        "fee"
+      ],
+      [
+        "dcm:01_0305",
+        "nameplate_making",
+        "fee_scope"
+      ],
+      [
+        "dcm:01_0305",
+        "nameplate_making",
+        "purchase_condition"
+      ],
+      [
+        "dcm:01_0305",
+        "nameplate_making",
+        "quantities"
+      ],
+      [
+        "dcm:01_0305",
+        "nameplate_making",
+        "same_day"
+      ],
+      [
+        "dcm:02_4453",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "dcm:02_4453",
+        "certificate_photo",
+        "procedure"
+      ],
+      [
+        "dcm:02_4507",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "dcm:02_4507",
+        "certificate_photo",
+        "procedure"
+      ],
+      [
+        "dcm:02_4507",
+        "certificate_photo",
+        "provider"
+      ],
+      [
+        "dcm:02_4507",
+        "certificate_photo",
+        "quantities"
+      ],
+      [
+        "dcm:02_4507",
+        "certificate_photo",
+        "same_day"
+      ],
+      [
+        "dcm:02_4507",
+        "certificate_photo",
+        "worker"
+      ],
+      [
+        "dcm:02_4562",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "dcm:02_4562",
+        "certificate_photo",
+        "procedure"
+      ],
+      [
+        "dcm:03_0205",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "dcm:03_3002",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "dcm:03_3003",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "dcm:03_3004",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "dcm:03_3009",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "dcm:03_3009",
+        "certificate_photo",
+        "procedure"
+      ],
+      [
+        "dcm:03_3012",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "dcm:03_3101",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "dcm:03_3206",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "dcm:03_3207",
+        "certificate_photo",
+        "eligible_user"
+      ],
+      [
+        "kohnan:152",
+        "self_workshop",
+        "same_day"
+      ]
+    ],
+    "known_field_updates": 3,
+    "photo_old_name": "DAIKI EX岡山店",
+    "photo_verified_ids": [
+      "dcm:02_4453",
+      "dcm:02_4507",
+      "dcm:02_4562",
+      "dcm:03_0205",
+      "dcm:03_3002",
+      "dcm:03_3003",
+      "dcm:03_3004",
+      "dcm:03_3009",
+      "dcm:03_3012",
+      "dcm:03_3101",
+      "dcm:03_3206",
+      "dcm:03_3207"
+    ],
+    "nishio_address_note": "メーカー名簿は同名・郵便番号・地番28一致、字名が杢座/杢左の1字差。県警掲載資料も現DCM所在地を支持。個店の取扱・現行受付は確認要。",
+    "source_ids": [
+      "lpn56:host_okayama",
+      "lpn56:daiki_alt",
+      "lpn56:okayama_city",
+      "lpn56:okayama_pref",
+      "lpn56:yahoo_okayama",
+      "lpn56:nishio",
+      "lpn56:nishio_dealer",
+      "lpn56:nishio_police",
+      "lpn56:iwata_labo"
+    ],
+    "not_transferred": [
+      "下関のメーカー住所差（2-14-1は別店）",
+      "玉野・宇和島北・なんばの写真機提供者",
+      "2018年の料金・工作室時間制限なし",
+      "店舗名を伏せたトラック貸出票"
+    ]
   }
 }
