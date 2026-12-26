@@ -149,8 +149,33 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),14123)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),17616)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),14374)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),17365)
+    def test_store_notes_and_exact_photo_flower_scope(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['store_note_photo_review']
+        self.assertEqual(len(v['flower_stores']),11)
+        self.assertEqual(len(v['ink_stores']),41)
+        self.assertEqual(len(v['photo_me_exact']),7)
+        self.assertEqual(len(v['photo_me_address_conflict']),2)
+        self.assertEqual(len(v['dnp_stores']),3)
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        def has(i,svc,k,token,scope=None):
+            self.assertTrue(any(token in x['value'] and (scope is None or x['scope']==scope) for x in rows[i,svc]['fields'][k]),(i,svc,k,token))
+        has('kohnan:100','truck_rental','service_hours','19:00まで','direct_store_listing_condition')
+        has('kohnan:100','truck_rental','procedure','隣接PRO店','direct_store_listing_condition')
+        has('kohnan:803','truck_rental','equipment','1.55t','direct_store_listing_condition')
+        has('kohnan:234','hemming','same_day','約1週間','direct_store_listing_condition')
+        has('dcm:02_4453','plant_wrapping','fee','有料','provider_policy_for_verified_store')
+        self.assertIn('fee',rows['dcm:03_3101','plant_wrapping']['unknown_fields'])
+        has('dcm:03_3101','ink_cartridge_recycling','fee_scope','無料','direct_store_listing_condition')
+        has('dcm:03_3101','certificate_photo','equipment','マイナンバー','store_specific_official_directory')
+        has('dcm:03_3101','certificate_photo','delivery','PC','provider_policy_for_verified_store')
+        self.assertIn('delivery',rows['dcm:03_3009','certificate_photo']['unknown_fields'])
+        has('dcm:03_3207','certificate_photo','provider','住所表記','provider_policy_for_verified_store')
+        has('dcm:01_0308','certificate_photo','equipment','Withスマホ','store_specific_official_directory')
+        has('dcm:01_0305','certificate_photo','quantities','最大4ショット','provider_policy_for_verified_store')
+        self.assertIn('fee',rows['dcm:01_0305','certificate_photo']['unknown_fields'])
     def test_cycle_pet_conditions_provider_scoping(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         info=d['cycle_pet_review']
