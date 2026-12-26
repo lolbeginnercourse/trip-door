@@ -312,6 +312,9 @@ class PublicBuildTests(unittest.TestCase):
         search=(self.out/'facility-search.html').read_text()
         for token in ('facility-result-filter','facility-prev','facility-next','条件不一致'):
             self.assertIn(token,search)
+    @unittest.skipUnless(shutil.which('node'),'Node unavailable')
+    def test_facility_search_condition_regressions(self):
+        subprocess.run(['node','tools/test_facility_search_conditions.js',str(self.out/'data/facility-search-index.json')],cwd=ROOT,check=True)
     def test_benchmark_manual_assertions(self):
         cases=read('tools/facility-answer-benchmark.json')
         self.assertGreaterEqual(len(cases['manual_cases']),16)
