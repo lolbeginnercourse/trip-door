@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21191)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10548)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21285)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10454)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -1080,7 +1080,7 @@ class PurposeTests(unittest.TestCase):
         has('kohnan:382','wood_cut','eligible_user','職人・一般客双方')
         has('kohnan:227','wood_cut','eligible_user','DIY初心者から経験者')
         has('dcm:01_0208','self_workshop','same_day','買ってその場でDIY')
-        self.assertIn('same_day',m['dcm:03_0137','self_workshop']['unknown_fields'])
+        self.assertTrue(all(x.get('source_id')=='dfw2:taihei_pdf' for x in m['dcm:03_0137','self_workshop']['fields']['same_day']))
         self.assertIn('quantities',m['dcm:03_0137','self_workshop']['unknown_fields'])
         has('dcm:03_3002','diy_class','carry_in','持込材料・道具は不可')
         has('dcm:01_0251','paper_recycling','reservation','予約制ではない')
@@ -1306,6 +1306,31 @@ class PurposeTests(unittest.TestCase):
         page=Page(render(self.p)['facility-purpose-analysis.html'])
         self.assertIn('bike-purchase-contact',page.ids)
         self.assertIn('gardens-mall-tax-reference',page.ids)
+    def test_dcm_faq_wood_workshop_routes(self):
+        v=self.p['dcm_faq_wood_workshop_routes']
+        self.assertEqual(len(v['new_keys']),94)
+        self.assertEqual(len(v['wood_store_ids']),41)
+        self.assertEqual(len(v['external_workroom_stores']),11)
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for i in v['wood_store_ids']:
+            self.assertIn((i,'product_delivery'),m)
+            r=m[i,'wood_cut']
+            self.assertTrue(any(x.get('source_id')=='dfw2:faq_wood_delivery' and '配送料・対象地域' in x['value'] and x['scope']=='purpose_limited_chain_policy' for x in r['fields']['delivery']))
+            self.assertIn('same_day',r['unknown_fields'])
+            self.assertIn('reservation',r['unknown_fields'])
+        for i in ('dcm:03_0137','dcm:03_6101'):
+            self.assertNotIn(i,v['wood_store_ids'])
+            self.assertIn('delivery',m[i,'wood_cut']['unknown_fields'])
+        self.assertTrue(any(x.get('source_id')=='dfw2:taihei_pdf' and '講師' in x['value'] for x in m['dcm:03_0137','diy_class']['fields']['worker']))
+        for i,x in v['external_workroom_stores'].items():
+            self.assertTrue(any(z.get('source_id')==x['source_id'] and z['scope']=='third_party_store_reference_not_official' for z in m[i,'self_workshop']['fields']['same_day']))
+            self.assertIn('service_hours',m[i,'self_workshop']['unknown_fields'])
+            self.assertIn('reservation',m[i,'self_workshop']['unknown_fields'])
+        self.assertTrue(any('ケーキボックス' in x['value'] for x in m['dcm:03_6101','diy_class']['fields']['delivery']))
+        self.assertFalse(any(x.get('source_id','') in (v['photo_event']['source_ids']+[v['cleaning_web']['source_id']]) for r in self.p['condition_matrix'] for f in r['fields'].values() for x in f))
+        page=Page(render(self.p)['facility-purpose-analysis.html'])
+        for id in ('dcm-wood-cut-delivery-wood-transport','dcm-self-workshop-same-visit','dcm-ebisu-lesson-takehome','dcm-ginan-photo-event','dcm-web-cleaning-discount'):
+            self.assertIn(id,page.ids)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:

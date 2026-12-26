@@ -20461,6 +20461,214 @@
       "sha256": "3029f6bf883e0c0c0cd774154329c70bdb8359361b78579377dd5cfcc71082d7",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "dfw2:faq_wood_delivery",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E6%9C%A8%E6%9D%90%E3%82%AB%E3%83%83%E3%83%88%E3%81%97%E3%81%9F%E3%82%82%E3%81%AE%E3%82%92%E9%85%8D%E9%80%81%E3%81%97%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84%E3%80%82/",
+      "title": "DCM株式会社 | 木材カットしたものを配送してほしい。 | 木材・金物・塗料・補修材 | 商品について | お問い合わせ ",
+      "sha256": "83d92b7eb90c4a8d0f1197d0e4651b779e0a22fc80fbb2df7b70db2441ab60ab",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_faq_ssr_answer_reviewed"
+    },
+    {
+      "id": "dfw2:faq_wood_cut",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E6%9C%A8%E6%9D%90%E3%82%AB%E3%83%83%E3%83%88%E3%81%AF%E3%81%84%E3%81%8F%E3%82%89%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%9F%E3%81%BE%E3%81%9F%E6%8C%81%E3%81%A1%E3%81%93%E3%81%BF%E3%81%A7%E3%82%82%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | 木材カットはいくらですか？また持ちこみでもできますか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ ",
+      "sha256": "66bbcb4b46b758c0bb96d53be1d2f6a5eac227c8f089bc2c22387344243cf292",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_faq_ssr_answer_reviewed"
+    },
+    {
+      "id": "dfw2:dcm_corp_workshop",
+      "url": "https://www.dcm-hc.co.jp/service/diy_workshop/",
+      "title": "みんなの工作室｜サービス｜ＤＣＭ",
+      "sha256": "6de7182bf7d9f1aedf4029d18fea0abe5806c15b99fd83af8116a9d7f0cd287e",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "dfw2:taihei_pdf",
+      "url": "https://www.dcm-hc.co.jp/news/news_file/file/20260917news2.pdf",
+      "title": "DCM太平店 開店のお知らせ 2026年9月17日",
+      "sha256": "a8fd66f03c5cd2f0e4cdbebe6886b61d04c08e9bb5361538983649fe08396ca6",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_dated_opening_pdf_reviewed"
+    },
+    {
+      "id": "dfw2:iko_tottori",
+      "url": "https://iko-yo.net/facilities/182141",
+      "title": "DCM鳥取大通店　DCM DIY倶楽部 | 子供とお出かけ情報「いこーよ」",
+      "sha256": "1c2a7c8c4824f83f39b976fcde25694a10ef4d4b39a4f81c0eb2e5cfcdaa8714",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_location_matched_facility_profile_reviewed"
+    },
+    {
+      "id": "dfw2:iko_kiba",
+      "url": "https://iko-yo.net/facilities/182162",
+      "title": "DCM木場店　DCM DIY倶楽部 | 子供とお出かけ情報「いこーよ」",
+      "sha256": "448b8dbcac94a04ab5d3cae4c5f1c5856141dafc6ef4e4f0b3147dcf9586d5b8",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_location_matched_facility_profile_reviewed"
+    },
+    {
+      "id": "dfw2:iko_inada",
+      "url": "https://iko-yo.net/facilities/182163",
+      "title": "DCM稲田店　DCM DIY倶楽部 | 子供とお出かけ情報「いこーよ」",
+      "sha256": "b42978b488e8e0a0b28bf136a7c4141d7a2800143e1da79e00937fb108c2a6e0",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_location_matched_facility_profile_reviewed"
+    },
+    {
+      "id": "dfw2:iko_ishikawa",
+      "url": "https://iko-yo.net/facilities/182164",
+      "title": "DCM石川店　DCM DIY倶楽部 | 子供とお出かけ情報「いこーよ」",
+      "sha256": "9f9017830b5546c9eb7f34a2cd33e49500cc968f4fd3ea23c4a18ed110b3666d",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_location_matched_facility_profile_reviewed"
+    },
+    {
+      "id": "dfw2:iko_nishioka",
+      "url": "https://iko-yo.net/facilities/182165",
+      "title": "DCM西岡店　DCM DIY倶楽部 | 子供とお出かけ情報「いこーよ」",
+      "sha256": "e6acef98d603dc363ee7a91d39b210e91a781c068eba9d00713690652630ba93",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_location_matched_facility_profile_reviewed"
+    },
+    {
+      "id": "dfw2:iko_miyamae",
+      "url": "https://iko-yo.net/facilities/182166",
+      "title": "DCM宮前店　DCM DIY倶楽部 | 子供とお出かけ情報「いこーよ」",
+      "sha256": "e455652c7e6aec993489eb960cf3d723032c322516daada659eb3fb56364d905",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_location_matched_facility_profile_reviewed"
+    },
+    {
+      "id": "dfw2:iko_hassamu",
+      "url": "https://iko-yo.net/facilities/182167",
+      "title": "DCM発寒追分通店　DCM DIY倶楽部 | 子供とお出かけ情報「いこーよ」",
+      "sha256": "c747e02aaab3d3bb316d634c1d18a4b62fbe804fb5ed7f1c782e93cda3f180a8",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_location_matched_facility_profile_reviewed"
+    },
+    {
+      "id": "dfw2:iko_atsubetsu",
+      "url": "https://iko-yo.net/facilities/182168",
+      "title": "DCM厚別東店　DCM DIY倶楽部 | 子供とお出かけ情報「いこーよ」",
+      "sha256": "b59550636f459978a38fb06b07a263be512a71f0c1cf1c70d1df6e719225012f",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_location_matched_facility_profile_reviewed"
+    },
+    {
+      "id": "dfw2:iko_seinan",
+      "url": "https://iko-yo.net/facilities/182171",
+      "title": "DCM盛南店　DCM DIY倶楽部 | 子供とお出かけ情報「いこーよ」",
+      "sha256": "5955f4144eb616eed633db7c9469a0265ebaecfed473491f1e36616a789ba281",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_location_matched_facility_profile_reviewed"
+    },
+    {
+      "id": "dfw2:iko_hachioji",
+      "url": "https://iko-yo.net/facilities/182174",
+      "title": "DCM八王子みなみ野店　DCM DIY倶楽部 | 子供とお出かけ情報「いこーよ」",
+      "sha256": "41932a9cab61e11eb57c780d7929e729633b7f25cbc08bfb47241b191f12420b",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_location_matched_facility_profile_reviewed"
+    },
+    {
+      "id": "dfw2:iko_hasunuma",
+      "url": "https://iko-yo.net/facilities/182175",
+      "title": "DCMさいたま蓮沼店　DCM DIY倶楽部 | 子供とお出かけ情報「いこーよ」",
+      "sha256": "879946d37a781c7927f48450f8ac34da40dd21ca430d201c1dec4874d6c7fc05",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_store_authored_location_matched_facility_profile_reviewed"
+    },
+    {
+      "id": "dfw2:ebisu_reserve",
+      "url": "https://dcm-diyclub.com/lesson/reserve/57169",
+      "title": "予約フォーム | DCM DIY倶楽部",
+      "sha256": "fda318d08b7996c219d817a2c80848153e36dc1b4fe711ce87e86727c793c112",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "dfw2:dcm_diyplace_jan",
+      "url": "https://gardenplace.jp/shopnews/detail/1064",
+      "title": "1月 DIYワークショップスケジュール | DCM DIY place | ショップニュース | 恵比寿ガーデンプレイス",
+      "sha256": "018dd134ccca3d69d303ad85998b7872fbbdefed8edeafb2ccfa3fc84d1458e0",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "dfw2:padlock",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E5%8D%97%E4%BA%AC%E9%8C%A0%E3%81%AE%E5%90%88%E9%8D%B5%EF%BC%88%E3%82%B9%E3%83%9A%E3%82%A2%E3%82%AD%E3%83%BC%EF%BC%89%E3%81%AF%E4%BD%9C%E6%88%90%E3%81%97%E3%81%A6%E3%82%82%E3%82%89%E3%81%88%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | 南京錠の合鍵（スペアキー）は作成してもらえますか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ ",
+      "sha256": "60c0fedd2618798dc061682add8650e8c95e3059a928b33894e87092229384c0",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_faq_ssr_answer_reviewed"
+    },
+    {
+      "id": "dfw2:key_general",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E5%90%88%E9%8D%B5%E3%81%AE%E4%BD%9C%E6%88%90%E3%81%AF%E8%A1%8C%E3%81%A3%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | 合鍵（スペアキー）の作成は行っていますか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ ",
+      "sha256": "3225fd9b0c8a989caa5f707423175bc35331c1c30241a5c157c95da3145a1099",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_faq_ssr_answer_reviewed"
+    },
+    {
+      "id": "dfw2:truck_reservation",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E8%B2%B8%E5%87%BA%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E3%81%AF%E4%BA%8B%E5%89%8D%E3%81%AB%E4%BA%88%E7%B4%84%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | 貸出トラックは事前に予約できますか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ ",
+      "sha256": "d8cff563c0ebb4970f66414acdc9742ac422d1686b36342e9753abc6c4c59e18",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_faq_ssr_answer_reviewed"
+    },
+    {
+      "id": "dfw2:truck_fee",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E3%81%AE%E8%B2%B8%E3%81%97%E5%87%BA%E3%81%97%E3%81%AF%E7%84%A1%E6%96%99%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | トラックの貸し出しは無料ですか？ | 各種サービスについて | 店舗・店舗サービスについて | お問い合わせ ",
+      "sha256": "dc599d17c6971862f261a3d16bfbd25533bba8f68f46b7c7d89c66d21bd2ff72",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_faq_ssr_answer_reviewed"
+    },
+    {
+      "id": "dfw2:bike_delivery",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%E8%B3%BC%E5%85%A5%E3%81%97%E3%81%9F%E8%87%AA%E8%BB%A2%E8%BB%8A%E3%82%92%E9%85%8D%E9%80%81%E3%81%97%E3%81%A6%E3%82%82%E3%82%89%E3%81%86%E3%81%93%E3%81%A8%E3%81%AF%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | 購入した自転車を配送してもらうことはできますか？ | レジャー・自転車・カー用品 | 商品について | お問い合わせ ",
+      "sha256": "052a9cffb97c0f021d10da45d49e28fe2da0dcc047d2a546516f27cc3b5a319d",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_faq_ssr_answer_reviewed"
+    },
+    {
+      "id": "dfw2:tax_free",
+      "url": "https://faq.dcm-hc.co.jp/kb/article/%EF%BD%84%EF%BD%83%EF%BD%8D%E5%BA%97%E8%88%97%E3%81%A7%E5%85%8D%E7%A8%8E%E5%AF%BE%E5%BF%9C%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B%E5%BA%97%E8%88%97%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/",
+      "title": "DCM株式会社 | ＤＣＭ店舗で免税対応している店舗はありますか？ | 店舗でのお支払いについて | 店舗・店舗サービスについて | お問い合わせ ",
+      "sha256": "36bdf542c81e0fca9578275fba68e1b4f7df22927ab652690751915853c16b31",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_faq_ssr_answer_reviewed"
+    },
+    {
+      "id": "dfw2:ginan_photo",
+      "url": "https://www.dcm-hc.co.jp/event/pet/202701_dog_event_21ginan.html",
+      "title": "わんちゃん撮影会イベント｜イベント・カルチャー教室｜ＤＣＭ",
+      "sha256": "420e574ba46d17d85193b0ab8bdd10ec47968dde75e545c44ed62c6fd2889241",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "dfw2:ginan_provider",
+      "url": "https://event.photoreco.com/dcm/202701ginan/",
+      "title": "DCM21岐南店 2027年1月31日(日) | DCM | フォトレコペット撮影会",
+      "sha256": "dbf87dc8ee1d1cabe00fa4b48c29d83268a694865280c26e4e805fbc37e484d7",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "dfw2:yourmystar",
+      "url": "https://reform.dcm-hc.co.jp/pages/house-cleaning-web",
+      "title": "\n      ＷＥＢ限定エアコン・ハウスクリーニング15％OFF｜DCM\n – DCMリフォーム│ホームセンターDCMのリフォーム専用サイト",
+      "sha256": "1e10f3b7886eb5b7c9dc078ab2840910c4e7d31fc95f5ef1191d0c95a54a3a00",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -235111,6 +235319,2116 @@
       ],
       "price_examples": [],
       "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "dcm:01_0208",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0208",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0214",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0214",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0251",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0251",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0268",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0268",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0281",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0281",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0300",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0300",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0301",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0301",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0302",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0302",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0305",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0305",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0308",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0308",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0323",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:01_0323",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4028",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4028",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4063",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4063",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4453",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4453",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4507",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4507",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4562",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4562",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4563",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:02_4563",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_0205",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_0205",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_0208",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_0208",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_0706",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_0706",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3002",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3002",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3004",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3004",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3005",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3005",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3006",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3006",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3009",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3009",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3011",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3011",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3012",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3012",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3014",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3014",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3101",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3101",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3103",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3103",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3108",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3108",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3206",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3206",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3207",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3207",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3208",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3208",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_4202",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_4202",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_4203",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_4203",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_4302",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_4302",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:12_0487",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:12_0487",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:13_0297",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:13_0297",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:13_0304",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_delivery",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "DCM公式FAQ（2022年1月更新、2026年12月26日現行公開）はカット済み木材の配送が可能と案内。木材カットと商品配達の両方を公式個店に掲載した店舗に限定。配送料・対象地域・長さ重量・到着日・具体的受付は購入店舗に確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "DCM公式FAQは購入木材をカットしたあと配送できると案内。木材カットと商品配達の両方を公式個店に掲載する店舗を照合。別料金、同日作業・配送枠・積込は未確定。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "dfw2:faq_wood_delivery",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:13_0304",
+      "service_id": "wood_cut",
+      "source_id": "dfw2:faq_wood_cut",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "DCM公式FAQの通常カット単価は1回50円（税区分記載なし）。個店・加工種別の料金は別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "DCM公式FAQでは持込品のカットを行わない。通常の購入材のカットに関する案内で、別途マイスター工房や本人作業の条件は個別確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "dfw2:faq_wood_cut",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_0137",
+      "service_id": "diy_class",
+      "source_id": "dfw2:taihei_pdf",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "2026年9月17日太平店開店の公式資料p2でDIY倶楽部の講師による制作サポートを明示。現行の1月教室告知と照合。講師の氏名・資格・人員・当日の在店は未確認。",
+          "scope": "store_specific",
+          "source_id": "dfw2:taihei_pdf",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_0137",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:taihei_pdf",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "2026年9月17日開店の公式資料p2に購入商品をその場で加工できる工作室と明記。現行個店はセルフ型・申込不要。混雑・当日空き・受付締切・設備機種は未確認。",
+          "scope": "store_specific",
+          "source_id": "dfw2:taihei_pdf",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_0208",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:iko_tottori",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "個店名・所在地・電話一致、情報更新者が当店DIY倶楽部と明記された外部施設紹介で、店内の材料・木工キットを購入しその場で組立・塗装できるセルフ工作室と案内。現行公式のセルフ型・申込不要と照合。外部紹介の更新時点・満室・当日の利用可能時間・乾燥保管は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "dfw2:iko_tottori",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3002",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:iko_kiba",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "個店名・所在地・電話一致、情報更新者が当店DIY倶楽部と明記された外部施設紹介で、店内の材料・木工キットを購入しその場で組立・塗装できるセルフ工作室と案内。現行公式のセルフ型・申込不要と照合。外部紹介の更新時点・満室・当日の利用可能時間・乾燥保管は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "dfw2:iko_kiba",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:iko_inada",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "個店名・所在地・電話一致、情報更新者が当店DIY倶楽部と明記された外部施設紹介で、店内の材料・木工キットを購入しその場で組立・塗装できるセルフ工作室と案内。現行公式のセルフ型・申込不要と照合。外部紹介の更新時点・満室・当日の利用可能時間・乾燥保管は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "dfw2:iko_inada",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3004",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:iko_ishikawa",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "個店名・所在地・電話一致、情報更新者が当店DIY倶楽部と明記された外部施設紹介で、店内の材料・木工キットを購入しその場で組立・塗装できるセルフ工作室と案内。現行公式のセルフ型・申込不要と照合。外部紹介の更新時点・満室・当日の利用可能時間・乾燥保管は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "dfw2:iko_ishikawa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3006",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:iko_nishioka",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "個店名・所在地・電話一致、情報更新者が当店DIY倶楽部と明記された外部施設紹介で、店内の材料・木工キットを購入しその場で組立・塗装できるセルフ工作室と案内。現行公式のセルフ型・申込不要と照合。外部紹介の更新時点・満室・当日の利用可能時間・乾燥保管は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "dfw2:iko_nishioka",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3009",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:iko_miyamae",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "個店名・所在地・電話一致、情報更新者が当店DIY倶楽部と明記された外部施設紹介で、店内の材料・木工キットを購入しその場で組立・塗装できるセルフ工作室と案内。現行公式のセルフ型・申込不要と照合。外部紹介の更新時点・満室・当日の利用可能時間・乾燥保管は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "dfw2:iko_miyamae",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3011",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:iko_hassamu",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "個店名・所在地・電話一致、情報更新者が当店DIY倶楽部と明記された外部施設紹介で、店内の材料・木工キットを購入しその場で組立・塗装できるセルフ工作室と案内。現行公式のセルフ型・申込不要と照合。外部紹介の更新時点・満室・当日の利用可能時間・乾燥保管は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "dfw2:iko_hassamu",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3012",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:iko_atsubetsu",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "個店名・所在地・電話一致、情報更新者が当店DIY倶楽部と明記された外部施設紹介で、店内の材料・木工キットを購入しその場で組立・塗装できるセルフ工作室と案内。現行公式のセルフ型・申込不要と照合。外部紹介の更新時点・満室・当日の利用可能時間・乾燥保管は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "dfw2:iko_atsubetsu",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3108",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:iko_seinan",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "個店名・所在地・電話一致、情報更新者が当店DIY倶楽部と明記された外部施設紹介で、店内の材料・木工キットを購入しその場で組立・塗装できるセルフ工作室と案内。現行公式のセルフ型・申込不要と照合。外部紹介の更新時点・満室・当日の利用可能時間・乾燥保管は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "dfw2:iko_seinan",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_3206",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:iko_hachioji",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "個店名・所在地・電話一致、情報更新者が当店DIY倶楽部と明記された外部施設紹介で、店内の材料・木工キットを購入しその場で組立・塗装できるセルフ工作室と案内。現行公式のセルフ型・申込不要と照合。外部紹介の更新時点・満室・当日の利用可能時間・乾燥保管は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "dfw2:iko_hachioji",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_4203",
+      "service_id": "self_workshop",
+      "source_id": "dfw2:iko_hasunuma",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "個店名・所在地・電話一致、情報更新者が当店DIY倶楽部と明記された外部施設紹介で、店内の材料・木工キットを購入しその場で組立・塗装できるセルフ工作室と案内。現行公式のセルフ型・申込不要と照合。外部紹介の更新時点・満室・当日の利用可能時間・乾燥保管は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "dfw2:iko_hasunuma",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
+    },
+    {
+      "store_id": "dcm:03_6101",
+      "service_id": "diy_class",
+      "source_id": "dfw2:ebisu_reserve",
+      "fields": [
+        {
+          "field": "delivery",
+          "value": "2027年1月23日石鹸ドーナツの講座は完成品をケーキボックスに入れて持ち帰る案内。商業施設公式の1月告知と一致。完成品の配送・別講座の持ち帰り条件は未確認。",
+          "scope": "store_specific",
+          "source_id": "dfw2:ebisu_reserve",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "dcm_faq_wood_workshop_20261226"
     }
   ],
   "supplemental_services": [
@@ -260399,6 +262717,610 @@
       "source_id": "bpc:gardensmall",
       "store_id": "kohnan:804",
       "note": "商業施設公式の個店紹介に免税表示あり。固定比較の免税サービス掲載行は追加せず、実施方式、対象者、最低金額、受付時間は未確認。"
+    }
+  },
+  "dcm_faq_wood_workshop_review": {
+    "new_keys": [
+      [
+        "dcm:01_0208",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:01_0208",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:01_0214",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:01_0214",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:01_0251",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:01_0251",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:01_0268",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:01_0268",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:01_0281",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:01_0281",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:01_0300",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:01_0300",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:01_0301",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:01_0301",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:01_0302",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:01_0302",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:01_0305",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:01_0305",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:01_0308",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:01_0308",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:01_0323",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:01_0323",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:02_4028",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:02_4028",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:02_4063",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:02_4063",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:02_4453",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:02_4453",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:02_4507",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:02_4507",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:02_4562",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:02_4562",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:02_4563",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:02_4563",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_0137",
+        "diy_class",
+        "worker"
+      ],
+      [
+        "dcm:03_0137",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_0205",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_0205",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_0208",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_0208",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_0208",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_0706",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_0706",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3002",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_3002",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3002",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3003",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_3003",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3003",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3004",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_3004",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3004",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3005",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3005",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3006",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_3006",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3009",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_3009",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3009",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3011",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_3011",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3012",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_3012",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3012",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3014",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3014",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3101",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3101",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3103",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3103",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3108",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_3108",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3108",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3206",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_3206",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3206",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3207",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3207",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_3208",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_3208",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_4202",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_4202",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_4203",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_4203",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_4203",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_4302",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:03_4302",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:03_6101",
+        "diy_class",
+        "delivery"
+      ],
+      [
+        "dcm:12_0487",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:12_0487",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:13_0297",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:13_0297",
+        "wood_cut",
+        "delivery"
+      ],
+      [
+        "dcm:13_0304",
+        "wood_cut",
+        "combination"
+      ],
+      [
+        "dcm:13_0304",
+        "wood_cut",
+        "delivery"
+      ]
+    ],
+    "known_field_updates": 84,
+    "wood_store_ids": [
+      "dcm:01_0208",
+      "dcm:01_0214",
+      "dcm:01_0251",
+      "dcm:01_0268",
+      "dcm:01_0281",
+      "dcm:01_0300",
+      "dcm:01_0301",
+      "dcm:01_0302",
+      "dcm:01_0305",
+      "dcm:01_0308",
+      "dcm:01_0323",
+      "dcm:02_4028",
+      "dcm:02_4063",
+      "dcm:02_4453",
+      "dcm:02_4507",
+      "dcm:02_4562",
+      "dcm:02_4563",
+      "dcm:03_0205",
+      "dcm:03_0208",
+      "dcm:03_0706",
+      "dcm:03_3002",
+      "dcm:03_3003",
+      "dcm:03_3004",
+      "dcm:03_3005",
+      "dcm:03_3006",
+      "dcm:03_3009",
+      "dcm:03_3011",
+      "dcm:03_3012",
+      "dcm:03_3014",
+      "dcm:03_3101",
+      "dcm:03_3103",
+      "dcm:03_3108",
+      "dcm:03_3206",
+      "dcm:03_3207",
+      "dcm:03_3208",
+      "dcm:03_4202",
+      "dcm:03_4203",
+      "dcm:03_4302",
+      "dcm:12_0487",
+      "dcm:13_0297",
+      "dcm:13_0304"
+    ],
+    "wood_source_ids": [
+      "dfw2:faq_wood_delivery",
+      "dfw2:faq_wood_cut"
+    ],
+    "wood_last_published": [
+      "2022-01-25",
+      "2022-05-11"
+    ],
+    "self_workroom_source_id": "dfw2:dcm_corp_workshop",
+    "taihei_source_id": "dfw2:taihei_pdf",
+    "external_workroom_stores": {
+      "dcm:03_0208": {
+        "source_id": "dfw2:iko_tottori",
+        "phone": "0154-55-5881"
+      },
+      "dcm:03_3002": {
+        "source_id": "dfw2:iko_kiba",
+        "phone": "0154-37-1496"
+      },
+      "dcm:03_3003": {
+        "source_id": "dfw2:iko_inada",
+        "phone": "0155-49-1101"
+      },
+      "dcm:03_3004": {
+        "source_id": "dfw2:iko_ishikawa",
+        "phone": "0138-34-3330"
+      },
+      "dcm:03_3006": {
+        "source_id": "dfw2:iko_nishioka",
+        "phone": "011-858-1700"
+      },
+      "dcm:03_3009": {
+        "source_id": "dfw2:iko_miyamae",
+        "phone": "0166-39-2101"
+      },
+      "dcm:03_3011": {
+        "source_id": "dfw2:iko_hassamu",
+        "phone": "011-669-3600"
+      },
+      "dcm:03_3012": {
+        "source_id": "dfw2:iko_atsubetsu",
+        "phone": "011-809-5000"
+      },
+      "dcm:03_3108": {
+        "source_id": "dfw2:iko_seinan",
+        "phone": "019-631-1500"
+      },
+      "dcm:03_3206": {
+        "source_id": "dfw2:iko_hachioji",
+        "phone": "0426-32-6868"
+      },
+      "dcm:03_4203": {
+        "source_id": "dfw2:iko_hasunuma",
+        "phone": "048-680-2288"
+      }
+    },
+    "ebisu_source_ids": [
+      "dfw2:ebisu_reserve",
+      "dfw2:dcm_diyplace_jan"
+    ],
+    "wood_note": "公式FAQは2022年更新・2026年12月26日に現行公開を確認。カット済み木材の配送可能、配送料は店舗確認と明記。通常木材カット掲載と商品配達掲載が揃う41店に限定。配送料・配送区域・対応寸法重量・日時・現行受付枠は別確認。太平・恵比寿の個店ページは商品配達の固定掲載がないためこの照合から除外。",
+    "self_note": "通常型工作室の申込・時間制限とセルフ型（公式申込不要、備付手工具無料）を区別。太平の公式開店資料と店舗DIY倶楽部自身が情報更新者と表示される外部個店紹介11店では購入材や木工キットのその場利用を案内。外部施設紹介の現行適用・混雑、満室、利用時間、工具機種は未確認。",
+    "faq_routes": {
+      "key_source_ids": [
+        "dfw2:padlock",
+        "dfw2:key_general"
+      ],
+      "truck_source_ids": [
+        "dfw2:truck_reservation",
+        "dfw2:truck_fee"
+      ],
+      "bike_source_id": "dfw2:bike_delivery",
+      "tax_source_id": "dfw2:tax_free"
+    },
+    "photo_event": {
+      "store_id": "dcm:01_0214",
+      "source_ids": [
+        "dfw2:ginan_photo",
+        "dfw2:ginan_provider"
+      ],
+      "note": "2027年1月31日10〜19時のフォトレコ撮影会（店舗・提供者公式）。参加無料、1家族1枠2頭まで、犬のみ、撮影15分・案内込約30分。写真データ・商品は有料。公式店舗はWEB1/28 18時、電話1/29 18時まで、空きがあれば当日受付。提供者側は受付期限1/29 18時と表示するためWEB期限は店舗の早い方に従い、空き・予約成立は未確認。事前予約特典キーホルダーは1家族1個、後日配送（約10週目安）。通常写真プリント・美容ではなく単発イベント。"
+    },
+    "cleaning_web": {
+      "source_id": "dfw2:yourmystar",
+      "note": "DCMリフォーム経由のユアマイスターWEB限定15%割引：税込注文合計10,000円以上、注文2027/1/12 23:59まで、作業2/28 23:59まで、他券併用不可。選択作業日によって価格変動。注文額12,000円なら15%割引適用時10,200円の参考（対象・追加料金・空きは別確認）。提供会社と直接契約、DCM店頭契約や店頭価格ではない。"
     }
   }
 }

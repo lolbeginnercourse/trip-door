@@ -379,6 +379,7 @@ def build(evaluation_date=None):
         welfare_product_trial_routes=detail.get('welfare_product_trial_review',{}),
         pet_window_reference_routes=detail.get('pet_window_reference_review',{}),
         bike_purchase_contact_routes=detail.get('bike_purchase_contact_review',{}),
+        dcm_faq_wood_workshop_routes=detail.get('dcm_faq_wood_workshop_review',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
@@ -462,6 +463,27 @@ def render(payload):
         np=payload.get('nameplate_lead_time',{})
         if qid=='nameplate' and np.get('models'):
             out.append('<div class="card" id="nameplate-maker-lead-time"><h4>表札の製作実稼働日とカタログ別の参考価格</h4><p>'+E(np['scope'])+'。メーカー年末年始休業：2026年12月29日〜2027年1月4日。'+official_links(np['source_ids'])+'</p>'+table(['製品記号','区分','メーカー税込掲載価格','製作実稼働日','サイズ・変更条件'],[(x['model'],'・'.join(x['badges']),f"{x['price_yen']:,}円",str(x['days'])+'日',x['size']+'／'+x['detail']) for x in np['models']])+official_links([x['source_id'] for x in np['models']])+'<details><summary>DCMメーカー取扱店区分 '+str(len(np['dcm_dealers']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']]+([x['address_source_id']] if x.get('address_source_id') else []))+'</p>' for i,x in np['dcm_dealers'].items())+'</details><details><summary>コーナン・メーカー取扱店一覧照合 '+str(len(np['kohnan_directory_candidates']))+'店（比較表とは別）</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']])+'</p>' for i,x in np['kohnan_directory_candidates'].items())+'</details><p>製作初日を12/28または1/5と仮定した稼働日計算。土日、年末年始休業、1/11の祝日を除く。完成日や店頭受取の約束ではなく、校正・正式発注・出荷・配送は別。</p>'+table(['製品記号','12/28製作開始例','1/5製作開始例'],[(x['model'],x['example_dec28'],x['example_jan05']) for x in np['models']])+'</div>')
+        dfw2=payload.get('dcm_faq_wood_workshop_routes',{})
+        if qid in ('wood-10','wood-transport') and dfw2.get('wood_store_ids'):
+            out.append('<div class="card" id="dcm-wood-cut-delivery-'+E(qid)+'"><h4>切った木材を自宅に届けてもらいたい場合</h4><p>'+E(dfw2['wood_note'])+'</p>'+official_links(dfw2['wood_source_ids'])+'<details><summary>個店公式で木材カット・商品配達の両掲載 '+str(len(dfw2['wood_store_ids']))+'店</summary>'+''.join('<p><a href="'+E(stores[i]['source_url'])+'">'+E(stores[i]['official_name'])+'</a></p>' for i in dfw2['wood_store_ids'])+'</details></div>')
+        if qid=='workroom-purchased' and dfw2.get('external_workroom_stores'):
+            out.append('<div class="card" id="dcm-self-workshop-same-visit"><h4>購入後その場で作るセルフ工作室の確認例</h4><p>'+E(dfw2['self_note'])+'</p>'+official_links([dfw2['self_workroom_source_id'],dfw2['taihei_source_id']])+'<details><summary>個店の外部施設紹介 '+str(len(dfw2['external_workroom_stores']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+' <a href="'+E(ds[x['source_id']]['url'])+'">外部施設紹介（空き・現行時間は未確認）</a></p>' for i,x in dfw2['external_workroom_stores'].items())+'</details></div>')
+        if qid=='diy-lesson' and dfw2.get('ebisu_source_ids'):
+            out.append('<div class="card" id="dcm-ebisu-lesson-takehome"><h4>恵比寿の1月講座：石鹸作品の持ち帰り</h4><p>2027年1月23日の石鹸ドーナツの講座は完成品をケーキボックスに入れて持ち帰る案内。配送・予約成立・別講座条件は未確認。</p>'+official_links(dfw2['ebisu_source_ids'])+'</div>')
+        if qid=='photo-print' and dfw2.get('photo_event'):
+            v=dfw2['photo_event']
+            out.append('<div class="card" id="dcm-ginan-photo-event"><h4>岐南店の単発犬撮影会（通常写真プリントと別）</h4><p>'+E(v['note'])+'</p>'+official_links(v['source_ids'])+'</div>')
+        if qid=='remodel-home' and dfw2.get('cleaning_web'):
+            v=dfw2['cleaning_web']
+            out.append('<div class="card" id="dcm-web-cleaning-discount"><h4>店頭契約と別のWEB限定清掃サービス：期間・注文額条件</h4><p>'+E(v['note'])+'</p>'+official_links([v['source_id']])+'</div>')
+        if dfw2.get('faq_routes'):
+            v=dfw2['faq_routes']
+            if qid=='duplicate-key':
+                out.append('<div class="card" id="dcm-key-faq-direct"><h4>DCM公式FAQの南京錠・合鍵条件</h4><p>一部南京錠は元鍵持参で確認。複製用スペア鍵、変形・破損鍵は公式FAQで不可。個店の専門テナントの独自条件、受付・料金は別確認。</p>'+official_links(v['key_source_ids'])+'</div>')
+            if qid=='bike-home':
+                out.append('<div class="card" id="dcm-bike-transport-faq"><h4>購入した自転車の配送と貸出車を比較</h4><p>公式FAQでは購入自転車の配送可能・配送料店頭確認。貸出トラックの事前予約は行わず、原則90分まで無料。両サービスの実施、当日枠・車種・費用は個店確認。</p>'+official_links([v['bike_source_id']]+v['truck_source_ids'])+'</div>')
+            if qid=='tax-refund':
+                out.append('<div class="card" id="dcm-tax-faq-direct"><h4>DCM公式FAQの免税対応店舗</h4><p>公式FAQはなんば店と成田店を掲載（選定対象はなんば店のみ）。現行の免税手続・対応事業者・機器・料金の個店根拠には転用しない。</p>'+official_links([v['tax_source_id']])+'</div>')
         bpc=payload.get('bike_purchase_contact_routes',{})
         if qid=='bike-today' and bpc.get('store_ids'):
             out.append('<div class="card" id="bike-purchase-contact"><h4>購入した自転車の修理相談：購入店とネット注文の窓口を区別</h4><p>公式個店の簡易修理・調整掲載 '+str(len(bpc['store_ids']))+'店を照合。'+E(bpc['note'])+'</p>'+official_links(bpc['source_ids'])+'<p>'+E(bpc['product_note'])+'</p>'+official_links(list(bpc['product_sources'].values()))+'</div>')
