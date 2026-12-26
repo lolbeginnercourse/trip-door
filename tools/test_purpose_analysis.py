@@ -183,8 +183,30 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),16135)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),15604)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),16380)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),15359)
+    def test_pet_license_and_service_scope(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['pet_license_provider_review']
+        self.assertEqual(len(v['legal_registration_store_ids']),80)
+        self.assertEqual(v['registration_rows'],85)
+        self.assertEqual(len(v['short_care_route']),65)
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        records=[r for r in d['records'] if r['status']=='pet_license_provider_20261226']
+        for r in records:
+            self.assertIn((r['store_id'],r['service_id']),rows)
+            if r['source_id']=='licpet:pet_licence':
+                self.assertNotIn(r['store_id'],v['excluded_ids'])
+                for f in r['fields']:
+                    self.assertEqual(f['field'],'provider')
+                    self.assertTrue(1<=f['source_page']<=12)
+                    self.assertIn('当日受付・空きは店舗に確認',f['value'])
+                    self.assertIn('保管登録事業者',f['value'])
+        for i in v['short_care_route']:
+            self.assertIn((i,'pet_hotel'),rows)
+            self.assertTrue(any('宿泊条件と短時間条件の同一適用は未確認' in f['value'] for f in rows[i,'pet_temporary_care']['fields']['combination']))
+        self.assertTrue(any('中断' in f['value'] for f in rows['kohnan:205','pet_hotel']['fields']['reservation']))
+        self.assertTrue(any('フォーム' in f['value'] for f in rows['dcm:03_3005','pet_hotel']['fields']['reservation']))
     def test_cycle_safety_registry_and_delivery_reverse_links(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['cycle_delivery_review']
