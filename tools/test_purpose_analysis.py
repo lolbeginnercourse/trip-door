@@ -183,8 +183,35 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),16706)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),15033)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),16905)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),14834)
+    def test_welfare_culture_tax_recycling(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['welfare_culture_tax_recycling_review']
+        self.assertEqual(len(v['welfare_registry_rows']),14)
+        self.assertEqual(len(v['welfare_store_ids']),7)
+        self.assertEqual(len(v['clay_ids']),6)
+        self.assertEqual(len(v['tax_ids']),14)
+        self.assertEqual(len(v['auto_ids']),5)
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        def has(i,svc,f,token,scope=None):
+            self.assertTrue(any(token in x['value'] and (scope is None or x['scope']==scope) for x in rows[i,svc]['fields'][f]),(i,svc,f,token))
+        for i,code,num in v['welfare_registry_rows']:
+            has(i,'welfare_support_department','provider',num,'store_specific_official_directory')
+        self.assertNotIn('dcm:03_3004',v['welfare_store_ids'])
+        for i in v['clay_price_conflict_ids']:
+            has(i,'culture_class','fee','金額相違')
+        has('dcm:03_3207','culture_class','prohibited','記載が異なる')
+        for i in v['tax_ids']:
+            has(i,'tax_free_service','fee','当店固有','national_policy_not_store_confirmed')
+            has(i,'tax_free_service','delivery','海外発送対応は未確認','national_policy_not_store_confirmed')
+            self.assertIn('service_hours',rows[i,'tax_free_service']['unknown_fields'])
+        has('dcm:01_0251','paper_recycling','provider','大東紙業')
+        self.assertIn('provider',rows['dcm:01_0308','paper_recycling']['unknown_fields'])
+        for i in v['eco_scope_ids']:
+            has(i,'paper_recycling','prohibited','カーボン紙')
+            has(i,'used_clothing_recycling_free','prohibited','濡れたもの')
+        self.assertIn('provider',rows['dcm:02_4453','auto_in_car_pit']['unknown_fields'])
     def test_diy_provider_branch_and_pet_selfwash(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['diy_pet_provider_review']
