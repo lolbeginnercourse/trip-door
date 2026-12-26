@@ -368,8 +368,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21573)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10166)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21579)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10160)
     def test_phone_verified_tariff_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         review=d['phone_verified_tariff_review']
@@ -417,6 +417,24 @@ class PurposeTests(unittest.TestCase):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('生体購入が必須とはしない' in f['value'] for f in m['kohnan:38','pet_hotel']['fields']['purchase_condition']))
         self.assertTrue(any('犬猫ホテルの予約手続' in f['value'] for f in m['kohnan:36','pet_hotel']['fields']['procedure']))
+    def test_photo_reprint_and_dated_workshop(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        review=d['photo_reprint_wood_review']
+        self.assertEqual(len(review['priority_new_keys']),6)
+        rows=[r for r in d['records'] if r.get('status')=='photo_reprint_wood_20261227']
+        photos=[r for r in rows if r['service_id']=='certificate_photo']
+        self.assertEqual(len(photos),3)
+        for r in photos:
+            self.assertEqual({f['field'] for f in r['fields']},{'carry_in'})
+            self.assertIn('任意のJPEG',r['fields'][0]['value'])
+            self.assertIn('24時間以内',r['fields'][1]['value'])
+        wood=[r for r in rows if r['service_id']=='wood_cut']
+        self.assertEqual(len(wood),3)
+        for r in wood:
+            self.assertEqual(r['fields'][0]['scope'],'dated_store_official_reference')
+            self.assertIn('2018年',r['fields'][0]['value'])
+            self.assertIn('現在',r['fields'][0]['value'])
+
     def test_priority_provider_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         review=d['priority_provider_review']

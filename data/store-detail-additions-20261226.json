@@ -21626,6 +21626,40 @@
       "sha256_scope": "retrieved_web_page_text_excerpts_not_original_html",
       "checked_jst": "2026-12-27",
       "retrieval": "public_employer_authored_posting_reviewed_via_web_extraction"
+    },
+    {
+      "id": "prw64:dnp_with",
+      "url": "https://www.dnpphoto.jp/products/kirei/with/",
+      "title": "Ki-Re-i 証明写真画像データサービス Withスマホ｜証明写真機Ki-Re-i｜株式会社DNPフォトイメージングジャパン",
+      "sha256": "91c7cda8f05c09cc458eea85cb239b8b56f02694f572cf46195b1e21f2a84926",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "prw64:dnp_withfaq",
+      "url": "https://r.dnpphoto.jp/products/kirei/with/faq2.html",
+      "title": "Withスマホ よくあるご質問｜株式会社DNPフォトイメージングジャパン",
+      "sha256": "fedd599cb81baa0ac41d52ef74b445351c23d4707d7044e2bfe8cc907a8c9fd3",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "prw64:ageo_wood",
+      "url": "https://www.dcm-hc.co.jp/kurashimade/series/diyer/20200608090221.html",
+      "title": " ドリル＆ドライバーで作る、とにかく使えるウッドボックス ｜ 連載 ｜ コラム - くらしメイド ｜ ＤＣＭ",
+      "sha256": "75062637ea84e1dd5e0dbc5fab5e7e58d2d15c313478d1cae055f4bd84e20b9a",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed",
+      "publication_date": "2018-01-15"
+    },
+    {
+      "id": "prw64:minamino_diyer",
+      "url": "https://dcm-diyclub.com/diyer/article/29",
+      "title": "コードレス電動ドライバーで、新生活にぴったりなラックをDIY！ | わたしたちDIYer | DCM DIY倶楽部",
+      "sha256": "96074c23015d3a4d1e755ff062be90b246d1592d5ee0e5357833d9c8ad90dfec",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed",
+      "publication_date": "2018-03-02"
     }
   ],
   "records": [
@@ -248079,6 +248113,123 @@
       ],
       "price_examples": [],
       "status": "priority_provider_research_20261227"
+    },
+    {
+      "store_id": "dcm:01_0281",
+      "service_id": "certificate_photo",
+      "source_id": "prw64:dnp_with",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "当店の公式機種情報はKi-Re-i Withスマホ対応。対応機で以前撮影し専用アプリに保存した撮影データを、QRまたは8桁再プリントコードで再印刷できる。任意のJPEGやスマホカメラ画像の持込印刷を意味しない。再印刷の当店料金は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "prw64:dnp_with",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "専用アプリに取り込んだ撮影データの再プリント予約後24時間以内に対応機で再印刷可能。撮影データの保存とJPEG保存は別機能。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "prw64:dnp_withfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "photo_reprint_wood_20261227"
+    },
+    {
+      "store_id": "dcm:01_0305",
+      "service_id": "certificate_photo",
+      "source_id": "prw64:dnp_with",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "当店の公式機種情報はKi-Re-i Withスマホ対応。対応機で以前撮影し専用アプリに保存した撮影データを、QRまたは8桁再プリントコードで再印刷できる。任意のJPEGやスマホカメラ画像の持込印刷を意味しない。再印刷の当店料金は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "prw64:dnp_with",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "専用アプリに取り込んだ撮影データの再プリント予約後24時間以内に対応機で再印刷可能。撮影データの保存とJPEG保存は別機能。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "prw64:dnp_withfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "photo_reprint_wood_20261227"
+    },
+    {
+      "store_id": "dcm:01_0308",
+      "service_id": "certificate_photo",
+      "source_id": "prw64:dnp_with",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "当店の公式機種情報はKi-Re-i Withスマホ対応。対応機で以前撮影し専用アプリに保存した撮影データを、QRまたは8桁再プリントコードで再印刷できる。任意のJPEGやスマホカメラ画像の持込印刷を意味しない。再印刷の当店料金は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "prw64:dnp_with",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "専用アプリに取り込んだ撮影データの再プリント予約後24時間以内に対応機で再印刷可能。撮影データの保存とJPEG保存は別機能。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "prw64:dnp_withfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "photo_reprint_wood_20261227"
+    },
+    {
+      "store_id": "dcm:03_3207",
+      "service_id": "wood_cut",
+      "source_id": "prw64:ageo_wood",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "2018年1月15日付DCM公式取材記事に旧ホーマック上尾店で店内マイスター工房スタッフが木材のカット・加工を担当する案内。現行公式店舗一覧にも同工房掲載。現在の作業時間・料金・担当者在店は未確認。",
+          "scope": "dated_store_official_reference",
+          "source_id": "prw64:ageo_wood",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "photo_reprint_wood_20261227"
+    },
+    {
+      "store_id": "dcm:03_3207",
+      "service_id": "wood_cut",
+      "source_id": "prw64:ageo_wood",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "2018年1月15日付DCM公式記事では店内購入木材を隣接するマイスター工房にカット依頼する方法を紹介。現在の受付手順・寸法制限・料金・曲線加工の可否は店舗確認。",
+          "scope": "dated_store_official_reference",
+          "source_id": "prw64:ageo_wood",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "photo_reprint_wood_20261227"
+    },
+    {
+      "store_id": "dcm:03_3206",
+      "service_id": "wood_cut",
+      "source_id": "prw64:minamino_diyer",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "2018年3月2日付DCM DIY倶楽部公式記事は八王子みなみ野店（みなみ野1-3-1）の店内マイスター工房で購入木材のカットを依頼する案内。現行店舗一覧にも同工房があり、2018年公式フロア図にはスタッフ加工の記載。現在の担当者在店・加工範囲・料金は未確認。",
+          "scope": "dated_store_official_reference",
+          "source_id": "prw64:minamino_diyer",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "photo_reprint_wood_20261227"
     }
   ],
   "supplemental_services": [
@@ -276800,6 +276951,102 @@
       "Kowa販売求人は販売生体のお世話でホテル職務とは明示なし",
       "HappyBell宿泊求人を短時間預かりへ転用しない",
       "EC予約サイト利用規約を個店サービス料金に転用しない"
+    ]
+  },
+  "photo_reprint_wood_review": {
+    "new_keys": [
+      [
+        "dcm:01_0281",
+        "certificate_photo",
+        "carry_in"
+      ],
+      [
+        "dcm:01_0305",
+        "certificate_photo",
+        "carry_in"
+      ],
+      [
+        "dcm:01_0308",
+        "certificate_photo",
+        "carry_in"
+      ],
+      [
+        "dcm:03_3206",
+        "wood_cut",
+        "provider"
+      ],
+      [
+        "dcm:03_3207",
+        "wood_cut",
+        "procedure"
+      ],
+      [
+        "dcm:03_3207",
+        "wood_cut",
+        "provider"
+      ]
+    ],
+    "priority_new_keys": [
+      [
+        "dcm:01_0281",
+        "certificate_photo",
+        "carry_in"
+      ],
+      [
+        "dcm:01_0305",
+        "certificate_photo",
+        "carry_in"
+      ],
+      [
+        "dcm:01_0308",
+        "certificate_photo",
+        "carry_in"
+      ],
+      [
+        "dcm:03_3206",
+        "wood_cut",
+        "provider"
+      ],
+      [
+        "dcm:03_3207",
+        "wood_cut",
+        "procedure"
+      ],
+      [
+        "dcm:03_3207",
+        "wood_cut",
+        "provider"
+      ]
+    ],
+    "verified": {
+      "prw64:dnp_with": {
+        "hash": "91c7cda8f05c09cc458eea85cb239b8b56f02694f572cf46195b1e21f2a84926",
+        "scope": "direct_html",
+        "publication_date": null
+      },
+      "prw64:dnp_withfaq": {
+        "hash": "fedd599cb81baa0ac41d52ef74b445351c23d4707d7044e2bfe8cc907a8c9fd3",
+        "scope": "direct_html",
+        "publication_date": null
+      },
+      "prw64:ageo_wood": {
+        "hash": "75062637ea84e1dd5e0dbc5fab5e7e58d2d15c313478d1cae055f4bd84e20b9a",
+        "scope": "direct_html",
+        "publication_date": "2018-01-15"
+      },
+      "prw64:minamino_diyer": {
+        "hash": "96074c23015d3a4d1e755ff062be90b246d1592d5ee0e5357833d9c8ad90dfec",
+        "scope": "direct_html",
+        "publication_date": "2018-03-02"
+      }
+    },
+    "excluded": [
+      "ME画像データダウンロードと再印刷対応は異なるため再印刷を推定しない",
+      "DCM求人は掲載終了のため採用しない",
+      "旧記事に記載の加工機能を現在の確約としない",
+      "木材加工から機器型番・設備数を推定しない",
+      "花専門店一覧未掲載店へ条件を転用しない",
+      "店舗を特定できない貸出車記事は採用しない"
     ]
   }
 }
