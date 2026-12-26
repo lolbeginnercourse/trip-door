@@ -183,8 +183,34 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),15001)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),16738)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),15335)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),16404)
+    def test_nameplate_maker_retailer_and_installation_scope(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['nameplate_maker_review']
+        self.assertEqual(len(v['linked_stores']),42)
+        self.assertEqual(len(v['matched_dealers']),34)
+        self.assertEqual(len(v['installation_candidates']),42)
+        self.assertEqual(len(v['address_conflicts']),3)
+        self.assertEqual(len(v['unmatched_stores']),5)
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        def has(i,svc,k,token,scope=None):
+            self.assertTrue(any(token in x['value'] and (scope is None or x['scope']==scope) for x in rows[i,svc]['fields'][k]),(i,svc,k,token))
+        for i in v['linked_stores']:
+            has(i,'nameplate_making','bring_items','4週間','chain_policy_for_listed_service')
+            has(i,'nameplate_making','combination','工事は別途相談','chain_policy_for_listed_service')
+            self.assertIn('same_day',rows[i,'nameplate_making']['unknown_fields'])
+        for i in v['matched_dealers']:
+            has(i,'nameplate_making','provider','公式取扱店舗一覧','store_specific_official_directory')
+            has(i,'nameplate_making','fee','1,100円','provider_policy_for_verified_store')
+            has(i,'nameplate_making','fee_scope','別売','provider_policy_for_verified_store')
+        has('dcm:02_4507','nameplate_making','provider','リフォーム岡山店名','store_specific_official_directory')
+        for i in [*v['address_conflicts'],*v['unmatched_stores']]:
+            self.assertFalse(any(x.get('source_id','').startswith('nameplate:dealer_') for x in rows[i,'nameplate_making']['fields']['provider']))
+            self.assertFalse(any(x.get('source_id')=='nameplate:mhs_faq' for x in rows[i,'nameplate_making']['fields'].get('fee',[])))
+        for i in v['installation_candidates']:
+            has(i,'living_support','combination','15,000円','chain_policy_for_listed_service')
+            has(i,'living_support','eligible_user','管理会社承認','chain_policy_for_listed_service')
     def test_reform_showrooms_and_dated_diy_events(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['reform_diy_events_review']
