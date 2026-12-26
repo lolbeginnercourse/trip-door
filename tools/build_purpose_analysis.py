@@ -97,8 +97,23 @@ def dated_price_outcome(spec,standard_yen,base_yen,as_of_jst):
         discount_yen=discount if state=='eligible_reference' else 0,
         expired_from_jst=(end+timedelta(days=1)).isoformat())
 
-def build():
+def pickup_to_wood_cut_outcome(fulfilment, services_confirmed, identical_local_stock):
+    """Conditional rule from official pickup and wood-cut FAQ, not a live stock check."""
+    if fulfilment=='home_delivery':
+        return 'condition_excluded'
+    if fulfilment!='ordinary_counter' or not services_confirmed:
+        return 'unknown'
+    if identical_local_stock is False:
+        return 'condition_excluded'
+    # Even affirmative item stock does not guarantee acceptable material or work slot.
+    return 'conditional_candidate'
+
+def build(evaluation_date=None):
     snap,ev,sc,detail=map(read,PATHS)
+    if evaluation_date is not None:
+        sc['evaluation_date']=date.fromisoformat(evaluation_date).isoformat()
+    pickup_wood=detail.get('pickup_wood_review',{})
+
     stores={s['store_id']:s for s in snap['stores']}; rules={r['id']:r for r in ev['rules']}; sources={s['id']:s for s in ev['sources']}
     if len(stores)!=157 or len(rules)!=len(ev['rules']) or len(sources)!=len(ev['sources']):raise ValueError('Duplicate or missing base records')
     for r in rules.values():
@@ -145,10 +160,21 @@ def build():
                     route['status']='conditional_candidate'
                     route['matched']=['store_pickup_order']
                     route['specific_source_ids']=[review['directory_source_id'],review['product_source_id'],review['api_source_id']]
+                if q['id']=='online-pickup' and route['method_id']=='k-pickup' and route['status'] in QUALIFIED and s['store_id'] in pickup_wood.get('stores',{}):
+                    joined=pickup_wood['stores'][s['store_id']]
+                    assert {'store_pickup_order','wood_cut'}<=s['listings'].keys()
+                    route['pickup_to_wood_cut']=dict(status=pickup_to_wood_cut_outcome('ordinary_counter',True,None),
+                        fulfilment='ordinary_counter',related_service_id='wood_cut',identical_local_stock=None,
+                        stock_required=True,source_ids=pickup_wood['source_ids']+[joined['counter_source_id'],joined['store_card_source_id']],
+                        excluded_fulfilment=['home_delivery'],not_documented_fulfilment=['locker','manufacturer_direct','camp_only'])
                 if q['id'] in ('online-pickup','manufacturer-pickup') and notice.get('store_id')==s['store_id']:
-                    route['availability_notice']=notice['notice']
+                    fallback=pickup_wood.get('ayagawa_fallback')
+                    route['availability_notice']=notice['notice']+(' '+fallback['notice'] if fallback else '')
                     route['availability_notice_source_id']=notice['source_id']
                     route['specific_source_ids']=[notice['source_id']]
+                    if fallback:
+                        route['closure_support_options']=fallback
+                        route['specific_source_ids']+=sorted({x for item in fallback['new_order_candidates'] for x in item['source_ids']})
                     route['availability_notice_service_id']='store_pickup_order'
                     # No precise prior cessation date is stated. Do not assert an earlier effective day.
                     if date.fromisoformat(sc['evaluation_date'])>=date.fromisoformat(notice['confirmed_unavailable_from_jst']):
@@ -265,7 +291,7 @@ def build():
                 if s['store_id'] in camp.get('verified_camp_products',{}):
                     capability='product_specific_pickup_candidate'
                 if s['store_id']==camp.get('ayagawa_notice',{}).get('store_id'):
-                    capability='brand_policy_with_closure_notice'
+                    capability='confirmed_closed' if date.fromisoformat(sc['evaluation_date'])>=date.fromisoformat(camp['ayagawa_notice']['confirmed_unavailable_from_jst']) else 'brand_policy_with_closure_notice'
             matrix.append(dict(store_id=s['store_id'],chain=s['chain_key'],service_id=service,
                 detail_source_ids=sorted(detail_ids),
                 source_url=s['source_url'],source_checked_at=s['source_checked_at'],
@@ -316,10 +342,11 @@ def build():
                 route['store_condition_service_ids']=sorted(set(keys))
         row['primary_detail_service_ids']=sorted({k for route in row['routes'] if route['kind']=='primary' for k in route.get('store_condition_service_ids',[])})
         row['alternative_detail_service_ids']=sorted({k for route in row['routes'] if route['kind']=='alternative' for k in route.get('store_condition_service_ids',[])})
-    version=sha(enc(dict(inputs={p:sha((ROOT/p).read_bytes()) for p in PATHS},builder=sha(Path(__file__).read_bytes()))))
+    version=sha(enc(dict(inputs={p:sha((ROOT/p).read_bytes()) for p in PATHS},builder=sha(Path(__file__).read_bytes()),evaluation_date=sc['evaluation_date'])))
     return dict(schema='purpose-analysis-1',data_version=version,listing_data_version=snap['data_version'],
         evaluation_date=sc['evaluation_date'],status_definitions=STATUS,store_count=len(stores),sources=ev['sources'],rules=ev['rules'],
         scenarios=scenario_index,results=results,condition_matrix=matrix,detail_source_file=DETAIL,detail_source_count=len(detail_sources),condition_questions=questions,store_profiles=profiles,
+        pickup_wood_cross_service=dict(conditional_text=pickup_wood.get('conditional_text'),source_ids=pickup_wood.get('source_ids',[]),store_ids=sorted(pickup_wood.get('stores',{}))),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -372,6 +399,9 @@ def render(payload):
         out.append('<p><strong>条件：</strong>'+E(q['condition'])+'。<strong>判定基準日：</strong>'+E(q.get('scenario_date',payload['evaluation_date']))+'（根拠確認日2026年12月26日）</p>')
         out.append('<p>DCM43店：'+E(count_text(info['chain_counts']['dcm']))+'。コーナン114店：'+E(count_text(info['chain_counts']['kohnan']))+'。</p>')
         out.append('<p>'+E(q['limit'])+'</p>')
+        if qid=='online-pickup' and payload.get('pickup_wood_cross_service',{}).get('store_ids'):
+            cross=payload['pickup_wood_cross_service']
+            out.append('<div class="card" id="pickup-wood-cut"><h4>ネット注文した木材を受取店でカットしたい場合</h4><p>'+E(cross['conditional_text'])+'</p><p>選定店舗内で両サービスと受取カウンターを公式照合：'+str(len(cross['store_ids']))+'店。商品の在庫・加工内容・受付枠は未確定。'+''.join(' <a href="'+E(ds[sid]['url'])+'">公式条件</a>' for sid in cross['source_ids'])+'</p></div>')
         if info['price_comparison']:
             pc=info['price_comparison']
             out.append('<p id="'+E(qid)+'-price"><strong>独自の料金試算：</strong>'+E(pc['comparison_label'])+'は'+E(f"{pc['difference_yen']:,}円")+'。'+E(pc['caveat'])+'</p>')
@@ -399,7 +429,7 @@ def render(payload):
                 out.append('<details><summary>'+str(len(matches))+'店の根拠・比較候補</summary><ul>')
                 for row,r in sorted(matches,key=lambda item:(stores[item[0]['store_id']]['prefecture_code'] or '',stores[item[0]['store_id']]['official_name'])):
                     s=stores[row['store_id']]
-                    out.append('<li><a href="'+E(s['source_url'])+'">'+E(s['official_name'])+'</a>（'+E(s['prefecture']+' '+s['municipality'])+'）：'+E(STATUS[r['status']])+('（公式終了：'+E('、'.join(v['service_id']+' '+v['effective_date'] for v in r.get('explicit_store_exclusion',[])))+'）' if r.get('explicit_store_exclusion') else '')+'。'+(E(r.get('availability_notice',''))+'。' if r.get('availability_notice') else '')+''.join('<a href="'+E(ds[sid]['url'])+'">個店公式根拠（'+E(ds[sid]['checked_jst'])+'）</a> ' for sid in r.get('specific_source_ids',[]))+'<a href="facility-purpose-store-matrix.html#'+E(row['store_id'])+'">店舗の目的別比較</a>'+detail_links(row['store_id'],r.get('store_condition_service_ids',[]))+'。</li>')
+                    out.append('<li><a href="'+E(s['source_url'])+'">'+E(s['official_name'])+'</a>（'+E(s['prefecture']+' '+s['municipality'])+'）：'+E(STATUS[r['status']])+('（公式終了：'+E('、'.join(v['service_id']+' '+v['effective_date'] for v in r.get('explicit_store_exclusion',[])))+'）' if r.get('explicit_store_exclusion') else '')+'。'+(E(r.get('availability_notice',''))+'。' if r.get('availability_notice') else '')+''.join('<a href="'+E(ds[sid]['url'])+'">個店公式根拠（'+E(ds[sid]['checked_jst'])+'）</a> ' for sid in r.get('specific_source_ids',[]))+'<a href="facility-purpose-store-matrix.html#'+E(row['store_id'])+'">店舗の目的別比較</a>'+detail_links(row['store_id'],r.get('store_condition_service_ids',[]))+('。<a href="#pickup-wood-cut">木材カット連携：同一商品の店頭在庫が必要</a>（<a href="facility-store-specific-conditions.html#'+E(detail_anchor(row['store_id'],'wood_cut'))+'">個店木材カット</a>）' if r.get('pickup_to_wood_cut') else '')+'。</li>')
                 out.append('</ul></details>')
             else:out.append('<p>この調査範囲では該当根拠を持つ候補なし。全国で不可という意味ではありません。</p>')
             out.append('</div>')
@@ -426,11 +456,16 @@ def render(payload):
             if row['alternative_status'] in QUALIFIED:out.append('。条件変更の別手段：'+E(STATUS[row['alternative_status']]))
             notices={r['availability_notice']:r['availability_notice_source_id'] for r in row['routes'] if r.get('availability_notice')}
             for msg,sid in notices.items():out.append('。'+E(msg)+' <a href="'+E(ds[sid]['url'])+'">公式終了告知</a>')
+            options=next((r['closure_support_options'] for r in row['routes'] if r.get('closure_support_options')),None)
+            if options:
+                out.append('。通常受取の別注文候補（移管・在庫保証なし）：'+ '／'.join('<a href="'+E(ds[x['source_ids'][0]]['url'])+'">'+E(x['official_name'])+'</a>' for x in options['new_order_candidates']))
             if row['status'] not in ('documented_fit','conditional_candidate') and row['same_prefecture_candidates']:
                 out.append('。同都道府県の条件根拠付き比較候補：'+', '.join('<a href="#'+E(c['store_id'])+'">'+E(stores[c['store_id']]['official_name'])+'</a>（'+E(STATUS[c['status']])+'）' for c in row['same_prefecture_candidates']))
             if row['same_prefecture_research_leads']:
                 out.append('。掲載のみ・条件未確認の調査先（代替候補ではない）：'+', '.join('<a href="#'+E(c['store_id'])+'">'+E(stores[c['store_id']]['official_name'])+'</a>' for c in row['same_prefecture_research_leads']))
             out.append(detail_links(i,row['primary_detail_service_ids']))
+            if any(r.get('pickup_to_wood_cut') for r in row['routes']):
+                out.append('。<a href="facility-purpose-analysis.html#pickup-wood-cut">木材カット連携：通常カウンター受取かつ同一商品の店頭在庫が必要</a>')
             if row['alternative_detail_service_ids']:out.append('。別手段の'+detail_links(i,row['alternative_detail_service_ids']).lstrip('。'))
             out.append('。</li>')
         out.append('</ul>')
@@ -449,7 +484,7 @@ def render(payload):
             chain=r['chain'],prefecture_code=r['prefecture_code'],status=r['status'],alternative_status=r['alternative_status'],
             matching_route_ids=';'.join(m['method_id'] for m in r['routes'] if m['status'] in QUALIFIED and m['kind']=='primary'),alternative_route_ids=';'.join(m['method_id'] for m in r['routes'] if m['status'] in QUALIFIED and m['kind']=='alternative'),sole_candidate_in_selected_prefecture=r['sole_positive_in_selected_prefecture'],
             exclusion_route_ids=';'.join(m['method_id'] for m in r['routes'] if m['status']=='condition_excluded'),
-            same_prefecture_candidates=';'.join(c['store_id'] for c in r['same_prefecture_candidates']),same_prefecture_research_leads=';'.join(c['store_id'] for c in r['same_prefecture_research_leads']),primary_detail_service_ids=';'.join(r['primary_detail_service_ids']),alternative_detail_service_ids=';'.join(r['alternative_detail_service_ids']),source_url=stores[r['store_id']]['source_url'],availability_notice=' | '.join(sorted({m['availability_notice'] for m in r['routes'] if m.get('availability_notice')}))))
+            same_prefecture_candidates=';'.join(c['store_id'] for c in r['same_prefecture_candidates']),same_prefecture_research_leads=';'.join(c['store_id'] for c in r['same_prefecture_research_leads']),primary_detail_service_ids=';'.join(r['primary_detail_service_ids']),alternative_detail_service_ids=';'.join(r['alternative_detail_service_ids']),source_url=stores[r['store_id']]['source_url'],pickup_to_wood_cut=('ordinary_counter; identical_local_stock_required; current_stock_unknown' if any(m.get('pickup_to_wood_cut') for m in r['routes']) else ''),availability_notice=' | '.join(sorted({m['availability_notice'] for m in r['routes'] if m.get('availability_notice')}))))
     conditions=[]
     for row in payload['condition_matrix']:
         conditions.append(dict(data_version=payload['data_version'],store_id=row['store_id'],chain=row['chain'],service_id=row['service_id'],
@@ -458,7 +493,7 @@ def render(payload):
             **{k:' | '.join(x['scope']+': '+x['value'] for x in v) for k,v in row['fields'].items()}))
     return {'facility-purpose-analysis.html':index,'facility-purpose-store-matrix.html':matrixhtml,'facility-store-specific-conditions.html':render_store_detail(payload),
         'data/purpose-analysis.json':json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n',
-        'data/purpose-store-matrix.csv':csvout(matrixrows,['data_version','scenario_id','store_id','official_name','chain','prefecture_code','status','alternative_status','matching_route_ids','alternative_route_ids','sole_candidate_in_selected_prefecture','exclusion_route_ids','same_prefecture_candidates','same_prefecture_research_leads','primary_detail_service_ids','alternative_detail_service_ids','source_url','availability_notice']),
+        'data/purpose-store-matrix.csv':csvout(matrixrows,['data_version','scenario_id','store_id','official_name','chain','prefecture_code','status','alternative_status','matching_route_ids','alternative_route_ids','sole_candidate_in_selected_prefecture','exclusion_route_ids','same_prefecture_candidates','same_prefecture_research_leads','primary_detail_service_ids','alternative_detail_service_ids','source_url','pickup_to_wood_cut','availability_notice']),
         'data/purpose-condition-matrix.csv':csvout(conditions,['data_version','store_id','chain','service_id','capability_evidence','scope_rule_ids','detail_source_ids','unknown_fields','source_url']+FIELDS)}
 def render_store_detail(payload):
     d=read(DETAIL);src={s['id']:s for s in d['sources']};store=payload['stores']

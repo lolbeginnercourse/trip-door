@@ -3,7 +3,7 @@ import csv,json,unittest
 from collections import Counter
 from pathlib import Path
 from html.parser import HTMLParser
-from tools.build_purpose_analysis import build,render,POS,STATUS,FIELDS,QUESTION_DEFS,QUESTION_STATUS,detail_anchor,dated_price_outcome
+from tools.build_purpose_analysis import build,render,POS,STATUS,FIELDS,QUESTION_DEFS,QUESTION_STATUS,detail_anchor,dated_price_outcome,pickup_to_wood_cut_outcome
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
     def __init__(self,body):
@@ -197,8 +197,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),18831)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12908)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),18954)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12785)
     def test_shortcare_reform_scopes(self):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('0138-47-3100' in f['value'] for f in m['dcm:03_3004','pet_temporary_care']['fields']['procedure']))
@@ -691,6 +691,51 @@ class PurposeTests(unittest.TestCase):
         has('kohnan:805','pet_hotel','service_hours','10:00〜20:00')
         self.assertIn('same_day',m['kohnan:805','pet_temporary_care']['unknown_fields'])
         self.assertIn('reservation',m['kohnan:805','pet_temporary_care']['unknown_fields'])
+    def test_conditional_pickup_wood_and_closure(self):
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        cross=self.p['pickup_wood_cross_service'];self.assertEqual(len(cross['store_ids']),97)
+        self.assertIn('同一商品の店頭在庫を保証しません',cross['conditional_text'])
+        self.assertIn('通販自宅配送の加工注文は不可',cross['conditional_text'])
+        self.assertEqual(pickup_to_wood_cut_outcome('ordinary_counter',True,None),'conditional_candidate')
+        self.assertEqual(pickup_to_wood_cut_outcome('ordinary_counter',True,True),'conditional_candidate')
+        self.assertEqual(pickup_to_wood_cut_outcome('ordinary_counter',True,False),'condition_excluded')
+        self.assertEqual(pickup_to_wood_cut_outcome('ordinary_counter',False,True),'unknown')
+        self.assertEqual(pickup_to_wood_cut_outcome('home_delivery',True,True),'condition_excluded')
+        for method in ('locker','manufacturer_direct','camp_only'):
+            self.assertEqual(pickup_to_wood_cut_outcome(method,True,True),'unknown')
+        for i in cross['store_ids']:
+            r=next(x for x in self.rows['online-pickup',i]['routes'] if x.get('pickup_to_wood_cut'))
+            self.assertIsNone(r['pickup_to_wood_cut']['identical_local_stock'])
+            self.assertTrue(r['pickup_to_wood_cut']['stock_required'])
+            self.assertIn('wood_cut',self.base[i]['listings'])
+        for i in ('kohnan:183','kohnan:264','kohnan:331','kohnan:335','kohnan:355','kohnan:356','kohnan:371','kohnan:382','kohnan:644'):
+            self.assertTrue(any('同一品' in f['value'] and f.get('source_id')=='pwcu:k_wood' for f in m[i,'store_pickup_order']['fields']['combination']))
+        self.assertTrue(any('本館サービスカウンター' in f['value'] for f in m['kohnan:100','store_pickup_order']['fields']['equipment']))
+        self.assertTrue(any('店外ロッカーまたはサービスカウンター' in f['value'] for f in m['kohnan:804','store_pickup_order']['fields']['equipment']))
+        for q in ('online-pickup','manufacturer-pickup'):
+            r=self.rows[q,'kohnan:573']
+            opts=next(t['closure_support_options'] for t in r['routes'] if 'closure_support_options' in t)
+            self.assertEqual(opts['support_store_id'],'kohnan:378')
+            self.assertTrue(opts['new_order_candidates'][0]['outside_fixed_matrix'])
+            self.assertNotIn('kohnan:238',self.p['stores'])
+            self.assertIn('既存注文の移管',opts['notice'])
+        for date_value in ('2027-01-24','2027-01-25'):
+            future=build(date_value);rs={(r['scenario_id'],r['store_id']):r for r in future['results']}
+            for q in ('online-pickup','manufacturer-pickup'):
+                r=rs[q,'kohnan:573']
+                self.assertFalse(any(t['status'] in POS or t['status']=='brand_policy_only' for t in r['routes']))
+                self.assertFalse(any(c['store_id']=='kohnan:573' for z in future['results'] if z['scenario_id']==q for c in z['same_prefecture_candidates']))
+                if date_value=='2027-01-25':self.assertEqual(r['status'],'condition_excluded')
+            if date_value=='2027-01-25':
+                cell=next(z for z in future['condition_matrix'] if z['store_id']=='kohnan:573' and z['service_id']=='store_pickup_order')
+                self.assertEqual(cell['capability_evidence'],'confirmed_closed')
+        self.assertIn('pickup-wood-cut',Page(render(self.p)['facility-purpose-analysis.html']).ids)
+    def test_culture_public_plan_scope(self):
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for i in ('dcm:03_3206','dcm:03_3207','dcm:03_3006','dcm:03_3011','dcm:03_3012','dcm:03_3108'):
+            self.assertTrue(any('当日の新規受付はできない' in f['value'] and '直接来店での当日枠は未確認' in f['value'] for f in m[i,'culture_class']['fields']['same_day']))
+        self.assertTrue(any('エプロン' in f['value'] for f in m['dcm:03_3206','culture_class']['fields']['bring_items']))
+        self.assertIn('carry_in',m['dcm:03_3206','culture_class']['unknown_fields'])
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:
