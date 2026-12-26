@@ -21517,6 +21517,38 @@
       "checked_jst": "2026-12-27",
       "sha256": "89b164f5f633045051c46885c2d6356e656345906340ea4675dd00c34ce7f5fe",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ivt61:host378",
+      "url": "https://map.hc-kohnan.com/shop/378",
+      "title": "コーナン 上天神中央通店の店舗・チラシ情報 | 香川県 高松市",
+      "checked_jst": "2026-12-27",
+      "sha256": "e577105e0c80644ce3588de59a5ff95778329f86ad459d9849b9f6d93210d32a",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ivt61:host41",
+      "url": "https://map.hc-kohnan.com/shop/41",
+      "title": "コーナン 今宿店の店舗・チラシ情報 | 兵庫県 姫路市",
+      "checked_jst": "2026-12-27",
+      "sha256": "33d673a4e9a512bae72708399225b51d786d992b86099c876b8f690e4d9e9144",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "ivt61:kdc_member_image",
+      "url": "https://kdc2000.co.jp/kdc_hospital/_assets/img/kdc_kaiin/kdc_main.webp",
+      "title": "KDCペット会員トータルサポート公式特典画像",
+      "checked_jst": "2026-12-27",
+      "sha256": "b9fcefa2fc2763a2325e0a0b0cd4d8d0cdd9f01255d734e3656713fb683d6b9a",
+      "retrieval": "direct_official_linked_image_reviewed"
+    },
+    {
+      "id": "ivt61:kdc_member_page",
+      "url": "https://kdc2000.co.jp/kdc_hospital/kdc_kaiin.html",
+      "title": "KDC動物病院 ペット会員案内",
+      "checked_jst": "2026-12-27",
+      "sha256": "2770ae65b16afc194d0ab52d227e95e0ae7d7617e04b5f6e9c83d5a69a520ab9",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -246957,6 +246989,459 @@
       ],
       "price_examples": [],
       "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:378",
+      "service_id": "pet_hotel",
+      "source_id": "ivt61:host378",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "個店公式ペット窓口電話087-814-6655と12月26日予約サイトリンク先の画像PDF p.2に印刷された店名「上天神中央通店」・電話が一致。PDF再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "ivt61:host378",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "image_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:41",
+      "service_id": "pet_hotel",
+      "source_id": "ivt61:host41",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "個店公式ペット窓口電話079-294-1126と12月26日予約サイトリンク先の画像PDF p.1に印刷された店名「今宿店」・電話が一致。PDF再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "ivt61:host41",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "image_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:378",
+      "service_id": "pet_hotel",
+      "source_id": "booking:kohnan:378:hotel:pdf0",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "個店画像の1泊税込：小型犬4,400円、DXルーム小型犬5,500円、中型犬・猫5,500円。1時間預かりの列は別料金。繁忙期・延長・空きは要確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:378:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "equipment",
+          "value": "個店料金表に小型犬DXルームと通常小型犬の区別あり。具体的設備、広さ、部屋数、空き未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:378:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "prohibited",
+          "value": "ワクチン・狂犬病未接種は不可。仔犬仔猫は最終ワクチン終了後2週間以上経過が必要。大型犬の料金欄は無く、受付可否は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:378:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "worker",
+          "value": "体調急変時は緊急連絡先に連絡し獣医治療、連絡がつかない場合は獣医の指示（費用は飼い主負担）。夜間常駐は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:378:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "bring_items",
+          "value": "ワクチン接種証明書、狂犬病予防注射接種証明書、飼い主の身分証明書を持参。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:378:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "eligible_user",
+          "value": "料金表掲載対象は小型犬（通常・DX）、中型犬、猫。大型犬の受付可否は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:378:hotel:pdf0",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬（DXルーム）",
+          "unit": "1泊",
+          "yen": 5500,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店画像の税込料金、追加費・実際の受付は要確認。",
+          "source_id": "booking:kohnan:378:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "1泊",
+          "yen": 5500,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店画像の税込料金、追加費・実際の受付は要確認。",
+          "source_id": "booking:kohnan:378:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "1泊",
+          "yen": 4400,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店画像の税込料金、追加費・実際の受付は要確認。",
+          "source_id": "booking:kohnan:378:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "猫",
+          "unit": "1泊",
+          "yen": 5500,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店画像の税込料金、追加費・実際の受付は要確認。",
+          "source_id": "booking:kohnan:378:hotel:pdf0"
+        }
+      ],
+      "status": "image_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:41",
+      "service_id": "pet_hotel",
+      "source_id": "booking:kohnan:41:hotel:pdf0",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "宿泊時は犬が普段食べているごはんを持参する案内。その他持込物・外部用品の可否は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:41:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "bring_items",
+          "value": "普段の食事、混合ワクチン・狂犬病の証明書（預け入れ1週間前までに接種済）、初回は飼い主の身分証明書。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:41:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "prohibited",
+          "value": "犬以外のホテル利用不可。噛み癖、高齢、持病などがある場合はホテル利用を断る場合。年齢の具体閾値・大型犬受入は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:41:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "worker",
+          "value": "犬の安全上散歩は一切行わない。管理時間はホームセンター今宿店営業時間内に限り、営業時間外はスタッフ不在と明示。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:41:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "combination",
+          "value": "ホテル利用時のトリミングは予約状況により断る場合あり。同時利用の成立・当日空きは未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:41:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "fee_scope",
+          "value": "税込累計の1泊2日／2泊3日／3泊4日：小型犬3,850／7,260／10,120円、中型犬4,400／8,580／12,100円。4泊目以降の1泊加算は小型犬3,080円、中型犬3,960円。日帰り列とは別。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:41:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "eligible_user",
+          "value": "犬のみ。料金表は小型犬・中型犬を掲載。大型犬受付・体重区分は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:41:hotel:pdf0",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "1泊2日",
+          "yen": 3850,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。4泊目以降は追加1泊単価、総額・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "2泊3日",
+          "yen": 7260,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。4泊目以降は追加1泊単価、総額・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "3泊4日",
+          "yen": 10120,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。4泊目以降は追加1泊単価、総額・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "4泊目以降の1泊",
+          "yen": 3080,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。4泊目以降は追加1泊単価、総額・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "1泊2日",
+          "yen": 4400,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。4泊目以降は追加1泊単価、総額・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "2泊3日",
+          "yen": 8580,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。4泊目以降は追加1泊単価、総額・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "3泊4日",
+          "yen": 12100,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。4泊目以降は追加1泊単価、総額・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "4泊目以降の1泊",
+          "yen": 3960,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。4泊目以降は追加1泊単価、総額・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        }
+      ],
+      "status": "image_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:41",
+      "service_id": "pet_temporary_care",
+      "source_id": "booking:kohnan:41:hotel:pdf0",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "個店の「お預かり」料金欄には小型犬と中型犬の掲載あり。他種・大型犬について短時間預かりの明示なし。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:41:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "bring_items",
+          "value": "宿泊・お預かり料金を併記する個店画像は混合ワクチン・狂犬病の証明書（預かり1週間前までに接種済）、初回身分証明書を持参と案内。短時間での追加条件は確認要。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:41:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "fee_scope",
+          "value": "税込小型犬1時間495円・4時間以上日帰り1,760円、中型犬1時間715円・4時間以上日帰り1,980円。最終引き取り時刻・延長料は要確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:41:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "quantities",
+          "value": "日帰りの料金区分は4時間以上。上限時間・空きは未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:41:hotel:pdf0",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [
+        {
+          "service_id": "pet_temporary_care",
+          "label": "小型犬",
+          "unit": "1時間",
+          "yen": 495,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。日帰りは4時間以上。最長時間・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_temporary_care",
+          "label": "小型犬",
+          "unit": "日帰り（4時間以上）",
+          "yen": 1760,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。日帰りは4時間以上。最長時間・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_temporary_care",
+          "label": "中型犬",
+          "unit": "1時間",
+          "yen": 715,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。日帰りは4時間以上。最長時間・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_temporary_care",
+          "label": "中型犬",
+          "unit": "日帰り（4時間以上）",
+          "yen": 1980,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 1,
+          "condition": "個店画像の税込表示。日帰りは4時間以上。最長時間・空きは要確認。",
+          "source_id": "booking:kohnan:41:hotel:pdf0"
+        }
+      ],
+      "status": "image_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "dcm:02_4563",
+      "service_id": "pet_hotel",
+      "source_id": "ivt61:kdc_member_image",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "KDC共通ペット会員案内は誰でも入会可能で、トータルサポート通常入会1,100円・年会費2,200円。当店生体購入時入会は入会0円・初回年会費1,100円。トータルビューティー会員は入会550円・年1,100円（ホテル・美容のみ）。全て税込。生体購入を通常サービス利用の必須条件とはしていない。なんば個店での現在取扱・適用は要確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ivt61:kdc_member_image",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "image_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "dcm:02_4563",
+      "service_id": "pet_grooming",
+      "source_id": "ivt61:kdc_member_image",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "KDC共通ペット会員案内は誰でも入会可能で、トータルサポート通常入会1,100円・年会費2,200円。当店生体購入時入会は入会0円・初回年会費1,100円。トータルビューティー会員は入会550円・年1,100円（ホテル・美容のみ）。全て税込。生体購入を通常サービス利用の必須条件とはしていない。なんば個店での現在取扱・適用は要確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ivt61:kdc_member_image",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "image_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "dcm:02_4563",
+      "service_id": "pet_hotel",
+      "source_id": "ivt61:kdc_member_image",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "KDC公式共通会員特典はホテル5%引、一般早期予約（利用2週間前まで）5%引、3泊4日以上5%引・6泊7日以上10%引。会員割引と一般割引は併用可の表示。なんばの現行適用、一般割引相互の併用、割引計算順序・空きは要確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ivt61:kdc_member_image",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "image_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "dcm:02_4563",
+      "service_id": "pet_grooming",
+      "source_id": "ivt61:kdc_member_image",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "KDC共通会員美容5%引、一般の定期来店（1〜2週間、通常20%・前回シャンプーの場合15%）と美容当日の次回予約（1か月以内10%・2か月以内5%・3か月以内3%）を掲載。会員割引との併用可。なんばの現行適用と一般割引相互の併用、総額は要確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "ivt61:kdc_member_image",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "image_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "dcm:02_4563",
+      "service_id": "pet_grooming",
+      "source_id": "sdsk:kdc_salon_common",
+      "fields": [
+        {
+          "field": "bring_items",
+          "value": "KDC DOG SALON共通の65歳以上の飼い主対象割引は身分証明書提示が必要。通常美容の本人確認書類・他の持参物は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "sdsk:kdc_salon_common",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "image_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "dcm:02_4563",
+      "service_id": "pet_grooming",
+      "source_id": "sdsk:kdc_salon_branch",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "なんば店の個店サロン案内は炭酸泉を明示。機器型番・台数・対象コース・当日利用は未確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "sdsk:kdc_salon_branch",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "image_verified_tariffs_20261227"
     }
   ],
   "supplemental_services": [
@@ -275018,5 +275503,254 @@
       "kohnan:41": "画像PDF・文字比照未完了"
     },
     "note": "2026-12-26直接取得PDFのSHAとリンク、12月27日公式店舗電話を照合。料金表そのものの当日再取得ではない。宿泊専用条件を短時間に無条件転用せず、空き・現行価格を保証しない。"
+  },
+  "image_verified_tariff_review": {
+    "new_keys": [
+      [
+        "dcm:02_4563",
+        "pet_grooming",
+        "bring_items"
+      ],
+      [
+        "dcm:02_4563",
+        "pet_grooming",
+        "equipment"
+      ],
+      [
+        "dcm:02_4563",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "dcm:02_4563",
+        "pet_hotel",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "bring_items"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "equipment"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "bring_items"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "carry_in"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:41",
+        "pet_temporary_care",
+        "bring_items"
+      ],
+      [
+        "kohnan:41",
+        "pet_temporary_care",
+        "eligible_user"
+      ]
+    ],
+    "priority_new_keys": [
+      [
+        "dcm:02_4563",
+        "pet_grooming",
+        "bring_items"
+      ],
+      [
+        "dcm:02_4563",
+        "pet_grooming",
+        "equipment"
+      ],
+      [
+        "dcm:02_4563",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "dcm:02_4563",
+        "pet_hotel",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "bring_items"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "equipment"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "bring_items"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "carry_in"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:41",
+        "pet_temporary_care",
+        "bring_items"
+      ],
+      [
+        "kohnan:41",
+        "pet_temporary_care",
+        "eligible_user"
+      ]
+    ],
+    "precise_keys": [
+      [
+        "dcm:02_4563",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "dcm:02_4563",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "eligible_user"
+      ],
+      [
+        "kohnan:378",
+        "pet_hotel",
+        "provider"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "eligible_user"
+      ],
+      [
+        "kohnan:41",
+        "pet_hotel",
+        "provider"
+      ],
+      [
+        "kohnan:41",
+        "pet_temporary_care",
+        "fee_scope"
+      ],
+      [
+        "kohnan:41",
+        "pet_temporary_care",
+        "quantities"
+      ]
+    ],
+    "verified": {
+      "kohnan:378": {
+        "pdf_source_id": "booking:kohnan:378:hotel:pdf0",
+        "identity_source_id": "ivt61:host378",
+        "pdf_sha256": "943a8ba523cdb509c0d820b13791ff40cb9eb333a10fd0b045279df7abd694fb",
+        "pdf_retrieved_jst": "2026-12-26T05:51:10.911296+09:00",
+        "page": 2,
+        "visual_name": "上天神中央通店",
+        "visual_phone": "087-814-6655",
+        "identity_checked_jst": "2026-12-27"
+      },
+      "kohnan:41": {
+        "pdf_source_id": "booking:kohnan:41:hotel:pdf0",
+        "identity_source_id": "ivt61:host41",
+        "pdf_sha256": "c67fce8b0a1dd640062c0be02b8af34a1c991b2fc5ca8e072f0dad520613befb",
+        "pdf_retrieved_jst": "2026-12-26T05:51:24.791363+09:00",
+        "page": 1,
+        "visual_name": "今宿店",
+        "visual_phone": "079-294-1126",
+        "identity_checked_jst": "2026-12-27"
+      }
+    },
+    "kdc_member_image_source": "ivt61:kdc_member_image",
+    "kdc_parent_source": "ivt61:kdc_member_page",
+    "excluded": [
+      "378の短時間預かりは固定行なし",
+      "41ホテルの犬以外不可を短時間に転用しない",
+      "会員入会当日利用可を予約当日成立に転用しない",
+      "KDC美容専用割引を独立マイクロバブルに転用しない",
+      "旧南津守78の別店PDFは不採用"
+    ]
   }
 }
