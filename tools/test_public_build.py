@@ -72,6 +72,31 @@ class PublicBuildTests(unittest.TestCase):
             self.assertIn('本体の条件集計外',hit['summary'])
         self.assertNotIn('kohnan:450',data['new_provider_leads'])
         self.assertEqual(data['new_provider_leads']['kohnan:279']['excluded_match_source'],'tenant-host-450')
+    def test_plus_one_owned_specialty_desk_and_online_holidays(self):
+        data=read('data/supplemental-store-facts-20261226.json')
+        r=data['new_provider_leads']['kohnan:234']
+        self.assertEqual(r['scope'],'chain_operated_specialty_desk_not_matrix')
+        self.assertNotIn('kohnan:217',data['new_provider_leads'])
+        self.assertNotIn('kohnan:156',data['new_provider_leads'])
+        text=(self.out/storefile('kohnan:234')).read_text()
+        self.assertIn('コーナン商事運営',text)
+        self.assertIn('運営主体の公式確認',text)
+        self.assertIn('上記17項目集計・比較候補には含めない',text)
+        text=(self.out/purposefile('online-pickup')).read_text()
+        self.assertIn('2027/1/4休止',text)
+        self.assertIn('一律停止する意味ではない',text)
+    def test_compact_condition_hub_preserves_legacy_fragments(self):
+        source=(ROOT/'facility-store-specific-conditions.html').read_text()
+        hub=(self.out/'facility-store-specific-conditions.html').read_text()
+        import re
+        original=re.findall(r'\bid="([^"]+)"',source)
+        actual=set(re.findall(r'\bid="([^"]+)"',hub))
+        self.assertTrue(set(original)<=actual)
+        self.assertIn('location.replace',hub)
+        self.assertIn('document.getElementById(h)',hub)
+        self.assertIn('href="store-dcm-01_0208.html"',hub)
+        self.assertIn('id="dcm:01_0208--bike_repair"',hub)
+        self.assertIn('id="dcm:01_0208--bike_repair"',(self.out/'store-dcm-01_0208.html').read_text())
     def test_price_labels_not_total_or_cross_region(self):
         groups=price_groups(self.d,self.p['stores']);self.assertEqual(len(groups),14)
         for g in groups:

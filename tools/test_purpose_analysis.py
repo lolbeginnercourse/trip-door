@@ -183,8 +183,37 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),15335)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),16404)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),16135)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),15604)
+    def test_cycle_safety_registry_and_delivery_reverse_links(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['cycle_delivery_review']
+        for k,n in [('ts_exact',29),('ts_address_conflicts',2),('truck_stores',42),('cycle_department',22),('k_delivery_inquiry',103),('k_cut_delivery_reverse_links',97),('k_bike_pickup',90),('k_bike_purchased_plan_combination',62)]:
+            self.assertEqual(len(v[k]),n)
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        def has(i,svc,k,token,scope=None):
+            self.assertTrue(any(token in x['value'] and (scope is None or x['scope']==scope) for x in rows[i,svc]['fields'][k]),(i,svc,k,token))
+        for i in v['ts_exact']:
+            has(i,'bike_repair','provider','赤色TSマーク','store_specific_official_directory')
+            has(i,'bike_repair','carry_in','購入店以外','provider_policy_for_verified_store')
+            has(i,'bike_repair','fee_scope','交換部品代','provider_policy_for_verified_store')
+            has(i,'bike_repair','prohibited','点検整備なし','provider_policy_for_verified_store')
+        for i in v['ts_address_conflicts']:
+            self.assertFalse(any(x.get('source_id','').startswith('cdel:ts_detail_') for x in rows[i,'bike_repair']['fields'].get('provider',[])))
+        for i in v['truck_stores']:
+            has(i,'truck_rental','bring_items','運転免許証','chain_policy_for_listed_service')
+        for i in v['k_delivery_inquiry']:
+            has(i,'product_delivery','procedure','問い合わせる','chain_policy_for_listed_service')
+        for i in v['k_cut_delivery_reverse_links']:
+            self.assertIn((i,'wood_cut'),rows)
+            has(i,'product_delivery','combination','カットした木材','chain_policy_for_listed_service')
+        for i in set(v['k_delivery_inquiry'])-set(v['k_cut_delivery_reverse_links']):
+            self.assertFalse(any(x.get('source_id')=='cdel:k_wood_link' for x in rows[i,'product_delivery']['fields'].get('combination',[])))
+        for i in v['k_bike_purchased_plan_combination']:
+            has(i,'bike_repair','combination','ライト版出張修理なし','chain_policy_for_listed_service')
+            self.assertIn('carry_in',rows[i,'bike_repair']['unknown_fields'])
+        self.assertIn('2027/1/4休止',self.rules['k_pickup']['summary'])
+        self.assertIn('通常の店舗受取・店舗購入配送を一律停止する意味ではない',self.rules['k_pickup']['summary'])
     def test_nameplate_maker_retailer_and_installation_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['nameplate_maker_review']

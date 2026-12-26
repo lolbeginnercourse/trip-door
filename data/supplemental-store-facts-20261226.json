@@ -60,6 +60,27 @@
       "retrieval": "direct_official_public_page_reviewed",
       "sha256": "3021aa892ae4f777ee6ccf26ebeeae53371ff0723a3e13690a23a760a0300380",
       "scope": "同一所在地の照合。450はホームセンターとは別のPRO店舗。"
+    },
+    "plus-kohnan-ownership": {
+      "url": "https://www.hc-kohnan.com/contact/qanda/",
+      "title": "よくあるご質問 ｜ お問い合わせ｜コーナン商事",
+      "checked_jst": "2026-12-26",
+      "sha256": "7ac823f386841fc1960fa6e32aec26c9148c54a64853bf4702be1bd2a086a9dc",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    "tenant-host-234": {
+      "url": "https://map.hc-kohnan.com/shop/234",
+      "title": "コーナン 堺店",
+      "checked_jst": "2026-12-26",
+      "sha256": "f03a42d5ae1e01f1fac33c6db4ad324e3c07934a51a93fe23ab226c57681d7a1",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    "plus-osaka-pref-dir": {
+      "url": "https://plusone-net.jp/storelist/ex_store.php?area_id=7",
+      "title": "店舗一覧｜靴(くつ)修理 鞄(かばん)修理 合鍵(合カギ) リペア工房　プラスワン",
+      "checked_jst": "2026-12-26",
+      "sha256": "fc66f009489ab867b91ed8017fb7c10ccb314182c3d44c376cfb33b0b5e391ad",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   },
   "camp_contacts": {
@@ -144,8 +165,22 @@
   },
   "new_provider_leads": {
     "kohnan:234": {
-      "source": "plus-sakai-provider",
-      "fact": "併設プラスワン コーナン堺店の提供者公式に合カギ、靴・カバン・傘修理、時計電池交換の案内。10:00〜19:00（不定休あり）、電話072-245-5700。コーナン本体サービス一覧とは別の専門窓口。料金PDFは画像形式で正確な金額の抽出未実施。"
+      "source": "plus-osaka-pref-dir",
+      "host_source": "tenant-host-234",
+      "ownership_source": "plus-kohnan-ownership",
+      "provider": "プラスワン コーナン堺店",
+      "listed_services": [
+        "合鍵作成",
+        "靴修理",
+        "カバン修理",
+        "傘修理",
+        "時計電池交換",
+        "抗菌・クリーニング"
+      ],
+      "ordinary_hours": "10:00〜19:00（不定休あり）",
+      "phone": "072-245-5700",
+      "scope": "chain_operated_specialty_desk_not_matrix",
+      "fact": "プラスワン コーナン堺店（石津北町90-3）。コーナン公式FAQでコーナン商事運営と確認。小売店本体とは別の専門受付窓口で、通常10:00〜19:00（不定休あり）、電話072-245-5700。掲載サービスの具体料金、対応鍵の種類、臨時休業、当日完了は未確認。"
     },
     "kohnan:279": {
       "source": "minit-kawasaki-279",

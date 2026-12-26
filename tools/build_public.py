@@ -43,7 +43,15 @@ def nav_stub(match,filename,title):
     ident,body=match.groups()
     allids=IDS.findall(body)
     # Preserve every historic fragment without repeating large stale bodies.
-    return '<section id="'+E(ident)+'"><h2><a href="'+E(filename)+'">'+E(title)+'</a></h2>'+''.join('<span id="'+E(a)+'"><a href="'+E(filename)+'#'+E(a)+'">該当箇所</a></span> ' for a in allids)+'</section>'
+    return '<section id="'+E(ident)+'"><h2><a href="'+E(filename)+'">'+E(title)+'</a></h2>'+''.join('<a id="'+E(a)+'" href="'+E(filename)+'#'+E(a)+'">条件</a> ' for a in allids)+'</section>'
+def compact_condition_stub(match,filename,title):
+    # The source hub grows as evidence is added. Preserve legacy IDs without
+    # repeating the full destination URL for every condition, and retain one
+    # explicit store link for no-JS readers.
+    ident,body=match.groups()
+    aliases=''.join('<span id="'+E(a)+'"></span>' for a in IDS.findall(body))
+    return '<section id="'+E(ident)+'"><h2><a href="'+E(filename)+'">'+E(title)+'</a></h2>'+aliases+'</section>'
+CONDITION_REDIRECT="""<script>(function(){function follow(){var h;try{h=decodeURIComponent(location.hash.slice(1));}catch(e){return;}var m=/^(dcm|kohnan):([0-9_]+)--[a-z0-9_]+$/.exec(h);if(!m||!document.getElementById(h))return;location.replace('store-'+m[1]+'-'+m[2]+'.html#'+encodeURIComponent(h));}addEventListener('hashchange',follow);follow();})();</script>"""
 def archive_banner(body,name,snap):
     m=re.fullmatch(r'facility-analysis-(dcm|kohnan)-service-(.+)\.html',name)
     change=''
@@ -123,7 +131,7 @@ def build(out):
             out_html.append('<h2>メーカー公式確認の専門売場</h2><p>'+E(r['name'])+'。専門売場の掲載のみ。修理・レンタル・試用・在庫は未確認。'+E(r.get('note',''))+' <a href="'+E(source['url'])+'">メーカー店舗一覧</a>（確認日2026-12-26）</p>')
         if i in supplemental.get('new_provider_leads',{}):
             r=supplemental['new_provider_leads'][i];source=supplemental['sources'][r['source']]
-            out_html.append('<h2>別提供者の公式店舗案内（本体サービス一覧とは別）</h2><p>'+E(r['fact'])+' <a href="'+E(source['url'])+'">専門店公式根拠</a>（確認日2026-12-26）</p>')
+            out_html.append('<h2>専門窓口の公式店舗案内（本体サービス一覧とは別）</h2><p>'+E(r['fact'])+' <a href="'+E(source['url'])+'">専門店公式根拠</a>（確認日2026-12-26）'+(' <a href="'+E(supplemental['sources'][r['ownership_source']]['url'])+'">運営主体の公式確認</a>' if r.get('ownership_source') else '')+'</p>')
             if r.get('listed_services'):
                 host=supplemental['sources'][r['host_source']]
                 out_html.append('<p>専門窓口：'+E(r['provider'])+'。掲載サービス：'+E('、'.join(r['listed_services']))+'。<a href="'+E(host['url'])+'">本体店舗の照合根拠</a>。上記17項目集計・比較候補には含めない。店本体の営業とは別で、当日の受付や作業完了を保証しない。</p>')
@@ -136,7 +144,7 @@ def build(out):
         write(out,name,head(close(out_html),name,summary,True))
         tenant=supplemental.get('new_provider_leads',{}).get(i,{})
         tenant_keywords=(' '+tenant.get('provider','')+' '+' '.join(tenant.get('listed_services',[]))+' 合カギ') if tenant.get('listed_services') else ''
-        tenant_summary=' 別提供者の専門窓口の掲載：'+ '、'.join(tenant['listed_services'])+'（本体の条件集計外、受付未確認）。' if tenant.get('listed_services') else ''
+        tenant_summary=' 専門窓口の掲載：'+ '、'.join(tenant['listed_services'])+'（本体の条件集計外、受付未確認）。' if tenant.get('listed_services') else ''
         records.append({'title':st['official_name'],'path':name,'keywords':st['address']+' '+ ' '.join(v['label'] for v in sdata[i]['listings'].values())+' '+ ' '.join(sc[r['scenario_id']]['definition']['title'] for r in qualified+leads)+tenant_keywords,'summary':summary+tenant_summary,'type':'店舗'})
         if pr['individual_scope_field_cells']>=4 and len(qualified)>=2:candidate_pages.append(name)
     for i,info in {**sc,**qs}.items():
@@ -172,6 +180,9 @@ def build(out):
     for base,body in originals.items():
         if base=='facility-purpose-analysis.html':
             body=SECTION.sub(lambda m:nav_stub(m,purposefile(m[1]),sc[m[1]]['definition']['title'] if m[1] in sc else qs[m[1]]['title']),body)
+        elif base=='facility-store-specific-conditions.html':
+            body=SECTION.sub(lambda m:compact_condition_stub(m,storefile(m[1]),stores[m[1]]['official_name']),body)
+            body=body.replace('</body>',CONDITION_REDIRECT+'</body>')
         else:
             body=SECTION.sub(lambda m:nav_stub(m,storefile(m[1]),stores[m[1]]['official_name']),body)
         write(out,base,head(body,base))
