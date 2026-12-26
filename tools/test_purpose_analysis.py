@@ -197,8 +197,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),18609)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),13130)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),18831)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12908)
     def test_shortcare_reform_scopes(self):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('0138-47-3100' in f['value'] for f in m['dcm:03_3004','pet_temporary_care']['fields']['procedure']))
@@ -425,7 +425,7 @@ class PurposeTests(unittest.TestCase):
         has('dcm:13_0304','diy_class','fee','300円','store_specific')
         has('dcm:03_3012','diy_class','carry_in','350×270mm','store_specific')
         has('dcm:02_4507','diy_class','procedure','会場へ','store_specific')
-        self.assertIn('carry_in',rows['dcm:02_4507','diy_class']['unknown_fields'])
+        self.assertTrue(any(x.get('source_id')=='portwork:d_diyabout' and '持込材料・道具は不可' in x['value'] for x in rows['dcm:02_4507','diy_class']['fields']['carry_in']))
         for i in v['january_diy_stores']:
             has(i,'diy_class','service_hours','2027年1月','store_specific')
             has(i,'diy_class','service_hours','通常営業時間ではない','store_specific')
@@ -673,6 +673,24 @@ class PurposeTests(unittest.TestCase):
         self.assertIn('reservation',m['kohnan:227','pet_self_wash']['unknown_fields'])
         self.assertIn('same_day',m['kohnan:227','pet_self_wash']['unknown_fields'])
         self.assertEqual(sum('provider' in r['fields'] for r in m.values() if r['chain']=='kohnan' and r['service_id']=='truck_rental'),104)
+    def test_port_workshop_and_recycling_scope(self):
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        def has(i,svc,field,token):
+            self.assertTrue(any(token in f['value'] for f in m[i,svc]['fields'][field]),(i,svc,field,token))
+        has('kohnan:101','bike_share','equipment','4770')
+        has('kohnan:153','bike_share','quantities','25台')
+        has('kohnan:345','bike_share','equipment','6-6-27と異なる')
+        self.assertIn('equipment',m['kohnan:831','bike_share']['unknown_fields'])
+        has('kohnan:382','wood_cut','eligible_user','職人・一般客双方')
+        has('kohnan:227','wood_cut','eligible_user','DIY初心者から経験者')
+        has('dcm:01_0208','self_workshop','same_day','買ってその場でDIY')
+        self.assertIn('same_day',m['dcm:03_0137','self_workshop']['unknown_fields'])
+        self.assertIn('quantities',m['dcm:03_0137','self_workshop']['unknown_fields'])
+        has('dcm:03_3002','diy_class','carry_in','持込材料・道具は不可')
+        has('dcm:01_0251','paper_recycling','reservation','予約制ではない')
+        has('kohnan:805','pet_hotel','service_hours','10:00〜20:00')
+        self.assertIn('same_day',m['kohnan:805','pet_temporary_care']['unknown_fields'])
+        self.assertIn('reservation',m['kohnan:805','pet_temporary_care']['unknown_fields'])
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:
