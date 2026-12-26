@@ -3,6 +3,10 @@ import csv
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
+if __package__:
+    from .purpose_artifact import PURPOSE_JSON, purpose_bytes
+else:
+    from purpose_artifact import PURPOSE_JSON, purpose_bytes
 
 BASE = 'https://mainitiworakunisuru.com/'
 ids = {}
@@ -41,7 +45,10 @@ for source, link in links:
     if url.hostname != urlsplit(BASE).hostname:
         continue
     target = unquote(url.path.lstrip('/')) or 'index.html'
-    if not Path(target).is_file() or (url.fragment and unquote(url.fragment) not in ids.get(target, set())):
+    # The full JSON is a build output; validate its tracked gzip equivalent
+    # even when a clean checkout has not materialized the local raw copy.
+    exists=bool(purpose_bytes(Path('.'))) if target==PURPOSE_JSON else Path(target).is_file()
+    if not exists or (url.fragment and unquote(url.fragment) not in ids.get(target, set())):
         errors.add((source, link))
 print(len(ids), 'pages', len(links), 'references', len(errors), 'errors')
 for issue in sorted(errors)[:30]:

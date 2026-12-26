@@ -1,13 +1,17 @@
 """Extract scoped tool rental, fixture routes, store-matched map/pit and display evidence."""
 import collections,hashlib,json,re,sys,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json';P='tro:';STATUS='tool_reform_outlet_20261226'
 LIMIT='purpose_limited_chain_policy';EXACT='store_specific_provider_reviewed'
 def main(src,prior):
  d=json.loads(FILE.read_text());old_review=d.get('tool_reform_outlet_review',{});d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
  sources={s['id']:s for s in d['sources']};snap={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
- prev=json.loads((ROOT/'data/purpose-analysis.json').read_text());matrix={(r['store_id'],r['service_id']):r for r in prev['condition_matrix']}
+ prev=read_purpose(ROOT);matrix={(r['store_id'],r['service_id']):r for r in prev['condition_matrix']}
  norm=lambda x:re.sub(r'\s+','',unicodedata.normalize('NFKC',x)).replace('ヶ','ケ').casefold()
  def txt(k,base=src):return (base/(k+'.txt')).read_text()
  def source(k,ext='html',base=src,retrieval='direct_official_public_page_reviewed'):

@@ -1,6 +1,10 @@
 """Evidence for helper/installation offerings and verified DIY-reform rental route."""
 import hashlib,json,re,sys,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1]
 FILE=ROOT/'data/store-detail-additions-20261226.json'
@@ -10,7 +14,7 @@ LIMITED='chain_policy_for_listed_service'
 PROVIDER='provider_policy_for_verified_store'
 def main(src):
  d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[r for r in d['sources'] if not r['id'].startswith('inst:')]
- p=json.loads((ROOT/'data/purpose-analysis.json').read_text());matrix={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
+ p=read_purpose(ROOT);matrix={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
  stores={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
  sources=set()
  def norm(s):return re.sub(r'\s+','',unicodedata.normalize('NFKC',s or ''))

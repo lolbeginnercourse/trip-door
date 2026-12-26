@@ -1,13 +1,17 @@
 """Official care registers, ceramics branch details, tax conditions and recycling operators."""
 import csv,hashlib,json,re,sys,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json'
 STATUS='welfare_culture_tax_recycling_20261226';EXACT='store_specific';DIR='store_specific_official_directory';PROVIDER='provider_policy_for_verified_store';NATIONAL='national_policy_not_store_confirmed';COMMON='chain_policy_for_listed_service'
 def main(src):
  d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith('wctr:')]
  sources={s['id']:s for s in d['sources']};stores={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
- rows={(r['store_id'],r['service_id']):r for r in json.loads((ROOT/'data/purpose-analysis.json').read_text())['condition_matrix']}
+ rows={(r['store_id'],r['service_id']):r for r in read_purpose(ROOT)['condition_matrix']}
  def norm(t):return re.sub(r'\s+','',unicodedata.normalize('NFKC',t or ''))
  def txt(k):return (src/(k+'.txt')).read_text()
  def source(k,ext='html',title=None):

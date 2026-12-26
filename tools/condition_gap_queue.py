@@ -3,6 +3,7 @@ import argparse,csv,json,sys
 from collections import Counter,defaultdict
 from pathlib import Path
 from tools.build_purpose_analysis import DETAIL_SCOPES,FIELDS
+from tools.purpose_artifact import read_purpose
 ROOT=Path(__file__).resolve().parents[1]
 PRIORITY={'carry_in':0,'prohibited':0,'fee':0,'fee_scope':0,'eligible_user':0,'reservation':0,'same_day':0,'service_hours':0,'purchase_condition':0,'provider':1,'bring_items':1,'equipment':1,'quantities':1,'procedure':1,'delivery':1,'worker':1,'combination':1}
 def summarize(payload):
@@ -23,7 +24,7 @@ def summarize(payload):
     return {'data_version':payload['data_version'],'total_cells':sum(totals.values()),'scope_counts':dict(totals),'by_field':{k:dict(v) for k,v in by_field.items()},'by_store':{k:dict(v) for k,v in by_store.items()},'by_chain_service':{k:dict(v) for k,v in by_service.items()},'scope_note':'根拠ありは一部条件の掲載も含む。店舗固有・共通制度・単なる有料無料表示を区別。全条件の利用成立や総額を保証しない。'},queue
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--queue',type=Path);ap.add_argument('--summary',type=Path);a=ap.parse_args()
-    p=json.loads((ROOT/'data/purpose-analysis.json').read_text());m,q=summarize(p)
+    p=read_purpose(ROOT);m,q=summarize(p)
     if a.queue:
         with a.queue.open('w',encoding='utf-8-sig',newline='') as f:w=csv.DictWriter(f,fieldnames=list(q[0]));w.writeheader();w.writerows(q)
     if a.summary:a.summary.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')

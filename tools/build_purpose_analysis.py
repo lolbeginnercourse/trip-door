@@ -7,6 +7,10 @@ import csv, hashlib, html, io, json, sys, math
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
+if __package__:
+    from .purpose_artifact import PURPOSE_JSON, PURPOSE_GZIP, read_purpose, save_purpose, verify_purpose
+else:
+    from purpose_artifact import PURPOSE_JSON, PURPOSE_GZIP, read_purpose, save_purpose, verify_purpose
 ROOT=Path(__file__).resolve().parents[1]
 DETAIL='data/store-detail-additions-20261226.json'
 PATHS=['data/listing-snapshot.json','data/purpose-evidence-rules.json','data/purpose-scenarios.json',DETAIL]
@@ -31,7 +35,7 @@ QUESTION_DEFS={
 QUESTION_STATUS={'condition_excluded':'指定条件と明示規定が不一致','conditional_restriction':'部分条件に制限・適用範囲確認','listing_candidate':'指定対象の料金・受付案内あり（利用成立未確認）','unknown':'質問固有の根拠不足'}
 DETAIL_SCOPES={'store_specific_provider_reviewed','store_specific_provider_pdf_service_reviewed','store_specific_official_directory','direct_store_listing_condition','store_specific_provider','store_specific_provider_pdf','store_specific','store_specific_supplement','provider_store_specific'}
 def detail_anchor(i,k):return i+'--'+k
-def read(p):return json.loads((ROOT/p).read_text())
+def read(p):return read_purpose(ROOT) if str(p)==PURPOSE_JSON else json.loads((ROOT/p).read_text())
 def sha(b):return hashlib.sha256(b).hexdigest()
 def enc(x):return json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()
 def csvout(rows,fields):
@@ -368,6 +372,7 @@ def build(evaluation_date=None):
         pet_registry_care_routes=detail.get('pet_registry_care_review',{}),
         tire_delivery_routes=detail.get('tire_delivery_routes',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
+        special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -435,6 +440,17 @@ def render(payload):
         spe=payload.get('soil_photo_equipment_routes',{})
         def official_links(ids):
             return ''.join(' <a href="'+E(ds[sid]['url'])+'">'+E(ds[sid]['title'])+'</a>' for sid in ids)
+        special=payload.get('special_pickup_receipt_routes',{})
+        if qid=='online-pickup' and special.get('camp_products'):
+            out.append('<div class="card" id="camp-bbq-takeback"><h4>CAMP DEPOTでBBQコンロを受け取り、古いコンロを引き取り相談したい場合</h4><p>'+E(special['notice'])+'</p>')
+            sku='4522831024131';products=special['camp_products'];base=products[sku]
+            out.append('<p>'+E(base['name'])+'（JAN '+E(sku)+'）：'+E(base['checked_jst'])+'に7店舗で選択可能、5,038円（税込）表示。別商品は下表のとおり異なる。回収は同等旧品を店舗持込、品目・受付と必要書類を事前確認。'+official_links([special['waste_source_id'],special['receipt_source_id'],base['product_source_id'],base['selection_source_id']])+'</p>')
+            rows_camp=[]
+            for i in special['camp_stores']:
+                b=base['stores'][i];weber=products['0077924148460']['stores'][i]
+                rows_camp.append((stores[i]['official_name'],'選択可（取寄せ表示）' if b['displayed_state']=='取り寄せ' else '選択可（数量表示あり）','選択可' if weber['selectable'] else '当該商品の選択対象外'))
+            out.append(table(['店舗','KG23-4131 5,038円','Weber 47cm 17,990円'],rows_camp))
+            out.append('<p>Weberの47cmは5店が選択可能、鳳東町・大津堅田は当該商品の対象外。選択結果は確認時点で、受付・在庫・予約成立を保証しない。'+official_links([products['0077924148460']['product_source_id'],products['0077924148460']['selection_source_id']])+'</p></div>')
         farm=payload.get('independent_farm_rental_reference',{})
         if qid=='farm-rental' and farm:
             out.append('<div class="card" id="independent-farm-rental-reference"><h4>近江八幡で貸出機種・料金を相談する別事業者</h4><p>'+E(farm['scope'])+'</p>')
@@ -744,7 +760,12 @@ def main():
     data=build();outputs=render(data)
     for name,content in outputs.items():
         path=ROOT/name
-        if '--check' in sys.argv:
+        if name==PURPOSE_JSON:
+            if '--check' in sys.argv:
+                try:verify_purpose(content.encode(),ROOT)
+                except (OSError,ValueError,EOFError) as e:raise SystemExit('Stale generated artifact: '+PURPOSE_GZIP+' ('+str(e)+')') from e
+            else:save_purpose(content.encode(),ROOT)
+        elif '--check' in sys.argv:
             if not path.is_file() or path.read_bytes()!=content.encode():raise SystemExit('Stale generated artifact: '+name)
         else:path.write_bytes(content.encode())
     print('version',data['data_version'],'stores',data['store_count'],'purposes',len(data['scenarios']),'rows',len(data['results']))

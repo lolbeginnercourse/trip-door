@@ -1,5 +1,9 @@
 """Independent branch-provider evidence and a like-for-like tire purchase comparison."""
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 import json,re,hashlib,sys,unicodedata
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json';P='pst:';STATUS='pet_specialist_tire_comparison_20261226'
@@ -13,7 +17,7 @@ def main(src,hosts):
  d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
  sources={s['id']:s for s in d['sources']}
  snap={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
- prev=json.loads((ROOT/'data/purpose-analysis.json').read_text());matrix={(r['store_id'],r['service_id']):r for r in prev['condition_matrix']}
+ prev=read_purpose(ROOT);matrix={(r['store_id'],r['service_id']):r for r in prev['condition_matrix']}
  def txt(k,base=src):return (base/(k+'.txt')).read_text()
  norm=lambda x:re.sub(r'[\s‐ｰー−－-]','',unicodedata.normalize('NFKC',x))
  def source(k,base=src,ext='html',retrieval='direct_official_public_page_reviewed',title=None):

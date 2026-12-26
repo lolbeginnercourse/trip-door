@@ -3,12 +3,16 @@ No claim about individual rental acceptance, booking, or vehicle specs based on 
 """
 import hashlib,json,re,sys,unicodedata,collections
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json';P='trpd:';STATUS='truck_road_pet_directory_20261226'
 LAW='national_policy_not_store_confirmed';EXACT='store_specific_official_directory'
 def main(src,vehicle):
  d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
  sources={s['id']:s for s in d['sources']};snap={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
- old=json.loads((ROOT/'data/purpose-analysis.json').read_text());matrix={(r['store_id'],r['service_id']):r for r in old['condition_matrix']}
+ old=read_purpose(ROOT);matrix={(r['store_id'],r['service_id']):r for r in old['condition_matrix']}
  norm=lambda x:re.sub(r'\s+','',unicodedata.normalize('NFKC',x))
  addr=lambda x:re.sub(r'番地の|番地|丁目|番|号|[-−ー‐]|の|大字|字','',norm(x).translate(str.maketrans({'二':'2','六':'6'})))
  def txt(k):return (src/(k+'.txt')).read_text()

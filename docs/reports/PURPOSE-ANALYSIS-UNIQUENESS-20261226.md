@@ -61,7 +61,7 @@ python tools/build_purpose_analysis.py --check
 
 - [利用目的・条件から店舗を比較](../../facility-purpose-analysis.html)
 - [157店舗ごとの目的別判定・代替候補](../../facility-purpose-store-matrix.html)
-- [判定JSON](../../data/purpose-analysis.json)
+- [判定JSON（リポジトリでは無損失gzip形式）](../../data/purpose-analysis.json.gz)。公開URLとローカル生成後のファイル名は `data/purpose-analysis.json` のまま。
 - [全店×目的CSV](../../data/purpose-store-matrix.csv)
 - [条件CSV](../../data/purpose-condition-matrix.csv)
 - [公式条件ルール・根拠](../../data/purpose-evidence-rules.json)

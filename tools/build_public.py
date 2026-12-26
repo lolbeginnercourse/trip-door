@@ -9,6 +9,7 @@ from tools.supplemental_analysis import hours_review, price_groups
 from tools.condition_gap_queue import summarize
 from tools.build_purpose_analysis import SCOPE_LABEL, FIELDS, DETAIL_SCOPES
 from tools.build_purpose_analysis import STATUS, QUALIFIED, E, page, close, read
+from tools.purpose_artifact import PURPOSE_JSON, purpose_bytes
 
 ROOT=Path(__file__).resolve().parents[1]
 DOMAIN='https://mainitiworakunisuru.com/'
@@ -216,7 +217,10 @@ def build(out):
     shutil.copyfile(ROOT/'tools/facility-search.js',out/'facility-search.js')
     for name in ('style.css','site.js',*ARCHIVE_JSON):
         shutil.copyfile(ROOT/name,out/name)
-    for name in PUBLIC_DATA:shutil.copyfile(ROOT/'data'/name,out/'data'/name)
+    for name in PUBLIC_DATA:
+        if 'data/'+name==PURPOSE_JSON:
+            (out/PURPOSE_JSON).write_bytes(purpose_bytes(ROOT))
+        else:shutil.copyfile(ROOT/'data'/name,out/'data'/name)
     shutil.copytree(ROOT/'assets',out/'assets')
     # Resolve current anchor links to the independent canonical pages; retain archive links.
     targets={}

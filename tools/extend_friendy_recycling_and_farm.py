@@ -1,6 +1,10 @@
 """Independent pet provider sources, dated recycling report and separate farm-rental reference."""
 import json,sys,hashlib,collections,re
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 ROOT=Path(__file__).resolve().parents[1]
 FILE=ROOT/'data/store-detail-additions-20261226.json'
 P='frf:';STATUS='friendy_recycling_farm_20261226'
@@ -8,7 +12,7 @@ EXACT='store_specific_provider_reviewed';PDF='store_specific_provider_pdf_servic
 def main(base):
  d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
  d['condition_checks']=[x for x in d['condition_checks'] if not x.get('source_id','').startswith(P)]
- p=json.loads((ROOT/'data/purpose-analysis.json').read_text());m={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
+ p=read_purpose(ROOT);m={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
  sources={s['id']:s for s in d['sources']};added=set();summary=collections.Counter()
  def txt(k):return (base/(k+'.txt')).read_text()
  def source(k,ext='html',kind='direct_official_public_page_reviewed'):

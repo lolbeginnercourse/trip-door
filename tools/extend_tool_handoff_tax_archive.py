@@ -4,13 +4,17 @@ Do not treat general shop hours as service hours or historical conditions as cur
 """
 import hashlib,json,sys,re,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 ROOT=Path(__file__).resolve().parents[1]; FILE=ROOT/'data/store-detail-additions-20261226.json'
 P='tha:'; STATUS='tool_handoff_tax_archive_20261226'
 COMMON='chain_policy_for_listed_service'; HIST='dated_store_official_reference'; EXT='third_party_store_reference_not_official'; GOV='national_policy_not_store_confirmed'
 def main(src):
  d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
  sources={s['id']:s for s in d['sources']};stores={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
- matrix={(r['store_id'],r['service_id']):r for r in json.loads((ROOT/'data/purpose-analysis.json').read_text())['condition_matrix']}
+ matrix={(r['store_id'],r['service_id']):r for r in read_purpose(ROOT)['condition_matrix']}
  def txt(k):return (src/(k+'.txt')).read_text()
  def source(k,kind='direct_official_public_page_reviewed',ext='html'):
   sid=P+k

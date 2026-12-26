@@ -1,13 +1,17 @@
 """Official online-purchase takeback, current workshop and dated local examples."""
 import hashlib,json,sys,re,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json'
 STATUS='pickup_takeback_diy_20261226';P='ptd:'
 def main(src):
  d=json.loads(FILE.read_text())
  d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
  sources={s['id']:s for s in d['sources']};stores={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
- matrix={(r['store_id'],r['service_id']):r for r in json.loads((ROOT/'data/purpose-analysis.json').read_text())['condition_matrix']}
+ matrix={(r['store_id'],r['service_id']):r for r in read_purpose(ROOT)['condition_matrix']}
  def txt(k):return (src/(k+'.txt')).read_text()
  def source(k,kind='direct_official_public_page_reviewed'):
   sid=P+k
@@ -27,7 +31,7 @@ def main(src):
   if i in ('kohnan:504','kohnan:519','kohnan:644','kohnan:804','kohnan:361'):
    skip.append(i);continue
   assert name.startswith('コーナン ') and review['source_id'] in sources and review['card_source_id'] in sources
-  add(i,'store_pickup_order',order,{'carry_in':'eショップ購入品に対応する旧品の持込引取という別手続：対象品なら購入1点につき同等品1点を無料引取。領収証（会員ページから印刷・PDF保管可）または発送通知メールを用意して、引取希望品を自分で店舗へ持参。品目・個店受付可否は事前確認。受取時の同時引取、ロッカーへの持込、配送車による回収、任意の外部購入品・加工材料の持込を保証しない。'},'chain_policy_for_listed_service')
+  add(i,'store_pickup_order',order,{'carry_in':'eショップ購入品に対応する旧品の持込引取という別手続：対象品なら購入1点につき同等品1点を無料引取。領収証または発送通知メールを用意して、引取希望品を自分で店舗へ持参。品目・個店受付可否は事前確認。受取時の同時引取、ロッカーへの持込、配送車による回収、任意の外部購入品・加工材料の持込を保証しない。'},'chain_policy_for_listed_service')
   add(i,'store_pickup_order',waste,{'combination':'通販購入と旧品回収の別手続。ホームセンター業態の対象品目は工具・自転車・家具等。家電リサイクル対象機器（エアコン、洗濯機、冷蔵庫、テレビ等）は無料引取対象外。対象品目と持込店舗の受付は事前確認。受取時の同時手続は未確認。'},'chain_policy_for_listed_service')
   routes[i]=dict(counter_source_id=review['source_id'],card_source_id=review['card_source_id'])
  assert len(routes)==97

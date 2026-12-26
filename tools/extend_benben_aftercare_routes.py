@@ -1,13 +1,17 @@
 """Current BenBen service graphics, exact DCM duty evidence, distinct online/aftercare alternatives."""
 import hashlib,json,re,sys,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json';P='bar:';STATUS='benben_aftercare_routes_20261226'
 EXACT='store_specific';COMMON='chain_policy_for_listed_service';DIRECT='store_specific_official_directory'
 def main(old,src):
  d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
  sources={s['id']:s for s in d['sources']};stores={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
- matrix={(r['store_id'],r['service_id']):r for r in json.loads((ROOT/'data/purpose-analysis.json').read_text())['condition_matrix']}
+ matrix={(r['store_id'],r['service_id']):r for r in read_purpose(ROOT)['condition_matrix']}
  def norm(s):return re.sub(r'\s+','',unicodedata.normalize('NFKC',s or '')).replace('ヶ','ケ')
  def addr(s):return re.sub(r'(番地の|番地|丁目|丁|番|号|[-−ー‐?]|の|大字|字)','',norm(s).translate(str.maketrans('一二三四五六七八九','123456789')))
  def txt(k,f=src):return (f/(k+'.txt')).read_text()

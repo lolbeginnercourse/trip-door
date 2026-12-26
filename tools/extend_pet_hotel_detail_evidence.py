@@ -1,6 +1,10 @@
 """Extra branch-linked hotel/pet grooming conditions from reviewed booking resources."""
 import hashlib,json,re,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1]
 FILE=ROOT/'data/store-detail-additions-20261226.json'
@@ -11,7 +15,7 @@ def norm(s):return re.sub(r'\s+','',unicodedata.normalize('NFKC',s))
 def main():
  d=json.loads(FILE.read_text());previous={(r['store_id'],r['service_id'],f['field']) for r in d['records'] if r.get('status')==STATUS for f in r['fields']};d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[r for r in d['sources'] if not r['id'].startswith('phd:')]
  sources={s['id']:s for s in d['sources']}
- p=json.loads((ROOT/'data/purpose-analysis.json').read_text());matrix={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
+ p=read_purpose(ROOT);matrix={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
  counts={}
  def verified(sid,path):
   assert hashlib.sha256(path.read_bytes()).hexdigest()==sources[sid]['sha256'],sid

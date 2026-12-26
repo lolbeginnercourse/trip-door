@@ -1,13 +1,17 @@
 """Evidence of independently verified bicycle registration and distinct assistance routes."""
 import collections,hashlib,json,re,sys,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json';P='brs:';STATUS='bike_registration_support_20261226'
 EXACT='store_specific_official_directory';LIMIT='purpose_limited_chain_policy'
 def main(src):
  d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
  sources={s['id']:s for s in d['sources']};snap={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
- prev=json.loads((ROOT/'data/purpose-analysis.json').read_text());matrix={(r['store_id'],r['service_id']):r for r in prev['condition_matrix']}
+ prev=read_purpose(ROOT);matrix={(r['store_id'],r['service_id']):r for r in prev['condition_matrix']}
  norm=lambda x:re.sub(r'\s+','',unicodedata.normalize('NFKC',x)).replace('ヶ','ケ')
  phone=lambda x:re.sub(r'\D','',norm(x))
  def addr(x):

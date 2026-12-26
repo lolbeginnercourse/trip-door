@@ -1,6 +1,10 @@
 """Separate Rakuten direct-delivery tire route, photo booth and HELLO CYCLING evidence."""
 import collections,hashlib,json,re,sys
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 ROOT=Path(__file__).resolve().parents[1]
 FILE=ROOT/'data/store-detail-additions-20261226.json'
 P='tdpc:';STATUS='tire_delivery_photo_cycle_20261226'
@@ -9,7 +13,7 @@ REF='third_party_store_reference_not_official';DATED='dated_store_official_refer
 def main(base):
  d=json.loads(FILE.read_text());prior={tuple(x) for x in d.get('tire_delivery_photo_cycle_review',{}).get('new_keys',[])}
  d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
- p=json.loads((ROOT/'data/purpose-analysis.json').read_text());m={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
+ p=read_purpose(ROOT);m={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
  sources={s['id']:s for s in d['sources']};added=set();precision=set();counts=collections.Counter()
  def txt(k):return (base/(k+'.txt')).read_text()
  def check(k,*ts):assert all(t in txt(k) for t in ts),(k,ts)

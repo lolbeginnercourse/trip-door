@@ -1,5 +1,9 @@
 """Reviewed DCM security-desk and co-tenant evidence; preserve operator vs service scope."""
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 import json,hashlib,sys
 from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
@@ -8,7 +12,7 @@ P='securitydesk:';STATUS='security_tenant_detail_20261226'
 EXACT='store_specific_provider_reviewed';LIMITED='provider_policy_for_verified_store';DIRECT='direct_store_listing_condition';REF='third_party_store_reference_not_official'
 def main(base):
     d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
-    p=json.loads((ROOT/'data/purpose-analysis.json').read_text());m={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
+    p=read_purpose(ROOT);m={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
     sources={s['id']:s for s in d['sources']};added=set();summary=Counter()
     def txt(k):return (base/(k+'.txt')).read_text()
     def source(k,third=False):

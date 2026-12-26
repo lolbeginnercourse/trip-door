@@ -1,6 +1,10 @@
 """Explicit CAMP DEPOT item-specific pickup checks and confirmed garden routes."""
 import json,hashlib,re,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 from collections import Counter
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json';SRC=Path('/tmp/gap20')
@@ -13,7 +17,7 @@ def main():
  d=json.loads(FILE.read_text());previous={(r['store_id'],r['service_id'],f['field']) for r in d['records'] if r.get('status')==STATUS for f in r['fields']}
  d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[r for r in d['sources'] if not r['id'].startswith(P)]
  sources={r['id']:r for r in d['sources']};stores={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
- matrix={(r['store_id'],r['service_id']):r for r in json.loads((ROOT/'data/purpose-analysis.json').read_text())['condition_matrix']}
+ matrix={(r['store_id'],r['service_id']):r for r in read_purpose(ROOT)['condition_matrix']}
  counts=Counter()
  def source(k,ext='html',retrieval='direct_official_public_page_reviewed'):
   sid=P+k

@@ -1,13 +1,17 @@
 """Exact supported recycling routes, photo-booth details and fixture compatibility."""
 import hashlib,json,re,sys,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json';P='spe:';STATUS='soil_photo_equipment_20261226'
 DIRECT='store_specific_official_directory';COMMON='provider_policy_for_verified_store';LIMIT='purpose_limited_chain_policy'
 def main(src,prev):
  d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
  sources={s['id']:s for s in d['sources']};stores={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
- matrix={(r['store_id'],r['service_id']):r for r in json.loads((ROOT/'data/purpose-analysis.json').read_text())['condition_matrix']}
+ matrix={(r['store_id'],r['service_id']):r for r in read_purpose(ROOT)['condition_matrix']}
  norm=lambda s:re.sub(r'\s+','',unicodedata.normalize('NFKC',s or '')).replace('ヶ','ケ')
  addr=lambda s:re.sub(r'番地の|番地|丁目|番|号|[-−ー‐]|の|大字|字','',norm(s))
  def txt(k,f=src):return (f/(k+'.txt')).read_text()

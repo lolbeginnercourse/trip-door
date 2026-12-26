@@ -3,6 +3,7 @@ import csv,json,unittest
 from collections import Counter
 from pathlib import Path
 from html.parser import HTMLParser
+from tools.purpose_artifact import PURPOSE_JSON,purpose_bytes
 from tools.build_purpose_analysis import build,render,POS,STATUS,FIELDS,QUESTION_DEFS,QUESTION_STATUS,detail_anchor,dated_price_outcome,pickup_to_wood_cut_outcome,compact_purpose_payload,independent_farm_reference_total
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
@@ -271,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20694)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11045)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20711)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11028)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -960,7 +961,7 @@ class PurposeTests(unittest.TestCase):
                 self.assertFalse(any(k in z['listings'] and z['listings'][k]['entity_type']=='service' for j,z in self.base.items() if j!=i and z['prefecture_code']==self.base[i]['prefecture_code']))
     def test_html_and_csv_reproducibility(self):
         generated=render(self.p)
-        for k,v in generated.items():self.assertEqual((ROOT/k).read_bytes(),v.encode(),k)
+        for k,v in generated.items():self.assertEqual(purpose_bytes(ROOT) if k==PURPOSE_JSON else (ROOT/k).read_bytes(),v.encode(),k)
         for filename in ('facility-purpose-analysis.html','facility-purpose-store-matrix.html','facility-store-specific-conditions.html'):
             page=Page((ROOT/filename).read_text());self.assertIn('noindex,follow',page.robots)
         self.assertTrue(set(self.p['scenarios'])<=Page((ROOT/'facility-purpose-analysis.html').read_text()).ids)
@@ -1067,8 +1068,10 @@ class PurposeTests(unittest.TestCase):
         for i in d['routes']:
             f=m[i,'store_pickup_order']['fields']['carry_in']
             self.assertTrue(any(x.get('source_id')=='ptd:k_eshop_order' and '領収証' in x['value'] and '配送車による回収' in x['value'] and '保証しない' in x['value'] and x['scope']=='chain_policy_for_listed_service' for x in f))
-        for i in d['excluded_special_routes']+['kohnan:573']:
+        for i in ('kohnan:804','kohnan:573'):
             self.assertIn('carry_in',m[i,'store_pickup_order']['unknown_fields'])
+        for i in ('kohnan:361','kohnan:504','kohnan:519','kohnan:644'):
+            self.assertNotIn('carry_in',m[i,'store_pickup_order']['unknown_fields'])
         for r in m.values():
             if r['service_id']=='product_delivery':
                 self.assertFalse(any(x.get('source_id')=='ptd:k_eshop_order' for x in r['fields'].get('carry_in',[])))
@@ -1101,6 +1104,33 @@ class PurposeTests(unittest.TestCase):
             if i!='kohnan:89':
                 self.assertIn('equipment',m[i,'tax_free_service']['unknown_fields'])
         self.assertTrue(any('2018年10月' in x['value'] for x in m['dcm:03_3206','wood_cut']['fields']['procedure']))
+    def test_special_pickup_receipt_and_bbq_selection(self):
+        v=self.p['special_pickup_receipt_routes']
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(v['corrected_normal_ids']),97)
+        for i in v['corrected_normal_ids']:
+            f=m[i,'store_pickup_order']['fields']
+            self.assertFalse(any('会員ページから印刷・PDF保管可' in x['value'] for x in f['carry_in']))
+            self.assertTrue(any(x.get('source_id')=='spr:payment' and 'マイページ発行不可' in x['value'] for x in f['bring_items']))
+        for i in ('kohnan:504','kohnan:519'):
+            self.assertTrue(any('自転車は無料引取対象外' in x['value'] for x in m[i,'store_pickup_order']['fields']['carry_in']))
+        self.assertTrue(any('PRO向け対象品目' in x['value'] for x in m['kohnan:644','store_pickup_order']['fields']['carry_in']))
+        self.assertEqual(m['kohnan:338','store_pickup_order']['rule_ids'],['gap_k_pickup_bike'])
+        self.assertTrue(any('自転車店舗受取の別手続に限定' in x['value'] for x in m['kohnan:338','store_pickup_order']['fields']['carry_in']))
+        self.assertIn('equipment',m['kohnan:338','store_pickup_order']['unknown_fields'])
+        self.assertEqual(len(v['camp_stores']),7)
+        products=v['camp_products'];base=products['4522831024131']['stores'];weber=products['0077924148460']['stores']
+        self.assertEqual(set(base),set(v['camp_stores']))
+        self.assertTrue(all(x['selectable'] and x['displayed_price_yen']==5038 for x in base.values()))
+        self.assertEqual({i for i,x in weber.items() if not x['selectable']},{'kohnan:571','kohnan:574'})
+        for i in base:
+            r=m[i,'store_pickup_order']
+            self.assertTrue(any('BBQコンロのみ' in x['value'] and '事前確認' in x['value'] for x in r['fields']['carry_in']))
+            self.assertIn('equipment',r['unknown_fields'])
+        self.assertNotIn('kohnan:573',base)
+        self.assertIn('carry_in',m['kohnan:573','store_pickup_order']['unknown_fields'])
+        self.assertIn('carry_in',m['kohnan:804','store_pickup_order']['unknown_fields'])
+        self.assertIn('camp-bbq-takeback',Page(render(self.p)['facility-purpose-analysis.html']).ids)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:

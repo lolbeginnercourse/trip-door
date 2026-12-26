@@ -4,10 +4,10 @@ from tempfile import TemporaryDirectory
 from collections import defaultdict,deque
 from urllib.parse import urljoin,urlsplit
 from tools.build_public import build,verify,LinkCheck,DOMAIN,storefile,purposefile
-from tools.build_purpose_analysis import QUALIFIED
+from tools.build_purpose_analysis import QUALIFIED, read
+from tools.purpose_artifact import PURPOSE_JSON, PURPOSE_GZIP, purpose_bytes
 from tools.supplemental_analysis import hours_review,price_groups
 ROOT=Path(__file__).resolve().parents[1]
-def read(p):return json.loads((ROOT/p).read_text())
 class PublicBuildTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -21,6 +21,13 @@ class PublicBuildTests(unittest.TestCase):
         self.assertEqual(len(list(self.out.rglob('*.html'))),338)
         self.assertEqual(len(self.manifest['approved_pages']),0)
         self.assertFalse((self.out/'sitemap.xml').exists())
+    def test_public_purpose_json_exact_and_archive_not_exposed(self):
+        self.assertEqual((self.out/PURPOSE_JSON).read_bytes(),purpose_bytes(ROOT))
+        self.assertFalse((self.out/PURPOSE_GZIP).exists())
+        data=json.loads((self.out/PURPOSE_JSON).read_bytes())
+        self.assertEqual(data,self.p)
+        self.assertEqual(len(data['condition_matrix']),1867)
+        self.assertEqual(len(data['results']),8792)
     def test_all_current_pages_reachable(self):
         seen={'index.html'};queue=deque(seen)
         while queue:

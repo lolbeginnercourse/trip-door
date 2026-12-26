@@ -1,6 +1,10 @@
 """New official port open data, current workshop terms, exact branch and recycling details."""
 import datetime,hashlib,json,math,re,sys,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json'
 STATUS='port_workshop_20261226';EXACT='store_specific';COMMON='chain_policy_for_listed_service';PROVIDER='store_specific_provider_reviewed';DIR='store_specific_official_directory';PROVIDER_COMMON='provider_policy_for_verified_store'
@@ -8,7 +12,7 @@ def main(src,prior):
  d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith('portwork:')]
  sources={s['id']:s for s in d['sources']}
  stores={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
- matrix={(r['store_id'],r['service_id']):r for r in json.loads((ROOT/'data/purpose-analysis.json').read_text())['condition_matrix']}
+ matrix={(r['store_id'],r['service_id']):r for r in read_purpose(ROOT)['condition_matrix']}
  def norm(s):return re.sub(r'\s+','',unicodedata.normalize('NFKC',s or ''))
  def txt(k):return (src/(k+'.txt')).read_text()
  def source(k,ext='html',folder=src,title=None):

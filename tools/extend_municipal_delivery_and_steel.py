@@ -1,6 +1,10 @@
 """Scoped delivery, tax timing and paired steel-transport observations."""
 import json,sys,hashlib,collections,re,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 ROOT=Path(__file__).resolve().parents[1]
 FILE=ROOT/'data/store-detail-additions-20261226.json'
 P='mdst:'; STATUS='municipal_delivery_steel_20261226'
@@ -8,7 +12,7 @@ DIRECT='store_specific_provider_reviewed';LOCAL='dated_local_service_directory_r
 LAW='national_policy_not_store_confirmed';COL='store_co_listing_not_combination_confirmed'
 def main(base):
     d=json.loads(FILE.read_text()); d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
-    p=json.loads((ROOT/'data/purpose-analysis.json').read_text())
+    p=read_purpose(ROOT)
     m={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
     snap={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
     sources={s['id']:s for s in d['sources']}; added=set();summary=collections.Counter()

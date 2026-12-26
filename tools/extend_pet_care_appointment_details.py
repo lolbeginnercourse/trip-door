@@ -1,6 +1,10 @@
 """New provider routes and a second pass on explicitly short-care tariff conditions."""
 import collections, hashlib, json, re, sys, unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1]
 FILE=ROOT/'data/store-detail-additions-20261226.json'
@@ -16,7 +20,7 @@ def main(base):
  d['records']=[r for r in d['records'] if r.get('status')!=STATUS]
  d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
  d['condition_checks']=[q for q in d['condition_checks'] if not q.get('source_id','').startswith(P)]
- p=json.loads((ROOT/'data/purpose-analysis.json').read_text());m={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
+ p=read_purpose(ROOT);m={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
  sources={s['id']:s for s in d['sources']};done=set();counts=collections.Counter();precise=set()
  def text(k):return (base/(k+'.txt')).read_text()
  def check(k,*tokens):assert all(t in text(k) for t in tokens),(k,tokens)

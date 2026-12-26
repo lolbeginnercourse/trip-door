@@ -4,6 +4,10 @@ provider-authored plans. Do not promote lodging-only terms to short care.
 """
 import hashlib,json,re,unicodedata
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 from collections import Counter
 from lxml import html
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json'
@@ -14,7 +18,7 @@ def norm(s):return re.sub(r'\s+','',unicodedata.normalize('NFKC',s or ''))
 def main():
  d=json.loads(FILE.read_text());previous={(r['store_id'],r['service_id'],f['field']) for r in d['records'] if r.get('status')==STATUS for f in r['fields']}
  d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[r for r in d['sources'] if not r['id'].startswith('scr:')]
- sources={x['id']:x for x in d['sources']};p=json.loads((ROOT/'data/purpose-analysis.json').read_text())
+ sources={x['id']:x for x in d['sources']};p=read_purpose(ROOT)
  matrix={(r['store_id'],r['service_id']):r for r in p['condition_matrix']};stores={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
  counts=Counter()
  def source(k,folder=SRC,retrieval='direct_official_public_page_reviewed'):

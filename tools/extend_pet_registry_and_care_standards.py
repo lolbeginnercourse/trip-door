@@ -1,12 +1,16 @@
 """Exact local animal-business register rows and scoped public care standards."""
 from pathlib import Path
+if __package__:
+ from .purpose_artifact import read_purpose
+else:
+ from purpose_artifact import read_purpose
 import json,hashlib,sys,re,unicodedata,csv,io,collections
 from openpyxl import load_workbook
 ROOT=Path(__file__).resolve().parents[1];FILE=ROOT/'data/store-detail-additions-20261226.json';P='pcs:';STATUS='pet_registry_care_standards_20261226'
 EXACT='store_specific_official_directory';NATIONAL='national_policy_not_store_confirmed';HIST='dated_store_official_reference'
 def main(src,older,hosts):
  d=json.loads(FILE.read_text());d['records']=[r for r in d['records'] if r.get('status')!=STATUS];d['sources']=[s for s in d['sources'] if not s['id'].startswith(P)]
- sources={s['id']:s for s in d['sources']};p=json.loads((ROOT/'data/purpose-analysis.json').read_text());m={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
+ sources={s['id']:s for s in d['sources']};p=read_purpose(ROOT);m={(r['store_id'],r['service_id']):r for r in p['condition_matrix']}
  snap={s['store_id']:s for s in json.loads((ROOT/'data/listing-snapshot.json').read_text())['stores']}
  lic=json.loads((older/'license_matches.json').read_text())
  assert hashlib.sha256((older/'pet_licence.pdf').read_bytes()).hexdigest()==sources['licpet:pet_licence']['sha256']
