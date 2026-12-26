@@ -21373,6 +21373,94 @@
       "sha256": "6dc2ef5cc184473ba296b8e4e06054c1a41db9d28139b60f64c49096078d9002",
       "checked_jst": "2026-12-27",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "nac58:noah_qa",
+      "url": "https://www.petnoah.co.jp/qa/",
+      "title": "ノアズアーク｜京都、大阪、滋賀のペットショップ・子犬、子猫、観賞魚、小動物はノアズアークまで",
+      "sha256": "794cf32094da71cc116e3f44422d66494e000f400c14c9459b486c7f2bf38f13",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "nac58:noah_hotel",
+      "url": "https://www.petnoah.co.jp/trimming-hotel/pethotel/",
+      "title": "ノアズアーク｜京都、大阪、滋賀のペットショップ・子犬、子猫、観賞魚、小動物はノアズアークまで",
+      "sha256": "2b9415b8d4ee408fe45db033993535dea8819119813d2784263c45d39b51e7b8",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "nac58:noah_kusatsu",
+      "url": "https://www.petnoah.co.jp/kusatsu/",
+      "title": "ノアズアーク｜京都、大阪、滋賀のペットショップ・子犬、子猫、観賞魚、小動物はノアズアークまで",
+      "sha256": "a469fd07bd4e413e03c0a26c3149fef6a387e0a248e5936efe631e98721eeeef",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "nac58:noah_minoh",
+      "url": "https://www.petnoah.co.jp/minoh/",
+      "title": "ノアズアーク｜京都、大阪、滋賀のペットショップ・子犬、子猫、観賞魚、小動物はノアズアークまで",
+      "sha256": "4658abccc8f97ded7b20471f9aaabd4d1262dc4063923ee6e461b9a04131da65",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "nac58:noah_toyonaka",
+      "url": "https://www.petnoah.co.jp/toyonaka/",
+      "title": "ノアズアーク｜京都、大阪、滋賀のペットショップ・子犬、子猫、観賞魚、小動物はノアズアークまで",
+      "sha256": "6b4c94b799626dbda28d8074f85669629b50249ba4d891ca36e2570e7d83022a",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "nac58:clinic180",
+      "url": "https://ppmc.co.jp/clinic/konan-kamakura",
+      "title": "コーナン鎌倉大船どうぶつ病院",
+      "sha256": "c8c084b9a9ef297502027e9d58ae5c26728bf006db0ab9a0d7ed00feee685285",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "nac58:clinic180_open",
+      "url": "https://ppmc.co.jp/info/20240408",
+      "title": "コーナン鎌倉大船どうぶつ病院がオープンしました",
+      "sha256": "351420a39d02c6323258efcb8adaaa3ce90b2c9406e58752d90c1a1195f24781",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "nac58:clinic803",
+      "url": "https://ppmc.co.jp/clinic/konan-funabashi",
+      "title": "コーナン京葉船橋インターどうぶつ病院",
+      "sha256": "68b86f2d338c9e95da0a7e4c545c2fc707860fbd44be3b851531cbbb4cc19d94",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "nac58:clinic803_open",
+      "url": "https://ppmc.co.jp/info/20240801",
+      "title": "コーナン京葉船橋インターどうぶつ病院がオープンします",
+      "sha256": "9b406da2657b25c79cb642233e4b8e804eb972f71260d5cb29a1bd1df98860cd",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "nac58:clinic75",
+      "url": "https://ppmc.co.jp/pg/konan-uriwari/",
+      "title": "コーナン平野瓜破どうぶつ病院 | 予約優先で待たずにじっくり相談できる",
+      "sha256": "c5a2711c7ec016a4758516cb42bee43b8ce756785d1838262286ec1a50ddd440",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "nac58:host75",
+      "url": "https://map.hc-kohnan.com/shop/75",
+      "title": "コーナン 平野瓜破店の店舗・チラシ情報 | 大阪府 大阪府大阪市",
+      "sha256": "9c68fafc082298755b8e2bff2fbee7bac047bb71837991d85a67fc2ad290e369",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -244806,6 +244894,313 @@
       ],
       "price_examples": [],
       "status": "kenone_purchase_benefit_20261227"
+    },
+    {
+      "store_id": "kohnan:207",
+      "service_id": "pet_grooming",
+      "source_id": "nac58:noah_qa",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ノアズアーク共通FAQの仔犬の美容条件：同社販売の仔犬はワクチン未接種でも受付案内あり、他社で迎えた仔犬は3回以上接種済かつ獣医師のお散歩許可が条件。通常の美容利用に購入必須との意味ではなく、個店での施術・年齢等は確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:229",
+      "service_id": "pet_grooming",
+      "source_id": "nac58:noah_qa",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ノアズアーク共通FAQの仔犬の美容条件：同社販売の仔犬はワクチン未接種でも受付案内あり、他社で迎えた仔犬は3回以上接種済かつ獣医師のお散歩許可が条件。通常の美容利用に購入必須との意味ではなく、個店での施術・年齢等は確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:235",
+      "service_id": "pet_grooming",
+      "source_id": "nac58:noah_qa",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ノアズアーク共通FAQの仔犬の美容条件：同社販売の仔犬はワクチン未接種でも受付案内あり、他社で迎えた仔犬は3回以上接種済かつ獣医師のお散歩許可が条件。通常の美容利用に購入必須との意味ではなく、個店での施術・年齢等は確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:207",
+      "service_id": "pet_grooming",
+      "source_id": "nac58:noah_qa",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "提供者共通FAQでは猫は店舗により受付なし・触れない場合は受入れ不可の場合あり。初回の犬は混合ワクチン証明書等が必要で、最終接種から1年以上なら再接種後1週間より受付と案内。個店で確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_qa",
+          "source_page": null
+        },
+        {
+          "field": "eligible_user",
+          "value": "提供者FAQは草津店と門真店に限り小動物の部分美容（鳥の風切羽、うさぎの爪切り）を案内し、草津の電話077-565-6116を明記。種・状態・個店料金・受付は相談。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:207",
+      "service_id": "pet_hotel",
+      "source_id": "nac58:noah_qa",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "ノアズアーク公式FAQでは草津店・門真店に限って小動物ホテル（対象外の生体もあり）を案内し、草津店電話077-565-6116を明記。個店犬料金表とは別。種・条件・料金の確定は必要。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:207",
+      "service_id": "pet_temporary_care",
+      "source_id": "nac58:noah_qa",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "提供者FAQはホテルの当日予約なし来店で受付できない場合を案内し、時間預かりでも予約推奨。短時間利用の当日枠・予約不要・受付成立は保証しない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:207",
+      "service_id": "pet_temporary_care",
+      "source_id": "nac58:noah_kusatsu",
+      "fields": [
+        {
+          "field": "bring_items",
+          "value": "個店の時間預かり料金を併記する利用案内は初回に本人確認書類を提示し、緊急連絡先を確認する方式。短時間の個別例外は店舗確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_kusatsu",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "個店のホテル・時間預かり併記利用案内に任意の普段のフード（小分け）、玩具・毛布等の持参案内あり。短時間での給餌の有無や個別持込制限は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_kusatsu",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:229",
+      "service_id": "pet_temporary_care",
+      "source_id": "nac58:noah_qa",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "提供者FAQはホテルの当日予約なし来店で受付できない場合を案内し、時間預かりでも予約推奨。短時間利用の当日枠・予約不要・受付成立は保証しない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:229",
+      "service_id": "pet_temporary_care",
+      "source_id": "nac58:noah_minoh",
+      "fields": [
+        {
+          "field": "bring_items",
+          "value": "個店の時間預かり料金を併記する利用案内は初回に本人確認書類を提示し、緊急連絡先を確認する方式。短時間の個別例外は店舗確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_minoh",
+          "source_page": null
+        },
+        {
+          "field": "carry_in",
+          "value": "個店のホテル・時間預かり併記利用案内に任意の普段のフード（小分け）、玩具・毛布等の持参案内あり。短時間での給餌の有無や個別持込制限は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_minoh",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:207",
+      "service_id": "pet_temporary_care",
+      "source_id": "nac58:noah_hotel",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "ノアズアーク共通案内は犬の扱いに慣れたスタッフによる世話と、短時間預かりも同じ案内に掲載。具体的担当・常駐・人数は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_hotel",
+          "source_page": null
+        },
+        {
+          "field": "service_hours",
+          "value": "ノアズアーク共通の時間預かりは当日の営業時間内に預けて返却する方式。草津店ページの売場時間は平日9:30～20:00、土日祝9:00～20:00だが、ホテル受付・短時間の最終預入/返却時刻と同一とは限らない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_hotel",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:229",
+      "service_id": "pet_temporary_care",
+      "source_id": "nac58:noah_minoh",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "時間預かりとその受付時間を併記する個店利用案内では混合ワクチン未接種、噛み癖、老犬、病犬（皮膚病を含む）は受付不可。個々の状態・短時間の扱いは提供者確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_minoh",
+          "source_page": null
+        },
+        {
+          "field": "reservation",
+          "value": "時間預かり受付時間を併記する箕面店の利用案内では電話または来店で事前予約、予約なしの場合は受入れ不可の場合あり。時間預かりに限る当日枠は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:noah_minoh",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:180",
+      "service_id": "pet_hotel",
+      "source_id": "nac58:clinic180",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "併設のコーナン鎌倉大船どうぶつ病院公式に同住所・ペットプラザのホテル・美容掲載。別の診療窓口で予防医療や診察の相談も可能。ホテルの予約、接種当日の宿泊、診療と宿泊の一体提供・診療費は別確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:clinic180",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:180",
+      "service_id": "pet_hotel",
+      "source_id": "nac58:clinic180_open",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "病院開設の公式発表でもペットプラザとホテル・美容の併設を確認。共同契約や宿泊中の獣医常駐を意味しない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:clinic180_open",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:803",
+      "service_id": "pet_hotel",
+      "source_id": "nac58:clinic803",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "併設のコーナン京葉船橋インターどうぶつ病院公式に同住所・ペットプラザのホテル・美容掲載。別の診療窓口で予防医療や診察の相談も可能。ホテルの予約、接種当日の宿泊、診療と宿泊の一体提供・診療費は別確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:clinic803",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:803",
+      "service_id": "pet_hotel",
+      "source_id": "nac58:clinic803_open",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "病院開設の公式発表でもペットプラザとホテル・美容の併設を確認。共同契約や宿泊中の獣医常駐を意味しない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:clinic803_open",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:75",
+      "service_id": "pet_hotel",
+      "source_id": "nac58:clinic75",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "病院公式はコーナン平野瓜破店敷地内の別診療窓口（瓜破4-2-26）を明記。コーナン店舗案内（4-2-8）も動物病院とホテルを掲載。所在地表記差を残し、予防接種等と宿泊の個別予約・費用・ホテル受入条件は別確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:clinic75",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:75",
+      "service_id": "pet_hotel",
+      "source_id": "nac58:host75",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "コーナンの当該店舗案内にホテルと動物病院の別窓口を掲載。医療・宿泊を一体契約する制度や緊急診療保証は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "nac58:host75",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "noah_clinic_conditions_20261227"
     }
   ],
   "supplemental_services": [
@@ -272036,6 +272431,118 @@
         "provider_location": "東京都八王子市東浅川町546番地20",
         "provider_phone": "042-669-0062"
       }
+    ]
+  },
+  "noah_clinic_conditions_review": {
+    "new_keys": [
+      [
+        "kohnan:180",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:207",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:207",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:207",
+        "pet_temporary_care",
+        "bring_items"
+      ],
+      [
+        "kohnan:207",
+        "pet_temporary_care",
+        "carry_in"
+      ],
+      [
+        "kohnan:207",
+        "pet_temporary_care",
+        "same_day"
+      ],
+      [
+        "kohnan:207",
+        "pet_temporary_care",
+        "service_hours"
+      ],
+      [
+        "kohnan:207",
+        "pet_temporary_care",
+        "worker"
+      ],
+      [
+        "kohnan:229",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:229",
+        "pet_temporary_care",
+        "bring_items"
+      ],
+      [
+        "kohnan:229",
+        "pet_temporary_care",
+        "carry_in"
+      ],
+      [
+        "kohnan:229",
+        "pet_temporary_care",
+        "prohibited"
+      ],
+      [
+        "kohnan:229",
+        "pet_temporary_care",
+        "reservation"
+      ],
+      [
+        "kohnan:229",
+        "pet_temporary_care",
+        "same_day"
+      ],
+      [
+        "kohnan:235",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:75",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:803",
+        "pet_hotel",
+        "combination"
+      ]
+    ],
+    "known_field_updates": 2,
+    "source_ids": [
+      "nac58:noah_qa",
+      "nac58:noah_hotel",
+      "nac58:noah_kusatsu",
+      "nac58:noah_minoh",
+      "nac58:noah_toyonaka",
+      "nac58:clinic180",
+      "nac58:clinic180_open",
+      "nac58:clinic803",
+      "nac58:clinic803_open",
+      "nac58:clinic75",
+      "nac58:host75"
+    ],
+    "not_transferred": [
+      "小動物ホテルを短時間預かりへ転用",
+      "個別美容の購入義務",
+      "通常営業時間と最終受付の同一視",
+      "動物病院の当日予約可を宿泊へ転用",
+      "東雁来公式詳細直接503",
+      "厚別東求人直接取得失敗",
+      "木場教室開催予定なし"
     ]
   }
 }

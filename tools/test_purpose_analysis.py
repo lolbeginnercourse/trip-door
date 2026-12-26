@@ -248,6 +248,25 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(sum(r['capability_evidence']=='product_specific_pickup_candidate' for r in self.p['condition_matrix']),7)
         self.assertEqual(sum(r['capability_evidence']=='brand_policy_with_closure_notice' for r in self.p['condition_matrix']),1)
         self.assertEqual(len({r['store_id'] for r in self.p['condition_matrix']}),157)
+    def test_noah_clinic_conditions_scoped(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        r=[r for r in d['records'] if r['status']=='noah_clinic_conditions_20261227']
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(d['noah_clinic_conditions_review']['new_keys']),17)
+        self.assertEqual({v['store_id'] for v in r},{'kohnan:75','kohnan:803','kohnan:180','kohnan:207','kohnan:229','kohnan:235'})
+        self.assertTrue(all(not v['price_examples'] for v in r))
+        for i in ('kohnan:207','kohnan:229','kohnan:235'):
+            f=m[i,'pet_grooming']['fields']['purchase_condition']
+            self.assertTrue(any('通常の美容利用に購入必須との意味ではなく' in x['value'] for x in f))
+            self.assertIn('purchase_condition',m[i,'pet_hotel']['unknown_fields'])
+        for i in ('kohnan:180','kohnan:803','kohnan:75'):
+            f=m[i,'pet_hotel']['fields']['combination']
+            self.assertTrue(all(x['scope']=='provider_policy_for_verified_store' for x in f))
+            self.assertTrue(any('別確認' in x['value'] for x in f))
+        self.assertTrue(any('所在地表記差' in x['value'] for x in m['kohnan:75','pet_hotel']['fields']['combination']))
+        self.assertNotIn(('kohnan:235','pet_temporary_care'),m)
+        for i in ('kohnan:207','kohnan:229'):
+            self.assertTrue(any('受付成立は保証しない' in x['value'] for x in m[i,'pet_temporary_care']['fields']['same_day']))
     def test_kenone_purchase_benefit_only(self):
         from tools.extend_kenone_purchase_benefit import LOC
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
@@ -329,8 +348,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21417)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10322)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21434)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10305)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
