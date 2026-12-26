@@ -21941,6 +21941,142 @@
       "sha256": "7775deee205e67a3491e887ac8f29cedeb3e616ba469ffffb394e7bff8cdf4d3",
       "checked_jst": "2026-12-27",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:host338",
+      "url": "https://map.hc-kohnan.com/shop/338",
+      "title": "コーナン 足立扇店の店舗・チラシ情報 | 東京都 足立区",
+      "sha256": "5e7ca95b15600347ea9e1e05d087dc7d4d831e47bca45500d6878f86711a6904",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:hotel338",
+      "url": "https://kohnanpet-kp-lex.salon-de-one.com/booking/hotel/petplaza338",
+      "title": "ペットプラザ足立扇店｜ホテルの予約はサロンドワン",
+      "sha256": "fbf9412f867c6cc2c63b31982e23606bfe47cd6e6509338fea9b1bfaa0d28e4c",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:host805",
+      "url": "https://map.hc-kohnan.com/shop/805",
+      "title": "コーナン 松戸五香店の店舗・チラシ情報 | 千葉県 松戸市",
+      "sha256": "2b8aebcda566511864c043b89207515f982cd3a87e723045fa16bb9d47efedf3",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:hotel805",
+      "url": "https://kohnanpet-jp-ict.salon-de-one.com/booking/hotel/petplaza805",
+      "title": "ペットプラザ松戸五香店｜ホテルの予約はサロンドワン",
+      "sha256": "22605dacee37b008672378c4f4b27a09b19c0b65757eca39f5883fde6ddbf74b",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:host807",
+      "url": "https://map.hc-kohnan.com/shop/807",
+      "title": "コーナン 八王子高尾店の店舗・チラシ情報 | 東京都 八王子市",
+      "sha256": "0495787d2b4f18c41129903ecc2307dbafd59947166f026d628fbac869e9c761",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:hotel807",
+      "url": "https://kohnanpet-k1-dr.salon-de-one.com/booking/hotel/petplaza807",
+      "title": "ペットプラザ 八王子高尾｜ホテルの予約はサロンドワン",
+      "sha256": "a4ce2a99cd4ae8dfa776b8f54bb814876359c70772d85ae4616fec5f8a69e524",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:host239",
+      "url": "https://map.hc-kohnan.com/shop/239",
+      "title": "コーナン 福知山店の店舗・チラシ情報 | 京都府 福知山市",
+      "sha256": "74e9a4fde492128ba694780142dd2184d0bb8099f8db1e788cebc1fbd6271730",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:hotel239",
+      "url": "https://kohnanpet-k1-psk.salon-de-one.com/booking/hotel/petplaza239",
+      "title": "ペットプラザ福知山店｜ホテルの予約はサロンドワン",
+      "sha256": "a49643c177c067437e04a412487d39a2f95c5e4d7361d8006f8927c76c1be1f6",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:host389",
+      "url": "https://map.hc-kohnan.com/shop/389",
+      "title": "コーナン 須磨インター店の店舗・チラシ情報 | 兵庫県 神戸市",
+      "sha256": "1efdaf06b7e7148f79761aae662f841ee3b52d92d20997a78c0d099e20047454",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:hotel389",
+      "url": "https://kohnanpet-k1-dr.salon-de-one.com/booking/hotel/petplaza389",
+      "title": "ペットプラザ 須磨インター店｜ホテルの予約はサロンドワン",
+      "sha256": "174c263725e72ca12b6f184bf413ca526920c39e56bfbb5205e6f72a9b20a98f",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:hotel239pdf",
+      "url": "https://kohnanpet-k1-psk.salon-de-one.com/images/shop_thumbs/kohnanpet-k1-psk/h1_hotel_pricelist_pdf_1780879229.pdf",
+      "title": "福知山店 公式ホテル料金表",
+      "sha256": "a6019455e52a0388fffecb6cdcff07430295941b59ed6d374d0716e31950512b",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_linked_pdf_reviewed"
+    },
+    {
+      "id": "snc66:host211",
+      "url": "https://map.hc-kohnan.com/shop/211",
+      "title": "コーナン 小束山店の店舗・チラシ情報 | 兵庫県 神戸市",
+      "sha256": "be6fbf45da12d95a9daa146af41350cbbfb2a88b62762d73b3a241cb9b29ef58",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:hotel211",
+      "url": "https://kohnanpet-k1-dr.salon-de-one.com/booking/hotel/petplaza211",
+      "title": "ペットプラザ 小束山店｜ホテルの予約はサロンドワン",
+      "sha256": "1afaf8977d742479041791b1b6e23f050f885339517701bc44e68a9de7f8d0b9",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:hotel211pdf",
+      "url": "https://kohnanpet-k1-dr.salon-de-one.com/images/shop_thumbs/kohnanpet-k1-dr/h25_hotel_pricelist_pdf_1741166202.pdf",
+      "title": "小束山店 公式ホテル料金表",
+      "sha256": "2df77f51433c8abef33cca6c5b6e33b3301f2dbe313a663a6432503cb8bcd9e5",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_linked_pdf_reviewed"
+    },
+    {
+      "id": "snc66:host309",
+      "url": "https://map.hc-kohnan.com/shop/309",
+      "title": "コーナン 広島皆実町店の店舗・チラシ情報 | 広島県 広島市",
+      "sha256": "f7ef7eb223ac208667ce2fee5bd4f142dd2dcc0e954138465e71a01d66f28d05",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:hotel309",
+      "url": "https://kohnanpet-kpmr.salon-de-one.com/booking/hotel/petplaza309",
+      "title": "ペットプラザ 広島皆実町店｜ホテルの予約はサロンドワン",
+      "sha256": "5aa47f1a4f6e99c061deb252893784b018f8b957f721f07cdb64e9336611bd72",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "snc66:hotel309pdf",
+      "url": "https://kohnanpet-kpmr.salon-de-one.com/images/shop_thumbs/kohnanpet-kpmr/h1_hotel_pricelist_pdf_1741587505.pdf",
+      "title": "広島皆実町店 公式ホテル料金表",
+      "sha256": "ee397b1812a4be3596d63dc0d48e8d283b00d3f8c2dfd6a77480074e012f95b2",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_linked_pdf_reviewed"
     }
   ],
   "records": [
@@ -248799,6 +248935,150 @@
       ],
       "price_examples": [],
       "status": "current_pet_booking_routes_20261227"
+    },
+    {
+      "store_id": "kohnan:338",
+      "service_id": "pet_hotel",
+      "source_id": "snc66:hotel338",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "個店公式予約窓口の掲載条件では食事を日数分（朝・夜）小分けして持参し、おやつ・おもちゃ・ベッド等も任意持込可。オンライン予約は中断表示中で現行の店頭受付・食事管理は電話確認が必要。短時間預かりには適用を断定しない。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "snc66:hotel338",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "store_note_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:805",
+      "service_id": "pet_hotel",
+      "source_id": "snc66:hotel805",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "当該個店のホテル予約窓口は小動物・鳥類・爬虫類、中型・大型犬（8kg以上）の受入不可を明記。猫、8kg未満の犬の全個体受入を保証しない。短時間預かりへの適用は別確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "snc66:hotel805",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "store_note_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:807",
+      "service_id": "pet_hotel",
+      "source_id": "snc66:hotel807",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "当該個店の宿泊案内で普段食べているごはんと男の子用マナーベルトを持参物に列挙。持参量・おもちゃや寝具の持込可否は未確認。短時間預かりに無条件転用しない。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "snc66:hotel807",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "store_note_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:239",
+      "service_id": "pet_hotel",
+      "source_id": "snc66:hotel239",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "犬猫部門の宿泊案内は営業時間外スタッフ不在と明記し、別会社である小動物・アクア部門と区別。営業時間内の人数や夜間の監視設備・緊急時の対応は別確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "snc66:hotel239",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "store_note_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:389",
+      "service_id": "pet_hotel",
+      "source_id": "snc66:hotel389",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "個店のホテル予約窓口は預かり中のトリミング希望を直接電話で確認するよう案内。宿泊との併用を問い合わせる経路であり、同日施術・空き枠・料金は確約されない。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "snc66:hotel389",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "store_note_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:239",
+      "service_id": "pet_hotel",
+      "source_id": "snc66:hotel239pdf",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "公式個店料金表はトリミングを希望する場合に宿泊予約時の申し出を案内。実際の施術予約・料金・同日実施は個別確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "snc66:hotel239pdf",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [],
+      "status": "store_note_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:239",
+      "service_id": "pet_hotel",
+      "source_id": "snc66:hotel239pdf",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "個店公式料金表は2日以降も1泊分と同額、7泊8日以上で10%割引の利用区分を掲載。最大連泊数・長期の空室・繁忙期に割引適用されるかは未確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "snc66:hotel239pdf",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [],
+      "status": "store_note_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:211",
+      "service_id": "pet_temporary_care",
+      "source_id": "snc66:hotel211pdf",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "時間預かりと日帰りの両料金を同一ページに示す公式個店案内では、仔犬・子猫は最終ワクチン後2週間以上経過していない場合は預かり不可。短時間料金欄で大型犬・猫は取扱なしと明示。その他の個別条件・適用は店舗確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "snc66:hotel211pdf",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [],
+      "status": "store_note_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:309",
+      "service_id": "pet_temporary_care",
+      "source_id": "snc66:hotel309pdf",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "宿泊と1時間預かりを同一表に掲載した個店案内の預かり共通注意事項では、生後120日以内・ワクチン未接種、10歳以上、持病・治療・投薬中、凶暴・極端に怖がる場合等は断られる場合あり。絶対の一律禁止や短時間での例外なしとは断定しない。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "snc66:hotel309pdf",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [],
+      "status": "store_note_conditions_20261227"
     }
   ],
   "supplemental_services": [
@@ -278017,6 +278297,219 @@
       "短時間預かりへの宿泊予約フロー転用なし",
       "予約数量から同時利用・収容能力を推定しない",
       "登録事業者不一致の洲本・新居浜・上天神への共通併用転用なし"
+    ]
+  },
+  "store_note_conditions_review": {
+    "new_keys": [
+      [
+        "kohnan:211",
+        "pet_temporary_care",
+        "prohibited"
+      ],
+      [
+        "kohnan:239",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:239",
+        "pet_hotel",
+        "quantities"
+      ],
+      [
+        "kohnan:239",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:309",
+        "pet_temporary_care",
+        "prohibited"
+      ],
+      [
+        "kohnan:338",
+        "pet_hotel",
+        "carry_in"
+      ],
+      [
+        "kohnan:389",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:805",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:807",
+        "pet_hotel",
+        "carry_in"
+      ]
+    ],
+    "priority_new_keys": [
+      [
+        "kohnan:211",
+        "pet_temporary_care",
+        "prohibited"
+      ],
+      [
+        "kohnan:239",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:239",
+        "pet_hotel",
+        "quantities"
+      ],
+      [
+        "kohnan:239",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:309",
+        "pet_temporary_care",
+        "prohibited"
+      ],
+      [
+        "kohnan:338",
+        "pet_hotel",
+        "carry_in"
+      ],
+      [
+        "kohnan:389",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:805",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:807",
+        "pet_hotel",
+        "carry_in"
+      ]
+    ],
+    "verified": {
+      "snc66:host338": {
+        "hash": "5e7ca95b15600347ea9e1e05d087dc7d4d831e47bca45500d6878f86711a6904",
+        "scope": "direct_html"
+      },
+      "snc66:hotel338": {
+        "hash": "fbf9412f867c6cc2c63b31982e23606bfe47cd6e6509338fea9b1bfaa0d28e4c",
+        "scope": "direct_html",
+        "store_id": "kohnan:338",
+        "host_source": "snc66:host338",
+        "phone": "03-5691-5500",
+        "official_mapping_url": "https://kohnanpet-kp-lex.salon-de-one.com/booking/hotel/petplaza338"
+      },
+      "snc66:host805": {
+        "hash": "2b8aebcda566511864c043b89207515f982cd3a87e723045fa16bb9d47efedf3",
+        "scope": "direct_html"
+      },
+      "snc66:hotel805": {
+        "hash": "22605dacee37b008672378c4f4b27a09b19c0b65757eca39f5883fde6ddbf74b",
+        "scope": "direct_html",
+        "store_id": "kohnan:805",
+        "host_source": "snc66:host805",
+        "phone": "047-710-3377",
+        "official_mapping_url": "https://kohnanpet-jp-ict.salon-de-one.com/booking/hotel/petplaza805"
+      },
+      "snc66:host807": {
+        "hash": "0495787d2b4f18c41129903ecc2307dbafd59947166f026d628fbac869e9c761",
+        "scope": "direct_html"
+      },
+      "snc66:hotel807": {
+        "hash": "a4ce2a99cd4ae8dfa776b8f54bb814876359c70772d85ae4616fec5f8a69e524",
+        "scope": "direct_html",
+        "store_id": "kohnan:807",
+        "host_source": "snc66:host807",
+        "phone": "042-669-0062",
+        "official_mapping_url": "https://kohnanpet-k1-dr.salon-de-one.com/booking/hotel/petplaza807"
+      },
+      "snc66:host239": {
+        "hash": "74e9a4fde492128ba694780142dd2184d0bb8099f8db1e788cebc1fbd6271730",
+        "scope": "direct_html"
+      },
+      "snc66:hotel239": {
+        "hash": "a49643c177c067437e04a412487d39a2f95c5e4d7361d8006f8927c76c1be1f6",
+        "scope": "direct_html",
+        "store_id": "kohnan:239",
+        "host_source": "snc66:host239",
+        "phone": "0773-23-8123",
+        "official_mapping_url": "https://kohnanpet-k1-psk.salon-de-one.com/booking/hotel/petplaza239"
+      },
+      "snc66:host389": {
+        "hash": "1efdaf06b7e7148f79761aae662f841ee3b52d92d20997a78c0d099e20047454",
+        "scope": "direct_html"
+      },
+      "snc66:hotel389": {
+        "hash": "174c263725e72ca12b6f184bf413ca526920c39e56bfbb5205e6f72a9b20a98f",
+        "scope": "direct_html",
+        "store_id": "kohnan:389",
+        "host_source": "snc66:host389",
+        "phone": "078-754-6260",
+        "official_mapping_url": "https://kohnanpet-k1-dr.salon-de-one.com/booking/hotel/petplaza389"
+      },
+      "snc66:hotel239pdf": {
+        "hash": "a6019455e52a0388fffecb6cdcff07430295941b59ed6d374d0716e31950512b",
+        "scope": "direct_linked_pdf",
+        "store_id": "kohnan:239",
+        "phone": "0773-23-8123",
+        "linked_page": "snc66:hotel239",
+        "source_page": 2
+      },
+      "snc66:host211": {
+        "hash": "be6fbf45da12d95a9daa146af41350cbbfb2a88b62762d73b3a241cb9b29ef58",
+        "scope": "direct_html"
+      },
+      "snc66:hotel211": {
+        "hash": "1afaf8977d742479041791b1b6e23f050f885339517701bc44e68a9de7f8d0b9",
+        "scope": "direct_html",
+        "store_id": "kohnan:211",
+        "host_source": "snc66:host211",
+        "phone": "078-797-6788",
+        "official_mapping_url": "https://kohnanpet-k1-dr.salon-de-one.com/booking/hotel/petplaza211"
+      },
+      "snc66:hotel211pdf": {
+        "hash": "2df77f51433c8abef33cca6c5b6e33b3301f2dbe313a663a6432503cb8bcd9e5",
+        "scope": "direct_linked_pdf",
+        "store_id": "kohnan:211",
+        "phone": "078-797-6788",
+        "linked_page": "snc66:hotel211",
+        "source_page": 2
+      },
+      "snc66:host309": {
+        "hash": "f7ef7eb223ac208667ce2fee5bd4f142dd2dcc0e954138465e71a01d66f28d05",
+        "scope": "direct_html"
+      },
+      "snc66:hotel309": {
+        "hash": "5aa47f1a4f6e99c061deb252893784b018f8b957f721f07cdb64e9336611bd72",
+        "scope": "direct_html",
+        "store_id": "kohnan:309",
+        "host_source": "snc66:host309",
+        "phone": "082-254-6800",
+        "official_mapping_url": "https://kohnanpet-kpmr.salon-de-one.com/booking/hotel/petplaza309"
+      },
+      "snc66:hotel309pdf": {
+        "hash": "ee397b1812a4be3596d63dc0d48e8d283b00d3f8c2dfd6a77480074e012f95b2",
+        "scope": "direct_linked_pdf",
+        "store_id": "kohnan:309",
+        "phone": "082-254-6800",
+        "linked_page": "snc66:hotel309",
+        "source_page": 2
+      }
+    },
+    "excluded": [
+      "宿泊専用の食事・散歩・寝具条件を短時間預かりへ転用しない",
+      "受付終了の2013年上尾陶房募集は現在持込可の根拠にしない",
+      "円山陶房本店の持込焼成をクレイスペース各店に転用しない",
+      "写真機のグレイスアイ公開MAP228地点・ID VOX一覧・周辺写真機を同一店舗と誤認しない",
+      "一般表札・時計・古紙・工作室の共通案内と他店の実例を個店に転用しない"
     ]
   }
 }

@@ -368,8 +368,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21597)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10142)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21606)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10133)
     def test_phone_verified_tariff_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         review=d['phone_verified_tariff_review']
@@ -417,6 +417,21 @@ class PurposeTests(unittest.TestCase):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('生体購入が必須とはしない' in f['value'] for f in m['kohnan:38','pet_hotel']['fields']['purchase_condition']))
         self.assertTrue(any('犬猫ホテルの予約手続' in f['value'] for f in m['kohnan:36','pet_hotel']['fields']['procedure']))
+    def test_store_note_conditions(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        review=d['store_note_conditions_review']
+        self.assertEqual(len(review['priority_new_keys']),9)
+        self.assertEqual(review['priority_new_keys'],review['new_keys'])
+        rows=[r for r in d['records'] if r.get('status')=='store_note_conditions_20261227']
+        short=[r for r in rows if r['service_id']=='pet_temporary_care']
+        self.assertEqual({r['store_id'] for r in short},{'kohnan:211','kohnan:309'})
+        self.assertTrue(all(r['fields'][0]['field']=='prohibited' and r['fields'][0]['source_page']==2 for r in short))
+        hotel=[r for r in rows if r['service_id']=='pet_hotel']
+        self.assertEqual(len(hotel),7)
+        self.assertTrue(any(r['store_id']=='kohnan:338' and '中断' in r['fields'][0]['value'] for r in hotel))
+        self.assertTrue(any(r['store_id']=='kohnan:239' and '最大連泊数' in r['fields'][0]['value'] for r in hotel))
+        self.assertTrue(any(r['store_id']=='kohnan:239' and '営業時間外スタッフ不在' in r['fields'][0]['value'] for r in hotel))
+
     def test_current_pet_booking_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         review=d['current_pet_booking_review']
