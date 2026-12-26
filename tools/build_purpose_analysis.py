@@ -372,6 +372,7 @@ def build(evaluation_date=None):
         pet_registry_care_routes=detail.get('pet_registry_care_review',{}),
         tire_delivery_routes=detail.get('tire_delivery_routes',{}),
         nameplate_lead_time=detail.get('nameplate_lead_time_review',{}),
+        appliance_reform_routes=detail.get('appliance_reform_review',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
@@ -444,6 +445,19 @@ def render(payload):
         np=payload.get('nameplate_lead_time',{})
         if qid=='nameplate' and np.get('models'):
             out.append('<div class="card" id="nameplate-maker-lead-time"><h4>表札の製作実稼働日とカタログ別の参考価格</h4><p>'+E(np['scope'])+'。メーカー年末年始休業：2026年12月29日〜2027年1月4日。'+official_links(np['source_ids'])+'</p>'+table(['製品記号','区分','メーカー税込掲載価格','製作実稼働日','サイズ・変更条件'],[(x['model'],'・'.join(x['badges']),f"{x['price_yen']:,}円",str(x['days'])+'日',x['size']+'／'+x['detail']) for x in np['models']])+official_links([x['source_id'] for x in np['models']])+'<details><summary>DCMメーカー取扱店区分 '+str(len(np['dcm_dealers']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']]+([x['address_source_id']] if x.get('address_source_id') else []))+'</p>' for i,x in np['dcm_dealers'].items())+'</details><details><summary>コーナン・メーカー取扱店一覧照合 '+str(len(np['kohnan_directory_candidates']))+'店（比較表とは別）</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']])+'</p>' for i,x in np['kohnan_directory_candidates'].items())+'</details><p>製作初日を12/28または1/5と仮定した稼働日計算。土日、年末年始休業、1/11の祝日を除く。完成日や店頭受取の約束ではなく、校正・正式発注・出荷・配送は別。</p>'+table(['製品記号','12/28製作開始例','1/5製作開始例'],[(x['model'],x['example_dec28'],x['example_jan05']) for x in np['models']])+'</div>')
+        ar=payload.get('appliance_reform_routes',{})
+        if qid=='furniture-delivery' and ar.get('appliance_prices'):
+            out.append('<div class="card" id="appliance-delivery-installation"><h4>家具組立とは別の経路：DCM購入家電の配送・設置・接続</h4><p>'+E(ar['scope'])+'。住まいるヘルパー掲載と商品配送掲載を照合した'+str(len(ar['delivery_store_ids']))+'店についてメーカーではなくDCMの共通工賃情報を追加。</p>'+table(['品目','標準工賃（税込）','作業範囲・追加条件'],[(x['name'],'／'.join(a+' '+f"{b:,}円" for a,b in x['bands']),x['scope']) for x in ar['appliance_prices']])+official_links([x['source_id'] for x in ar['appliance_prices']])+'<p>エレベーターなし3階では税込2,200円、以降1階ごと1,100円追加（冷蔵庫・洗濯機、テレビは45インチ以上に限定）。4階のドラム式洗濯機なら標準工賃10,450円＋階上料3,300円＝13,750円の参考額。製品代、旧品リサイクル、追加作業・搬入条件は別。'+official_links(ar['stair_example']['source_ids'])+'</p></div>')
+        if qid=='remodel-home' and ar.get('reform_store_routes'):
+            labels={'clean':'ハウスクリーニング','termite':'シロアリ予防・駆除','drain':'排水管クリーニング'}
+            out.append('<div class="card" id="reform-specialty-reception"><h4>DCM工種別の受付可能店舗と回答に要する日数</h4><p>公式3工種の地域別受付一覧で'+str(len(ar['reform_store_routes']))+'店の店名・地域を照合。問い合わせへの回答は数日かかる場合があり、工事完了までの日数や即日相談の可否とは別。店頭契約経路とWeb限定提供会社の直接契約は別。'+official_links(list(ar['reform_source_ids'].values()))+'</p><details><summary>各店舗の受付工種</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E('、'.join(labels[k] for k in v))+official_links(list(v.values()))+'</p>' for i,v in ar['reform_store_routes'].items())+'</details><p>シロアリ予防は1坪（3.3㎡）税込5,980円〜、調査・見積無料。駆除・追加工事は別。</p></div>')
+            v=ar['drain_comparison']
+            out.append('<div class="card" id="drain-cleaning-scope-comparison"><h4>排水管クリーニングの作業範囲と掲載価格を比較</h4>'+table(['提供者・経路','税込標準価格','作業範囲'],[('DCM専用受付','9,900円','屋外マス・専用10mノズル／約2時間'),('コーナン専用工事','54,780円','屋内器具配管・枝管・屋外マス・本管／約2時間')])+'<p>'+E(v['scope'])+official_links([v['dcm_source_id'],*v['kohnan_source_ids']])+'</p></div>')
+            f=ar['fair']
+            out.append('<div class="card" id="reform-winter-fair-2026"><h4>2026冬のリフォームフェア：対象店舗と標準価格例</h4><p>'+E(f['through'])+'まで、選定DCMリフォーム掲載店のうち'+str(len(f['store_ids']))+'店を公式開催店一覧で照合。'+E(f['scope'])+official_links(f['source_ids'])+'</p>'+table(['製品・プラン','掲載税込価格'],[(k,f"{v:,}円") for k,v in f['prices']])+'<details><summary>対象店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+' <a href="'+E(x['flyer_url'])+'">公式掲載チラシ</a></p>' for i,x in f['store_ids'].items())+'</details></div>')
+        if qid=='welfare-rental' and ar.get('welfare_display'):
+            v=ar['welfare_display']
+            out.append('<div class="card" id="welfare-manufacturer-display"><h4>福祉用具のメーカー常設展示例</h4><p>RTワークス公式に掲載の製品型番。展示現況、試乗、購入・貸与在庫や予約の可否は要確認。石川店はメーカー掲載であり、固定比較の福祉用具サービス行を追加していません。'+official_links([v['source_id']])+'</p>'+table(['店舗','型番'],[(stores[i]['official_name'],x) for i,x in v['store_ids'].items()])+'</div>')
         special=payload.get('special_pickup_receipt_routes',{})
         if qid=='online-pickup' and special.get('camp_products'):
             out.append('<div class="card" id="camp-bbq-takeback"><h4>CAMP DEPOTでBBQコンロを受け取り、古いコンロを引き取り相談したい場合</h4><p>'+E(special['notice'])+'</p>')

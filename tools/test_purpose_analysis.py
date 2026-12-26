@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20785)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10954)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20979)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10760)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -470,7 +470,7 @@ class PurposeTests(unittest.TestCase):
         self.assertIn('背面型または隅付型',v['dcm_product_forms']['温水洗浄便座']['eligibility_gate'])
         self.assertEqual(len(v['dcm_store_routes']['dcm:03_3012']['ドアホン']['paths']),2)
         self.assertTrue(any('発行受付番号' in f['value'] for f in m['dcm:03_3012','remodeling']['fields']['bring_items']))
-        self.assertIn('same_day',m['dcm:03_3012','remodeling']['unknown_fields'])
+        self.assertTrue(any('回答まで数日' in f['value'] and '即日施工' in f['value'] for f in m['dcm:03_3012','remodeling']['fields']['same_day']))
         self.assertEqual(len(v['kohnan_area_store_matches']),21)
         self.assertEqual(len(v['kohnan_area_sources']),8)
         self.assertEqual(len(v['kohnan_product_examples']),7)
@@ -480,7 +480,7 @@ class PurposeTests(unittest.TestCase):
         self.assertIn('kohnan:803',v['kohnan_area_store_matches'])
         self.assertEqual(v['dcm_specialist_showrooms']['dcm:13_0297']['phone'],'047-413-7321')
         self.assertTrue(any('体感型空間展示' in f['value'] for f in m['dcm:13_0297','remodeling']['fields']['equipment']))
-        self.assertIn('same_day',m['dcm:13_0297','remodeling']['unknown_fields'])
+        self.assertTrue(any('回答まで数日' in f['value'] and '即日施工' in f['value'] for f in m['dcm:13_0297','remodeling']['fields']['same_day']))
         h=(ROOT/'facility-purpose-analysis.html').read_text()
         for k in ('reform-exact-product-routes','reform-kohnan-work-examples','reform-hometech'):self.assertIn('id="'+k+'"',h)
     def test_separate_benben_aftercare_and_photo_routes(self):
@@ -538,8 +538,37 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(len(d['shortcare_desk_ids']),12)
         for i in d['reform_directory_ids']:
             self.assertTrue(any('個店名・店舗コード一致' in f['value'] for f in m[i,'remodeling']['fields']['provider']))
-            self.assertIn('same_day',m[i,'remodeling']['unknown_fields'])
+            if i not in self.p['appliance_reform_routes']['reform_store_routes']:
+                self.assertIn('same_day',m[i,'remodeling']['unknown_fields'])
+            else:
+                self.assertTrue(all('即日施工' in f['value'] and f['scope']=='chain_policy_for_listed_service' for f in m[i,'remodeling']['fields']['same_day']))
             self.assertTrue(any('申込当日施工を意味しない' in f['value'] for f in m[i,'remodeling']['fields']['quantities']))
+    def test_appliance_reform_specialized_routes(self):
+        v=self.p['appliance_reform_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(v['new_keys']),194)
+        self.assertEqual(len(v['delivery_store_ids']),41)
+        self.assertEqual(len(v['reform_store_routes']),30)
+        self.assertEqual(sum('clean' in x for x in v['reform_store_routes'].values()),28)
+        self.assertEqual(sum('drain' in x for x in v['reform_store_routes'].values()),20)
+        self.assertEqual(len(v['fair']['store_ids']),33)
+        self.assertEqual(v['stair_example']['washer_drum_floor4_reference_yen'],10450+2200+1100)
+        self.assertEqual(v['drain_comparison']['dcm_yen'],9900)
+        self.assertEqual(v['drain_comparison']['kohnan_yen'],54780)
+        self.assertIn('作業範囲の相違',v['drain_comparison']['scope'])
+        for i in v['delivery_store_ids']:
+            r=m[i,'product_delivery']
+            self.assertNotIn('quantities',r['unknown_fields'])
+            self.assertTrue(any('最大搬入サイズ' in f['value'] for f in r['fields']['quantities']))
+            self.assertTrue(any(f['scope']=='chain_policy_for_listed_service' and 'アース端子' in f['value'] for f in r['fields']['equipment']))
+            self.assertNotIn('eligible_user',r['fields']) # no general customer eligibility inferred
+        for i in v['reform_store_routes']:
+            self.assertNotIn('same_day',m[i,'remodeling']['unknown_fields'])
+        for i in ('dcm:03_0137','dcm:03_3002','dcm:03_3003','dcm:03_3009'):
+            self.assertIn('same_day',m[i,'remodeling']['unknown_fields'])
+        self.assertNotIn(('dcm:03_3004','welfare_support_department'),m)
+        h=(ROOT/'facility-purpose-analysis.html').read_text()
+        for id in ('appliance-delivery-installation','reform-specialty-reception','drain-cleaning-scope-comparison','reform-winter-fair-2026','welfare-manufacturer-display'):
+            self.assertIn('id="'+id+'"',h)
     def test_pet_hotel_detail_evidence(self):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('1頭ごと' in f['value'] and f['scope']=='store_specific_provider_reviewed' for f in m['kohnan:121','pet_grooming']['fields']['quantities']))
@@ -784,7 +813,9 @@ class PurposeTests(unittest.TestCase):
         for svc,group in [('living_support','living_support'),('remodeling','remodeling')]:
             for i in v[group]:
                 self.assertTrue(any('0120-178-053' in x['value'] and '1月1日・2日' in x['value'] and '個店窓口' in x['value'] and x['scope']=='chain_policy_for_listed_service' for x in rows[i,svc]['fields']['service_hours']))
-                if svc=='remodeling':self.assertIn('same_day',rows[i,svc]['unknown_fields'])
+                if svc=='remodeling':
+                    if i not in self.p['appliance_reform_routes']['reform_store_routes']:self.assertIn('same_day',rows[i,svc]['unknown_fields'])
+                    else:self.assertTrue(any('回答まで数日' in f['value'] for f in rows[i,svc]['fields']['same_day']))
                 else:
                     self.assertTrue(any('2～3日' in f['value'] and '工事完了日ではなく' in f['value'] for f in rows[i,svc]['fields']['same_day']))
         for i in v['living_support']:
