@@ -347,6 +347,7 @@ def build(evaluation_date=None):
         evaluation_date=sc['evaluation_date'],status_definitions=STATUS,store_count=len(stores),sources=ev['sources'],rules=ev['rules'],
         scenarios=scenario_index,results=results,condition_matrix=matrix,detail_source_file=DETAIL,detail_source_count=len(detail_sources),condition_questions=questions,store_profiles=profiles,
         pickup_wood_cross_service=dict(conditional_text=pickup_wood.get('conditional_text'),source_ids=pickup_wood.get('source_ids',[]),store_ids=sorted(pickup_wood.get('stores',{}))),
+        separate_service_routes=detail.get('benben_aftercare_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -381,7 +382,11 @@ def render(payload):
           '<p>データ版 <code>'+E(payload['data_version'])+'</code></p><h2>目的を選ぶ</h2><div class="cards">']
     for qid,info in payload['scenarios'].items():
         q=info['definition'];out.append('<div class="card"><a href="#'+E(qid)+'">'+E(q['title'])+'</a></div>')
-    out.append('</div><h2 id="individual-condition-questions">個店の具体条件で絞り込む</h2><p>157店全体を比較。特定の利用条件に対する根拠のみで判定し、一般的な提供掲載や空欄から利用可否を推定しません。</p>')
+    out.append('</div>')
+    cp=payload.get('separate_service_routes',{}).get('dated_coupon_context')
+    if cp:
+        out.append('<div class="card" id="dated-kohnan-coupon"><h3>期間限定のサービス料金と会員クーポンの区別</h3><p>'+E(cp['details'])+''.join(' <a href="'+E(ds[sid]['url'])+'">公式クーポン条件</a>' for sid in cp['source_ids'])+'</p></div>')
+    out.append('<h2 id="individual-condition-questions">個店の具体条件で絞り込む</h2><p>157店全体を比較。特定の利用条件に対する根拠のみで判定し、一般的な提供掲載や空欄から利用可否を推定しません。</p>')
     for q,v in payload['condition_questions'].items():
         out.append('<section id="'+E(q)+'"><h3>'+E(v['title'])+'</h3><p>'+E(' / '.join(f"{QUESTION_STATUS[k]} {v['counts'].get(k,0)}店" for k in QUESTION_STATUS))+'。</p><ul>')
         for row in v['results']:
@@ -402,6 +407,19 @@ def render(payload):
         if qid=='online-pickup' and payload.get('pickup_wood_cross_service',{}).get('store_ids'):
             cross=payload['pickup_wood_cross_service']
             out.append('<div class="card" id="pickup-wood-cut"><h4>ネット注文した木材を受取店でカットしたい場合</h4><p>'+E(cross['conditional_text'])+'</p><p>選定店舗内で両サービスと受取カウンターを公式照合：'+str(len(cross['store_ids']))+'店。商品の在庫・加工内容・受付枠は未確定。'+''.join(' <a href="'+E(ds[sid]['url'])+'">公式条件</a>' for sid in cross['source_ids'])+'</p></div>')
+        separate=payload.get('separate_service_routes',{})
+        if qid=='bike-today' and separate.get('aftercare'):
+            k=separate['aftercare'];d=separate['dcm_aftercare']
+            out.append('<div class="card" id="bike-purchase-aftercare"><h4>新車購入時に加入するアフターケア（今日の一般修理とは別）</h4>')
+            out.append('<p><strong>コーナン：</strong>通常版1年'+E(f"{k['normal_1y_yen']:,}円")+'・3年'+E(f"{k['normal_3y_yen']:,}円")+'（税込）。ライト版は出張修理なし。搬送と出張修理を合計年'+E(k['annual_combined_call_limit'])+'回まで、無料搬送'+E(k['free_transport_km'])+'kmまで。'+E(k['details'])+'</p>')
+            out.append('<p>新車受取と修理案内が照合済みの62店のうち、店舗所在地が出張修理地域一覧に一致するのは'+E(k['matched_store_municipality_rows'])+'店（重複を除く'+E(k['unique_matched_municipalities'])+'市区町村）。防府市は一覧で確認できず、非対応とは断定しません。実際の出張先が対象か確認してください。'+''.join(' <a href="'+E(ds[sid]['url'])+'">公式案内</a>' for sid in k['source_ids'])+'</p>')
+            out.append('<details><summary>対象地域を照合した店舗と確認できない所在地</summary>'+table(['店舗','所在地','公式地域一覧との差'],[(stores[i]['official_name'],v['prefecture']+' '+v['municipality'],'市区町村掲載一致（出張先未確認）' if v['status']=='published_municipality_match' else '掲載名未確認（非対応とは限らない）') for i,v in sorted(k['stores'].items())])+'</details>')
+            out.append('<p><strong>DCM：</strong>新車購入当日のみ加入。サイクルメンテナンスパックの点検調整・工賃割引は1年。セットは工賃50%引、安心サイクリング単体20%引、安心防犯単体30%引。'+E(d['exclusions'])+'。専門自転車売場を照合した'+E(len(d['store_ids']))+'店の限定案内。'+''.join(' <a href="'+E(ds[sid]['url'])+'">公式条件</a>' for sid in d['source_ids'])+'</p></div>')
+        if qid=='photo-print' and separate.get('photo_online_alternative'):
+            v=separate['photo_online_alternative'];pr=v['size_price_example']
+            out.append('<div class="card" id="photo-online-alternative"><h4>別の手段：オンライン写真プリントを注文して店舗で受け取る</h4><p>提供事業者：'+E(v['provider'])+'。会員登録とログインが必要。'+E(v['payment'])+' '+E(v['image_conditions'])+'</p>')
+            out.append('<p>'+E(v['holiday_notice'])+' '+E(v['standard_notice'])+'。同じサイズ（L・カード・DSC・ましかく）1回の注文で1～29枚は掲載税込単価36円、30枚以上は20円。単価×枚数の参考：29枚'+E(f"{pr['example_29_yen']:,}円")+'、30枚'+E(f"{pr['example_30_yen']:,}円")+'。料金の実際の計算は注文画面で確認。</p>')
+            out.append('<p>選定2店の通常写真プリントの料金・納期・機種の根拠には採用しません。'+''.join(' <a href="'+E(ds[sid]['url'])+'">公式別経路の根拠</a>' for sid in v['source_ids'])+'</p></div>')
         if info['price_comparison']:
             pc=info['price_comparison']
             out.append('<p id="'+E(qid)+'-price"><strong>独自の料金試算：</strong>'+E(pc['comparison_label'])+'は'+E(f"{pc['difference_yen']:,}円")+'。'+E(pc['caveat'])+'</p>')
@@ -510,7 +528,7 @@ def render_store_detail(payload):
         reservation='予約',same_day='当日受付',worker='作業者',purchase_condition='購入条件',
         equipment='設備',service_hours='営業時間・受付',combination='併用',fee_scope='料金適用範囲',
         procedure='手順',bring_items='持参物',quantities='数量・時間',delivery='受取・配送',provider='提供主体')
-    scopes={'chain_staff_role_example_for_listed_service':'採用業務例・個店の受付確約なし','store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
+    scopes={'purpose_limited_chain_policy':'利用目的限定の共通制度・通常サービスとは別','chain_policy_for_listed_service':'チェーン共通案内・個店適用確認要','chain_staff_role_example_for_listed_service':'採用業務例・個店の受付確約なし','store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
         'direct_store_listing_condition':'公式店舗の掲載条件','store_registered_business_name_not_service_operator':'登録事業所名・サービス担当主体未確認',
         'provider_policy_for_verified_store':'照合済み提供者の共通案内','provider_page_not_current_directory':'公式予約一覧未掲載の公開ページ',
         'provider_price_pdf_not_current_directory':'予約一覧未掲載の公開料金表','store_specific_provider_reviewed':'個店公式受付条件・精査済み','store_specific_provider_pdf_service_reviewed':'個店PDFの該当サービス区分・精査済み','store_specific_official_directory':'個店公式案内・店舗IDと住所照合'}

@@ -197,8 +197,36 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19136)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12603)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19176)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12563)
+    def test_separate_benben_aftercare_and_photo_routes(self):
+        v=self.p['separate_service_routes']
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(v['benben_stores']),4)
+        self.assertTrue(v['benben_stores']['dcm:03_3012']['shoe_repair_explicit_exclusion'])
+        self.assertNotIn(('dcm:03_3012','shoe_repair'),m)
+        for i in ('dcm:03_3011','dcm:03_3108','dcm:03_3206'):
+            self.assertTrue(any('履き慣れた靴' in f['value'] for f in m[i,'shoe_repair']['fields']['carry_in']))
+            self.assertIn('same_day',m[i,'shoe_repair']['unknown_fields'])
+        self.assertTrue(any('バンドソー' in f['value'] for f in m['dcm:03_3011','staff_wood_processing_workshop']['fields']['equipment']))
+        self.assertIn('equipment',m['dcm:03_3011','wood_cut']['unknown_fields'])
+        self.assertEqual(v['aftercare']['matched_store_municipality_rows'],61)
+        self.assertEqual(len(v['aftercare']['stores']),62)
+        self.assertEqual(v['aftercare']['stores']['kohnan:381']['status'],'municipality_not_found_in_list')
+        self.assertFalse(v['aftercare']['lite_mobile_repair'])
+        self.assertIn('service_hours',m['kohnan:381','bike_repair']['unknown_fields'])
+        self.assertEqual(v['dcm_aftercare']['labor_discount_set_percent'],50)
+        self.assertEqual(v['dcm_aftercare']['labor_discount_security_only_percent'],30)
+        self.assertEqual(v['dcm_aftercare']['labor_discount_cycling_only_percent'],20)
+        self.assertFalse(v['photo_online_alternative']['onsite_service'])
+        self.assertEqual(v['photo_online_alternative']['store_ids'],[])
+        self.assertEqual(v['photo_online_alternative']['size_price_example']['example_30_yen'],600)
+        self.assertEqual(v['dated_coupon_context']['valid_through'],'2026-12-31')
+        for i in ('dcm:02_4563','dcm:03_0137'):
+            self.assertEqual(len(m[i,'photo_print']['unknown_fields']),17)
+        h=(ROOT/'facility-purpose-analysis.html').read_text()
+        self.assertIn('id="photo-online-alternative"',h)
+        self.assertIn('id="bike-purchase-aftercare"',h)
     def test_staff_routing_scope_and_exceptions(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['staff_repair_routing_review']
