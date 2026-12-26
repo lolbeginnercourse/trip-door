@@ -206,10 +206,13 @@ def build(out):
         body=re.sub(r'<a\b[^>]*href="(?:\.\./)?data/citation-benchmark\.csv"[^>]*>(.*?)</a>',r'\1（内部評価用、AI検索実測未実施）',body,flags=re.S)
         if relative=='index.html':
             body=body.replace('</h1>','</h1><p><a href="facility-price-label-comparison.html">地域の公開料金区分比較</a> ／ <a href="facility-search.html">店舗・利用目的・地域から検索（157店）</a> ／ <a href="method-current.html">現在の調査方法・注意事項</a></p>',1)
+        if relative=='operator.html':
+            # Generated destinations exist only in the assembled public tree.
+            body=body.replace('href="facility-analysis.html">店舗分析','href="facility-search.html">店舗検索').replace('href="method.html"','href="method-current.html"')
         write(out,relative,head(body,relative,archive=old))
     history=page('店舗分析の旧版・履歴')+['<p>ここは比較履歴のみ。最新の店舗利用条件は<a href="facility-purpose-analysis.html">現在の比較</a>へ。</p><ul>'+''.join('<li><a href="'+E(n)+'">'+E(t)+'</a></li>' for n,t in archive)+'</ul>']
     write(out,'facility-history.html',head(close(history),'facility-history.html'))
-    method=page('調査方法・データの範囲と限界')+['<p>この版は2026年12月26日に公開公式ページを取得した選定157店舗（DCM43、コーナン114）の比較記録です。特徴店舗として選定された記録集合で、全店抽出や無作為標本ではありません。全国の割合・最寄り・唯一性・予約成立を示しません。</p><h2>判定の区別</h2><p>店舗固有条件、チェーン共通条件、掲載のみ、条件不一致、根拠不足を区別します。掲載のみは調査先で、条件が合う比較候補ではありません。地域の候補順は根拠・同市区町村を優先し、距離は計算していません。</p><h2>検証と更新</h2><p>確認日と適用日を区別します。特別営業時間は取得週の記録で翌週へ転用せず、日付を越えた情報は公式で確認してください。受入・料金・営業時間は訪問前に提供者へ確認。根拠不足は利用不可ではありません。自動リンク・判定検証と実際のAI引用は別で、後者は未実施です。</p><h2>公開準備</h2><p>運営者情報、正式な訂正窓口、データ利用条件は設定待ちです。検索公開承認まで全ページをnoindexに維持しています。</p><p><a href="facility-listing-snapshot.html">根拠データ</a> ／ <a href="facility-history.html">旧版履歴</a></p>']
+    method=page('調査方法・データの範囲と限界')+['<p>この版は2026年12月26日に公開公式ページを取得した選定157店舗（DCM43、コーナン114）の比較記録です。特徴店舗として選定された記録集合で、全店抽出や無作為標本ではありません。全国の割合・最寄り・唯一性・予約成立を示しません。</p><h2>判定の区別</h2><p>店舗固有条件、チェーン共通条件、掲載のみ、条件不一致、根拠不足を区別します。掲載のみは調査先で、条件が合う比較候補ではありません。地域の候補順は根拠・同市区町村を優先し、距離は計算していません。</p><h2>検証と更新</h2><p>確認日と適用日を区別します。特別営業時間は取得週の記録で翌週へ転用せず、日付を越えた情報は公式で確認してください。受入・料金・営業時間は訪問前に提供者へ確認。根拠不足は利用不可ではありません。自動リンク・判定検証と実際のAI引用は別で、後者は未実施です。</p><h2>公開準備</h2><p>運営・編集責任者は山田亜紀です。<a href="operator.html">運営者情報と編集方針</a>を掲載しています。正式な訂正窓口、データ利用条件、プライバシーポリシーは設定待ちです。検索公開承認まで全ページをnoindexに維持しています。</p><p><a href="facility-listing-snapshot.html">根拠データ</a> ／ <a href="facility-history.html">旧版履歴</a></p>']
     write(out,'method-current.html',head(close(method),'method-current.html'))
     search=page('店舗・利用目的検索')+['<p>選定157店舗および64目的・個別条件を検索できます。候補は利用保証ではありません。</p><form id="facility-search-form"><label for="facility-query">店舗名・地域・目的</label> <input id="facility-query" type="search" placeholder="例：コーナン 福知山 ペットホテル"><button>検索</button></form><p id="facility-count" role="status"></p><ul id="facility-results"></ul><noscript>JavaScriptなしでも次の一覧から選択できます。</noscript><h2>全店舗・目的一覧</h2><ul>'+''.join('<li><a href="'+E(r['path'])+'">'+E(r['title'])+'</a></li>' for r in records)+'</ul><script src="facility-search.js" defer></script>']
     write(out,'facility-search.html',head(close(search),'facility-search.html'))
@@ -237,10 +240,25 @@ def build(out):
         if f.name.startswith('store-'):
             body=re.sub(r'href="#((?:dcm|kohnan):[^"#]+)"',lambda m:'href="'+E(storefile(m[1]))+'#'+E(m[1])+'"' if m[1] in stores else m[0],body)
         f.write_text(body)
+    # Make editorial accountability reachable from every published page, including
+    # generated store/purpose pages, using a relative static HTML link. Keep the
+    # shared large condition hub comfortably below its existing size limit.
+    for f in out.rglob('*.html'):
+        rel=f.relative_to(out)
+        link='../'*max(0,len(rel.parts)-1)+'operator.html'
+        if rel.as_posix()=='operator.html':continue
+        body=f.read_text()
+        ref='<p class="operator-ref">運営・編集責任者：山田亜紀｜<a href="'+link+'">運営者情報・編集方針</a>｜<a href="'+link+'#contact">お問い合わせ</a></p>'
+        if '</footer>' in body:
+            body=body.replace('</footer>',ref+'</footer>',1)
+        else:
+            body=body.replace('</body>','<footer class="operator-footer">'+ref+'</footer></body>',1)
+        assert ref in body,rel
+        f.write_text(body)
     # Site remains unindexed pending explicit publication review. No contradictory generic disallow.
     shutil.copyfile(ROOT/'robots.txt',out/'robots.txt')
     # This is a private candidate manifest, not a public sitemap. Approved pages are currently zero.
-    manifest={'price_label_group_count':len(prices),'dated_exception_count':sum(len(x['dated_exceptions']) for x in hours.values()),'mode':'review_noindex','candidate_pages':sorted(candidate_pages),'approved_pages':[],'blocked_by':['運営者・訂正窓口・データ利用条件未設定','公開承認未実施','実クローラー・検索掲載未検証'],'data_version':p['data_version']}
+    manifest={'price_label_group_count':len(prices),'dated_exception_count':sum(len(x['dated_exceptions']) for x in hours.values()),'mode':'review_noindex','candidate_pages':sorted(candidate_pages),'approved_pages':[],'blocked_by':['正式な訂正窓口・データ利用条件・プライバシーポリシー未設定','公開承認未実施','実クローラー・検索掲載未検証'],'data_version':p['data_version']}
     settings=read('tools/publication-settings.json')
     if settings['publication_approved']:
         # Do not infer approval, operator identity, policies or contact from private user information.

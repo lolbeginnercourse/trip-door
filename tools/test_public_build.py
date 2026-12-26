@@ -18,9 +18,31 @@ class PublicBuildTests(unittest.TestCase):
     def tearDownClass(cls):cls.temp.cleanup()
     def test_full_build_link_and_metadata(self):
         with contextlib.redirect_stdout(io.StringIO()):verify(self.out)
-        self.assertEqual(len(list(self.out.rglob('*.html'))),338)
+        self.assertEqual(len(list(self.out.rglob('*.html'))),339)
         self.assertEqual(len(self.manifest['approved_pages']),0)
         self.assertFalse((self.out/'sitemap.xml').exists())
+    def test_operator_transparency_and_contact_status(self):
+        from html.parser import HTMLParser
+        with open(self.out/'operator.html',encoding='utf-8') as f:body=f.read()
+        for token in ('山田亜紀','個人運営の独立系情報メディア','情報の確認状態','AI技術・自動化技術の活用','お問い合わせフォームは準備中です。','現在はこのサイトからお問い合わせを送信できません。'):
+            self.assertIn(token,body)
+        data=json.loads(re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>',body,re.S).group(1))
+        graph={x['@type']:x for x in data['@graph']}
+        self.assertEqual(graph['Person']['name'],'山田亜紀')
+        self.assertEqual(graph['AboutPage']['mainEntity']['@id'],graph['Person']['@id'])
+        self.assertEqual(graph['WebSite']['publisher']['@id'],graph['Person']['@id'])
+        self.assertNotIn('<form',body)
+        for f in self.out.rglob('*.html'):
+            if f.name=='operator.html':continue
+            page=f.read_text()
+            self.assertIn('運営・編集責任者：山田亜紀',page)
+            self.assertIn('operator.html#contact',page)
+        for f in ('method.html','method-current.html','index.html'):
+            self.assertIn('準備中' if f!='method-current.html' else '設定待ち',(self.out/f).read_text())
+            self.assertNotIn('運営者情報・訂正窓口は未掲載',(self.out/f).read_text())
+        self.assertEqual(read('tools/publication-settings.json')['operator_name'],'山田亜紀')
+        self.assertFalse(read('tools/publication-settings.json')['publication_approved'])
+        self.assertFalse(read('tools/publication-settings.json')['correction_contact_url'])
     def test_public_purpose_json_exact_and_archive_not_exposed(self):
         self.assertEqual((self.out/PURPOSE_JSON).read_bytes(),purpose_bytes(ROOT))
         self.assertFalse((self.out/PURPOSE_GZIP).exists())
