@@ -197,8 +197,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),18129)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),13610)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),18609)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),13130)
     def test_shortcare_reform_scopes(self):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('0138-47-3100' in f['value'] for f in m['dcm:03_3004','pet_temporary_care']['fields']['procedure']))
@@ -657,6 +657,22 @@ class PurposeTests(unittest.TestCase):
                         self.assertEqual(e['source_page'],2)
                         self.assertNotEqual(e['store_id'],'kohnan:78')
         self.assertEqual(next(r for r in self.p['condition_questions']['hotel_large_dog']['results'] if r['store_id']=='kohnan:63')['status'],'condition_excluded')
+    def test_vehicle_branch_card_scope(self):
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        def has(i,svc,field,token):
+            self.assertTrue(any(token in f['value'] for f in m[i,svc]['fields'][field]),(i,svc,field,token))
+        has('kohnan:227','truck_rental','equipment','軽トラック貸出 (90分)')
+        self.assertFalse(any('1.5t' in f['value'] for f in m['kohnan:227','truck_rental']['fields']['equipment']))
+        has('kohnan:153','truck_rental','equipment','1.5tトラック貸出 (90分)')
+        has('kohnan:100','truck_rental','provider','隣接PRO店依頼時のみ')
+        has('kohnan:803','truck_rental','equipment','1.55t')
+        has('kohnan:153','steel_cut','provider','実際の加工担当者・委託先・使用機材は未確認')
+        self.assertIn('equipment',m['kohnan:153','steel_cut']['unknown_fields'])
+        has('kohnan:227','pet_self_wash','provider','プチマリア')
+        has('kohnan:227','pet_self_wash','service_hours','日祝の9時台')
+        self.assertIn('reservation',m['kohnan:227','pet_self_wash']['unknown_fields'])
+        self.assertIn('same_day',m['kohnan:227','pet_self_wash']['unknown_fields'])
+        self.assertEqual(sum('provider' in r['fields'] for r in m.values() if r['chain']=='kohnan' and r['service_id']=='truck_rental'),104)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:
