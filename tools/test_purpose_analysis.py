@@ -172,7 +172,7 @@ class PurposeTests(unittest.TestCase):
             self.assertFalse(r['store_id']=='kohnan:327' and r['service_id']=='pet_grooming')
             for f in r['fields']:self.assertIn(f['source_id'],src)
         pp=[(r['store_id'],p) for r in d['records'] for p in r['price_examples'] if p['service_id']==r['service_id']]
-        self.assertEqual(len(pp),216)
+        self.assertEqual(len(pp),235)
         self.assertEqual(len({i for i,p in pp}),72)
         self.assertTrue(any(i=='dcm:12_0487' and p['yen']==4950 and p['unit']=='1泊' for i,p in pp))
         self.assertTrue(any(i=='kohnan:205' and p['yen']==4500 and p['unit']=='1泊2日' for i,p in pp))
@@ -183,8 +183,25 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),16380)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),15359)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),16706)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),15033)
+    def test_diy_provider_branch_and_pet_selfwash(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['diy_pet_provider_review']
+        self.assertEqual(len(v['rental_route_ids']),99)
+        self.assertEqual(len(v['labo_directory_ids']),59)
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        def has(i,svc,f,token):
+            self.assertTrue(any(token in x['value'] for x in rows[i,svc]['fields'][f]),(i,svc,f))
+        has('kohnan:229','pet_self_wash','reservation','電話予約不可')
+        has('kohnan:229','pet_self_wash','prohibited','刃物持込不可')
+        has('kohnan:222','pet_self_wash','fee_scope','660円')
+        has('kohnan:235','pet_hotel','eligible_user','矛盾')
+        has('dcm:03_3002','diy_class','procedure','今後の開催予定なし')
+        has('dcm:03_3004','diy_class','service_hours','2027/01/09')
+        has('dcm:03_3206','diy_class','fee','500円')
+        for i in v['rental_route_ids']:has(i,'tool_rental','carry_in','互換性')
+        for i in v['labo_directory_ids']:has(i,'self_workshop','provider','店舗ID一致')
     def test_pet_license_and_service_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['pet_license_provider_review']
