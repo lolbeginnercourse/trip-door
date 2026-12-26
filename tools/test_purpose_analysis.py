@@ -49,6 +49,28 @@ class PurposeTests(unittest.TestCase):
         self.assertTrue(any('差異' in f['value'] and '未確定' in f['value'] for f in n['prohibited']))
         self.assertTrue(any('1月2日・3日' in f['value'] for f in n['service_hours']))
         self.assertIn('same_day',m['dcm:02_4563','key_making']['unknown_fields'])
+    def test_municipal_delivery_steel_scopes(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        self.assertEqual(sum(d['municipal_delivery_steel_review']['added_by_scope'].values()),172)
+        self.assertEqual(d['municipal_delivery_steel_review']['added_by_scope']['store_specific_provider_reviewed'],7)
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        steel=[r for r in m.values() if r['service_id']=='steel_cut']
+        self.assertEqual(len(steel),14)
+        for r in steel:
+            self.assertTrue(any(f['scope']=='store_co_listing_not_combination_confirmed' and '未確認' in f['value'] for f in r['fields']['combination']))
+            self.assertIn('same_day',r['unknown_fields'])
+            self.assertIn('carry_in',r['unknown_fields'])
+        for r in m.values():
+            if r['service_id']=='tax_free_service':
+                self.assertTrue(any(f['scope']=='national_policy_not_store_confirmed' and '同じ日' in f['value'] for f in r['fields']['same_day']))
+                self.assertIn('service_hours',r['unknown_fields'])
+        g=m['kohnan:804','product_delivery']['fields']
+        self.assertTrue(any('高さ2m以内' in x['value'] for x in g['quantities']))
+        self.assertTrue(any('室内設置なし' in x['value'] for x in g['prohibited']))
+        self.assertIn('same_day',m['kohnan:804','product_delivery']['unknown_fields'])
+        self.assertIn('bring_items',m['kohnan:804','product_delivery']['unknown_fields'])
+        self.assertTrue(any(x['scope']=='dated_local_service_directory_reference' and '2022年8月' in x['value'] for x in m['kohnan:44','product_delivery']['fields']['same_day']))
+        self.assertTrue(any(x['scope']=='purpose_limited_chain_policy' and '通常配達の必要書類は未確認' in x['value'] for x in m['kohnan:121','product_delivery']['fields']['bring_items']))
     def test_full_matrix(self):
         self.assertEqual(len(self.p['stores']),157)
         self.assertEqual(len(self.p['scenarios']),56)
@@ -223,8 +245,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20138)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11601)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20310)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11429)
     def test_registry_quantity_and_public_care_scope(self):
         v=self.p['pet_registry_care_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertEqual(len(v['registry']),13)

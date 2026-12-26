@@ -662,7 +662,7 @@ def render_store_detail(payload):
         reservation='予約',same_day='当日受付',worker='作業者',purchase_condition='購入条件',
         equipment='設備',service_hours='営業時間・受付',combination='併用',fee_scope='料金適用範囲',
         procedure='手順',bring_items='持参物',quantities='数量・時間',delivery='受取・配送',provider='提供主体')
-    scopes={'third_party_store_reference_not_official':'外部店舗紹介の参考情報・現行公式未確認','national_policy_not_store_confirmed':'国・自治体の制度・公的利用条件（個店の受付・規約は未確認）','dated_store_official_reference':'日付付き個店公式の過去案内（現行条件未確認）','purpose_limited_chain_policy':'利用目的限定の共通制度・通常サービスとは別','chain_policy_for_listed_service':'チェーン共通案内・個店適用確認要','chain_staff_role_example_for_listed_service':'採用業務例・個店の受付確約なし','store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
+    scopes={'dated_local_service_directory_reference':'地域の公的・社協資料の掲載時点・現行個店未確認','store_co_listing_not_combination_confirmed':'個店での別サービス併記・同時利用未確認','third_party_store_reference_not_official':'外部店舗紹介の参考情報・現行公式未確認','national_policy_not_store_confirmed':'国・自治体の制度・公的利用条件（個店の受付・規約は未確認）','dated_store_official_reference':'日付付き個店公式の過去案内（現行条件未確認）','purpose_limited_chain_policy':'利用目的限定の共通制度・通常サービスとは別','chain_policy_for_listed_service':'チェーン共通案内・個店適用確認要','chain_staff_role_example_for_listed_service':'採用業務例・個店の受付確約なし','store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
         'direct_store_listing_condition':'公式店舗の掲載条件','store_registered_business_name_not_service_operator':'登録事業所名・サービス担当主体未確認',
         'provider_policy_for_verified_store':'照合済み提供者の共通案内','provider_page_not_current_directory':'公式予約一覧未掲載の公開ページ',
         'provider_price_pdf_not_current_directory':'予約一覧未掲載の公開料金表','store_specific_provider_reviewed':'個店公式受付条件・精査済み','store_specific_provider_pdf_service_reviewed':'個店PDFの該当サービス区分・精査済み','store_specific_official_directory':'個店公式案内・店舗IDと住所照合'}
@@ -705,7 +705,7 @@ def render_store_detail(payload):
                 out.append('<details id="'+E(detail_anchor(i,k))+'"><summary>'+E(labels.get(k,k))+'：'+str(len(fs))+'件の掲載根拠</summary><ul>')
                 for f in fs:
                     source=src[f['source_id']]
-                    out.append('<li>'+E(FL[f['field']])+'：'+E(f['value'])+'（'+E(scopes.get(f['scope'],f['scope']))+'） <a href="'+E(source['url']+('#page='+str(f['source_page']) if f.get('source_page') and '#' not in source['url'] else ''))+'">'+('外部参考情報' if f['scope']=='third_party_store_reference_not_official' else '公式根拠')+'</a>（確認日 '+E(source['checked_jst'])+'）'+(' p.'+E(f['source_page']) if f.get('source_page') else '（原文行 '+E(f['source_line'])+'）' if f.get('source_line') else '')+'</li>')
+                    out.append('<li>'+E(FL[f['field']])+'：'+E(f['value'])+'（'+E(scopes.get(f['scope'],f['scope']))+'） <a href="'+E(source['url']+('#page='+str(f['source_page']) if f.get('source_page') and '#' not in source['url'] else ''))+'">'+('外部参考情報' if f['scope']=='third_party_store_reference_not_official' else '地域資料（掲載時点）' if f['scope']=='dated_local_service_directory_reference' else '公式根拠')+'</a>（確認日 '+E(source['checked_jst'])+'）'+(' p.'+E(f['source_page']) if f.get('source_page') else '（原文行 '+E(f['source_line'])+'）' if f.get('source_line') else '')+'</li>')
                 out.append('</ul></details>')
         out.append('</section>')
     return close(out)

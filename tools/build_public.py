@@ -114,9 +114,9 @@ def build(out):
                         variant='（対象掲載名：'+E('、'.join(rule['raw_names']))+'）' if rule['raw_names'] else ''
                     else:
                         link=v.get('source_url','');page_num=v.get('source_page')
-                        links='<a href="'+E(link+('#page='+str(page_num) if page_num and '#' not in link else ''))+'">'+('外部参考情報 ' if scope=='third_party_store_reference_not_official' else '公式根拠 ')+E(v.get('checked_jst',row['source_checked_at']))+'</a>' if link else ''
+                        links='<a href="'+E(link+('#page='+str(page_num) if page_num and '#' not in link else ''))+'">'+('外部参考情報 ' if scope=='third_party_store_reference_not_official' else '地域資料（掲載時点） ' if scope=='dated_local_service_directory_reference' else '公式根拠 ')+E(v.get('checked_jst',row['source_checked_at']))+'</a>' if link else ''
                         variant=' PDF p.'+E(page_num) if page_num else ''
-                    label_scope='外部参考情報（現行個店公式未確認）' if scope=='third_party_store_reference_not_official' else '個店範囲' if scope in DETAIL_SCOPES else '共通・限定情報（実際の個店適用は確認要）' if scope!='store_listing_fee_marker_not_total' else '有料・無料の掲載表示のみ'
+                    label_scope='地域資料（掲載時点・現行個店未確認）' if scope=='dated_local_service_directory_reference' else '個店の別サービス併記（同時利用未確認）' if scope=='store_co_listing_not_combination_confirmed' else '外部参考情報（現行個店公式未確認）' if scope=='third_party_store_reference_not_official' else '個店範囲' if scope in DETAIL_SCOPES else '共通・限定情報（実際の個店適用は確認要）' if scope!='store_listing_fee_marker_not_total' else '有料・無料の掲載表示のみ'
                     out_html.append('<li>'+E(field_labels[field])+'：'+E(v['value'])+'〔'+E(label_scope)+'〕'+variant+' '+links+'</li>')
             out_html.append('</ul><p>根拠不足：'+E('、'.join(field_labels[x] for x in row['unknown_fields']) or 'なし（利用成立の保証ではない）')+'</p></details>')
         # Detailed evidence first, then comparative matrix. Avoid repeating the same outer ID.
