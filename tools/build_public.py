@@ -49,7 +49,9 @@ def compact_condition_stub(match,filename,title):
     # repeating the full destination URL for every condition, and retain one
     # explicit store link for no-JS readers.
     ident,body=match.groups()
-    aliases=''.join('<span id="'+E(a)+'"></span>' for a in IDS.findall(body))
+    # Empty named anchors preserve fragment navigation without a visible
+    # label or repeated URI and save six bytes per alias versus spans.
+    aliases=''.join('<a id="'+E(a)+'"></a>' for a in IDS.findall(body))
     return '<section id="'+E(ident)+'"><h2><a href="'+E(filename)+'">'+E(title)+'</a></h2>'+aliases+'</section>'
 CONDITION_REDIRECT="""<script>(function(){function follow(){var h;try{h=decodeURIComponent(location.hash.slice(1));}catch(e){return;}var m=/^(dcm|kohnan):([0-9_]+)--[a-z0-9_]+$/.exec(h);if(!m||!document.getElementById(h))return;location.replace('store-'+m[1]+'-'+m[2]+'.html#'+encodeURIComponent(h));}addEventListener('hashchange',follow);follow();})();</script>"""
 def archive_banner(body,name,snap):
