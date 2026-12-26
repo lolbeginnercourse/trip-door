@@ -18,7 +18,7 @@ POS=QUALIFIED|{'listing_only'}
 SCOPE_LABEL={'chain_policy_for_listed_service':'チェーン共通案内（掲載店舗への個別適用は確認要）',
  'store_specific_supplement':'店舗固有の専用公式案内','store_specific':'店舗固有の公式条件',
  'provider_store_specific':'対象店舗の提供主体別条件','provider_policy_not_store_confirmed':'提供主体共通規約・個店適用未確認',
- 'purpose_limited_chain_policy':'目的が限定されたチェーン共通案内','brand_common_store_candidates':'ブランド共通制度（個店確認なし）','national_policy_not_store_confirmed':'国の制度・提出先の条件（店舗運用未確認）'}
+ 'purpose_limited_chain_policy':'目的が限定されたチェーン共通案内','brand_common_store_candidates':'ブランド共通制度（個店確認なし）','national_policy_not_store_confirmed':'国・自治体の制度・公的利用条件（店舗運用未確認）'}
 QUESTION_DEFS={
  'hotel_cat':'猫を1泊預けたい',
  'hotel_large_dog':'大型犬を1泊預けたい',
@@ -350,6 +350,7 @@ def build(evaluation_date=None):
         separate_service_routes=detail.get('benben_aftercare_review',{}),
         reform_product_routes=detail.get('reform_product_route_review',{}),
         soil_photo_equipment_routes=detail.get('soil_photo_equipment_review',{}),
+        truck_road_pet_directory_routes=detail.get('truck_road_pet_directory_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -426,6 +427,25 @@ def render(payload):
             for i,x in spe['dnp_exact_hours'].items():
                 out.append('<p>'+E(stores[i]['official_name'])+'：'+E(x['published_service_hours'])+'、'+E(x['location'])+official_links([x['source_id']])+'</p>')
             out.append('<p>ME Group Japanの掲載を確認した11店について、パスポートのオンライン申請で使う写真の加工制限を別途掲載。一般撮影の禁止ではなく、提出先の適合条件です。'+official_links(spe['passport_photo_source_ids'])+'</p></div>')
+        road=payload.get('truck_road_pet_directory_routes',{})
+        if qid=='large-transport' and road.get('stores'):
+            v=road['cainz_comparison']
+            out.append('<div class="card" id="truck-public-road-conditions"><h4>購入品を自分で運ぶ場合：貸出の店舗条件と運転の公的条件を分ける</h4><p>コーナンの選定104店にトラック貸出掲載（軽103、1.5t15、1.5t超5、重複あり）。'+E(road['scope_note'])+'。警察庁は従来免許証またはマイナ免許証の携帯を案内。店頭でのマイナ免許証受付、レシート・申込書、追加料金、保険条件は個店確認。'+official_links(road['source_ids'])+'</p>')
+            out.append(table(['免許区分の例','車両総重量','最大積載量','乗車定員（上限）'],[(x['licence'],str(x['gross_under_t'])+'t未満',str(x['payload_under_t'])+'t未満',x['seats_max']) for x in road['license_table']]))
+            out.append('<p>表は上限の組合せを示し、保有免許と実車の車検証の全条件を照合するためのもの。AT等の個別限定も確認。貸出ラベルだけから普通免許可とは判断しません。積載重量・寸法・積載方法の法定制限も確認してください。</p>')
+            out.append('<p><strong>選定外の比較例・カインズ：</strong>最長'+E(v['max_minutes'])+'分、走行'+E(v['max_km'])+'kmまで。閉店'+E(v['last_acceptance_minutes_before_close'])+'分前まで受付。'+E(v['conditions'])+'。延長は前提とせず、遅延時の補償金は'+E('／'.join(z['interval']+' '+f"{z['yen']:,}円" for z in v['late_charge_yen']))+'。'+official_links([v['source_id']])+'。DCM・コーナンの規約や料金には転用しません。</p></div>')
+        if qid=='heavy-truck' and road.get('stores'):
+            out.append('<div class="card" id="truck-weight-licence-check"><h4>1.5t超の名称だけでは運転できる免許は確定しない</h4><p>個店公式の準中型以上の記載を優先し、車検証の総重量・積載量・定員と免許の限定条件で実車を確認。'+E(road['scope_note'])+official_links(road['source_ids'])+'</p><p><a href="facility-purpose-analysis.html#truck-public-road-conditions">免許区分・制限・他チェーンの別条件</a></p></div>')
+        if qid=='pet-groom' and road.get('pet_independent_pages'):
+            v=road['pet_independent_pages']
+            out.append('<div class="card" id="pet-independent-provider-list"><h4>コーワペッツの現行個店ページ14店を個別に照合</h4><p>店名・所在地・電話を照合。掲載対象動物の違いと部門営業時間を示し、個別サービス最終受付、短時間預かり、予約成立は未確認。掲載のない動物を不可と断定しません。</p>')
+            out.append('<details><summary>個別の提供者情報</summary>'+table(['店舗','提供者ページ掲載サービス','提供者店舗営業時間','問い合わせ番号'],[(x['official_name'],'／'.join(x['listed_services']) or '生体部門掲載のみ、対象サービスは別経路確認',x['provider_shop_hours'],'、'.join(x['phones'])) for x in v.values()])+'</details>')
+            out.append('<p>東大阪菱江店はコーワペッツ個店ページに小動物・観賞魚のみの掲載で、トリミング・ホテルはサービス欄未掲載。他方、コーナン公式個店とPet Plaza予約には掲載があるため、提供経路を同一視せず、実際の担当・受付を確認。同じ所在地にKEN &amp; ONEの別電話・別保管登録も確認（072-975-5333／大阪府登録第4628-2号）。個々のサービス担当や適用料金は別確認。'+official_links([v['kohnan:76']['source_id'],v['kohnan:76']['separate_registered_operator']['source_id']])+'</p><p>小牧店は犬のトリミング・ホテルについて店頭または電話予約と明記。各店舗への電話案内とPet Plazaオンライン予約経路は別の案内です。'+official_links([v['kohnan:204']['source_id'],road['kowa_hotel_search_source_id'],road['kowa_trim_search_source_id']])+'</p></div>')
+        if qid=='welfare-rental' and road.get('welfare_municipal_purchase_documents'):
+            out.append('<div class="card" id="welfare-local-purchase-application"><h4>貸与ではなく介護保険の対象福祉用具を購入する場合の自治体申請</h4><p>各市の被保険者で対象福祉用具を指定販売事業者から購入する場合の条件。通常のレンタル・店頭相談の持参物とは別。現行指定、給付決定、個店の受領委任払登録、保険者の市区町村は別確認。</p>')
+            for i,x in road['welfare_municipal_purchase_documents'].items():
+                out.append('<p>'+E(stores[i]['official_name'])+'（'+E(x['city'])+'）：'+E(x['requirements'])+official_links(x['source_ids'])+'</p>')
+            out.append('</div>')
         separate=payload.get('separate_service_routes',{})
         if qid=='bike-today' and separate.get('aftercare'):
             k=separate['aftercare'];d=separate['dcm_aftercare']
@@ -562,7 +582,7 @@ def render_store_detail(payload):
         reservation='予約',same_day='当日受付',worker='作業者',purchase_condition='購入条件',
         equipment='設備',service_hours='営業時間・受付',combination='併用',fee_scope='料金適用範囲',
         procedure='手順',bring_items='持参物',quantities='数量・時間',delivery='受取・配送',provider='提供主体')
-    scopes={'purpose_limited_chain_policy':'利用目的限定の共通制度・通常サービスとは別','chain_policy_for_listed_service':'チェーン共通案内・個店適用確認要','chain_staff_role_example_for_listed_service':'採用業務例・個店の受付確約なし','store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
+    scopes={'national_policy_not_store_confirmed':'国・自治体の制度・公的利用条件（個店の受付・規約は未確認）','purpose_limited_chain_policy':'利用目的限定の共通制度・通常サービスとは別','chain_policy_for_listed_service':'チェーン共通案内・個店適用確認要','chain_staff_role_example_for_listed_service':'採用業務例・個店の受付確約なし','store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
         'direct_store_listing_condition':'公式店舗の掲載条件','store_registered_business_name_not_service_operator':'登録事業所名・サービス担当主体未確認',
         'provider_policy_for_verified_store':'照合済み提供者の共通案内','provider_page_not_current_directory':'公式予約一覧未掲載の公開ページ',
         'provider_price_pdf_not_current_directory':'予約一覧未掲載の公開料金表','store_specific_provider_reviewed':'個店公式受付条件・精査済み','store_specific_provider_pdf_service_reviewed':'個店PDFの該当サービス区分・精査済み','store_specific_official_directory':'個店公式案内・店舗IDと住所照合'}

@@ -197,8 +197,36 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19283)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12456)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19593)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12146)
+    def test_truck_public_road_and_independent_pet_directory(self):
+        v=self.p['truck_road_pet_directory_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(v['vehicle_store_count'],104)
+        self.assertEqual(v['vehicle_label_counts'],{'軽トラック貸出 (90分)':103,'1.5tトラック貸出 (90分)':15,'1.5t超トラック貸出 (90分)':5})
+        for i,entry in v['stores'].items():
+            self.assertTrue(entry['rental_contract_conditions_unknown'])
+            r=m[i,'truck_rental']
+            for key in ('eligible_user','bring_items','prohibited'):
+                self.assertTrue(any(f['scope']=='national_policy_not_store_confirmed' for f in r['fields'][key]))
+            self.assertTrue('same_day' in r['unknown_fields'] and 'reservation' in r['unknown_fields'])
+            self.assertTrue(any('マイナ免許証の受付運用は未確認' in f['value'] for f in r['fields']['bring_items']))
+        self.assertTrue(any('準中型' in f['value'] and f['scope']=='direct_store_listing_condition' for f in m['kohnan:803','truck_rental']['fields']['eligible_user']))
+        self.assertEqual(v['license_table'][0]['gross_under_t'],3.5)
+        self.assertEqual(v['license_table'][1]['payload_under_t'],3)
+        self.assertTrue(v['cainz_comparison']['outside_fixed_stores'])
+        self.assertEqual((v['cainz_comparison']['max_minutes'],v['cainz_comparison']['max_km']),(120,80))
+        q=v['pet_independent_pages']
+        self.assertEqual(len(q),14)
+        self.assertEqual(q['kohnan:89']['listed_services'],['ワンちゃんトリミング','ネコちゃんトリミング','ワンちゃんペットホテル','ネコちゃんペットホテル'])
+        self.assertEqual(q['kohnan:76']['listed_services'],[])
+        self.assertNotEqual(q['kohnan:76']['phones'][0],q['kohnan:76']['separate_registered_operator']['phone'])
+        self.assertEqual(len(v['welfare_municipal_purchase_documents']),3)
+        for i,x in v['welfare_municipal_purchase_documents'].items():
+            self.assertTrue(x['purchase_not_rental'] and x['municipal_agent_registration_not_confirmed'])
+            self.assertTrue(any('レンタル・通常購入・初回店頭相談の必須持参品ではない' in f['value'] for f in m[i,'welfare_support_department']['fields']['bring_items']))
+            self.assertIn('reservation',m[i,'welfare_support_department']['unknown_fields'])
+        h=(ROOT/'facility-purpose-analysis.html').read_text()
+        for k in ('truck-public-road-conditions','truck-weight-licence-check','pet-independent-provider-list','welfare-local-purchase-application'):self.assertIn('id="'+k+'"',h)
     def test_soil_photo_and_fixture_evidence(self):
         v=self.p['soil_photo_equipment_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertEqual(v['dcm_online_closure']['published_jst'],'2026-12-15')
