@@ -149,8 +149,29 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),13924)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),17815)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),14123)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),17616)
+    def test_cycle_pet_conditions_provider_scoping(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        info=d['cycle_pet_review']
+        self.assertEqual(len(info['hello_stores']),14)
+        self.assertEqual(len(info['hello_official_ports']),13)
+        self.assertEqual(len(info['hello_port_price_examples']),8)
+        self.assertEqual(len(info['noll_stores']),7)
+        self.assertEqual(info['hello_port_address_conflict'],['kohnan:345'])
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        def has(i,svc,k,token,scope=None):
+            self.assertTrue(any(token in x['value'] and (scope is None or x['scope']==scope) for x in rows[i,svc]['fields'][k]),(i,svc,k,token))
+        has('kohnan:151','bike_share','fee','最初30分160円','store_specific_official_directory')
+        has('kohnan:227','bike_share','fee','2027年1月5日に改定予定','provider_policy_for_verified_store')
+        has('kohnan:101','bike_share','fee','99円/10分','provider_policy_for_verified_store')
+        has('kohnan:144','bike_share','equipment','最大駐輪5台','store_specific_official_directory')
+        self.assertFalse(any(x.get('source_id','').startswith('cycpet:') for x in rows['kohnan:831','bike_share']['fields'].get('fee',[])))
+        self.assertFalse(any(x.get('source_id')=='cycpet:hc_345' for x in rows['kohnan:345','bike_share']['fields'].get('fee',[])))
+        has('dcm:03_3207','pet_hotel','provider','旧住所表示','provider_policy_for_verified_store')
+        has('dcm:03_3108','pet_hotel','bring_items','ワクチン証明','provider_policy_for_verified_store')
+        has('dcm:03_3003','pet_grooming','service_hours','個別施術','direct_store_listing_condition')
+        self.assertFalse(any(x.get('source_id')=='direct:dcm:01_0308' for x in rows['dcm:01_0308','pet_grooming']['fields'].get('service_hours',[])))
     def test_easy_conditions_precise_daycare_and_provider(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         info=d['easy_conditions_review']
