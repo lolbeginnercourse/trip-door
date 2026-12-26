@@ -97,6 +97,34 @@
       "retrieval": "direct_official_pdf_reviewed",
       "published_date": "2026-11-11",
       "page": 1
+    },
+    "phase1-minit-key": {
+      "url": "https://www.minit.co.jp/service/key/",
+      "title": "ミスターミニット 合鍵の作製・料金",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "3030daa26fed59a8782b8d4375dfc1c615ffc6e3e352e5b0a1042159d753acca"
+    },
+    "phase1-minit-time": {
+      "url": "https://www.minit.co.jp/support/faq/key/001230/",
+      "title": "ミスターミニット 合鍵作製の所要時間FAQ",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "c494f20d0696d4b57fa945faea21047d2a8cf0233ea5e74e37d0e3198f80c915"
+    },
+    "phase1-sakai-price": {
+      "url": "https://www.hint-plusone.net/sakai/images/price_sakai.jpg",
+      "title": "プラスワン コーナン堺店の掲載料金画像",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_service_image_visually_reviewed",
+      "sha256": "ffe6e5df3ecec82cabee4bb0e25d27dc873a330721f4e5878abf586f24ced77c"
+    },
+    "phase1-gardens-wrap": {
+      "url": "https://gardens.hc-kohnan.com/service/",
+      "title": "gardens umekita 公式サービス案内（ギフトラッピング）",
+      "checked_jst": "2026-12-27",
+      "retrieval": "direct_official_public_page_reviewed",
+      "sha256": "0b4b6fd0f5f8afd4ebf9fba7e682049a7ff6f8d245ca3467bd40976f47b2be0d"
     }
   },
   "camp_contacts": {
@@ -196,7 +224,23 @@
       "ordinary_hours": "10:00〜19:00（不定休あり）",
       "phone": "072-245-5700",
       "scope": "chain_operated_specialty_desk_not_matrix",
-      "fact": "プラスワン コーナン堺店（石津北町90-3）。コーナン公式FAQでコーナン商事運営と確認。小売店本体とは別の専門受付窓口で、通常10:00〜19:00（不定休あり）、電話072-245-5700。掲載サービスの具体料金、対応鍵の種類、臨時休業、当日完了は未確認。"
+      "fact": "プラスワン コーナン堺店（石津北町90-3）。コーナン公式FAQでコーナン商事運営と確認。小売店本体とは別の専門受付窓口で、通常10:00〜19:00（不定休あり）、電話072-245-5700。掲載サービスの具体料金、対応鍵の種類、臨時休業、当日完了は未確認。",
+      "service_evidence": {
+        "duplicate-key": [
+          {
+            "source": "phase1-sakai-price",
+            "scope": "個店の公式サイト内掲載画像・適用日と税区分は未記載",
+            "fact": "合鍵全般880円〜の表示。家庭用・車などを例示し特殊キーは相談を案内。下限表示で、種類別金額・税込区分・最終料金・当日完了は未確定。"
+          }
+        ],
+        "shoe": [
+          {
+            "source": "phase1-sakai-price",
+            "scope": "個店の公式サイト内掲載画像・適用日と税区分は未記載",
+            "fact": "靴修理の掲載下限例：幅出し1,100円〜（婦人・紳士）、婦人ピンヒールかかと交換1,100円〜、婦人半張り2,420円〜、紳士半張り2,750円〜。実物と修理内容で見積。税込区分は画像上明示されていない。"
+          }
+        ]
+      }
     },
     "kohnan:279": {
       "source": "minit-kawasaki-279",
@@ -220,7 +264,21 @@
       "ordinary_hours": "毎日10:00〜13:00、14:00〜16:30、17:00〜20:00（間に休憩あり）",
       "phone": "044-589-4370",
       "scope": "separate_provider_verified_listing_not_matrix",
-      "fact": "ホームセンターコーナン川崎小田栄店1階の専門店（同じ所在地のコーナンPROとは別）。通常営業は毎日10:00〜13:00、14:00〜16:30、17:00〜20:00。電話044-589-4370。住居・事務所・店舗、自転車、車・バイク、トランスポンダーキーの複製メニュー掲載あり。個々の鍵の可否・料金・所要時間・予約は未確認。家庭用包丁研ぎの案内あり（特殊包丁は対象外、刃欠け1mm以上又は刃渡り20cm超は追加税込550円、基本料金・総額未確認）。年末年始のお知らせは12/31 18時閉店、1/1・1/2休業と掲載、年の明記がないため日付確定は要確認。"
+      "fact": "ホームセンターコーナン川崎小田栄店1階の専門店（同じ所在地のコーナンPROとは別）。通常営業は毎日10:00〜13:00、14:00〜16:30、17:00〜20:00。電話044-589-4370。住居・事務所・店舗、自転車、車・バイク、トランスポンダーキーの複製メニュー掲載あり。個々の鍵の可否・料金・所要時間・予約は未確認。家庭用包丁研ぎの案内あり（特殊包丁は対象外、刃欠け1mm以上又は刃渡り20cm超は追加税込550円、基本料金・総額未確認）。年末年始のお知らせは12/31 18時閉店、1/1・1/2休業と掲載、年の明記がないため日付確定は要確認。",
+      "service_evidence": {
+        "duplicate-key": [
+          {
+            "source": "phase1-minit-key",
+            "scope": "提供企業共通・個店での適用は要確認",
+            "fact": "元鍵を持参し店舗で依頼する共通案内。予約不要の案内あり。ただし鍵種・在庫・個店の当日作製可否は別確認。変形や折損した鍵は作製できない。"
+          },
+          {
+            "source": "phase1-minit-time",
+            "scope": "提供企業共通・個店の所要時間ではない",
+            "fact": "公式FAQの参考時間は店頭在庫で作製できる場合平均約5分、時間がかかるもの約30分、取寄せの場合2〜3週間。店舗の混雑と鍵の形状により異なり、即日保証ではない。"
+          }
+        ]
+      }
     },
     "kohnan:168": {
       "source": "plus-meinohama-168",
@@ -247,6 +305,22 @@
       "source": "toyota-silvercar-guide",
       "directory_source": "toyota-silvercar-list",
       "scope": "municipal_program_specific_not_matrix"
+    }
+  },
+  "direct_purpose_leads": {
+    "kohnan:804": {
+      "plant-wrap": {
+        "provider": "ガーデンズ うめきた gardens umekita",
+        "status": "direct_additional",
+        "reason": "店舗公式のギフトラッピングは税込300円から。サイズ・組み合わせで異なり、電話受付不可、包装・メッセージカードは指定品に限定。持参品の受付、実際の当日対応・支払総額は未確認。",
+        "service_evidence": [
+          {
+            "source": "phase1-gardens-wrap",
+            "scope": "個店公式サービス案内・元の固定集計に含まれない専用サービス",
+            "fact": "税込300円〜、サイズと組み合わせで変動。電話受付なし。ラッピング材およびカードは店舗指定。"
+          }
+        ]
+      }
     }
   }
 }

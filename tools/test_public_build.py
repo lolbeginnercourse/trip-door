@@ -133,6 +133,44 @@ class PublicBuildTests(unittest.TestCase):
         self.assertFalse(read('tools/publication-settings.json')['privacy_policy_url'])
         self.assertFalse(read('tools/publication-settings.json')['publication_approved'])
         self.assertFalse((self.out/'sitemap.xml').exists())
+    def test_evidence_slices_preserve_matrix_and_raw_records(self):
+        import hashlib
+        m=json.loads((self.out/'data/evidence-slices.json').read_text())
+        self.assertEqual(m['data_version'],self.p['data_version'])
+        self.assertEqual(len(m['records']),221)
+        self.assertEqual(sum(x['kind']=='stores' for x in m['records']),157)
+        self.assertEqual(sum(x['kind']=='purposes' for x in m['records']),64)
+        for r in m['records']:
+            data=(self.out/r['path']).read_bytes()
+            self.assertEqual(len(data),r['bytes']);self.assertEqual(hashlib.sha256(data).hexdigest(),r['sha256'])
+            x=json.loads(data);self.assertEqual(x['data_version'],self.p['data_version'])
+        for sid in self.p['stores']:
+            name=storefile(sid)
+            x=json.loads((self.out/'data/stores'/name.replace('.html','.json')).read_text())
+            self.assertEqual(x['condition_matrix'],[r for r in self.p['condition_matrix'] if r['store_id']==sid])
+            self.assertEqual(x['raw_detail_records'],[r for r in self.d['records'] if r['store_id']==sid])
+            self.assertIn('data/stores/',(self.out/name).read_text())
+        for key in self.p['scenarios']:
+            x=json.loads((self.out/'data/purposes'/purposefile(key).replace('.html','.json')).read_text())
+            self.assertEqual(x['results'],[r for r in self.p['results'] if r['scenario_id']==key])
+        self.assertLess((self.out/'store-dcm-03_3006.html').stat().st_size,200000)
+    def test_balanced_gap_queue_is_lossless_and_covers_all_stores(self):
+        from tools.condition_gap_queue import balanced_queue,summarize
+        cov,q=summarize(self.p);balanced=balanced_queue(q)
+        key=lambda r:(r['store_id'],r['service_id'],r['field'])
+        self.assertEqual(set(map(key,q)),set(map(key,balanced)))
+        self.assertEqual(len(balanced),cov['scope_counts']['no_evidence'])
+        self.assertEqual([r['priority'] for r in balanced],sorted(r['priority'] for r in balanced))
+        first=[r for r in balanced if r['priority']==0]
+        active={r['store_id'] for r in first}
+        self.assertEqual(len(set(r['store_id'] for r in first[:len(active)])),len(active))
+    def test_direct_additional_gift_wrapping(self):
+        body=(self.out/purposefile('plant-wrap')).read_text()
+        self.assertIn('個店公式の追加サービス（固定集計外）',body)
+        self.assertIn('税込300円から',body)
+        self.assertIn('電話受付不可',body)
+        self.assertIn('https://gardens.hc-kohnan.com/service/',body)
+        self.assertIn('data/stores/store-kohnan-804.json',(self.out/storefile('kohnan:804')).read_text())
     def test_public_purpose_json_exact_and_archive_not_exposed(self):
         self.assertEqual((self.out/PURPOSE_JSON).read_bytes(),purpose_bytes(ROOT))
         self.assertFalse((self.out/PURPOSE_GZIP).exists())
@@ -191,6 +229,18 @@ class PublicBuildTests(unittest.TestCase):
             self.assertIn('本体の条件集計外',hit['summary'])
         self.assertNotIn('kohnan:450',data['new_provider_leads'])
         self.assertEqual(data['new_provider_leads']['kohnan:279']['excluded_match_source'],'tenant-host-450')
+    def test_specialty_counter_purpose_is_separate_from_host(self):
+        data=read('data/supplemental-store-facts-20261226.json')
+        self.assertIn('880円〜',data['new_provider_leads']['kohnan:234']['service_evidence']['duplicate-key'][0]['fact'])
+        for purpose in ('duplicate-key','shoe','battery'):
+            text=(self.out/purposefile(purpose)).read_text()
+            self.assertIn('店舗本体とは別の専門窓口',text)
+            self.assertIn('既存157店×目的の本体条件集計外',text)
+        self.assertIn('880円〜',(self.out/purposefile('duplicate-key')).read_text())
+        self.assertIn('平均約5分',(self.out/purposefile('duplicate-key')).read_text())
+        self.assertTrue(all(x['status'] not in QUALIFIED for x in self.p['results'] if x['scenario_id']=='duplicate-key'))
+        rows=json.loads((self.out/'data/facility-search-index.json').read_text())
+        self.assertEqual(next(r for r in rows if r.get('storeId')=='kohnan:234')['tenantOutcomes']['duplicate-key']['status'],'tenant_listing')
     def test_plus_one_owned_specialty_desk_and_online_holidays(self):
         data=read('data/supplemental-store-facts-20261226.json')
         r=data['new_provider_leads']['kohnan:234']
@@ -233,6 +283,35 @@ class PublicBuildTests(unittest.TestCase):
     def test_search_examples(self):
         code="""const s=require('./tools/facility-search.js'),rows=require(process.argv[1]);for(const [q,path] of [["コーナン福知山",null],["15インチタイヤ","purpose-tire-carry15.html"],["大阪でペットホテル",null],["DCMなんば","store-dcm-02_4563.html"],["ＣＡＭＰ ＤＥＰＯＴ 大和","store-kohnan-691.html"],["自転車修理",null]]){const r=s.find(rows,q);if(!r.length||path&&!r.some(e=>e.path===path))throw Error(q);}if(s.find(rows,"絶対存在しない施設XYZ").length)throw Error("false positive");"""
         subprocess.run(['node','-e',code,str(self.out/'data/facility-search-index.json')],cwd=ROOT,check=True)
+    @unittest.skipUnless(shutil.which('node'),'Node unavailable')
+    def test_search_uses_each_purpose_and_exact_geography(self):
+        code="""const assert=require('assert'),s=require('./tools/facility-search.js'),rows=require(process.argv[1]);
+        const stores=rows.filter(x=>x.type==='店舗');assert.equal(stores.length,157);assert(stores.every(x=>Object.keys(x.outcomes).length===64));
+        const a=s.analyze(rows,'木材 持ち込み');assert.equal(a.purposeId,'own-wood');assert.equal(a.positiveCount,0);assert.equal(a.counts.condition_excluded,141);assert(a.hits.filter(x=>x.type==='店舗').every(x=>x.status==='condition_excluded'));
+        const b=s.analyze(rows,'大阪市 ペットホテル');assert.equal(b.positiveCount,7);assert(b.hits.filter(x=>x.type==='店舗').every(x=>x.municipality.startsWith('大阪市')));
+        const c=s.analyze(rows,'鳥取 木材カット');assert.equal(c.selectedRegionCount,0);assert(!c.hits.some(x=>x.type==='店舗'));
+        const d=s.analyze(rows,'東京都内で猫を一泊預けたい');assert.equal(d.purposeId,'hotel_cat');assert(d.hits.filter(x=>x.type==='店舗').every(x=>x.prefecture==='東京都'));assert.equal(d.positiveCount,1);
+        const e=s.analyze(rows,'京都府福知山市で木材を持ち込んで切ってもらいたい');assert.equal(e.purposeId,'own-wood');assert.equal(e.selectedRegionCount,1);assert.equal(e.positiveCount,0);
+        const f=s.analyze(rows,'京都府のコーナン 福知山');assert.equal(f.hits.length,1);assert(f.hits[0].chain==='kohnan'&&f.hits[0].municipality==='福知山市');
+        for(const q of ['大阪 ペットホテル 当日','ペットホテル 予約不要','木材カット 無料','猫を2泊預けたい']){const z=s.analyze(rows,q);assert(!z.hits.some(x=>s.positive.has(x.status)),q);}
+        assert(s.find(rows,'千代田区 ペットホテル').length===0);assert(s.find(rows,'東京都千代田区で猫を一泊預けたい').length===0);
+        assert(s.find(rows,'鳥取').length===0);assert(s.find(rows,'コーナン').every(x=>x.chain==='kohnan'));assert(s.find(rows,'DCM').every(x=>x.chain==='dcm'));
+        assert(s.find(rows,'自転車 パンク修理').some(x=>x.status==='listing_match'));
+        const wrap=s.analyze(rows,'大阪市 植物 ラッピング');assert.equal(wrap.purposeId,'plant-wrap');assert(wrap.hits.some(x=>x.status==='direct_additional'&&x.title.includes('うめきた')));
+        const key=s.analyze(rows,'合鍵');assert.equal(key.positiveCount,0);assert.equal(key.counts.tenant_listing,3);assert.equal(key.hits.filter(x=>x.status==='tenant_listing').length,3);
+        """
+        subprocess.run(['node','-e',code,str(self.out/'data/facility-search-index.json')],cwd=ROOT,check=True)
+        top=(self.out/'index.html').read_text()
+        self.assertIn('action="facility-search.html" method="get"',top)
+        self.assertIn('name="q"',top)
+        self.assertIn('primary-facility-search',top)
+        self.assertIn('facility-search.html#q=',(self.out/'site.js').read_text())
+        self.assertIn('URLのフラグメント',(self.out/'privacy.html').read_text())
+        self.assertIn('選定店舗',top)
+        self.assertNotIn('調査データ / DEMO',top)
+        search=(self.out/'facility-search.html').read_text()
+        for token in ('facility-result-filter','facility-prev','facility-next','条件不一致'):
+            self.assertIn(token,search)
     def test_benchmark_manual_assertions(self):
         cases=read('tools/facility-answer-benchmark.json')
         self.assertGreaterEqual(len(cases['manual_cases']),16)
