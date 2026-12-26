@@ -510,7 +510,7 @@ def render_store_detail(payload):
         reservation='予約',same_day='当日受付',worker='作業者',purchase_condition='購入条件',
         equipment='設備',service_hours='営業時間・受付',combination='併用',fee_scope='料金適用範囲',
         procedure='手順',bring_items='持参物',quantities='数量・時間',delivery='受取・配送',provider='提供主体')
-    scopes={'store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
+    scopes={'chain_staff_role_example_for_listed_service':'採用業務例・個店の受付確約なし','store_specific_provider':'個店提供者の公開案内','store_specific_provider_pdf':'個店価格表の注意事項',
         'direct_store_listing_condition':'公式店舗の掲載条件','store_registered_business_name_not_service_operator':'登録事業所名・サービス担当主体未確認',
         'provider_policy_for_verified_store':'照合済み提供者の共通案内','provider_page_not_current_directory':'公式予約一覧未掲載の公開ページ',
         'provider_price_pdf_not_current_directory':'予約一覧未掲載の公開料金表','store_specific_provider_reviewed':'個店公式受付条件・精査済み','store_specific_provider_pdf_service_reviewed':'個店PDFの該当サービス区分・精査済み','store_specific_official_directory':'個店公式案内・店舗IDと住所照合'}

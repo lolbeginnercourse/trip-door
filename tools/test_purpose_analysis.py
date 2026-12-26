@@ -197,8 +197,21 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),18954)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12785)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19136)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12603)
+    def test_staff_routing_scope_and_exceptions(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['staff_repair_routing_review']
+        self.assertEqual(len(v['routes']),177)
+        self.assertEqual(len(v['exact_jobs']),9)
+        self.assertEqual(v['skipped'],[])
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertTrue(any(f['scope']=='chain_staff_role_example_for_listed_service' for f in m['kohnan:183','key_making']['fields']['procedure']))
+        self.assertTrue(any(f['scope']=='store_specific_official_directory' and '在店は未確認' in f['value'] for f in m['kohnan:183','bike_repair']['fields']['provider']))
+        self.assertIn('reservation',m['kohnan:183','bike_repair']['unknown_fields'])
+        self.assertNotIn('kohnan:76:key_making',v['routes'])
+        self.assertIn('procedure',m['kohnan:76','key_making']['unknown_fields'])
+        self.assertTrue(all(x['card_source_id'] in {q['id'] for q in d['sources']} for x in v['routes'].values()))
     def test_shortcare_reform_scopes(self):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('0138-47-3100' in f['value'] for f in m['dcm:03_3004','pet_temporary_care']['fields']['procedure']))
