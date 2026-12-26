@@ -248,6 +248,16 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(sum(r['capability_evidence']=='product_specific_pickup_candidate' for r in self.p['condition_matrix']),7)
         self.assertEqual(sum(r['capability_evidence']=='brand_policy_with_closure_notice' for r in self.p['condition_matrix']),1)
         self.assertEqual(len({r['store_id'] for r in self.p['condition_matrix']}),157)
+    def test_editorial_dated_workshop_observations_keep_limits(self):
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for i,fs in [('kohnan:803',('same_day','quantities')),('kohnan:89',('same_day',))]:
+            r=m[i,'self_workshop']
+            for f in fs:
+                self.assertTrue(any(x.get('source_id','').startswith('ewo54:') and x['scope']=='third_party_store_reference_not_official' for x in r['fields'][f]))
+            self.assertIn('reservation',r['unknown_fields'])
+            self.assertIn('delivery',r['unknown_fields'])
+        self.assertIn('service_hours',m['kohnan:803','self_workshop']['unknown_fields'])
+        self.assertIn('reservation',m['dcm:13_0304','self_workshop']['unknown_fields'])
     def test_all_store_detail_sources(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         self.assertEqual({s['store_id'] for s in d['contexts']},set(self.base))
@@ -272,8 +282,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21358)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10381)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21361)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10378)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -1168,7 +1178,8 @@ class PurposeTests(unittest.TestCase):
         for i in d['historic_railway_stores']:
             for f in ('service_hours','quantities'):
                 self.assertTrue(all(x['scope']=='third_party_store_reference_not_official' and '2022/2/4' in x['value'] for x in m[i,'self_workshop']['fields'][f]))
-            self.assertIn('same_day',m[i,'self_workshop']['unknown_fields'])
+            if i!='kohnan:89': self.assertIn('same_day',m[i,'self_workshop']['unknown_fields'])
+            else: self.assertTrue(any(x.get('source_id')=='ewo54:harbor_blog' and x['scope']=='third_party_store_reference_not_official' for x in m[i,'self_workshop']['fields']['same_day']))
             self.assertTrue(any(x.get('source_id')=='tha:enkachi' and '現行の同時利用' in x['value'] for x in m[i,'truck_rental']['fields']['combination']))
         self.assertTrue(all(x['scope']=='dated_store_official_reference' for x in m['kohnan:89','tax_free_service']['fields']['equipment']))
         for i in d['tax_store_ids']:

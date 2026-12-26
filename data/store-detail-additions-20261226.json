@@ -21037,6 +21037,22 @@
       "sha256": "78399af4655ebe58614a6ddb6c4d42a3e8dacc253a18bcd9004973401ffc8f3a",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_bank_published_company_interview_based_dated_evaluation"
+    },
+    {
+      "id": "ewo54:bepal",
+      "url": "https://www.bepal.net/archives/630507",
+      "title": "道具いらずでDIYチャレンジ！ 初めての＂ホムセン工作室＂潜入記 | 自作・DIY 【BE-PAL】キャンプ、アウトドア、自然派生活の情報源ビーパル",
+      "sha256": "1331f81d63bd7c13d747d0c69b0bb8d5e8ee093ddc1bd4b9703757419d700f94",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_publisher_dated_firsthand_store_feature_reviewed"
+    },
+    {
+      "id": "ewo54:harbor_blog",
+      "url": "https://next-blog.net/kohnan-diylabo/",
+      "title": "【家でDIYが出来ない方必見】ホームセンターコーナンの作業スペースでローテーブルを作ってみる | NEXT BLOG",
+      "sha256": "60c45f32681c238f7ff1be9bf7c610e4b8f31d68d7bcde2b24f11965de204d51",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_personal_blog_dated_firsthand_store_visit_reviewed"
     }
   ],
   "records": [
@@ -243397,6 +243413,99 @@
       ],
       "price_examples": [],
       "status": "independent_pet_policies_20261226"
+    },
+    {
+      "store_id": "kohnan:803",
+      "service_id": "self_workshop",
+      "source_id": "ewo54:bepal",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "小学館BE-PAL 2026/2/28公開の京葉船橋インター店実地取材は、店頭購入に続いて工房で踏み台を製作し約60分で完成した例。現在の当日利用枠、待ち時間、予約要否は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ewo54:bepal"
+        },
+        {
+          "field": "quantities",
+          "value": "同2026年2月号の取材では工作スペースに特段の時間制限なしと紹介。実例は約60分。現在の時間上限・人数・機材数は店舗確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ewo54:bepal"
+        },
+        {
+          "field": "equipment",
+          "value": "同取材の実作業・写真で差し金、メジャー、ノコギリ、ドリルドライバー、ハンマー、サンダー等を確認。現在の設置・貸出可能機種、刃や消耗品は個店確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ewo54:bepal"
+        },
+        {
+          "field": "bring_items",
+          "value": "同取材ではサンドペーパーやドリルビット等の消耗品を利用者が用意と説明。現在の貸出工具と必要部材は店舗確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ewo54:bepal"
+        },
+        {
+          "field": "combination",
+          "value": "同店取材は有料木材カットと店内セルフ工作、追加部材購入を組み合わせた踏み台製作例。現在の加工寸法、同時利用枠、費用は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ewo54:bepal"
+        }
+      ],
+      "price_examples": [],
+      "status": "editorial_workshop_observations_20261226"
+    },
+    {
+      "store_id": "kohnan:89",
+      "service_id": "self_workshop",
+      "source_id": "ewo54:harbor_blog",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "2022/2/24公開の同店個人利用記録では、購入材のカット、店頭工房受付後その場でテーブルを組み立てた利用例。2026年現在の当日受付・予約条件・作業枠は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ewo54:harbor_blog"
+        },
+        {
+          "field": "procedure",
+          "value": "2022/2/24のハーバーランド店利用記録にはカウンターで受付用紙・身分証提示と工具等申込の例。現在の必要書類と受付手順を個店で確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ewo54:harbor_blog"
+        },
+        {
+          "field": "equipment",
+          "value": "同2022年の利用記録には2階奥に作業机3台、電動工具・エプロンの貸出、清掃用の掃除機の例。現在の配置・数量・機材は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ewo54:harbor_blog"
+        }
+      ],
+      "price_examples": [],
+      "status": "editorial_workshop_observations_20261226"
+    },
+    {
+      "store_id": "dcm:13_0304",
+      "service_id": "self_workshop",
+      "source_id": "ewo54:bepal",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "小学館BE-PAL 2026年2月号の唐木田店実地取材ではインパクト・ドリル・ジグソー・丸のこ・卓上ボール盤・卓上糸ノコ盤・手工具を掲載。現行機種・稼働状況・利用資格、料金は2026年11月改定の公式規定と個店を確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ewo54:bepal"
+        },
+        {
+          "field": "procedure",
+          "value": "同取材は当日購入品のみ、店頭申し込み、2時間無料枠と紹介。現行公式通常工作室の11月改定規定を優先。事前予約可否・空きは確認できず。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ewo54:bepal"
+        },
+        {
+          "field": "bring_items",
+          "value": "同店取材は電動工具、卓上機械等の先端工具を利用者準備と説明。現在の必要部材と店舗対応は要確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "ewo54:bepal"
+        }
+      ],
+      "price_examples": [],
+      "status": "editorial_workshop_observations_20261226"
     }
   ],
   "supplemental_services": [
@@ -270120,5 +270229,30 @@
       ],
       "note": "OneDo公式店・保管登録82-0376を確認。美容の体調不良や咬み癖、証明書、体格別追加料金を共通案内から確認。2025年3月の銀行企業ヒアリング評価書14/15ページによる店舗型ホテルは原則散歩なし・特徴聞取と観察指導、大型犬が難しい場合は別施設犬の牧場との連携例。現在の個店の散歩・大型犬紹介は未確認。犬の牧場の送迎料金500円〜は別施設公式の料金で当店へ適用しない。"
     }
+  },
+  "editorial_workshop_review": {
+    "new_keys": [
+      [
+        "kohnan:803",
+        "self_workshop",
+        "quantities"
+      ],
+      [
+        "kohnan:803",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "kohnan:89",
+        "self_workshop",
+        "same_day"
+      ]
+    ],
+    "known_field_updates": 8,
+    "source_ids": [
+      "ewo54:bepal",
+      "ewo54:harbor_blog"
+    ],
+    "notes": "二次資料の現地取材・体験記に限定。店頭営業時間を工房営業時間に転用せず、他店・他チェーンの予約不要条件も適用しない。"
   }
 }
