@@ -81,6 +81,22 @@
       "checked_jst": "2026-12-26",
       "sha256": "fc66f009489ab867b91ed8017fb7c10ccb314182c3d44c376cfb33b0b5e391ad",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    "toyota-silvercar-guide": {
+      "url": "https://www.city.toyota.aichi.jp/kenkoiryo/korei/1073713/1073628/1073381/1003164.html",
+      "title": "シルバーカー購入費助成事業｜豊田市",
+      "checked_jst": "2026-12-26",
+      "sha256": "889892f1b15ca9720189e4e2d60c3593f9b6aaa83bc9a8930b458a13e5d061f6",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    "toyota-silvercar-list": {
+      "url": "https://www.city.toyota.aichi.jp/_res/projects/default_project/_page_/001/003/164/r0811/01.pdf",
+      "title": "豊田市シルバーカー助成協力店舗一覧 2026-11-11",
+      "checked_jst": "2026-12-26",
+      "sha256": "00858269f9845a6e44243377dbbd1752d083990c24b857350120bbe59c383d08",
+      "retrieval": "direct_official_pdf_reviewed",
+      "published_date": "2026-11-11",
+      "page": 1
     }
   },
   "camp_contacts": {
@@ -222,6 +238,15 @@
       "phone": "092-235-3079",
       "scope": "separate_provider_verified_listing_not_matrix",
       "fact": "コーナンめいのはま店内のプラスワン（福岡市西区小戸2-1-32）。合鍵、靴・カバン・傘修理、時計電池交換、抗菌・クリーニングの掲載あり。通常10:00〜20:00、月曜・火曜定休。電話092-235-3079。鍵の種類別利用可否・料金・所要時間・予約・臨時休業は未確認。"
+    }
+  },
+  "municipal_programs": {
+    "dcm:01_0308": {
+      "title": "豊田市シルバーカー購入費助成の協力店",
+      "fact": "豊田市のシルバーカー購入費助成を利用する場合、購入前に市の決定を受ける必要があります。市の2026年11月11日協力店一覧ではDCM21豊田店（住所・電話一致）は全7地区で配達有料・家庭訪問による商品説明なしと掲載。申請には見積書と製品の形状が分かる仕様書等が必要。歩行に不安がある65歳以上で所定の要件を満たす人に対象品購入費の2分の1、上限1万円・1人1回の助成を案内。対象機種、在庫、配送料、本人の対象要件は市・店舗確認。制度固有の協力店であり、一般福祉部門の設置・利用成立とは別。",
+      "source": "toyota-silvercar-guide",
+      "directory_source": "toyota-silvercar-list",
+      "scope": "municipal_program_specific_not_matrix"
     }
   }
 }

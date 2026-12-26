@@ -183,8 +183,24 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),16905)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),14834)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),17039)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),14700)
+    def test_specialty_desk_exact_scope(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['specialty_desk_review']
+        self.assertEqual(len(v['meister_ids']),14)
+        self.assertEqual(len(v['workroom_directory_ids']),30)
+        self.assertEqual(len(v['self_workroom_ids']),18)
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertTrue(any('完全予約制' in f['value'] for f in m['dcm:02_4563','pet_microbubble_shampoo']['fields']['reservation']))
+        self.assertTrue(any('2027年1月' in f['value'] and '休止' in f['value'] for f in m['kohnan:331','laser_processing']['fields']['procedure']))
+        for i in v['locker_stop_ids']:
+            self.assertTrue(any('停止' in f['value'] and 'サービスカウンター' in f['value'] for f in m[i,'store_pickup_order']['fields']['equipment']))
+        sup=json.loads((ROOT/'data/supplemental-store-facts-20261226.json').read_text())
+        r=sup['municipal_programs']['dcm:01_0308']
+        self.assertEqual(r['scope'],'municipal_program_specific_not_matrix')
+        self.assertIn('購入前',r['fact'])
+        self.assertFalse(any(x['source_id'].startswith('toyota-silvercar') for r in d['records'] for x in r['fields']))
     def test_welfare_culture_tax_recycling(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['welfare_culture_tax_recycling_review']

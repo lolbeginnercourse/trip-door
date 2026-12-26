@@ -135,6 +135,9 @@ def build(out):
             if r.get('listed_services'):
                 host=supplemental['sources'][r['host_source']]
                 out_html.append('<p>専門窓口：'+E(r['provider'])+'。掲載サービス：'+E('、'.join(r['listed_services']))+'。<a href="'+E(host['url'])+'">本体店舗の照合根拠</a>。上記17項目集計・比較候補には含めない。店本体の営業とは別で、当日の受付や作業完了を保証しない。</p>')
+        if i in supplemental.get('municipal_programs',{}):
+            r=supplemental['municipal_programs'][i];g=supplemental['sources'][r['source']];l=supplemental['sources'][r['directory_source']]
+            out_html.append('<h2>'+E(r['title'])+'</h2><p>'+E(r['fact'])+' <a href="'+E(g['url'])+'">市の制度案内</a> <a href="'+E(l['url'])+'#page=1">市の協力店一覧（2026-11-11、1ページ）</a>。条件集計外。</p>')
         if i in supplemental['historical_leads']:
             r=supplemental['historical_leads'][i];source=supplemental['sources'][r['source']]
             out_html.append('<h2>閉店後の相談先に関する過去の案内（現在未確認）</h2><p>'+E(r['fact'])+' 2025-04-25の公式告知を検索キャッシュで確認、原ページ直接取得は404。<a href="'+E(supplemental['sources']['camp-directory']['url'])+'">現在の店舗窓口</a>へ確認が必要です。一般修理の候補には含めません。</p>')
@@ -145,6 +148,9 @@ def build(out):
         tenant=supplemental.get('new_provider_leads',{}).get(i,{})
         tenant_keywords=(' '+tenant.get('provider','')+' '+' '.join(tenant.get('listed_services',[]))+' 合カギ') if tenant.get('listed_services') else ''
         tenant_summary=' 専門窓口の掲載：'+ '、'.join(tenant['listed_services'])+'（本体の条件集計外、受付未確認）。' if tenant.get('listed_services') else ''
+        if i in supplemental.get('municipal_programs',{}):
+            tenant_keywords+=' 豊田市 シルバーカー 購入費助成 歩行補助車'
+            tenant_summary+=' 自治体制度の協力店（条件集計外）。'
         records.append({'title':st['official_name'],'path':name,'keywords':st['address']+' '+ ' '.join(v['label'] for v in sdata[i]['listings'].values())+' '+ ' '.join(sc[r['scenario_id']]['definition']['title'] for r in qualified+leads)+tenant_keywords,'summary':summary+tenant_summary,'type':'店舗'})
         if pr['individual_scope_field_cells']>=4 and len(qualified)>=2:candidate_pages.append(name)
     for i,info in {**sc,**qs}.items():
