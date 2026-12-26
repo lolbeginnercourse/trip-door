@@ -20133,6 +20133,286 @@
       "sha256": "e0fe2380567f1194ca16debb0f19f9fb7abf2bd58c49aecaa01cd832c6dd8799",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:h205",
+      "url": "https://map.hc-kohnan.com/shop/205",
+      "title": "コーナン 江東深川店の店舗・チラシ情報 | 東京都 江東区",
+      "sha256": "9daad34a6d023c2dfc09582acbf9d5013e71dcecddf8dda1ede99295b5b52b06",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:hb205",
+      "url": "https://happybell.co.jp/shop/shop_koutohukagawa/",
+      "title": "ペットプラザ 江東深川店 | HAPPY BELL（ハッピーベル）– 千葉県を中心に展開するペットショップ",
+      "sha256": "fbd1f875624f43b30a66e1bd94a08129af6df82ee9e1b57a633c8a5c9eac9425",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:lp205",
+      "url": "https://localplace.jp/t100512063/",
+      "title": "ペットプラザ江東深川店（ホテル）",
+      "sha256": "dd8c526182d39fef138dbdd2aa6930e62aeecf740cb937e22bf72eaa5c42d01e",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_booking_partner_store_profile_reviewed"
+    },
+    {
+      "id": "pwr:hb205_trim",
+      "url": "https://kohnanpet-jp-hb.salon-de-one.com/booking/trimming/petplaza205",
+      "title": "ペットプラザ 江東深川店｜トリミングの予約はサロンドワン",
+      "sha256": "e50f058754ee00318ff9853206754f064c4a5ea4a6e9d703f418520f0fa7f640",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:hb205_hotel",
+      "url": "https://kohnanpet-jp-hb.salon-de-one.com/booking/hotel/petplaza205",
+      "title": "ペットプラザ 江東深川店｜ホテルの予約はサロンドワン",
+      "sha256": "573ec82505ead5f785a15f3799a61165367b8c0788e780714e294d37c5ce2255",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:h248",
+      "url": "https://map.hc-kohnan.com/shop/248",
+      "title": "コーナン 吉川栄町店の店舗・チラシ情報 | 埼玉県 吉川市",
+      "sha256": "ff1d50adbee9fa4e5c0977e747220c9af700a0e566fb5336ccfb4257a6c1327f",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:hb248",
+      "url": "https://happybell.co.jp/shop/shop_yoshikawa/",
+      "title": "ペットプラザ 吉川栄町店 | HAPPY BELL（ハッピーベル）– 千葉県を中心に展開するペットショップ",
+      "sha256": "45bc3422f9bb4cdcb3805c4e5dff7333e0fc92ff8bf012483ba2efb10347586a",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:lp248",
+      "url": "https://localplace.jp/t100512064/",
+      "title": "ペットプラザ吉川栄町店(ホテル)",
+      "sha256": "9633bb1e5d0b4d2593846a7458ee4ce1f2067881912ca898341915169b80dfdb",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_booking_partner_store_profile_reviewed"
+    },
+    {
+      "id": "pwr:hb248_trim",
+      "url": "https://kohnanpet-jp-hb.salon-de-one.com/booking/trimming/petplaza248",
+      "title": "ペットプラザ 吉川栄町店｜トリミングの予約はサロンドワン",
+      "sha256": "e7e7223c93d130446bdd90aa4df5435f4c74541792eeb5082a14d5b3f0604c5e",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:hb248_hotel",
+      "url": "https://kohnanpet-jp-hb.salon-de-one.com/booking/hotel/petplaza248",
+      "title": "ペットプラザ 吉川栄町店｜ホテルの予約はサロンドワン",
+      "sha256": "09ccfbef8e4abceed75787b77e00ead2c6989fb1d45af13906f54da4b9df8f3f",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:h253",
+      "url": "https://map.hc-kohnan.com/shop/253",
+      "title": "コーナン 港北インター店の店舗・チラシ情報 | 神奈川県 横浜市",
+      "sha256": "c5884d2428ad80b182fe10d78f82617f775c458ca8d2f1c02b704f5b380ce41b",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:hb253",
+      "url": "https://happybell.co.jp/shop/shop_kouhoku/",
+      "title": "ハッピーベル ペットプラザ港北インター店 | HAPPY BELL（ハッピーベル）– 千葉県を中心に展開するペットショップ",
+      "sha256": "607de8bbf60c7b6d9efd89704504a6b3672dc89bf2178065ea3999b75ed158ce",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:lp253",
+      "url": "https://localplace.jp/t100604069/",
+      "title": "ハッピーベル ペットプラザ港北インター店",
+      "sha256": "ac413c9ff778ebc9fd84338a61129ee1f2c6dd18708f1a834704db1b2c8814f2",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_booking_partner_store_profile_reviewed"
+    },
+    {
+      "id": "pwr:hb253_trim",
+      "url": "https://kohnanpet-jp-hb.salon-de-one.com/booking/trimming/petplaza253",
+      "title": "ペットプラザ 港北インター店｜トリミングの予約はサロンドワン",
+      "sha256": "db8364684b548400d9a39692cda809202a6119d85f461fd41275f40c844ce080",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:hb253_hotel",
+      "url": "https://kohnanpet-jp-hb.salon-de-one.com/booking/hotel/petplaza253",
+      "title": "ペットプラザ 港北インター店｜ホテルの予約はサロンドワン",
+      "sha256": "67acb1e2b379c716b897acbcc9f6d1d25b1da621c10f4ed5e24e5d012bbe128b",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:h803",
+      "url": "https://map.hc-kohnan.com/shop/803",
+      "title": "コーナン 京葉船橋インター店の店舗・チラシ情報 | 千葉県 船橋市",
+      "sha256": "9b72506b6a168901c1faeab29f0eb9cb70ff9a9dec0680b5ba3b10b2251a1d20",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:hb803",
+      "url": "https://happybell.co.jp/shop/shop_keiyofunabashi/",
+      "title": "ペットプラザ京葉船橋インター店 | HAPPY BELL（ハッピーベル）– 千葉県を中心に展開するペットショップ",
+      "sha256": "5afa6ab594784dcd6babda3c6997bf0ab876d5c681c4a5464d39a110b2611cf3",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:lp803",
+      "url": "https://localplace.jp/t106379140/",
+      "title": "ハッピーベル ペットプラザ京葉船橋インター店",
+      "sha256": "ce276ede5dc62c86c7cd2a41cce22103524f48db79d462b256cf37da78b9c578",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_booking_partner_store_profile_reviewed"
+    },
+    {
+      "id": "pwr:hb803_trim",
+      "url": "https://kohnanpet-jp-hb.salon-de-one.com/booking/trimming/petplaza803",
+      "title": "ペットプラザ 京葉船橋インター店｜トリミングの予約はサロンドワン",
+      "sha256": "599c23ff436fdc99c1f19a03fafd379f3d928596ccab03a48618b6e370261dbc",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:friend264",
+      "url": "https://www.friendy.co.jp/shop-info/asutonagamachi/",
+      "title": "ペットプラザあすと長町店 | フレンディ",
+      "sha256": "6f56f2b4e5e422b384f264a2f48d0aff6c5f0fec71730a20ee0e1c817e8930a0",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:lp264h",
+      "url": "https://localplace.jp/t100673868/",
+      "title": "ペットプラザあすと長町店",
+      "sha256": "0ef1e3e1ef665f715b6e3bc2117e717fdb4b2ff97c25b9b6b03577c125cf4f4c",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_booking_partner_store_profile_reviewed"
+    },
+    {
+      "id": "pwr:lp264g",
+      "url": "https://localplace.jp/t100673893/",
+      "title": "ペットプラザあすと長町店",
+      "sha256": "ac5d01b98dd4bf846f8ab8c6fbefd93e0fdab8c594ee781c71d82aacfe4d6d6b",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_external_booking_partner_store_profile_reviewed"
+    },
+    {
+      "id": "pwr:h264",
+      "url": "https://map.hc-kohnan.com/shop/264",
+      "title": "コーナン あすと長町店の店舗・チラシ情報 | 宮城県 仙台市",
+      "sha256": "a9d37e1b577cb2ed59a25b397f37d1ba8638ef42eef5de099b3d945e32e4d241",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:natori",
+      "url": "https://www.petstation.jp/shop/thisone.natori",
+      "title": "ディスワン名取店｜宮城県のペットショップ - ペットステーション",
+      "sha256": "530bb2d89b9518a245c29ee47e6ed03456b17428a5f9b5771b22be0ecf973e10",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_store_authored_marketplace_profile_reviewed"
+    },
+    {
+      "id": "pwr:host_natori",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_3101.html",
+      "title": "ＤＣＭ名取店（DCMホーマック 名取店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "5fb297ed984982ae7b75bc075ee64abb77666e8ef0cb62910665e4803417b5c8",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:host_k305",
+      "url": "https://map.hc-kohnan.com/shop/305",
+      "title": "コーナン 洲本インター店の店舗・チラシ情報 | 兵庫県 洲本市",
+      "sha256": "fa839acb0cb92c2abadf67c4a598793d8d78c40c667f183c3f9ebb5fcd381b4a",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:sumoto",
+      "url": "https://www.hc-kohnan.com/info_files/2016_10_d0dc7d83b32cdad3dcfb3d78b9f80292.pdf",
+      "title": "コーナン洲本インター店 2016年開店チラシ",
+      "sha256": "d5ede4db865c75c9334db0e17322ee7d58a1bcd0ec1d49f7ba3beeb9748d2873",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_dated_official_pdf_visual_review"
+    },
+    {
+      "id": "pwr:april2021",
+      "url": "https://www.hc-kohnan.com/info_files/2_2021_04_ffbb307156b8af6e2bab51893dfad355.pdf",
+      "title": "コーナン2021年開店案内",
+      "sha256": "81162fbc72ae1c48834f84ad8878a080e9d917618aa0f7768fb510c61bfb7518",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:h347",
+      "url": "https://map.hc-kohnan.com/shop/347",
+      "title": "コーナン 港南台バーズ店の店舗・チラシ情報 | 神奈川県 横浜市",
+      "sha256": "6c22f9e0e84123f4d193a9918b2875d8f739f05ee81d5fade68f3504e2f563ef",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:may2021",
+      "url": "https://www.hc-kohnan.com/info_files/2_2021_05_30d74a915002d4febcf7c9f9f7b178b0.pdf",
+      "title": "コーナン2021年開店案内",
+      "sha256": "d706ac30646a7446a8cf9c3085dc86e7917824459ea0ce3d63c66fb569b0b8de",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:h348",
+      "url": "https://map.hc-kohnan.com/shop/348",
+      "title": "コーナン ミッテン府中店の店舗・チラシ情報 | 東京都 府中市",
+      "sha256": "78b5f2bef9b46b724af89753f12813c627822fdd72fa9c98c5fe449aa20aaf37",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:win27",
+      "url": "https://www.env.go.jp/earth/earth/ondanka/building_insulation/window_00005.html",
+      "title": "断熱窓への改修促進等による住宅の省エネ・省CO2加速化支援事業（先進的窓リノベ2027事業）について | 地球環境・国際環境協力 | 環境省",
+      "sha256": "f581ad42f4c7bc77d3f62846ec78d97cc72cb7de8ff1305decab6931bbae1104",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:win26",
+      "url": "https://window-renovation2026.env.go.jp/news/2026120101.html",
+      "title": "※告知※遅くとも2026年12月31日をもって交付申請の受付を終了します。｜先進的窓リノベ2026事業【公式】",
+      "sha256": "2149d9aa1738e2c318eb41a3a2982d2ac5c8e0f46a2fbf37057c42ed7b59b8f8",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:winapp",
+      "url": "https://window-renovation2026.env.go.jp/application/",
+      "title": "申請手続きの詳細（住宅）｜先進的窓リノベ2026事業【公式】",
+      "sha256": "b034a1a4ef43b1691c74e32dce36edc5fb4bf44bafe901d29175e0f426a8149b",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pwr:winstatus",
+      "url": "https://window-renovation2026.env.go.jp/",
+      "title": "先進的窓リノベ2026事業【公式】",
+      "sha256": "3987cf9b077c2acba38236d7f956167bd29c6b28397861bec6b37bca173bf864",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -232989,6 +233269,305 @@
       ],
       "price_examples": [],
       "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "kohnan:205",
+      "service_id": "pet_hotel",
+      "source_id": "pwr:hb205_hotel",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "提供者の個店公式予約案内：宿泊持参物を忘れた場合は店で購入する案内。通常のホテル利用自体の購入必須・金額は明示なし。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pwr:hb205_hotel",
+          "source_page": null
+        },
+        {
+          "field": "prohibited",
+          "value": "提供者の個店宿泊予約案内は最長7泊と明示。8泊以上の通常受付不可、個別の例外相談は未確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pwr:hb205_hotel",
+          "source_page": null
+        },
+        {
+          "field": "quantities",
+          "value": "ホテル宿泊最長7泊。短時間預かり・予約の空きとは別。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pwr:hb205_hotel",
+          "source_page": null
+        },
+        {
+          "field": "reservation",
+          "value": "提供者公式のリンク先ホテル予約画面はネット受付が開始されていないか中断中と表示、店へ直接問い合わせ。カレンダー表示は予約成立ではない。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pwr:hb205_hotel",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "kohnan:205",
+      "service_id": "pet_grooming",
+      "source_id": "pwr:hb205_trim",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "初回は1年以内の混合・狂犬病接種証明の記載、未接種は受付不可。第2土曜と22日（22日が休祝日は前後平日）は猫専用日で犬は不可。犬猫別の詳細なワクチン種・例外は個店確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pwr:hb205_trim",
+          "source_page": null
+        },
+        {
+          "field": "reservation",
+          "value": "猫カットは電話予約。猫専用日は第2土曜・22日（22日が土日祝は前後平日）。犬の誤予約は日程変更。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pwr:hb205_trim",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "kohnan:205",
+      "service_id": "pet_hotel",
+      "source_id": "pwr:lp205",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "店舗所在地一致のEPARK提供・外部店舗紹介には散歩時は犬1頭ごとにスタッフ1人が付き二重リードと案内。ホテル全体の人員・夜間配置は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:lp205",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "所在地一致のEPARK提供外部店舗紹介は宿泊中美容、宿泊前の一時預かり・サロンでの慣らしを案内。公式現行の併用枠・割引率・短時間受付は要確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:lp205",
+          "source_page": null
+        },
+        {
+          "field": "equipment",
+          "value": "外部紹介は大小9室、猫用2段ケージ1室を掲載。現行の部屋数や空きは未確定。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:lp205",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "kohnan:248",
+      "service_id": "pet_hotel",
+      "source_id": "pwr:hb248_hotel",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "個店提供者の宿泊予約案内は夜間無人と明記。夜間の常駐を想定せず、緊急時の連絡手順・夜間見守り機器は別確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pwr:hb248_hotel",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "5・8・12・1月の繁忙期は部屋確定のため10日前までに支払う旨、通常は預け時精算と記載。取消時の返金条件は個店規定。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pwr:hb248_hotel",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "kohnan:248",
+      "service_id": "pet_hotel",
+      "source_id": "pwr:lp248",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "EPARK提供の個店外部紹介では散歩時の複数犬同時引率はしないと案内。公式夜間無人の条件を変更しない。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:lp248",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "EPARK提供の所在地一致の個店紹介は宿泊中のトリミング併用を案内。現行の同時受付枠・割引有無・料金は要確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:lp248",
+          "source_page": null
+        },
+        {
+          "field": "equipment",
+          "value": "EPARK提供の外部紹介では大小15室。現行のケージ数や空きは未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:lp248",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "kohnan:253",
+      "service_id": "pet_hotel",
+      "source_id": "pwr:hb253_hotel",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "提供者の個店公式予約画面は中大型犬不可、小型犬10歳以上不可。猫は最大3泊4日。小動物は個別に確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pwr:hb253_hotel",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "提供者の個店公式予約画面で8/12〜8/16、12/20〜1/5の繁忙期割増を案内、金額は電話確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pwr:hb253_hotel",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "kohnan:253",
+      "service_id": "pet_hotel",
+      "source_id": "pwr:lp253",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "EPARK提供の個店外部紹介は性格に応じたスタッフの世話と体調悪化時の近隣提携動物病院への搬送を説明。夜間常駐・実人員・医療費・搬送確約は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:lp253",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "kohnan:264",
+      "service_id": "pet_hotel",
+      "source_id": "pwr:lp264h",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "個店住所一致のEPARK提供外部ホテル紹介では散歩希望の場合に普段のリード・ハーネス持参を依頼。店舗用と二重に使用するとの説明。一般の荷物持込・一時預かり・現行条件は個店要確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:lp264h",
+          "source_page": null
+        },
+        {
+          "field": "quantities",
+          "value": "個店住所一致のEPARK提供紹介では散歩は通常朝夕各10～15分程度、天候・希望に応じ相談。現行の散歩時間や部屋数は未確定。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:lp264h",
+          "source_page": null
+        },
+        {
+          "field": "worker",
+          "value": "外部個店紹介は夕食前後の個別の遊び時間、食事・排せつ状況の預かり日記を案内。実人員・夜間常駐は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:lp264h",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "dcm:03_3101",
+      "service_id": "pet_hotel",
+      "source_id": "pwr:natori",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "店名・住所・電話一致の店舗投稿プロフィールは、個別問い合わせは掲載サイトのチャット等でなく店へ電話するよう案内。宿泊予約枠・予約必須・当日可否は未確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:natori",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "dcm:03_3101",
+      "service_id": "pet_grooming",
+      "source_id": "pwr:natori",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "店舗投稿プロフィールで個別問い合わせは店の電話へ案内。2021年の施術時写真キャンペーンは過去例で現在の特典ではない。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "pwr:natori",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "kohnan:305",
+      "service_id": "key_making",
+      "source_id": "pwr:sumoto",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "2016年12月23日開店の個店公式チラシp2は作成できない鍵もあると説明。2026年の対応鍵種・当日・現行価格は未確定。",
+          "scope": "dated_store_official_reference",
+          "source_id": "pwr:sumoto",
+          "source_page": 2
+        },
+        {
+          "field": "fee_scope",
+          "value": "2016年の個店開店チラシp2の当時の参考表示は400円〜。現行価格や税区分、鍵種ごとの料金には転用しない。",
+          "scope": "dated_store_official_reference",
+          "source_id": "pwr:sumoto",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "kohnan:347",
+      "service_id": "self_workshop",
+      "source_id": "pwr:april2021",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "2021年開店の公式案内p2でD.I.Yラボ内貸出工具を案内。自宅向け有料工具レンタルとは別で、現在の型式・数量・使用条件は未確定。",
+          "scope": "dated_store_official_reference",
+          "source_id": "pwr:april2021",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "kohnan:348",
+      "service_id": "self_workshop",
+      "source_id": "pwr:may2021",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "2021年開店の公式案内p2でD.I.Yラボ内貸出工具を案内。自宅向け有料工具レンタルとは別で、現在の型式・数量・使用条件は未確定。",
+          "scope": "dated_store_official_reference",
+          "source_id": "pwr:may2021",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [],
+      "status": "pet_window_reference_20261226"
     }
   ],
   "supplemental_services": [
@@ -257806,5 +258385,129 @@
       "wpt:active"
     ],
     "scope": "介護保険貸与、靴の購入、電気式人工喉頭の給付・購入、ベッドの製品体験を別経路として扱う。メーカー掲載の実機試用は在庫や当日利用を保証しない。ユアトーンの1週間貸出は第一医科・電制コムテックへ問い合わせ。石川は固定母数の福祉行なしのため追加しない。"
+  },
+  "pet_window_reference_review": {
+    "new_keys": [
+      [
+        "dcm:03_3101",
+        "pet_hotel",
+        "procedure"
+      ],
+      [
+        "kohnan:205",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:205",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:205",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:205",
+        "pet_hotel",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:205",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:248",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:248",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:253",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:264",
+        "pet_hotel",
+        "carry_in"
+      ],
+      [
+        "kohnan:264",
+        "pet_hotel",
+        "quantities"
+      ],
+      [
+        "kohnan:305",
+        "key_making",
+        "prohibited"
+      ]
+    ],
+    "known_field_updates": 13,
+    "pet_routes": {
+      "kohnan:205": {
+        "host_source_id": "pwr:h205",
+        "provider_source_id": "pwr:hb205",
+        "external_source_id": "pwr:lp205",
+        "trimming_source_id": "pwr:hb205_trim",
+        "phone": "03-3643-1202",
+        "hotel_source_id": "pwr:hb205_hotel"
+      },
+      "kohnan:248": {
+        "host_source_id": "pwr:h248",
+        "provider_source_id": "pwr:hb248",
+        "external_source_id": "pwr:lp248",
+        "trimming_source_id": "pwr:hb248_trim",
+        "phone": "048-983-5088",
+        "hotel_source_id": "pwr:hb248_hotel"
+      },
+      "kohnan:253": {
+        "host_source_id": "pwr:h253",
+        "provider_source_id": "pwr:hb253",
+        "external_source_id": "pwr:lp253",
+        "trimming_source_id": "pwr:hb253_trim",
+        "phone": "045-476-1015",
+        "hotel_source_id": "pwr:hb253_hotel"
+      },
+      "kohnan:803": {
+        "host_source_id": "pwr:h803",
+        "provider_source_id": "pwr:hb803",
+        "external_source_id": "pwr:lp803",
+        "trimming_source_id": "pwr:hb803_trim",
+        "phone": "047-402-4411"
+      },
+      "kohnan:264": {
+        "host_source_id": "pwr:h264",
+        "provider_source_id": "pwr:friend264",
+        "external_source_id": "pwr:lp264h",
+        "external_conflict_source_id": "pwr:lp264g",
+        "phone": "022-746-8981",
+        "conflict": "外部美容紹介はホテル小型犬のみ、提供者現行の個店公式は小型犬8歳以下・中型犬7歳以下。後者を優先し、個店確認。"
+      }
+    },
+    "natori_sources": [
+      "pwr:natori",
+      "pwr:host_natori"
+    ],
+    "sumoto_sources": [
+      "pwr:sumoto",
+      "pwr:host_k305"
+    ],
+    "window": {
+      "source_ids": [
+        "pwr:win27",
+        "pwr:win26",
+        "pwr:winapp",
+        "pwr:winstatus"
+      ],
+      "checked": "2026-12-26",
+      "note": "窓リノベ2027は2026年12月25日公表の予算案に基づく予定。予算成立が前提で申請開始前。断熱窓を含むリフォーム全体の着手が2026年12月25日以降、完了が2027年4月1日以降の両方。たとえば1月着工・3月完了は時期条件を満たさず、1月着工・4月完了は時期条件のみを満たす予定（補助の確約ではない）。窓リノベ2026は予算上限到達又は遅くとも12月31日で新規申請終了、2027年1月31日は提出済みの不備訂正の最終日。消費者による直接申請でなく登録施工事業者等が対象工事の完了後申請する制度。店舗の登録有無、対象製品、契約・施工条件、給付決定は別確認。給湯器・別制度への日付転用不可。"
+    }
   }
 }

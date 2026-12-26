@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21127)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10612)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21139)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10600)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -1270,6 +1270,24 @@ class PurposeTests(unittest.TestCase):
             self.assertTrue(any(z.get('source_id')=='wpt:ayumi_faq' and '補装具' in z['value'] and '未確認' in z['value'] for z in r['fields']['carry_in']))
         page=Page(render(self.p)['facility-purpose-analysis.html'])
         self.assertIn('welfare-product-trial-routes',page.ids)
+    def test_pet_window_reference_routes(self):
+        v=self.p['pet_window_reference_routes']
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(v['new_keys']),12)
+        self.assertEqual(len(v['pet_routes']),5)
+        rr=m['kohnan:205','pet_hotel']
+        self.assertTrue(any('忘れた場合' in z['value'] and '購入' in z['value'] for z in rr['fields']['purchase_condition']))
+        self.assertTrue(any('7泊' in z['value'] and '未確認' in z['value'] for z in rr['fields']['prohibited']))
+        self.assertTrue(any('EPARK' in z['value'] and z['scope']=='third_party_store_reference_not_official' for z in rr['fields']['combination']))
+        self.assertTrue(any('夜間無人' in z['value'] for z in m['kohnan:248','pet_hotel']['fields']['worker']))
+        self.assertIn('same_day',m['kohnan:248','pet_temporary_care']['unknown_fields'])
+        self.assertIn('中型犬7歳以下',v['pet_routes']['kohnan:264']['conflict'])
+        self.assertTrue(any('2016年' in z['value'] and '現行価格' in z['value'] for z in m['kohnan:305','key_making']['fields']['prohibited']))
+        self.assertIn('2027年4月1日',v['window']['note'])
+        self.assertIn('2027年1月31日',v['window']['note'])
+        self.assertFalse(any(z.get('source_id','').startswith('pwr:win') for r in self.p['condition_matrix'] for fs in r['fields'].values() for z in fs))
+        page=Page(render(self.p)['facility-purpose-analysis.html'])
+        self.assertIn('window-subsidy-2026-2027',page.ids)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:

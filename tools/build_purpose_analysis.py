@@ -377,6 +377,7 @@ def build(evaluation_date=None):
         dual_format_workshop_routes=detail.get('dual_format_workshop_review',{}),
         farm_model_recycling_routes=detail.get('farm_model_recycling_review',{}),
         welfare_product_trial_routes=detail.get('welfare_product_trial_review',{}),
+        pet_window_reference_routes=detail.get('pet_window_reference_review',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
@@ -460,6 +461,12 @@ def render(payload):
         np=payload.get('nameplate_lead_time',{})
         if qid=='nameplate' and np.get('models'):
             out.append('<div class="card" id="nameplate-maker-lead-time"><h4>表札の製作実稼働日とカタログ別の参考価格</h4><p>'+E(np['scope'])+'。メーカー年末年始休業：2026年12月29日〜2027年1月4日。'+official_links(np['source_ids'])+'</p>'+table(['製品記号','区分','メーカー税込掲載価格','製作実稼働日','サイズ・変更条件'],[(x['model'],'・'.join(x['badges']),f"{x['price_yen']:,}円",str(x['days'])+'日',x['size']+'／'+x['detail']) for x in np['models']])+official_links([x['source_id'] for x in np['models']])+'<details><summary>DCMメーカー取扱店区分 '+str(len(np['dcm_dealers']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']]+([x['address_source_id']] if x.get('address_source_id') else []))+'</p>' for i,x in np['dcm_dealers'].items())+'</details><details><summary>コーナン・メーカー取扱店一覧照合 '+str(len(np['kohnan_directory_candidates']))+'店（比較表とは別）</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']])+'</p>' for i,x in np['kohnan_directory_candidates'].items())+'</details><p>製作初日を12/28または1/5と仮定した稼働日計算。土日、年末年始休業、1/11の祝日を除く。完成日や店頭受取の約束ではなく、校正・正式発注・出荷・配送は別。</p>'+table(['製品記号','12/28製作開始例','1/5製作開始例'],[(x['model'],x['example_dec28'],x['example_jan05']) for x in np['models']])+'</div>')
+        pwr=payload.get('pet_window_reference_routes',{})
+        if qid=='remodel-home' and pwr.get('window'):
+            v=pwr['window']
+            out.append('<div class="card" id="window-subsidy-2026-2027"><h4>窓の断熱リフォーム：2026年の申請締切と2027年の予定を分けて確認</h4><p>確認日 '+E(v['checked'])+'。'+E(v['note'])+'</p>'+official_links(v['source_ids'])+'</div>')
+        if qid in ('pet-overnight','pet-groom') and pwr.get('pet_routes'):
+            out.append('<div class="card" id="pet-provider-reference-'+E(qid)+'"><h4>提供者予約案内と外部店舗紹介の確認先</h4><p>宿泊の規約と短時間預かりの規約は別。外部紹介の内容が公式と異なる場合は公式個店案内を優先し、現行の実施・料金・割引は個別確認。予約操作や問い合わせはしていません。</p>'+''.join('<p>'+E(stores[i]['official_name'])+' '+E(x['note'] if 'note' in x else x.get('conflict',''))+official_links([x['provider_source_id']]+([x['hotel_source_id']] if x.get('hotel_source_id') else [])+([x['trimming_source_id']] if x.get('trimming_source_id') else []))+' <a href="'+E(ds[x['external_source_id']]['url'])+'">外部店舗紹介（現在の規約とは限らない）</a></p>' for i,x in pwr['pet_routes'].items())+'</div>')
         ar=payload.get('appliance_reform_routes',{})
         if qid=='furniture-delivery' and ar.get('appliance_prices'):
             out.append('<div class="card" id="appliance-delivery-installation"><h4>家具組立とは別の経路：DCM購入家電の配送・設置・接続</h4><p>'+E(ar['scope'])+'。住まいるヘルパー掲載と商品配送掲載を照合した'+str(len(ar['delivery_store_ids']))+'店についてメーカーではなくDCMの共通工賃情報を追加。</p>'+table(['品目','標準工賃（税込）','作業範囲・追加条件'],[(x['name'],'／'.join(a+' '+f"{b:,}円" for a,b in x['bands']),x['scope']) for x in ar['appliance_prices']])+official_links([x['source_id'] for x in ar['appliance_prices']])+'<p>エレベーターなし3階では税込2,200円、以降1階ごと1,100円追加（冷蔵庫・洗濯機、テレビは45インチ以上に限定）。4階のドラム式洗濯機なら標準工賃10,450円＋階上料3,300円＝13,750円の参考額。製品代、旧品リサイクル、追加作業・搬入条件は別。'+official_links(ar['stair_example']['source_ids'])+'</p></div>')
