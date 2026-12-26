@@ -21549,6 +21549,30 @@
       "checked_jst": "2026-12-27",
       "sha256": "2770ae65b16afc194d0ab52d227e95e0ae7d7617e04b5f6e9c83d5a69a520ab9",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pdc62:coupon",
+      "url": "https://www.hc-kohnan.com/campaign/cpmem",
+      "title": "コーナン プラス会員さま限定クーポンのご案内 ｜ コーナン商事",
+      "checked_jst": "2026-12-27",
+      "sha256": "17e28e416cd237558a4a594ded08669ce7c0770aa17ae0ccd04ba1a9beb14056",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pdc62:peace_guide",
+      "url": "https://peace-one.jp/guide/",
+      "title": "初めてペットと暮らすあなたへ - 大阪・兵庫のペットショップ｜犬猫・トリミングならピースワン",
+      "checked_jst": "2026-12-27",
+      "sha256": "ad563ce0142f1ecbadaa6dd8c0c9f44d1c0fe51a811fc74819b34a6d36b1f70a",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pdc62:jnp_small",
+      "url": "https://jnp.co.jp/service-small-hotel.html",
+      "title": "小動物ペットホテル｜ペットプラザ",
+      "checked_jst": "2026-12-27",
+      "sha256": "c1dba3d356299c3d74e1c7a5841dd09dd7b2e90d9b60136a5dbfb52641178518",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -247442,6 +247466,438 @@
       ],
       "price_examples": [],
       "status": "image_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:147",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはホテル料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:222",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:222",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはホテル料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:227",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:254",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:254",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはホテル料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:258",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはホテル料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:279",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはホテル料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:289",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:305",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはホテル料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:321",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:338",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:338",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはホテル料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:341",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:348",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはホテル料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:355",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:355",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはホテル料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:41",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:78",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:78",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはホテル料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:805",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:805",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはホテル料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:85",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:coupon",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "コーナンプラス2026年12月の一般商品向け200円引・3万円未満1点10%引クーポンはトリミング料金を割引対象外と明示（12/31まで）。個店の通常料金、提供者独自の割引、他のクーポン、実際の決済額は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pdc62:coupon",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:38",
+      "service_id": "pet_grooming",
+      "source_id": "pdc62:peace_guide",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ピースワン共通の生体契約時ライフサポートに犬の美容優待、シャンプー・カット割引チケット3回分を明記。八尾楠根の現行付与・券適用は要確認。一般利用に生体購入が必須とはしない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "pdc62:peace_guide",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:38",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:peace_guide",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ピースワン共通の生体契約時ライフサポートはホテル永年5%引カードまたは一時預かり1時間無料券のいずれかを案内。八尾楠根の現行付与・券適用は要確認。一般利用に生体購入が必須とはしない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "pdc62:peace_guide",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:38",
+      "service_id": "pet_temporary_care",
+      "source_id": "pdc62:peace_guide",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "ピースワン共通の生体契約時ライフサポートは一時預かり1時間無料券またはホテル永年5%引カードのいずれかを案内。八尾楠根の現行付与・券適用は要確認。一般利用に生体購入が必須とはしない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "pdc62:peace_guide",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:36",
+      "service_id": "pet_hotel",
+      "source_id": "pdc62:jnp_small",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "JNP公式の高槻店を含む小動物ペットホテルは空き状況を目安として、電話072-677-5665で予約確定。犬猫ホテルの予約手続・空きとは別。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pdc62:jnp_small",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_discount_conditions_20261227"
     }
   ],
   "supplemental_services": [
@@ -275751,6 +276207,293 @@
       "会員入会当日利用可を予約当日成立に転用しない",
       "KDC美容専用割引を独立マイクロバブルに転用しない",
       "旧南津守78の別店PDFは不採用"
+    ]
+  },
+  "priority_discount_review": {
+    "new_keys": [
+      [
+        "kohnan:147",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:222",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:222",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:227",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:254",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:254",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:258",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:279",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:289",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:305",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:321",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:338",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:338",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:341",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:348",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:355",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:355",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:36",
+        "pet_hotel",
+        "procedure"
+      ],
+      [
+        "kohnan:38",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:38",
+        "pet_hotel",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:38",
+        "pet_temporary_care",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:41",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:78",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:78",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:805",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:805",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:85",
+        "pet_grooming",
+        "fee_scope"
+      ]
+    ],
+    "priority_new_keys": [
+      [
+        "kohnan:147",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:222",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:222",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:227",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:254",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:254",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:258",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:279",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:289",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:305",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:321",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:338",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:338",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:341",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:348",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:355",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:355",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:36",
+        "pet_hotel",
+        "procedure"
+      ],
+      [
+        "kohnan:38",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:38",
+        "pet_hotel",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:38",
+        "pet_temporary_care",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:41",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:78",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:78",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:805",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:805",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:85",
+        "pet_grooming",
+        "fee_scope"
+      ]
+    ],
+    "verified": {
+      "pdc62:coupon": "17e28e416cd237558a4a594ded08669ce7c0770aa17ae0ccd04ba1a9beb14056",
+      "pdc62:peace_guide": "ad563ce0142f1ecbadaa6dd8c0c9f44d1c0fe51a811fc74819b34a6d36b1f70a",
+      "pdc62:jnp_small": "c1dba3d356299c3d74e1c7a5841dd09dd7b2e90d9b60136a5dbfb52641178518"
+    },
+    "expiry": "2026-12-31",
+    "excluded": [
+      "一般商品クーポン除外を購入必須・サービス不可・他割引不可に転用しない",
+      "犬猫ホテルと小動物予約を混同しない",
+      "ピースワンの優待2択を両券確約にしない"
     ]
   }
 }

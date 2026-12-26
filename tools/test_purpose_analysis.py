@@ -368,8 +368,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21538)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10201)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21565)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10174)
     def test_phone_verified_tariff_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         review=d['phone_verified_tariff_review']
@@ -403,6 +403,20 @@ class PurposeTests(unittest.TestCase):
         prices=[p for r in rows if r['store_id']=='kohnan:41' for p in r['price_examples']]
         self.assertTrue(any(p['unit']=='4泊目以降の1泊' and p['yen']==3080 for p in prices))
         self.assertTrue(any(p['unit']=='日帰り（4時間以上）' and p['yen']==1760 for p in prices))
+    def test_priority_discount_scope(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        review=d['priority_discount_review']
+        self.assertEqual(len(review['new_keys']),27)
+        self.assertEqual(review['new_keys'],review['priority_new_keys'])
+        rows=[r for r in d['records'] if r.get('status')=='priority_discount_conditions_20261227']
+        self.assertEqual(sum(r['source_id']=='pdc62:coupon' for r in rows),23)
+        for r in rows:
+            if r['source_id']=='pdc62:coupon':
+                self.assertTrue(all(f['field']=='fee_scope' and '12/31まで' in f['value'] and '通常料金' in f['value'] for f in r['fields']))
+                self.assertIn(r['service_id'],('pet_hotel','pet_grooming'))
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertTrue(any('生体購入が必須とはしない' in f['value'] for f in m['kohnan:38','pet_hotel']['fields']['purchase_condition']))
+        self.assertTrue(any('犬猫ホテルの予約手続' in f['value'] for f in m['kohnan:36','pet_hotel']['fields']['procedure']))
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -436,7 +450,7 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(len(v['new_keys']),54)
         self.assertTrue(any('猫トリミング不可' in f['value'] for f in m['kohnan:38','pet_grooming']['fields']['prohibited']))
         self.assertTrue(any('累計・追加額' in f['value'] for f in m['kohnan:38','pet_hotel']['fields']['fee_scope']))
-        self.assertNotIn('purchase_condition',m['kohnan:38','pet_hotel']['fields'])
+        self.assertTrue(all(f.get('source_id')!='pca:peace_hotel' for f in m['kohnan:38','pet_hotel']['fields'].get('purchase_condition',[])))
         self.assertTrue(any('大型犬取扱なし' in f['value'] for f in m['kohnan:327','pet_temporary_care']['fields']['prohibited']))
         self.assertNotIn(('kohnan:327','pet_grooming'),m)
         self.assertTrue(any('病院' in f['value'] and '併用予約は別途確認' in f['value'] for f in m['kohnan:338','pet_hotel']['fields']['combination']))
