@@ -371,6 +371,7 @@ def build(evaluation_date=None):
         pet_specialist_tire_routes=detail.get('pet_specialist_tire_review',{}),
         pet_registry_care_routes=detail.get('pet_registry_care_review',{}),
         tire_delivery_routes=detail.get('tire_delivery_routes',{}),
+        nameplate_lead_time=detail.get('nameplate_lead_time_review',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
@@ -440,6 +441,9 @@ def render(payload):
         spe=payload.get('soil_photo_equipment_routes',{})
         def official_links(ids):
             return ''.join(' <a href="'+E(ds[sid]['url'])+'">'+E(ds[sid]['title'])+'</a>' for sid in ids)
+        np=payload.get('nameplate_lead_time',{})
+        if qid=='nameplate' and np.get('models'):
+            out.append('<div class="card" id="nameplate-maker-lead-time"><h4>表札の製作実稼働日とカタログ別の参考価格</h4><p>'+E(np['scope'])+'。メーカー年末年始休業：2026年12月29日〜2027年1月4日。'+official_links(np['source_ids'])+'</p>'+table(['製品記号','区分','メーカー税込掲載価格','製作実稼働日','サイズ・変更条件'],[(x['model'],'・'.join(x['badges']),f"{x['price_yen']:,}円",str(x['days'])+'日',x['size']+'／'+x['detail']) for x in np['models']])+official_links([x['source_id'] for x in np['models']])+'<details><summary>DCMメーカー取扱店区分 '+str(len(np['dcm_dealers']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']]+([x['address_source_id']] if x.get('address_source_id') else []))+'</p>' for i,x in np['dcm_dealers'].items())+'</details><details><summary>コーナン・メーカー取扱店一覧照合 '+str(len(np['kohnan_directory_candidates']))+'店（比較表とは別）</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']])+'</p>' for i,x in np['kohnan_directory_candidates'].items())+'</details><p>製作初日を12/28または1/5と仮定した稼働日計算。土日、年末年始休業、1/11の祝日を除く。完成日や店頭受取の約束ではなく、校正・正式発注・出荷・配送は別。</p>'+table(['製品記号','12/28製作開始例','1/5製作開始例'],[(x['model'],x['example_dec28'],x['example_jan05']) for x in np['models']])+'</div>')
         special=payload.get('special_pickup_receipt_routes',{})
         if qid=='online-pickup' and special.get('camp_products'):
             out.append('<div class="card" id="camp-bbq-takeback"><h4>CAMP DEPOTでBBQコンロを受け取り、古いコンロを引き取り相談したい場合</h4><p>'+E(special['notice'])+'</p>')

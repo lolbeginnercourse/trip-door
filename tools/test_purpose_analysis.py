@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20711)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11028)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20785)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10954)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -716,7 +716,8 @@ class PurposeTests(unittest.TestCase):
         for i in v['linked_stores']:
             has(i,'nameplate_making','bring_items','4週間','chain_policy_for_listed_service')
             has(i,'nameplate_making','combination','工事は別途相談','chain_policy_for_listed_service')
-            self.assertIn('same_day',rows[i,'nameplate_making']['unknown_fields'])
+            if i not in [*v['matched_dealers'],'dcm:03_3207']:
+                self.assertIn('same_day',rows[i,'nameplate_making']['unknown_fields'])
         for i in v['matched_dealers']:
             has(i,'nameplate_making','provider','公式取扱店舗一覧','store_specific_official_directory')
             has(i,'nameplate_making','fee','1,100円','provider_policy_for_verified_store')
@@ -728,6 +729,23 @@ class PurposeTests(unittest.TestCase):
         for i in v['installation_candidates']:
             has(i,'living_support','combination','15,000円','chain_policy_for_listed_service')
             has(i,'living_support','eligible_user','管理会社承認','chain_policy_for_listed_service')
+    def test_nameplate_lead_time_and_resolved_address(self):
+        v=self.p['nameplate_lead_time']
+        self.assertEqual(len(v['dcm_dealers']),35)
+        self.assertEqual(len(v['kohnan_directory_candidates']),88)
+        self.assertEqual(len(v['new_keys']),74)
+        self.assertEqual(v['address_resolution']['source_page'],6)
+        self.assertEqual(v['address_resolution']['new'],'壱丁目北29番地16')
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for i,b in v['dcm_dealers'].items():
+            r=rows[i,'nameplate_making']
+            self.assertNotIn('same_day',r['unknown_fields'])
+            self.assertNotIn('delivery',r['unknown_fields'])
+            self.assertTrue(any(x['scope']=='provider_policy_for_verified_store' and '受取は未確認' in x['value'] for x in r['fields']['same_day']))
+        for i in v['kohnan_directory_candidates']:
+            self.assertNotIn((i,'nameplate_making'),rows)
+        self.assertNotIn('dcm:02_4562',v['dcm_dealers'])
+        self.assertNotIn('dcm:01_0305',v['dcm_dealers'])
     def test_reform_showrooms_and_dated_diy_events(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['reform_diy_events_review']
