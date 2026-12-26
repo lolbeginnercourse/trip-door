@@ -125,7 +125,7 @@ class PurposeTests(unittest.TestCase):
         self.assertTrue(any('税込15万円未満' in f['value'] and f.get('source_id')=='cpg:small' for f in m['kohnan:361','store_pickup_order']['fields']['prohibited']))
         self.assertTrue(any('芝刈り機・草刈り機' in f['value'] and '貸出' in f['value'] for f in m['dcm:01_0208','living_support']['fields']['equipment']))
         self.assertTrue(any('植木' in f['value'] and '一般商品配送とは区別' in f['value'] for f in m['dcm:01_0281','product_delivery']['fields']['combination']))
-        self.assertIn('equipment',m['dcm:03_3004','living_support']['unknown_fields'])
+        self.assertTrue(any('店頭設備・貸出工具' in f['value'] for f in m['dcm:03_3004','living_support']['fields']['equipment']))
     def test_explicit_store_ending_not_other_stores(self):
         for q in ('online-pickup','duplicate-key','drill-2n'):
             self.assertEqual(self.get(q,'kohnan:337'),'condition_excluded')
@@ -197,8 +197,33 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19253)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12486)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19283)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),12456)
+    def test_soil_photo_and_fixture_evidence(self):
+        v=self.p['soil_photo_equipment_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(v['dcm_online_closure']['published_jst'],'2026-12-15')
+        self.assertIsNone(v['dcm_online_closure']['replacement_opening_date'])
+        self.assertFalse(any(r['chain']=='dcm' and r['service_id']=='store_pickup_order' for r in m.values()))
+        d=v['soil_routes']['dcm_soil']
+        self.assertEqual((d['directory_total_stores'],len(d['exact_selected_stores']),len(d['products'])),(165,9,15))
+        self.assertEqual(len({x['jan'] for x in d['products']}),15)
+        self.assertTrue(v['soil_routes']['outside_fixed_condition_denominator'])
+        c=v['soil_routes']['cainz_soil']
+        self.assertTrue(c['outside_fixed_stores'])
+        self.assertEqual((c['valid_from'],c['valid_through'],c['fees_yen']),('2026-12-19','2027-06-30',0))
+        self.assertEqual(len(v['dnp_exact_hours']),3)
+        for i,x in v['dnp_exact_hours'].items():
+            self.assertEqual(x['published_service_hours'],'24時間')
+            self.assertTrue(any('24時間' in f['value'] for f in m[i,'certificate_photo']['fields']['service_hours']))
+            self.assertTrue(x['access_not_guaranteed'])
+        self.assertEqual(len(v['passport_photo_store_ids']),11)
+        for i in v['passport_photo_store_ids']:
+            self.assertTrue(any(f['scope']=='national_policy_not_store_confirmed' and '提出先条件' in f['value'] for f in m[i,'certificate_photo']['fields']['prohibited']))
+        self.assertEqual(len(v['helper_target_equipment']),16)
+        for i in v['helper_target_equipment']:
+            self.assertTrue(any('店頭設備・貸出工具' in f['value'] for f in m[i,'living_support']['fields']['equipment']))
+        h=(ROOT/'facility-purpose-analysis.html').read_text()
+        for k in ('dcm-old-online-closure','used-soil-pot-routes','dnp-certificate-photo-hours'):self.assertIn('id="'+k+'"',h)
     def test_reform_exact_form_product_routes(self):
         v=self.p['reform_product_routes']
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}

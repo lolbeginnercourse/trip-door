@@ -18,7 +18,7 @@ POS=QUALIFIED|{'listing_only'}
 SCOPE_LABEL={'chain_policy_for_listed_service':'チェーン共通案内（掲載店舗への個別適用は確認要）',
  'store_specific_supplement':'店舗固有の専用公式案内','store_specific':'店舗固有の公式条件',
  'provider_store_specific':'対象店舗の提供主体別条件','provider_policy_not_store_confirmed':'提供主体共通規約・個店適用未確認',
- 'purpose_limited_chain_policy':'目的が限定されたチェーン共通案内','brand_common_store_candidates':'ブランド共通制度（個店確認なし）','national_policy_not_store_confirmed':'国の制度（店舗運用未確認）'}
+ 'purpose_limited_chain_policy':'目的が限定されたチェーン共通案内','brand_common_store_candidates':'ブランド共通制度（個店確認なし）','national_policy_not_store_confirmed':'国の制度・提出先の条件（店舗運用未確認）'}
 QUESTION_DEFS={
  'hotel_cat':'猫を1泊預けたい',
  'hotel_large_dog':'大型犬を1泊預けたい',
@@ -349,6 +349,7 @@ def build(evaluation_date=None):
         pickup_wood_cross_service=dict(conditional_text=pickup_wood.get('conditional_text'),source_ids=pickup_wood.get('source_ids',[]),store_ids=sorted(pickup_wood.get('stores',{}))),
         separate_service_routes=detail.get('benben_aftercare_review',{}),
         reform_product_routes=detail.get('reform_product_route_review',{}),
+        soil_photo_equipment_routes=detail.get('soil_photo_equipment_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -408,6 +409,23 @@ def render(payload):
         if qid=='online-pickup' and payload.get('pickup_wood_cross_service',{}).get('store_ids'):
             cross=payload['pickup_wood_cross_service']
             out.append('<div class="card" id="pickup-wood-cut"><h4>ネット注文した木材を受取店でカットしたい場合</h4><p>'+E(cross['conditional_text'])+'</p><p>選定店舗内で両サービスと受取カウンターを公式照合：'+str(len(cross['store_ids']))+'店。商品の在庫・加工内容・受付枠は未確定。'+''.join(' <a href="'+E(ds[sid]['url'])+'">公式条件</a>' for sid in cross['source_ids'])+'</p></div>')
+        spe=payload.get('soil_photo_equipment_routes',{})
+        def official_links(ids):
+            return ''.join(' <a href="'+E(ds[sid]['url'])+'">'+E(ds[sid]['title'])+'</a>' for sid in ids)
+        if qid=='online-pickup' and spe.get('dcm_online_closure'):
+            v=spe['dcm_online_closure']
+            out.append('<div class="card" id="dcm-old-online-closure"><h4>DCM旧オンライン通販の閉店と別経路の区別</h4><p>'+E(v['details'])+official_links([v['source_id']])+'</p></div>')
+        if qid=='repot-own' and spe.get('soil_routes'):
+            v=spe['soil_routes'];d=v['dcm_soil'];k=v['kohnan_pot'];c=v['cainz_soil']
+            out.append('<div class="card" id="used-soil-pot-routes"><h4>植え替えではなく不要な土・鉢を処分する場合：3つの異なる条件</h4><p>植え替え作業の提供とは別の経路であり、157店の条件集計に追加しません。</p>')
+            out.append('<p><strong>DCM（指定用土）：</strong>'+E(d['condition'])+'。公式対象一覧'+E(d['directory_total_stores'])+'店舗中、選定157店に含まれる9店の名前・住所・電話を照合。'+official_links(d['source_ids'])+'</p>')
+            out.append('<details><summary>対象店9店と対象商品15品のJAN・容量</summary>'+table(['店舗','所在地','電話'],[(x['official_name'],x['address'],x['phone']) for x in d['exact_selected_stores'].values()])+table(['JAN','商品','容量'],[(x['jan'],x['product_name'],x['capacity']) for x in d['products']])+'</details>')
+            out.append('<p><strong>コーナン（買替えの鉢）：</strong>'+E(k['condition'])+official_links(k['source_ids'])+'</p><p><strong>カインズ（選定外の期間限定例）：</strong>'+E(c['condition'])+official_links(c['source_ids'])+'</p></div>')
+        if qid=='photo-id' and spe.get('dnp_exact_hours'):
+            out.append('<div class="card" id="dnp-certificate-photo-hours"><h4>証明写真機の24時間掲載を公式照合した3店</h4><p>ホームセンター本体の営業時間とは別。臨時休止、アクセス、故障時の利用は保証しません。</p>')
+            for i,x in spe['dnp_exact_hours'].items():
+                out.append('<p>'+E(stores[i]['official_name'])+'：'+E(x['published_service_hours'])+'、'+E(x['location'])+official_links([x['source_id']])+'</p>')
+            out.append('<p>ME Group Japanの掲載を確認した11店について、パスポートのオンライン申請で使う写真の加工制限を別途掲載。一般撮影の禁止ではなく、提出先の適合条件です。'+official_links(spe['passport_photo_source_ids'])+'</p></div>')
         separate=payload.get('separate_service_routes',{})
         if qid=='bike-today' and separate.get('aftercare'):
             k=separate['aftercare'];d=separate['dcm_aftercare']
