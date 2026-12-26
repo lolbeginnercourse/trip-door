@@ -373,6 +373,7 @@ def build(evaluation_date=None):
         tire_delivery_routes=detail.get('tire_delivery_routes',{}),
         nameplate_lead_time=detail.get('nameplate_lead_time_review',{}),
         appliance_reform_routes=detail.get('appliance_reform_review',{}),
+        cycle_manufacturer_routes=detail.get('cycle_manufacturer_review',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
@@ -522,6 +523,13 @@ def render(payload):
             out.append('<p>登録所一覧：'+official_links(list(dict.fromkeys([x['source_id'] for x in v.values()]+[brs['kanagawa_directory_page_source_id']])))+'。</p></div>')
             out.append('<div class="card" id="bike-repair-membership-exclusions"><h4>コーナンの新車購入当日加入プラン：現地で作業できない場合</h4><p>対象地域の所在地を照合した61店。'+E(a['scope'])+E(a['restriction'])+official_links([a['source_id']])+'</p></div>')
             out.append('<div class="card" id="dcm-electric-cycle-recall"><h4>故障相談の前に：2026年8月公表の対象電動アシスト自転車の回収</h4><p>DCM販売分の対象候補は'+E('・'.join(r['dcm_names']))+'、販売期間'+E(r['dcm_sales_from'])+'〜'+E(r['dcm_sales_through'])+'。大日産業の対象候補型式'+E('、'.join(r['manufacturer_models']))+'（メーカー出荷期間'+E(r['manufacturer_shipping_from'])+'〜'+E(r['manufacturer_shipping_through'])+'）。販売店と製造元の期間は同一ではありません。'+E(r['details'])+official_links(r['source_ids'])+'</p></div>')
+        cms=payload.get('cycle_manufacturer_routes',{})
+        if qid=='bike-today' and cms.get('dealer_routes'):
+            out.append('<div class="card" id="bike-manufacturer-specialty-routes"><h4>自転車の製品・メーカーによって異なる修理相談とタイヤ保証</h4><p>メーカー取扱一覧と現行店舗を照合したDCM'+str(len(cms['dealer_routes']))+'店。武田産業のHEAD・CHACLE製品については購入店または取扱店へ不具合相談し、販売店で修理できない場合は販売店を介してメーカー修理を相談します。通常の他社車両の修理受付、出張修理、即日完了、在庫を保証するものではありません。'+official_links(cms['source_ids'])+'</p><p>CHACLEエアレスタイヤは摩耗した際、購入店や取扱店での交換を推奨。購入後30日以内のW補償登録と3年保証条件、摩耗画像・購入証明をメーカーへ提出。条件成立時の無償はタイヤ代金であり、交換工賃の無料は確認していません。EASYBIKEは補助輪取付不可、専用前かご・泥除け販売なし（他車種に転用しない）。</p><details><summary>公式取扱店・製品区分の照合</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E('・'.join(v))+official_links([x['source_id'] for x in v.values()])+official_links(list(dict.fromkeys(x['address_source_id'] for x in v.values() if x.get('address_source_id'))))+'</p>' for i,v in cms['dealer_routes'].items())+'</details><p>丸石サイクルの製品別取扱・展示の掲載資料（過去資料を含む）は別。購入先への修理相談、商品車種名・車種記号を事前確認。試乗、現行取り扱い、通常修理受付は未確認。</p>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E('、'.join(x['model'] for x in v))+official_links([x['source_id'] for x in v])+'</p>' for i,v in cms['maruishi_routes'].items())+'</div>')
+            out.append('<div class="card" id="bike-additional-registration"><h4>茨城・山口県の防犯登録指定店と地域の手続き</h4><p>自転車本体、本人確認書類及び購入・譲受を示す書類が必要。茨城県800円、山口県700円（非課税）、有効8年。山口県の指定団体は来店前の連絡を案内。通常の修理予約や即日修理とは別。</p>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+str(x['fee_yen'])+'円・'+str(x['years'])+'年 '+official_links([x['source_id'],x['guide_source_id']])+'</p>' for i,x in cms['registration'].items())+'</div>')
+            r=cms['recall'];out.append('<div class="card" id="panasonic-bicycle-battery-recall"><h4>パナソニック：電動アシスト自転車用バッテリーの無償交換と通常回収の違い</h4><p>'+E(r['scope'])+'。メーカー照会窓口 '+E(r['phone'])+'（月〜金9〜17時、祝日・メーカー休日除く）。'+official_links(r['source_ids'])+'</p></div>')
+        if qid=='bike-home' and cms.get('recall'):
+            out.append('<p><a href="facility-purpose-analysis.html#panasonic-bicycle-battery-recall">電動アシスト自転車の対象電池の無償交換・通常回収との区別</a></p>')
         if qid=='bike-home' and brs.get('registration_stores'):
             out.append('<p><a href="facility-purpose-analysis.html#bike-security-registration-directory">防犯登録指定店の照合・地域料金（修理とは別）</a>／<a href="facility-purpose-analysis.html#dcm-electric-cycle-recall">対象電動アシスト自転車の回収情報</a></p>')
         if qid=='home-help' and brs.get('convenience_support'):

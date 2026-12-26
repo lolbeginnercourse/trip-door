@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20979)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10760)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21034)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10705)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -599,6 +599,28 @@ class PurposeTests(unittest.TestCase):
             self.assertTrue(any('他店購入家具' in f['value'] and '未確認' in f['value'] for f in m[i,'furniture_assembly_delivery']['fields']['carry_in']))
         self.assertTrue(any('令和8年12月' in f['value'] and '受領委任払' in f['value'] for f in m['dcm:03_3009','welfare_support_department']['fields']['provider']))
         self.assertFalse(any(r['store_id']!='dcm:03_3009' and r['source_id'].startswith('inst:welfare_asahikawa') for r in d['records']))
+    def test_cycle_specialty_manufacturer_and_recall_scope(self):
+        v=self.p['cycle_manufacturer_routes'];rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(v['new_keys']),55)
+        self.assertEqual(len(v['dealer_routes']),36)
+        self.assertEqual(sum('CHACLE' in x for x in v['dealer_routes'].values()),27)
+        self.assertEqual(sum('HEAD' in x for x in v['dealer_routes'].values()),25)
+        self.assertEqual(sum('EASYBIKE' in x for x in v['dealer_routes'].values()),17)
+        self.assertEqual(len(v['maruishi_routes']),3)
+        self.assertEqual(set(v['registration']),{'dcm:03_3208','dcm:02_4562','kohnan:381'})
+        self.assertEqual(v['dealer_routes']['dcm:03_3207']['HEAD']['address_source_id'],'nplt:ageo_conversion')
+        self.assertNotIn('CHACLE',v['dealer_routes']['dcm:02_4562']) # old mismatched phone
+        self.assertNotIn('CHACLE',v['dealer_routes']['dcm:01_0214']) # old mismatched address
+        self.assertNotIn('EASYBIKE',v['dealer_routes']['dcm:03_3012'])
+        for i,r in v['dealer_routes'].items():
+            if 'CHACLE' in r:
+                self.assertTrue(any('タイヤ代金' in x['value'] and '工賃' in x['value'] and x['scope']=='provider_policy_for_verified_store' for x in rows[i,'bike_repair']['fields']['fee']))
+        self.assertEqual(v['recall']['notice_date'],'2026-12-10')
+        ids=set(v['recall']['source_ids'])
+        self.assertFalse(any(f.get('source_id') in ids for r in self.p['condition_matrix'] for fs in r['fields'].values() for f in fs))
+        h=(ROOT/'facility-purpose-analysis.html').read_text()
+        for anchor in ('bike-manufacturer-specialty-routes','bike-additional-registration','panasonic-bicycle-battery-recall'):
+            self.assertIn('id="'+anchor+'"',h)
     def test_manufacturer_warranty_and_rare_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['manufacturer_rare_review']
