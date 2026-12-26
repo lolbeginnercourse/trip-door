@@ -149,8 +149,27 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),14374)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),17365)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),14536)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),17203)
+    def test_reform_reception_is_shared_not_local(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['reform_reception_review']
+        self.assertEqual(len(v['living_support']),42)
+        self.assertEqual(len(v['remodeling']),34)
+        self.assertEqual(len(v['security_hours']),2)
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for svc,group in [('living_support','living_support'),('remodeling','remodeling')]:
+            for i in v[group]:
+                self.assertTrue(any('0120-178-053' in x['value'] and '1月1日・2日' in x['value'] and '個店窓口' in x['value'] and x['scope']=='chain_policy_for_listed_service' for x in rows[i,svc]['fields']['service_hours']))
+                self.assertIn('same_day',rows[i,svc]['unknown_fields'])
+        for i in v['living_support']:
+            row=rows[i,'living_support']
+            self.assertTrue(any('受付番号' in x['value'] and '必須物とは断定しない' in x['value'] for x in row['fields']['bring_items']))
+            self.assertTrue(any('2,000円' in x['value'] and '3,000円〜表示とは異なる' in x['value'] for x in row['fields']['fee']))
+            self.assertIn('reservation',row['unknown_fields'])
+        for i in v['security_hours']:
+            self.assertTrue(any(x['scope']=='direct_store_listing_condition' and '最終受付' in x['value'] for x in rows[i,'key_making']['fields']['service_hours']))
+        self.assertFalse(any(x.get('source_id','').startswith('reformreception:') for row in rows.values() if row['chain']=='kohnan' for xs in row['fields'].values() for x in xs))
     def test_store_notes_and_exact_photo_flower_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['store_note_photo_review']
