@@ -95,7 +95,7 @@ class PurposeTests(unittest.TestCase):
         self.assertIsNone(independent_farm_reference_total(spec,1,50.01,2)['total_yen'])
         with self.assertRaises(ValueError):independent_farm_reference_total(spec,1,-1,2)
         m=next(r for r in self.p['condition_matrix'] if r['store_id']=='kohnan:831' and r['service_id']=='farm_machine_rental')
-        self.assertIn('fee',m['unknown_fields'])
+        self.assertTrue(any('有料' in f['value'] and '個別料金' in f['value'] for f in m['fields']['fee']))
         self.assertIn('delivery',m['unknown_fields'])
         self.assertFalse(any('ナカエ' in f['value'] for fs in m['fields'].values() for f in fs))
     def test_full_matrix(self):
@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21104)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10635)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21118)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10621)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -1226,6 +1226,29 @@ class PurposeTests(unittest.TestCase):
         page=Page(render(self.p)['facility-purpose-analysis.html'])
         self.assertIn('hemming-pro-verified-pairs',page.ids)
         self.assertIn('wood-staff-dated-examples',page.ids)
+    def test_farm_model_recycling(self):
+        v=self.p['farm_model_recycling_routes']
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(v['new_keys']),14)
+        self.assertEqual({x['model']: x['displayed_price_yen'] for x in v['farm_products'].values()},{'BC260T':22880,'BK2360S':21780,'BK2360SL':28380,'BK2630RS':30580})
+        self.assertTrue(all(x['store_id']=='kohnan:831' and x['selectable'] for x in v['farm_products'].values()))
+        for svc in ('farm_engine_repair','farm_machine_rental'):
+            r=m['kohnan:831',svc]
+            self.assertTrue(any('有料' in z['value'] and '個別料金' in z['value'] for z in r['fields']['fee']))
+            for f in ('carry_in','eligible_user','reservation','same_day','service_hours','delivery'):
+                self.assertIn(f,r['unknown_fields'])
+        r=m['kohnan:831','farm_engine_repair']
+        self.assertTrue(any('保証書' in z['value'] and z['source_page'] in (35,63) for z in r['fields']['bring_items']))
+        self.assertTrue(any('8年' in z['value'] and '未確認' in z['value'] for z in r['fields']['quantities']))
+        self.assertIn('2027/1/5休業',v['farm_support'])
+        self.assertTrue(any('店舗開店時間内' in z['value'] and '24時間' in z['value'] for z in m['dcm:01_0251','paper_recycling']['fields']['service_hours']))
+        self.assertIn('service_hours',m['dcm:01_0251','ink_cartridge_recycling']['unknown_fields'])
+        self.assertTrue(any('シャンプーコース' in z['value'] and '薬用' in z['value'] for z in m['dcm:12_0487','pet_grooming']['fields']['combination']))
+        self.assertIn('same_day',m['dcm:12_0487','pet_temporary_care']['unknown_fields'])
+        self.assertFalse(any(x.get('source_id','').startswith('fmr:miwa') for r in self.p['condition_matrix'] for fs in r['fields'].values() for x in fs))
+        page=Page(render(self.p)['facility-purpose-analysis.html'])
+        self.assertIn('farm-model-aftercare-repair-brushcutter',page.ids)
+        self.assertIn('key-manufacturer-direct-alternative',page.ids)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:

@@ -19781,6 +19781,158 @@
       "sha256": "85c17f2ce7f326c7a894e8e9d72a7a018a364eed474a7f9b069f898aeac8895b",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:service",
+      "url": "https://www.hc-kohnan.com/service/stores/",
+      "title": "店舗サービス ｜ サービス｜コーナン商事",
+      "sha256": "838b73975d15adea358fe05ac630614a256d011f3d677ffd42559cf32dce5e13",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:k831",
+      "url": "https://map.hc-kohnan.com/shop/831",
+      "title": "コーナン 近江八幡店の店舗・チラシ情報 | 滋賀県 近江八幡市",
+      "sha256": "89c11970a40281ebb4c41a70c59d0cd5b7d7ae86bb8fdba87ee2913997438287",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:maru_bc",
+      "url": "https://www.kohnan-eshop.com/shop/g/g4941735104624/",
+      "title": "ＢＩＧ－Ｍ エンジン刈払機 ＢＣ２６０Ｔ 草刈機: ガーデニング・農業資材|ホームセンターコーナンの通販サイト",
+      "sha256": "492fb4422dfed4c4a3fe02c486a03f2e793bd6245cc80795f5990971e0be2d14",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:farm_stock_4941735104624",
+      "url": "https://www.kohnan-eshop.com/api/storestock.aspx?tenpoCd=0831&goods=4941735104624",
+      "title": "公式商品別受取店舗選択情報",
+      "sha256": "a87d4c2eb6add554b2a2853c1bbbe9c5a64a25c925b05c6634289091c48e0c82",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_product_store_selection_json"
+    },
+    {
+      "id": "fmr:maru_bk1",
+      "url": "https://www.kohnan-eshop.com/shop/g/g4941735140554/",
+      "title": "丸山製作所（BIG-M）　エンジン刈払機　ＢＫ２３６０Ｓ(U字ハンドル): ガーデニング・農業資材|ホームセンターコーナンの通販サイト",
+      "sha256": "bcab5638f9e0cc395bf098326560c41b9cbf5212de4dc27ce4400f06ff1d7d5f",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:farm_stock_4941735140554",
+      "url": "https://www.kohnan-eshop.com/api/storestock.aspx?tenpoCd=0831&goods=4941735140554",
+      "title": "公式商品別受取店舗選択情報",
+      "sha256": "d3de0b9cdc820cf5da792ad870616e14ebd3d216b97bac421846f0c3648b3b4b",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_product_store_selection_json"
+    },
+    {
+      "id": "fmr:maru_bk2",
+      "url": "https://www.kohnan-eshop.com/shop/g/g4941735140561/",
+      "title": "丸山製作所（BIG-M）　エンジン刈払機　ＢＫ２３６０ＳＬ(ループハンドル): ガーデニング・農業資材|ホームセンターコーナンの通販サイト",
+      "sha256": "c05e189392dae8b45aa31f4a9d9c58a4887c43d2a09f6c593a5bdee2477b28e7",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:farm_stock_4941735140561",
+      "url": "https://www.kohnan-eshop.com/api/storestock.aspx?tenpoCd=0831&goods=4941735140561",
+      "title": "公式商品別受取店舗選択情報",
+      "sha256": "8ebb57672441d2597e3e670e51f9ae6e8d5488aa66bab9a100ca85c45f268cd1",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_product_store_selection_json"
+    },
+    {
+      "id": "fmr:maru_bk3",
+      "url": "https://www.kohnan-eshop.com/shop/g/g4941735140578/",
+      "title": "丸山製作所（BIG-M）　エンジン刈払機　ＢＫ２６３０ＲＳ: ガーデニング・農業資材|ホームセンターコーナンの通販サイト",
+      "sha256": "9cee2f5f2cdc3aad3286c121e9a6f3faa1d79ee43a7ec7c5f94a8966a15712c5",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:farm_stock_4941735140578",
+      "url": "https://www.kohnan-eshop.com/api/storestock.aspx?tenpoCd=0831&goods=4941735140578",
+      "title": "公式商品別受取店舗選択情報",
+      "sha256": "c82b6dcff98377880a04f84d9bc38e6f9d67ce083149ee03aa4fde2ca26b2d75",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_product_store_selection_json"
+    },
+    {
+      "id": "fmr:manual_bc",
+      "url": "https://www.kohnan-eshop.com/img/goods/pdf/4941735104624.pdf",
+      "title": "丸山製作所 BC200T/BC260T 刈払機説明書",
+      "sha256": "19e339502e55ee910065d302d686984aee642df0677cb873c500317594717ea2",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:manual_bk",
+      "url": "https://www.maruyama.co.jp/instruction/pdf/561083_BK2060xxBK2360SxxBK2360SLxxBK2630RS.pdf",
+      "title": "丸山製作所 BK2060 BK2360S BK2360SL BK2630RS 取扱説明書",
+      "sha256": "5d62121c780687967cdf51af76f8d757936d2723056c987789e37c14ab8eb70c",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:maru_home",
+      "url": "https://www.maruyama.co.jp/",
+      "title": "株式会社丸山製作所 2026年12月18日カスタマーサポートセンター年末年始休業のお知らせ",
+      "sha256": "5d4eae06ca150f4369c0900ecaf912fa5b90172fbb6d3e1c9b20fc7c03ed651c",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:toyohashi",
+      "url": "https://www.city.toyohashi.lg.jp/8387.htm",
+      "title": "古紙・布類等のリサイクル/豊橋市",
+      "sha256": "8024cf382d1e8db78403b95cb523ed2057a2bfd6445eb87c7e2fd48e2f92ae8f",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:toyohashi_list",
+      "url": "https://www.city.toyohashi.lg.jp/secure/10034/080511_koshikaishuukyotenn.pdf",
+      "title": "豊橋市 民間古紙回収拠点一覧 令和8年6月現在",
+      "sha256": "ca108a60c4345127f534f389401c30659ae68b0fe78d0ebe9cac11cdc630f89c",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:inagi",
+      "url": "https://www.pet-kazoku.net/shop/%E3%83%9A%E3%83%83%E3%83%88%E5%AE%B6%E6%97%8F-%E7%A8%B2%E5%9F%8E%E6%8A%BC%E7%AB%8B%E5%BA%97/",
+      "title": "ペット家族 稲城押立店 | ショップ | ペット家族 公式サイト",
+      "sha256": "32d39351dc0058f3b7fa3365a92dfa78607691e3ffe3de11078c10e361a627a3",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:miwa_calendar",
+      "url": "https://www.miwa-lock.co.jp/miwa-direct_calendar/",
+      "title": "MIWA Direct 営業日カレンダー",
+      "sha256": "0512e61058bae6ca44ceda7407ebcba9e7d458476b8dfe790cd2369a8fbf87f3",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:goal",
+      "url": "https://www.goal-lock.com/ec/shopping3/ec/index/",
+      "title": "鍵と錠の専門メーカー GOAL",
+      "sha256": "8f991bd25a369d5312f15b615cbb810c53f1b4def99a3ce250c145fd29691475",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "fmr:miwa",
+      "url": "https://www.miwa-lock.co.jp/tec/support/duplicatekey.html",
+      "title": "合鍵を希望されるお客様へ | 美和ロック - 防犯・鍵（かぎ・カギ）のMIWA",
+      "sha256": "01a8473ea71384cebd91324d58fae5e2c2a71efa80d5ca41fe2a51f1102e42d4",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -231645,6 +231797,289 @@
       ],
       "price_examples": [],
       "status": "dual_format_workshop_20261226"
+    },
+    {
+      "store_id": "kohnan:831",
+      "service_id": "farm_engine_repair",
+      "source_id": "fmr:service",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "公式店舗サービスのファーマーズカウンターは有料と明示。エンジン刈払機の修理の対象機種・個別料金・見積は未公表。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "fmr:service",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "有料表示はファーマーズカウンターのエンジン刈払機の修理を含むサービス案内。実際の工賃・部品代・保険・配送費・貸出期間別料金は個店確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "fmr:service",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "kohnan:831",
+      "service_id": "farm_machine_rental",
+      "source_id": "fmr:service",
+      "fields": [
+        {
+          "field": "fee",
+          "value": "公式店舗サービスのファーマーズカウンターは有料と明示。農業機械のレンタルの対象機種・個別料金・見積は未公表。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "fmr:service",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "有料表示はファーマーズカウンターの農業機械のレンタルを含むサービス案内。実際の工賃・部品代・保険・配送費・貸出期間別料金は個店確認。",
+          "scope": "chain_policy_for_listed_service",
+          "source_id": "fmr:service",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "kohnan:831",
+      "service_id": "farm_engine_repair",
+      "source_id": "fmr:manual_bc",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "当店で公式商品別受取選択を照合した丸山製作所BC260Tのメーカー説明書：製品不具合は購入販売店へ相談。一般の他店購入品・他社機種の店頭修理は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bc",
+          "source_page": 35
+        },
+        {
+          "field": "prohibited",
+          "value": "丸山製作所BC260T説明書では改造・目的外使用・誤使用はメーカー保証対象外。店頭有償修理の可否とは別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bc",
+          "source_page": 35
+        },
+        {
+          "field": "bring_items",
+          "value": "丸山製作所BC260Tの保証修理は保証書を提示。修理相談時に型式、製造番号、不具合内容を準備。通常の農機全般の受付条件ではない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bc",
+          "source_page": 35
+        },
+        {
+          "field": "quantities",
+          "value": "丸山製作所BC260Tの年1回の点検整備は有料。補修部品供給は製造打切り後8年が原則、特殊部品や年限後は納期・価格相談。実際の修理納期は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bc",
+          "source_page": 35
+        },
+        {
+          "field": "fee_scope",
+          "value": "BC260Tのメーカー説明書の年1回点検整備は有料。保証対象修理とは別で、個店の工賃・部品代・診断料は未公表。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bc",
+          "source_page": 35
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "kohnan:831",
+      "service_id": "farm_engine_repair",
+      "source_id": "fmr:manual_bc",
+      "fields": [
+        {
+          "field": "bring_items",
+          "value": "丸山製作所BC260Tメーカー相談時は製品型式・製造番号・購入年月日・販売店名を準備。通常店舗修理の必須書類とは別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bc",
+          "source_page": 36
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "kohnan:831",
+      "service_id": "farm_engine_repair",
+      "source_id": "fmr:manual_bc",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "丸山製作所BC260T購入者向けの説明書は販売店またはメーカーサポート窓口へ相談。個店の即日作業、他店購入機の修理、貸出機への適用は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bc",
+          "source_page": 36
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "kohnan:831",
+      "service_id": "farm_engine_repair",
+      "source_id": "fmr:manual_bk",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "当店で公式商品別受取選択を照合した丸山製作所BK2360S・BK2360SL・BK2630RSのメーカー説明書：製品不具合は購入販売店へ相談。一般の他店購入品・他社機種の店頭修理は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bk",
+          "source_page": 63
+        },
+        {
+          "field": "prohibited",
+          "value": "丸山製作所BK2360S・BK2360SL・BK2630RS説明書では改造・目的外使用・誤使用はメーカー保証対象外。店頭有償修理の可否とは別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bk",
+          "source_page": 63
+        },
+        {
+          "field": "bring_items",
+          "value": "丸山製作所BK2360S・BK2360SL・BK2630RSの保証修理は保証書を提示。修理相談時に型式、製造番号、不具合内容を準備。通常の農機全般の受付条件ではない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bk",
+          "source_page": 63
+        },
+        {
+          "field": "quantities",
+          "value": "丸山製作所BK2360S・BK2360SL・BK2630RSの年1回の点検整備は有料。補修部品供給は製造打切り後8年が原則、特殊部品や年限後は納期・価格相談。実際の修理納期は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bk",
+          "source_page": 63
+        },
+        {
+          "field": "fee_scope",
+          "value": "BK2360S・BK2360SL・BK2630RSのメーカー説明書の年1回点検整備は有料。保証対象修理とは別で、個店の工賃・部品代・診断料は未公表。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bk",
+          "source_page": 63
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "kohnan:831",
+      "service_id": "farm_engine_repair",
+      "source_id": "fmr:manual_bk",
+      "fields": [
+        {
+          "field": "bring_items",
+          "value": "丸山製作所BK2360S・BK2360SL・BK2630RSメーカー相談時は製品型式・製造番号・購入年月日・販売店名を準備。通常店舗修理の必須書類とは別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bk",
+          "source_page": 64
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "kohnan:831",
+      "service_id": "farm_engine_repair",
+      "source_id": "fmr:manual_bk",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "丸山製作所BK2360S・BK2360SL・BK2630RS購入者向けの説明書は販売店またはメーカーサポート窓口へ相談。個店の即日作業、他店購入機の修理、貸出機への適用は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "fmr:manual_bk",
+          "source_page": 64
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "dcm:01_0251",
+      "service_id": "paper_recycling",
+      "source_id": "fmr:toyohashi_list",
+      "fields": [
+        {
+          "field": "service_hours",
+          "value": "豊橋市の2026年6月現在の民間古紙回収拠点一覧：豊橋汐田橋店（牟呂町字扇田21-3）受入は店舗開店時間内、店舗休業日除く。一般の大東紙業案内を24時間と取り違えない。",
+          "scope": "dated_local_service_directory_reference",
+          "source_id": "fmr:toyohashi_list",
+          "source_page": 1
+        },
+        {
+          "field": "carry_in",
+          "value": "同市2026年6月の個店行では新聞・チラシ、段ボール、雑誌、雑がみの4列が受入○。牛乳パック・臨時休止・業務用大量排出などは個店要確認。",
+          "scope": "dated_local_service_directory_reference",
+          "source_id": "fmr:toyohashi_list",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "dcm:01_0251",
+      "service_id": "paper_recycling",
+      "source_id": "fmr:toyohashi",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "豊橋市公式の民間古紙業者回収拠点説明は買物のついでの持込を案内。同市2026年6月一覧で豊橋汐田橋店を個別照合。店頭購入必須や同時回収の約束ではない。",
+          "scope": "dated_local_service_directory_reference",
+          "source_id": "fmr:toyohashi",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "dcm:12_0487",
+      "service_id": "pet_grooming",
+      "source_id": "fmr:inagi",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "個店公式の美容条件は1年以内の混合・狂犬病予防接種済みの犬。幼犬・高齢犬・持病・体調不良は事前相談。猫美容の可否・当日空きは未確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "fmr:inagi",
+          "source_page": null
+        },
+        {
+          "field": "worker",
+          "value": "個店公式のサポートが必要な場合は2人で担当し、追加料金が生じることがある。通常の全件2名体制や資格・在店人数は未確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "fmr:inagi",
+          "source_page": null
+        },
+        {
+          "field": "combination",
+          "value": "個店公式シャンプーコースは爪切り・耳掃除・足裏・足周り・肛門腺しぼり込み。薬用シャンプー・トリートメントは追加料金。宿泊や別サービス同時予約は未確認。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "fmr:inagi",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "dcm:12_0487",
+      "service_id": "pet_temporary_care",
+      "source_id": "fmr:inagi",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "個店公式の同じ料金表にROOM S/M/Lの1時間預かりと1泊料金が別列で掲載。1時間枠と宿泊の単位を混同しない。延長・連続・同時トリミングの受付は未確認。",
+          "scope": "store_co_listing_not_combination_confirmed",
+          "source_id": "fmr:inagi",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "farm_model_recycling_20261226"
     }
   ],
   "supplemental_services": [
@@ -256085,5 +256520,149 @@
       }
     ],
     "scope": "同一所在地・代表電話・個店の無料すそ上げ掲載を両業態の公式ページで照合した場合に限り、2022年PRO側の共通条件を限定適用。持込衣類、当日完成、現行受付、別業態の購入レシートの扱いは未確定。異なる番地・電話の別店は転用しない。"
+  },
+  "farm_model_recycling_review": {
+    "new_keys": [
+      [
+        "dcm:01_0251",
+        "paper_recycling",
+        "combination"
+      ],
+      [
+        "dcm:01_0251",
+        "paper_recycling",
+        "service_hours"
+      ],
+      [
+        "dcm:12_0487",
+        "pet_grooming",
+        "combination"
+      ],
+      [
+        "dcm:12_0487",
+        "pet_grooming",
+        "eligible_user"
+      ],
+      [
+        "dcm:12_0487",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:12_0487",
+        "pet_temporary_care",
+        "combination"
+      ],
+      [
+        "kohnan:831",
+        "farm_engine_repair",
+        "bring_items"
+      ],
+      [
+        "kohnan:831",
+        "farm_engine_repair",
+        "fee"
+      ],
+      [
+        "kohnan:831",
+        "farm_engine_repair",
+        "fee_scope"
+      ],
+      [
+        "kohnan:831",
+        "farm_engine_repair",
+        "prohibited"
+      ],
+      [
+        "kohnan:831",
+        "farm_engine_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:831",
+        "farm_engine_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:831",
+        "farm_machine_rental",
+        "fee"
+      ],
+      [
+        "kohnan:831",
+        "farm_machine_rental",
+        "fee_scope"
+      ]
+    ],
+    "known_field_updates": 2,
+    "farm_products": {
+      "4941735104624": {
+        "model": "BC260T",
+        "store_id": "kohnan:831",
+        "source_id": "fmr:maru_bc",
+        "selection_source_id": "fmr:farm_stock_4941735104624",
+        "displayed_price_yen": 22880,
+        "delivery_surcharge_yen": 4000,
+        "displayed_stock": 4,
+        "stock_update": "2026年12月26日 20:00",
+        "selectable": true
+      },
+      "4941735140554": {
+        "model": "BK2360S",
+        "store_id": "kohnan:831",
+        "source_id": "fmr:maru_bk1",
+        "selection_source_id": "fmr:farm_stock_4941735140554",
+        "displayed_price_yen": 21780,
+        "delivery_surcharge_yen": 7700,
+        "displayed_stock": 3,
+        "stock_update": "2026年12月26日 20:00",
+        "selectable": true
+      },
+      "4941735140561": {
+        "model": "BK2360SL",
+        "store_id": "kohnan:831",
+        "source_id": "fmr:maru_bk2",
+        "selection_source_id": "fmr:farm_stock_4941735140561",
+        "displayed_price_yen": 28380,
+        "delivery_surcharge_yen": 3300,
+        "displayed_stock": 3,
+        "stock_update": "2026年12月26日 20:00",
+        "selectable": true
+      },
+      "4941735140578": {
+        "model": "BK2630RS",
+        "store_id": "kohnan:831",
+        "source_id": "fmr:maru_bk3",
+        "selection_source_id": "fmr:farm_stock_4941735140578",
+        "displayed_price_yen": 30580,
+        "delivery_surcharge_yen": 7700,
+        "displayed_stock": 3,
+        "stock_update": "2026年12月26日 20:00",
+        "selectable": true
+      }
+    },
+    "farm_source_ids": [
+      "fmr:k831",
+      "fmr:service",
+      "fmr:manual_bc",
+      "fmr:manual_bk",
+      "fmr:maru_home"
+    ],
+    "farm_support": "丸山製作所カスタマーサポートは2026/12/29 15時〜2027/1/5休業と最新の公式本社告知。通常の問い合わせ時間9〜17時（土日祝除く）。メーカーの窓口であり近江八幡店の受付時間と別。",
+    "farm_scope": "2026/12/26 20時更新の公式商品別選択情報は購入候補に限定。販売価格・配送追加送料を修理料・レンタル料に転用しない。機種別の購入店への修理相談・保証書・点検整備・部品供給条件はメーカー説明書の範囲であり修理受付や貸出は未確認。",
+    "paper_source_ids": [
+      "fmr:toyohashi",
+      "fmr:toyohashi_list"
+    ],
+    "key_direct": {
+      "miwa_source_ids": [
+        "fmr:miwa",
+        "fmr:miwa_calendar"
+      ],
+      "goal_source_ids": [
+        "fmr:goal"
+      ],
+      "note": "メーカー純正キーを希望する場合の独立した公式経路。本人が所有/管理を許可された鍵のみ対象とし、賃貸は管理者に相談。鍵番号や画像を第三者へ送らない。店頭の複製受付や料金とは別。MIWA Directは原則注文受付完了から2営業日以内の出荷（休業日・遅延あり）。GOAL直接注文は代金引換郵便、製品代別で送料手数料税込1,144円、受注生産の都合取消/返品交換不可。"
+    }
   }
 }
