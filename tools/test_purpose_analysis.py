@@ -197,8 +197,30 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19806)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11933)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19912)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11827)
+    def test_tool_reform_and_outlet_scope(self):
+        v=self.p['tool_reform_outlet_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(v['floor_search']['stores']),43)
+        self.assertEqual(len(v['tool_rental']['dual_workroom_store_ids']),16)
+        self.assertEqual(sum(len(x) for x in v['tool_rental']['changed_store_fields'].values()),70)
+        for i,fs in v['tool_rental']['changed_store_fields'].items():
+            self.assertTrue(set(fs)<={'provider','purchase_condition','combination'})
+            for f in fs:
+                self.assertTrue(any(x['source_id']=='tro:d_tool' and x['scope']=='purpose_limited_chain_policy' for x in m[i,'tool_rental']['fields'][f]))
+        self.assertEqual(len(v['fixture_form_store_ids']),32)
+        for i,fs in v['fixture_form_store_ids'].items():
+            self.assertEqual(len(fs),7)
+            self.assertTrue(all(x['scope']=='purpose_limited_chain_policy' for x in m[i,'remodeling']['fields']['equipment']))
+        self.assertEqual(len(v['pit_photos']),5)
+        self.assertIn('equipment',m['dcm:03_3006','auto_in_car_pit']['unknown_fields'])
+        self.assertIn('equipment',m['dcm:02_4453','auto_in_car_pit']['unknown_fields'])
+        self.assertTrue(any(x['source_id']=='tro:pic_toyota_2' for x in m['dcm:01_0308','auto_in_car_pit']['fields']['equipment']))
+        self.assertEqual(len(v['outlet_products']),10)
+        self.assertEqual(len({x['store_id'] for x in v['outlet_products']}),8)
+        self.assertEqual(sum(x['remodeling_listed'] for x in v['outlet_products']),6)
+        self.assertTrue(all(not x['price_conflict'] for x in v['outlet_products']))
+        self.assertEqual(next(x['detail_taxin_yen'] for x in v['outlet_products'] if 'mitte' in x['title']),512600)
     def test_bike_registration_and_distinct_support_routes(self):
         v=self.p['bike_registration_support_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertEqual(len(v['registration_stores']),28)

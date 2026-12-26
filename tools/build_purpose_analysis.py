@@ -352,6 +352,7 @@ def build(evaluation_date=None):
         soil_photo_equipment_routes=detail.get('soil_photo_equipment_review',{}),
         truck_road_pet_directory_routes=detail.get('truck_road_pet_directory_review',{}),
         bike_registration_support_routes=detail.get('bike_registration_support_review',{}),
+        tool_reform_outlet_routes=detail.get('tool_reform_outlet_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -469,6 +470,26 @@ def render(payload):
         if qid=='remodel-home' and brs.get('outlet_and_storage'):
             v=brs['outlet_and_storage']['kawanishi'];c=brs['outlet_and_storage']['kamakura'];tt=v['treasia'];ss=v['stedia']
             out.append('<div class="card" id="kohnan-exhibit-price-conflict"><h4>川西久代店の展示処分品の公式価格差</h4><p>展示品トレーシアは商品一覧・詳細とも商品代'+E(f"{tt['detail_taxin_yen']:,}円（税込）")+'、一覧上2027年2月28日まで。STEDIAは一覧と詳細の公開価格が異なります。</p>'+table(['機種','商品一覧（商品代）','個別ページ（商品代）','判定'],[(ss['model'],f"{ss['list_taxin_yen']:,}円",f"{ss['detail_taxin_yen']:,}円",'不一致・店舗確認')])+'<p>'+E(v['details'])+official_links(v['source_ids'])+'</p><p>鎌倉大船店：'+E(c['details'])+official_links(c['source_ids'])+'</p></div>')
+        tro=payload.get('tool_reform_outlet_routes',{})
+        if qid=='drill-2n' and tro.get('tool_rental'):
+            v=tro['tool_rental']
+            out.append('<div class="card" id="dcm-rental-before-buying"><h4>工具を購入する前に試したい場合と、購入材料を店内加工する場合</h4><p>DCMの公式レンタル案内は、購入するまでもない作業や購入前の試用が対象。貸出は本体のみで先端工具は別。サービスカウンターまたはDIYリフォームカウンターが申込先。個店の担当窓口・希望機種・受付枠は別確認。'+official_links(v['source_ids'])+'</p><p>下記は工具貸出と工作室の両経路があり、今回別経路の区別を確認した'+str(len(v['dual_workroom_store_ids']))+'店。同時利用・貸出工具の持込を意味しません。</p><details><summary>今回照合した店舗</summary>'+table(['店舗','比較する用途'],[(stores[i]['official_name'],'購入前試用／購入材料の店内加工') for i in v['dual_workroom_store_ids']])+'</details></div>')
+        if qid=='workroom-purchased' and tro.get('floor_search'):
+            v=tro['floor_search']
+            out.append('<div class="card" id="dcm-store-floor-search"><h4>購入材料を探す場合：店舗内売場検索</h4><p>選定DCM43店の公式店舗ページから店舗内検索へのリンクと店舗名を照合。'+E(v['scope'])+official_links([v['source_id']])+'</p><details><summary>個店の店舗内検索</summary>'+''.join('<p>'+E(stores[i]['official_name'])+official_links([x['map_source_id']])+'</p>' for i,x in v['stores'].items())+'</details></div>')
+        if qid=='tire-general' and tro.get('pit_photos'):
+            v=tro['pit_photos']
+            out.append('<div class="card" id="auto-in-pit-photo-evidence"><h4>AUTO INの公式個店写真で確認した作業場</h4><p>公開写真は設備の現在の稼働・対応車種・予約や機種の保証ではありません。南生駒店に同一運営者の条件を転用していません。</p>')
+            for i,x in v.items():
+                out.append('<p>'+E(stores[i]['official_name'])+'：'+E(x['observation'])+official_links([x['source_id'],x['image_source_id']])+'</p>')
+            out.append('</div>')
+        if qid=='remodel-home' and tro.get('outlet_products'):
+            out.append('<div class="card" id="exhibit-item-price-comparison"><h4>公式展示処分品：個別商品の展示履歴と掲載価格</h4><p>'+E(tro['outlet_scope'])+'</p>')
+            for x in tro['outlet_products']:
+                vals='／'.join(f"{y['taxin_yen']:,}円"+('（'+y['valid_through_in_list']+'まで）' if y['valid_through_in_list'] else '') for y in x['lists'])
+                out.append('<p><strong>'+E(stores[x['store_id']]['official_name'])+'：</strong>'+E(x['title'])+'（展示月 '+E(x['display_month'])+'）。一覧 '+E(vals)+'、個別ページ '+E(f"{x['detail_taxin_yen']:,}円（税込）")+'。'+E('価格不一致・店舗確認。' if x['price_conflict'] else '掲載額一致・現行価格は店舗確認。')+E('現行比較表のリフォーム掲載と照合済。' if x['remodeling_listed'] else '現行比較表のリフォーム掲載行は追加していません。')+official_links([x['source_id']]+[y['source_id'] for y in x['lists']])+'</p>')
+            out.append('</div>')
+            out.append('<div class="card"><h4>取付相談の対象設備と店頭展示を区別</h4><p>'+E(tro['fixture_scope'])+' 今回'+str(len(tro['fixture_form_store_ids']))+'店の対象工種の仮受付経路を紐付け。</p></div>')
         separate=payload.get('separate_service_routes',{})
         if qid=='bike-today' and separate.get('aftercare'):
             k=separate['aftercare'];d=separate['dcm_aftercare']
