@@ -353,6 +353,7 @@ def build(evaluation_date=None):
         truck_road_pet_directory_routes=detail.get('truck_road_pet_directory_review',{}),
         bike_registration_support_routes=detail.get('bike_registration_support_review',{}),
         tool_reform_outlet_routes=detail.get('tool_reform_outlet_review',{}),
+        pet_specialist_tire_routes=detail.get('pet_specialist_tire_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
 def tr(values):return '<tr>'+''.join('<td>'+E(v)+'</td>' for v in values)+'</tr>'
@@ -490,6 +491,22 @@ def render(payload):
                 out.append('<p><strong>'+E(stores[x['store_id']]['official_name'])+'：</strong>'+E(x['title'])+'（展示月 '+E(x['display_month'])+'）。一覧 '+E(vals)+'、個別ページ '+E(f"{x['detail_taxin_yen']:,}円（税込）")+'。'+E('価格不一致・店舗確認。' if x['price_conflict'] else '掲載額一致・現行価格は店舗確認。')+E('現行比較表のリフォーム掲載と照合済。' if x['remodeling_listed'] else '現行比較表のリフォーム掲載行は追加していません。')+official_links([x['source_id']]+[y['source_id'] for y in x['lists']])+'</p>')
             out.append('</div>')
             out.append('<div class="card"><h4>取付相談の対象設備と店頭展示を区別</h4><p>'+E(tro['fixture_scope'])+' 今回'+str(len(tro['fixture_form_store_ids']))+'店の対象工種の仮受付経路を紐付け。</p></div>')
+        pst=payload.get('pet_specialist_tire_routes',{})
+        if qid in ('pet-groom','pet-overnight','pet-short') and pst.get('pets'):
+            out.append('<div class="card" id="specialist-pet-'+E(qid)+'"><h4>DCMの個店を照合した専門事業者の利用条件</h4><p>ホームセンター本体と専門窓口を区別します。料金・予約枠・現在の受付条件は公式窓口に確認してください。</p>')
+            for i,v in pst['pets'].items():
+                out.append('<p><strong>'+E(stores[i]['official_name'])+'：'+E(v['provider'])+'</strong>（'+E(v['phone'])+'）'+E(v['groom'] if qid=='pet-groom' else v['hotel'])+' '+E(v['scope'])+official_links(v['source_ids'])+'</p>')
+                if qid=='pet-short' and v.get('short'):
+                    out.append(table(['対象','1時間・税込','1日上限・税込'],[(x['animal'],f"{x['hour_yen']:,}円",f"{x['day_cap_yen']:,}円") for x in v['short']]))
+            if qid=='pet-short' and pst.get('petland_routes'):
+                out.append('<p>ペットランドは全店に1晩以上・数時間の2経路を公式掲載。個店の対象動物、利用料金、空き、具体の受託主体を確認してください。</p>')
+                for i,x in pst['petland_routes'].items():out.append('<p>'+E(stores[i]['official_name'])+'：'+E(x['phone'])+' '+E(x['scope'])+official_links(x['source_ids'])+'</p>')
+            if qid=='pet-short':out.append('<p>上記のペットホテル提供者の短時間預かりは独立した経路です。DCM個店の通常一時預かりとして固定比較表の掲載行は追加していません。</p>')
+            out.append('</div>')
+        if qid in ('tire-general','tire-carry15') and pst.get('tire_comparison'):
+            out.append('<div class="card" id="tire-cost-break-even-'+E(qid)+'"><h4>新品純正15インチ4本：店頭購入・ネット購入持込の工賃差</h4><p>国産乗用車・TPMSなしの適合する新品純正サイズについて、同じ組替・バランス調整、廃タイヤ処分、バルブ交換の税込掲載額を比較。タイヤ本体と配送費、現車の追加費用は別。店頭タイヤ4本の見積とネット配送込み4本の見積の差が下表の工賃差を超えた場合のみ、追加費用が同額ならネット購入持込の合計が安くなります。</p>')
+            out.append(table(['店舗','店頭購入区分','店頭工賃4本','持込工賃4本','必要なネット購入価格差','17インチ持込掲載額（適用未確定）'],[(stores[i]['official_name'],v['in_store_category'],f"{v['in_store']['four_yen']:,}円",f"{v['bring_15']['four_yen']:,}円",f"{v['break_even_yen']:,}円超",f"{v['published_17_bring_unconfirmed']['four_yen']:,}円・要確認") for i,v in pst['tire_comparison'].items()]))
+            out.append('<p>例：豊田店は8,360円対12,320円。ネット配送込みのセット見積が店頭より3,500円安くても工賃差3,960円のため総額で460円高い。4,500円安ければ540円安い（追加費用が同じ場合）。3,960円差なら同額。17インチの料金欄があっても持込共通条件は新品純正16インチまで、17インチの適用は個店確認。中古・輸入車・TPMS装着車、異なる作業範囲・車種にはこの比較を転用しません。南生駒は提供者・料金が未確認のため表に含めません。'+official_links([x['source_id'] for x in pst['tire_comparison'].values()])+'</p></div>')
         separate=payload.get('separate_service_routes',{})
         if qid=='bike-today' and separate.get('aftercare'):
             k=separate['aftercare'];d=separate['dcm_aftercare']

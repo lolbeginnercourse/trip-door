@@ -186,8 +186,8 @@ class PurposeTests(unittest.TestCase):
             self.assertFalse(r['store_id']=='kohnan:327' and r['service_id']=='pet_grooming')
             for f in r['fields']:self.assertIn(f['source_id'],src)
         pp=[(r['store_id'],p) for r in d['records'] for p in r['price_examples'] if p['service_id']==r['service_id']]
-        self.assertEqual(len(pp),235)
-        self.assertEqual(len({i for i,p in pp}),72)
+        self.assertEqual(len(pp),249)
+        self.assertEqual(len({i for i,p in pp}),75)
         self.assertTrue(any(i=='dcm:12_0487' and p['yen']==4950 and p['unit']=='1泊' for i,p in pp))
         self.assertTrue(any(i=='kohnan:205' and p['yen']==4500 and p['unit']=='1泊2日' for i,p in pp))
         self.assertTrue(any(i=='kohnan:211' and '換算不可' in p['unit'] for i,p in pp))
@@ -197,8 +197,35 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19912)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11827)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),19964)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11775)
+    def test_independent_pet_providers_and_tire_purchase_comparison(self):
+        from tools.extend_pet_specialist_and_tire_comparison import tire_break_even
+        v=self.p['pet_specialist_tire_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(v['pets']),4)
+        self.assertEqual(len(v['petland_routes']),5)
+        self.assertFalse(v['petland_routes']['dcm:03_3011']['explicit_grooming'])
+        self.assertTrue(any('トロピカルファーム' in x['value'] for x in m['dcm:03_3011','pet_hotel']['fields']['combination']))
+        self.assertIn('eligible_user',m['dcm:03_3012','pet_grooming']['unknown_fields'])
+        self.assertEqual(v['pets']['dcm:03_3208']['short'][2]['day_cap_yen'],4200)
+        self.assertEqual(v['pets']['dcm:03_4302']['short'][0]['hour_yen'],380)
+        self.assertNotIn(('dcm:03_4302','pet_temporary_care'),m)
+        self.assertIn('fee',m['dcm:03_3103','pet_hotel']['unknown_fields'])
+        self.assertTrue(any('新規の7歳以上' in x['value'] for x in m['dcm:03_3103','pet_grooming']['fields']['eligible_user']))
+        self.assertTrue(any('予約優先' in x['value'] for x in m['dcm:03_3103','pet_grooming']['fields']['same_day']))
+        self.assertTrue(any('かかりつけ' in x['value'] and x['scope']=='provider_policy_for_verified_store' for x in m['dcm:01_0308','pet_hotel']['fields']['eligible_user']))
+        self.assertIn('same_day',m['dcm:03_4302','pet_hotel']['unknown_fields'])
+        t=v['tire_comparison']
+        self.assertEqual(len(t),5)
+        self.assertNotIn('dcm:02_4453',t)
+        self.assertEqual(t['dcm:01_0308']['in_store']['four_yen'],8360)
+        self.assertEqual(t['dcm:01_0308']['bring_15']['four_yen'],12320)
+        self.assertEqual(t['dcm:01_0308']['published_17_bring_unconfirmed']['four_yen'],14080)
+        self.assertEqual(t['dcm:01_0308']['break_even_yen'],3960)
+        self.assertEqual(tire_break_even(40000,36500,8360,12320,eligible=True),460)
+        self.assertEqual(tire_break_even(40000,35500,8360,12320,eligible=True),-540)
+        self.assertEqual(tire_break_even(40000,36040,8360,12320,eligible=True),0)
+        self.assertIsNone(tire_break_even(40000,35500,8360,12320,eligible=False))
     def test_tool_reform_and_outlet_scope(self):
         v=self.p['tool_reform_outlet_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertEqual(len(v['floor_search']['stores']),43)
