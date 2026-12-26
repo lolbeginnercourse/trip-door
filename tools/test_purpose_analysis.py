@@ -357,8 +357,8 @@ class PurposeTests(unittest.TestCase):
             self.assertFalse(r['store_id']=='kohnan:327' and r['service_id']=='pet_grooming')
             for f in r['fields']:self.assertIn(f['source_id'],src)
         pp=[(r['store_id'],p) for r in d['records'] for p in r['price_examples'] if p['service_id']==r['service_id']]
-        self.assertEqual(len(pp),284)
-        self.assertEqual(len({i for i,p in pp}),77)
+        self.assertEqual(len(pp),305)
+        self.assertEqual(len({i for i,p in pp}),82)
         self.assertTrue(any(i=='dcm:12_0487' and p['yen']==4950 and p['unit']=='1泊' for i,p in pp))
         self.assertTrue(any(i=='kohnan:205' and p['yen']==4500 and p['unit']=='1泊2日' for i,p in pp))
         self.assertTrue(any(i=='kohnan:211' and '換算不可' in p['unit'] for i,p in pp))
@@ -368,8 +368,24 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21487)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10252)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21521)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10218)
+    def test_phone_verified_tariff_scope(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        review=d['phone_verified_tariff_review']
+        self.assertEqual(len(review['new_keys']),34)
+        self.assertEqual(review['new_keys'],review['priority_new_keys'])
+        self.assertEqual(len(review['verified']),7)
+        self.assertIn('kohnan:78',review['excluded'])
+        rows=[r for r in d['records'] if r.get('status')=='phone_verified_tariffs_20261227']
+        self.assertTrue(all(r['store_id'] in review['verified'] for r in rows))
+        matrix={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for i in ('kohnan:151','kohnan:201','kohnan:347'):
+            self.assertTrue(any('猫も取扱なし' in f['value'] for f in matrix[i,'pet_hotel']['fields']['prohibited']))
+            self.assertIn('prohibited',matrix[i,'pet_temporary_care']['unknown_fields'])
+        self.assertTrue(any('猫5,500円' in f['value'].replace(' ','') for f in matrix['kohnan:180','pet_hotel']['fields']['fee_scope']))
+        self.assertTrue(any('最長3日' in f['value'] for f in matrix['kohnan:89','pet_hotel']['fields']['prohibited']))
+        self.assertTrue(any('身分証明書' in f['value'] for f in matrix['kohnan:265','pet_temporary_care']['fields']['bring_items']))
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']

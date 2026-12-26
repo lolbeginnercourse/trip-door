@@ -266,6 +266,14 @@ class PublicBuildTests(unittest.TestCase):
         self.assertIn('href="store-dcm-01_0208.html"',hub)
         self.assertIn('id="dcm:01_0208--bike_repair"',hub)
         self.assertIn('id="dcm:01_0208--bike_repair"',(self.out/'store-dcm-01_0208.html').read_text())
+        self.assertIn('facility-price-label-comparison.html#all-price-examples',hub)
+        price=(self.out/'facility-price-label-comparison.html').read_text()
+        self.assertIn('id="all-price-examples"',price)
+        raw=source.split('<h2>店舗別の公開料金例：ペットホテル・トリミング・一時預かり</h2>',1)[1].split('<h2>店舗ごとの根拠</h2>',1)[0]
+        moved=price.split('id="all-price-examples"',1)[1]
+        self.assertEqual(raw.count('<tr><td>'),moved.count('<tr><td>'))
+        self.assertIn('href="store-dcm-03_3208.html"',moved)
+
     def test_price_labels_not_total_or_cross_region(self):
         groups=price_groups(self.d,self.p['stores']);self.assertEqual(len(groups),14)
         for g in groups:

@@ -350,6 +350,17 @@ def build(out):
         write(out,name,head(close(content),name,title+"："+summary,True))
         records.append({'title':title,'path':name,'keywords':(info['definition']['condition']+' '+ ' '.join(m['title'] for m in info['definition']['methods']) if i in sc else 'ペットホテル 犬 猫 宿泊 予約'),'summary':summary,'type':'目的','purposeId':i,'condition':info['definition']['condition'] if i in sc else title})
     write(out,'data/evidence-slices.json',json.dumps({'data_version':p['data_version'],'evaluation_date':p['evaluation_date'],'records':slice_records},ensure_ascii=False,separators=(',',':')))
+    # The complete example table grows with research. Move it intact to the
+    # existing dedicated price page rather than letting the legacy condition
+    # hub exceed its size budget or dropping individual examples.
+    price_start='<h2>店舗別の公開料金例：ペットホテル・トリミング・一時預かり</h2>'
+    price_end='<h2>店舗ごとの根拠</h2>'
+    raw_conditions=originals['facility-store-specific-conditions.html']
+    start=raw_conditions.index(price_start);end=raw_conditions.index(price_end,start)
+    price_table=raw_conditions[start:end]
+    price_table=price_table.replace(price_start,price_start.replace('<h2>','<h2 id="all-price-examples">'))
+    price_table=re.sub(r'href="#([^"]+)"',lambda m:'href="'+E(storefile(m[1]))+'"',price_table)
+    originals['facility-store-specific-conditions.html']=raw_conditions[:start]+price_start+'<p><a href="facility-price-label-comparison.html#all-price-examples">全店舗の公開料金例・根拠・条件を見る</a>。料金単位・適用条件を区別した一覧です。</p>'+raw_conditions[end:]
     pricepage=page('同都道府県の公開ペット料金区分比較')+['<p>同じ名称・単位・税込表記の公式料金区分についての差分。部屋、体重、追加費用、適用日、受付条件が同一とは限りません。最安順位や利用保証ではありません。料金表を個別確認してください。</p><p>根拠確認日 <time datetime="2026-12-26">2026-12-26</time>。<a href="data/price-label-comparison.json">比較データ</a></p>']
     for n,g in enumerate(prices,1):
         pref=stores[g['entries'][0]['store_id']]['prefecture']
@@ -358,6 +369,7 @@ def build(out):
             source=srcs[e['source_id']];link=source['url']+('#page='+str(e['page']) if e.get('page') and '#' not in source['url'] else '')
             pricepage.append('<li><a href="'+storefile(e['store_id'])+'">'+E(stores[e['store_id']]['official_name'])+'</a>：'+E(f'{e["yen"]:,}円（{e["tax"]}・{e["unit"]}）')+' <a href="'+E(link)+'">公式価格表</a> '+E(e['condition'])+'</li>')
         pricepage.append('</ul></section>')
+    pricepage.append(price_table)
     write(out,'facility-price-label-comparison.html',head(close(pricepage),'facility-price-label-comparison.html','選定店舗の同都道府県・公開料金区分の差。総額や受付保証ではありません。',True))
     if prices:candidate_pages.append('facility-price-label-comparison.html')
     # Static original hubs remain navigable with old link fragments.

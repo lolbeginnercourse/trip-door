@@ -21461,6 +21461,62 @@
       "sha256": "9c68fafc082298755b8e2bff2fbee7bac047bb71837991d85a67fc2ad290e369",
       "checked_jst": "2026-12-27",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pvt60:host151",
+      "url": "https://map.hc-kohnan.com/shop/151",
+      "title": "コーナン 保土ヶ谷星川店の店舗・チラシ情報 | 神奈川県 横浜市",
+      "checked_jst": "2026-12-27",
+      "sha256": "6c1b3fdc1f3942268aa61d70a155a532dbfc154cddccce5f8aef735ec4f8c8d0",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pvt60:host180",
+      "url": "https://map.hc-kohnan.com/shop/180",
+      "title": "コーナン 鎌倉大船店の店舗・チラシ情報 | 神奈川県 鎌倉市",
+      "checked_jst": "2026-12-27",
+      "sha256": "e3e409aaecd713bbb3fb298f62225de33dacd0630ef36de100d9e82049d08590",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pvt60:host201",
+      "url": "https://map.hc-kohnan.com/shop/201",
+      "title": "コーナン フレスポ東大阪稲田店の店舗・チラシ情報 | 大阪府 東大阪市",
+      "checked_jst": "2026-12-27",
+      "sha256": "8b81f685a71ce6d1ab99265da25029a583a9f25298195ca8ef2615b17075b0e2",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pvt60:host219",
+      "url": "https://map.hc-kohnan.com/shop/219",
+      "title": "コーナン ぐりーんうぉーく多摩店の店舗・チラシ情報 | 東京都 八王子市",
+      "checked_jst": "2026-12-27",
+      "sha256": "224e91b57bb9298aabe381bec80a0069b645a89fcc9a18482c32c205f9a9635a",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pvt60:host265",
+      "url": "https://map.hc-kohnan.com/shop/265",
+      "title": "コーナン 兵庫松原通店生活館の店舗・チラシ情報 | 兵庫県 神戸市",
+      "checked_jst": "2026-12-27",
+      "sha256": "61366cbe8aeedd0dab4418bf01fb52eb27a86349b68a6d96e27789522ca3250b",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pvt60:host347",
+      "url": "https://map.hc-kohnan.com/shop/347",
+      "title": "コーナン 港南台バーズ店の店舗・チラシ情報 | 神奈川県 横浜市",
+      "checked_jst": "2026-12-27",
+      "sha256": "412f64bfd60fb83a2ee6ddc3e623cdf5280125a8fe96faa54386fe6e0386f3e5",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pvt60:host89",
+      "url": "https://map.hc-kohnan.com/shop/89",
+      "title": "コーナン ハーバーランド店の店舗・チラシ情報 | 兵庫県 神戸市",
+      "checked_jst": "2026-12-27",
+      "sha256": "89b164f5f633045051c46885c2d6356e656345906340ea4675dd00c34ce7f5fe",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -246049,6 +246105,858 @@
       ],
       "price_examples": [],
       "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:151",
+      "service_id": "pet_hotel",
+      "source_id": "pvt60:host151",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話045-348-2141と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host151",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:151",
+      "service_id": "pet_grooming",
+      "source_id": "pvt60:host151",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話045-348-2141と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host151",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:180",
+      "service_id": "pet_hotel",
+      "source_id": "pvt60:host180",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話0467-42-8522と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host180",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:180",
+      "service_id": "pet_grooming",
+      "source_id": "pvt60:host180",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話0467-42-8522と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host180",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:201",
+      "service_id": "pet_hotel",
+      "source_id": "pvt60:host201",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話06-6748-7667と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host201",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:201",
+      "service_id": "pet_grooming",
+      "source_id": "pvt60:host201",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話06-6748-7667と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host201",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:219",
+      "service_id": "pet_hotel",
+      "source_id": "pvt60:host219",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話042-677-1148と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host219",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:219",
+      "service_id": "pet_grooming",
+      "source_id": "pvt60:host219",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話042-677-1148と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host219",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:265",
+      "service_id": "pet_hotel",
+      "source_id": "pvt60:host265",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話078-682-1066と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host265",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:265",
+      "service_id": "pet_grooming",
+      "source_id": "pvt60:host265",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話078-682-1066と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host265",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:347",
+      "service_id": "pet_hotel",
+      "source_id": "pvt60:host347",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話045-830-3010と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host347",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:347",
+      "service_id": "pet_grooming",
+      "source_id": "pvt60:host347",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話045-830-3010と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host347",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:89",
+      "service_id": "pet_hotel",
+      "source_id": "pvt60:host89",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話078-341-6641と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host89",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:89",
+      "service_id": "pet_grooming",
+      "source_id": "pvt60:host89",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "コーナン個店公式のペット窓口電話078-341-6641と、12月26日に個店予約ページから取得した料金表p.1・2掲載電話が一致。料金表自体の12月27日再取得は未成立。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "pvt60:host89",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:151",
+      "service_id": "pet_hotel",
+      "source_id": "booking:kohnan:151:hotel:pdf0",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "個店税込料金（1泊2日/2泊目以降）：中型犬 7,150円/2,200円、小型犬 6,325円/1,925円。大型犬は取扱なし、猫も取扱なし。総額・繁忙期・空きは要確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:151:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "prohibited",
+          "value": "大型犬は取扱なし、猫も取扱なし。新規受付10歳未満。生後120日以内、ワクチン未接種、持病・治療・投薬中、噛む・暴れる・極端に怖がる等はお断りの場合。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:151:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "worker",
+          "value": "停電・災害時は店の判断で移動、天候・気温・体調により散歩を実施しない場合。夜間常駐、人数は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:151:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "eligible_user",
+          "value": "新規受付は10歳未満、完全予約制。大型犬は取扱なし、猫も取扱なし。既存利用者の10歳以上の扱いは未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:151:hotel:pdf0",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "1泊2日",
+          "yen": 7150,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:151:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "2泊目以降",
+          "yen": 2200,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:151:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "1泊2日",
+          "yen": 6325,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:151:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "2泊目以降",
+          "yen": 1925,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:151:hotel:pdf0"
+        }
+      ],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:151",
+      "service_id": "pet_grooming",
+      "source_id": "booking:kohnan:151:hotel:pdf0",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "猫のトリミングは不可。年齢・ワクチン未接種・体調不良・咬み癖等で受付拒否または中断の場合。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:151:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "fee_scope",
+          "value": "毛玉・もつれ・暴れる・カット内容等による延長は追加料金の場合。仕上がり予定時刻から2時間超の迎えは別途預かり料金。追加額は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:151:hotel:pdf0",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:180",
+      "service_id": "pet_hotel",
+      "source_id": "booking:kohnan:180:hotel:pdf0",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "個店税込料金（1泊2日/2泊目以降）：中型犬 7,150円/2,200円、小型犬 6,325円/1,925円、猫 5,500円/1,650円。大型犬は取扱なし。総額・繁忙期・空きは要確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:180:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "prohibited",
+          "value": "大型犬は取扱なし。新規受付10歳未満。生後120日以内、ワクチン未接種、持病・治療・投薬中、噛む・暴れる・極端に怖がる等はお断りの場合。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:180:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "worker",
+          "value": "停電・災害時は店の判断で移動、天候・気温・体調により散歩を実施しない場合。夜間常駐、人数は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:180:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "eligible_user",
+          "value": "新規受付は10歳未満、完全予約制。大型犬は取扱なし。既存利用者の10歳以上の扱いは未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:180:hotel:pdf0",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "1泊2日",
+          "yen": 7150,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:180:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "2泊目以降",
+          "yen": 2200,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:180:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "1泊2日",
+          "yen": 6325,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:180:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "2泊目以降",
+          "yen": 1925,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:180:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "猫",
+          "unit": "1泊2日",
+          "yen": 5500,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:180:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "猫",
+          "unit": "2泊目以降",
+          "yen": 1650,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:180:hotel:pdf0"
+        }
+      ],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:180",
+      "service_id": "pet_grooming",
+      "source_id": "booking:kohnan:180:hotel:pdf0",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "猫のトリミングは不可。年齢・ワクチン未接種・体調不良・咬み癖等で受付拒否または中断の場合。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:180:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "fee_scope",
+          "value": "毛玉・もつれ・暴れる・カット内容等による延長は追加料金の場合。仕上がり予定時刻から2時間超の迎えは別途預かり料金。追加額は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:180:hotel:pdf0",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:201",
+      "service_id": "pet_hotel",
+      "source_id": "booking:kohnan:201:hotel:pdf0",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "個店税込料金（1泊2日/2泊目以降）：中型犬 6,600円/3,300円、小型犬 5,500円/2,750円。大型犬は取扱なし、猫も取扱なし。総額・繁忙期・空きは要確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:201:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "prohibited",
+          "value": "大型犬は取扱なし、猫も取扱なし。新規受付10歳未満。生後120日以内、ワクチン未接種、持病・治療・投薬中、噛む・暴れる・極端に怖がる等はお断りの場合。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:201:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "worker",
+          "value": "停電・災害時は店の判断で移動、天候・気温・体調により散歩を実施しない場合。夜間常駐、人数は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:201:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "eligible_user",
+          "value": "新規受付は10歳未満、完全予約制。大型犬は取扱なし、猫も取扱なし。既存利用者の10歳以上の扱いは未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:201:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "procedure",
+          "value": "完全予約制。預け入れ・迎えは営業時間内。具体的な予約確定・必要書類は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:201:hotel:pdf0",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "1泊2日",
+          "yen": 6600,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:201:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "2泊目以降",
+          "yen": 3300,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:201:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "1泊2日",
+          "yen": 5500,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:201:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "2泊目以降",
+          "yen": 2750,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:201:hotel:pdf0"
+        }
+      ],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:201",
+      "service_id": "pet_grooming",
+      "source_id": "booking:kohnan:201:hotel:pdf0",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "猫のトリミングは不可。年齢・ワクチン未接種・体調不良・咬み癖等で受付拒否または中断の場合。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:201:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "fee_scope",
+          "value": "毛玉・もつれ・暴れる・カット内容等による延長は追加料金の場合。仕上がり予定時刻から2時間超の迎えは別途預かり料金。追加額は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:201:hotel:pdf0",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:347",
+      "service_id": "pet_hotel",
+      "source_id": "booking:kohnan:347:hotel:pdf0",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "個店税込料金（1泊2日/2泊目以降）：中型犬 7,150円/2,200円、小型犬 6,325円/1,925円。大型犬は取扱なし、猫も取扱なし。総額・繁忙期・空きは要確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:347:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "prohibited",
+          "value": "大型犬は取扱なし、猫も取扱なし。新規受付10歳未満。生後120日以内、ワクチン未接種、持病・治療・投薬中、噛む・暴れる・極端に怖がる等はお断りの場合。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:347:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "worker",
+          "value": "停電・災害時は店の判断で移動、天候・気温・体調により散歩を実施しない場合。夜間常駐、人数は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:347:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "eligible_user",
+          "value": "新規受付は10歳未満、完全予約制。大型犬は取扱なし、猫も取扱なし。既存利用者の10歳以上の扱いは未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:347:hotel:pdf0",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "1泊2日",
+          "yen": 7150,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:347:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "2泊目以降",
+          "yen": 2200,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:347:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "1泊2日",
+          "yen": 6325,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:347:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "2泊目以降",
+          "yen": 1925,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店予約リンク料金表の税込額。2泊目以降は表記上の追加料金区分、実際の総額・繁忙期・空きは要確認。",
+          "source_id": "booking:kohnan:347:hotel:pdf0"
+        }
+      ],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:347",
+      "service_id": "pet_grooming",
+      "source_id": "booking:kohnan:347:hotel:pdf0",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "猫のトリミングは不可。年齢・ワクチン未接種・体調不良・咬み癖等で受付拒否または中断の場合。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:347:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "fee_scope",
+          "value": "毛玉・もつれ・暴れる・カット内容等による延長は追加料金の場合。仕上がり予定時刻から2時間超の迎えは別途預かり料金。追加額は未確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:347:hotel:pdf0",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:219",
+      "service_id": "pet_grooming",
+      "source_id": "booking:kohnan:219:hotel:pdf0",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "小型犬13歳以上・中型犬10歳以上・大型犬8歳以上・猫10歳以上は不可。猫のシャンプーは暴れる等の場合途中でも断る場合。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:219:hotel:pdf0",
+          "source_page": 1
+        },
+        {
+          "field": "fee_scope",
+          "value": "予約1時間前・終了後1時間まで預かり無料、以降1時間550円〜。毛玉等550円〜、全身ハサミ仕上げ1,100円〜追加（税込）。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:219:hotel:pdf0",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:265",
+      "service_id": "pet_hotel",
+      "source_id": "booking:kohnan:265:hotel:pdf0",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "大型犬取扱なし。ワクチン・狂犬病未接種は不可、仔犬仔猫は最終ワクチン後2週間以上経過が必要。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:265:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "bring_items",
+          "value": "ワクチン接種証明書・狂犬病予防注射接種証明書・本人の身分証明書を持参。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:265:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "fee_scope",
+          "value": "1泊小型犬4,400円、中型犬・猫5,500円（税込）、大型犬取扱なし。ノミ・ダニ未駆除時の除去シャンプー代別途負担。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:265:hotel:pdf0",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [
+        {
+          "service_id": "pet_hotel",
+          "label": "小型犬",
+          "unit": "1泊",
+          "yen": 4400,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店税込表、追加費用・空き要確認。",
+          "source_id": "booking:kohnan:265:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "中型犬",
+          "unit": "1泊",
+          "yen": 5500,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店税込表、追加費用・空き要確認。",
+          "source_id": "booking:kohnan:265:hotel:pdf0"
+        },
+        {
+          "service_id": "pet_hotel",
+          "label": "猫",
+          "unit": "1泊",
+          "yen": 5500,
+          "lower_bound": false,
+          "tax": "税込",
+          "page": 2,
+          "condition": "個店税込表、追加費用・空き要確認。",
+          "source_id": "booking:kohnan:265:hotel:pdf0"
+        }
+      ],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:265",
+      "service_id": "pet_temporary_care",
+      "source_id": "booking:kohnan:265:hotel:pdf0",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "大型犬取扱なし。ワクチン・狂犬病未接種は不可、仔犬仔猫は最終ワクチン後2週間以上経過が必要。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:265:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "bring_items",
+          "value": "ワクチン接種証明書・狂犬病予防注射接種証明書・本人の身分証明書を持参。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:265:hotel:pdf0",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:265",
+      "service_id": "pet_grooming",
+      "source_id": "booking:kohnan:265:hotel:pdf0",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "MIX犬はサイズ・毛量により近い犬種の料金を店舗判断。料金表に載る犬種でも受付を断る場合あり。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:265:hotel:pdf0",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:89",
+      "service_id": "pet_hotel",
+      "source_id": "booking:kohnan:89:hotel:pdf0",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "病気・混合ワクチン未接種、10歳以上・6か月以下は不可。30kg以上の犬は要事前相談。猫は最長3日。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:89:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "bring_items",
+          "value": "宿泊日数分フード・おやつ・食器2個・おもちゃ。犬は散歩用リード・首輪、猫はトイレ砂も案内。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:89:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "combination",
+          "value": "宿泊中シャンプーセットまたはシャンプー＆カットセット利用でホテル料金終日無料と表記。対象日や連泊時の適用範囲は要確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:89:hotel:pdf0",
+          "source_page": 2
+        },
+        {
+          "field": "fee_scope",
+          "value": "一時預かり5時間以上は1日分、宿泊中の指定美容セット利用はホテル料金終日無料と記載。日割・例外は要確認。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:89:hotel:pdf0",
+          "source_page": 2
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
+    },
+    {
+      "store_id": "kohnan:89",
+      "service_id": "pet_grooming",
+      "source_id": "booking:kohnan:89:hotel:pdf0",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "もつれ・抜け毛取りは別途660円〜の場合。大型犬は各単品メニュー330円追加と記載。",
+          "scope": "store_specific_provider_pdf_service_reviewed",
+          "source_id": "booking:kohnan:89:hotel:pdf0",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "phone_verified_tariffs_20261227"
     }
   ],
   "supplemental_services": [
@@ -273678,5 +274586,437 @@
       "松戸の別店・販売登録数",
       "道路サービスの再委託者を店舗整備事業者と同一視"
     ]
+  },
+  "phone_verified_tariff_review": {
+    "new_keys": [
+      [
+        "kohnan:151",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:151",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:151",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:151",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:151",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:180",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:180",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:180",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:180",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:180",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:201",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:201",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:201",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:201",
+        "pet_hotel",
+        "procedure"
+      ],
+      [
+        "kohnan:201",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:201",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:219",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:219",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:265",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:265",
+        "pet_hotel",
+        "bring_items"
+      ],
+      [
+        "kohnan:265",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:265",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:265",
+        "pet_temporary_care",
+        "bring_items"
+      ],
+      [
+        "kohnan:265",
+        "pet_temporary_care",
+        "prohibited"
+      ],
+      [
+        "kohnan:347",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:347",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:347",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:347",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:347",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:89",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:89",
+        "pet_hotel",
+        "bring_items"
+      ],
+      [
+        "kohnan:89",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:89",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:89",
+        "pet_hotel",
+        "prohibited"
+      ]
+    ],
+    "priority_new_keys": [
+      [
+        "kohnan:151",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:151",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:151",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:151",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:151",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:180",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:180",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:180",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:180",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:180",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:201",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:201",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:201",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:201",
+        "pet_hotel",
+        "procedure"
+      ],
+      [
+        "kohnan:201",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:201",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:219",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:219",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:265",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:265",
+        "pet_hotel",
+        "bring_items"
+      ],
+      [
+        "kohnan:265",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:265",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:265",
+        "pet_temporary_care",
+        "bring_items"
+      ],
+      [
+        "kohnan:265",
+        "pet_temporary_care",
+        "prohibited"
+      ],
+      [
+        "kohnan:347",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:347",
+        "pet_grooming",
+        "prohibited"
+      ],
+      [
+        "kohnan:347",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:347",
+        "pet_hotel",
+        "prohibited"
+      ],
+      [
+        "kohnan:347",
+        "pet_hotel",
+        "worker"
+      ],
+      [
+        "kohnan:89",
+        "pet_grooming",
+        "fee_scope"
+      ],
+      [
+        "kohnan:89",
+        "pet_hotel",
+        "bring_items"
+      ],
+      [
+        "kohnan:89",
+        "pet_hotel",
+        "combination"
+      ],
+      [
+        "kohnan:89",
+        "pet_hotel",
+        "fee_scope"
+      ],
+      [
+        "kohnan:89",
+        "pet_hotel",
+        "prohibited"
+      ]
+    ],
+    "precise_keys": [
+      [
+        "kohnan:151",
+        "pet_hotel",
+        "eligible_user"
+      ],
+      [
+        "kohnan:180",
+        "pet_hotel",
+        "eligible_user"
+      ],
+      [
+        "kohnan:201",
+        "pet_hotel",
+        "eligible_user"
+      ],
+      [
+        "kohnan:347",
+        "pet_hotel",
+        "eligible_user"
+      ]
+    ],
+    "verified": {
+      "kohnan:151": {
+        "tariff_source_id": "booking:kohnan:151:hotel:pdf0",
+        "corroboration_source_id": "pvt60:host151",
+        "phone": "045-348-2141",
+        "pdf_retrieved_jst": "2026-12-26T05:48:22.046715+09:00",
+        "pdf_sha256": "ac8e045fd2385636b86464bb029d92ac2ab61cdbf90be49c6c41cd3ea4a4a05f",
+        "identity_checked_jst": "2026-12-27"
+      },
+      "kohnan:180": {
+        "tariff_source_id": "booking:kohnan:180:hotel:pdf0",
+        "corroboration_source_id": "pvt60:host180",
+        "phone": "0467-42-8522",
+        "pdf_retrieved_jst": "2026-12-26T05:48:40.962646+09:00",
+        "pdf_sha256": "ec9012fc3ad74edb2776db3b7cf118051027e5e8a4a5aed8853d5269cd80bbf2",
+        "identity_checked_jst": "2026-12-27"
+      },
+      "kohnan:201": {
+        "tariff_source_id": "booking:kohnan:201:hotel:pdf0",
+        "corroboration_source_id": "pvt60:host201",
+        "phone": "06-6748-7667",
+        "pdf_retrieved_jst": "2026-12-26T05:48:45.282045+09:00",
+        "pdf_sha256": "e16a80803d471c730a748a0997b5284f2d9d640af8d4abc2deafa3b248f3e6ef",
+        "identity_checked_jst": "2026-12-27"
+      },
+      "kohnan:219": {
+        "tariff_source_id": "booking:kohnan:219:hotel:pdf0",
+        "corroboration_source_id": "pvt60:host219",
+        "phone": "042-677-1148",
+        "pdf_retrieved_jst": "2026-12-26T05:49:15.110219+09:00",
+        "pdf_sha256": "03f94847d1b46d03354e1115da9d95fc52cbdbce9858de5b1194811de4a872b4",
+        "identity_checked_jst": "2026-12-27"
+      },
+      "kohnan:265": {
+        "tariff_source_id": "booking:kohnan:265:hotel:pdf0",
+        "corroboration_source_id": "pvt60:host265",
+        "phone": "078-682-1066",
+        "pdf_retrieved_jst": "2026-12-26T05:49:58.356240+09:00",
+        "pdf_sha256": "c297627330124a0eab53207cbd5191743acabb29da011d8fa5bdc2637583e5f1",
+        "identity_checked_jst": "2026-12-27"
+      },
+      "kohnan:347": {
+        "tariff_source_id": "booking:kohnan:347:hotel:pdf0",
+        "corroboration_source_id": "pvt60:host347",
+        "phone": "045-830-3010",
+        "pdf_retrieved_jst": "2026-12-26T05:50:51.971357+09:00",
+        "pdf_sha256": "1cad545478b3d5cb0fafe6eb229c51229c4a9901ad876ab0317e67e1ab3906bb",
+        "identity_checked_jst": "2026-12-27"
+      },
+      "kohnan:89": {
+        "tariff_source_id": "booking:kohnan:89:hotel:pdf0",
+        "corroboration_source_id": "pvt60:host89",
+        "phone": "078-341-6641",
+        "pdf_retrieved_jst": "2026-12-26T05:52:07.133480+09:00",
+        "pdf_sha256": "38a60109553e66bc0c2841eaf3aa29fa9ab4ee4247666b9d9ddb95f923d73ba8",
+        "identity_checked_jst": "2026-12-27"
+      }
+    },
+    "excluded": {
+      "kohnan:78": "リンク先PDFは平野瓜破店、南津守店に転用不可",
+      "kohnan:378": "画像PDF・文字比照未完了",
+      "kohnan:41": "画像PDF・文字比照未完了"
+    },
+    "note": "2026-12-26直接取得PDFのSHAとリンク、12月27日公式店舗電話を照合。料金表そのものの当日再取得ではない。宿泊専用条件を短時間に無条件転用せず、空き・現行価格を保証しない。"
   }
 }
