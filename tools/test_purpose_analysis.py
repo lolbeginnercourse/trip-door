@@ -183,8 +183,36 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),14536)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),17203)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),15001)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),16738)
+    def test_reform_showrooms_and_dated_diy_events(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=d['reform_diy_events_review']
+        for k,n in [('reform_stores',21),('showroom_stores',19),('office_stores',8),('january_diy_stores',18)]:
+            self.assertEqual(len(v[k]),n)
+        rows={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        def has(i,svc,k,token,scope=None):
+            self.assertTrue(any(token in x['value'] and (scope is None or x['scope']==scope) for x in rows[i,svc]['fields'][k]),(i,svc,k,token))
+        for i in v['reform_stores']:
+            has(i,'remodeling','carry_in','他社購入品','chain_policy_for_listed_service')
+            has(i,'remodeling','same_day','工事自体の当日施工は未確認','chain_policy_for_listed_service')
+            has(i,'remodeling','service_hours','0120-001-126','chain_policy_for_listed_service')
+        has('kohnan:219','remodeling','service_hours','10:00〜20:00','store_specific_official_directory')
+        has('kohnan:219','remodeling','service_hours','9:00〜19:00','store_specific_official_directory')
+        has('kohnan:803','remodeling','service_hours','9:00〜21:00','store_specific_official_directory')
+        has('kohnan:153','remodeling','provider','地理的な不整合','store_specific_official_directory')
+        self.assertFalse(any(x['scope']=='store_specific_official_directory' for x in rows['kohnan:180','remodeling']['fields']['service_hours']))
+        has('dcm:01_0208','diy_class','fee','1,100円','store_specific')
+        has('dcm:03_3011','diy_class','fee','発寒追分通店限定メニュー','store_specific')
+        has('dcm:13_0304','diy_class','fee','300円','store_specific')
+        has('dcm:03_3012','diy_class','carry_in','350×270mm','store_specific')
+        has('dcm:02_4507','diy_class','procedure','会場へ','store_specific')
+        self.assertIn('carry_in',rows['dcm:02_4507','diy_class']['unknown_fields'])
+        for i in v['january_diy_stores']:
+            has(i,'diy_class','service_hours','2027年1月','store_specific')
+            has(i,'diy_class','service_hours','通常営業時間ではない','store_specific')
+            has(i,'diy_class','same_day','空き・予約成立は未確認','store_specific')
+        self.assertFalse(any(x.get('source_id','').startswith('rdiy:') for x in rows['dcm:03_3002','diy_class']['fields'].get('fee',[])))
     def test_reform_reception_is_shared_not_local(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=d['reform_reception_review']
