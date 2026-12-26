@@ -374,6 +374,7 @@ def build(evaluation_date=None):
         nameplate_lead_time=detail.get('nameplate_lead_time_review',{}),
         appliance_reform_routes=detail.get('appliance_reform_review',{}),
         cycle_manufacturer_routes=detail.get('cycle_manufacturer_review',{}),
+        dual_format_workshop_routes=detail.get('dual_format_workshop_review',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
@@ -443,6 +444,11 @@ def render(payload):
         spe=payload.get('soil_photo_equipment_routes',{})
         def official_links(ids):
             return ''.join(' <a href="'+E(ds[sid]['url'])+'">'+E(ds[sid]['title'])+'</a>' for sid in ids)
+        dfw=payload.get('dual_format_workshop_routes',{})
+        if qid=='bought-hemming' and dfw.get('matched_pro'):
+            out.append('<div class="card" id="hemming-pro-verified-pairs"><h4>同一所在地のPRO売場で確認できる購入ズボンのすそ上げ条件</h4><p>'+E(dfw['scope'])+'</p><p>PRO共通案内（2022年掲載）：購入ズボン1枚から、商品によって加工不可、注文が多い場合は日数を要する。'+official_links(['sdsk:k_hemming_pro'])+'</p><details><summary>住所・代表電話一致の対象 '+str(len(dfw['matched_pro']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['phone'])+official_links([x['source_id'],x['host_source_id']])+'</p>' for i,x in dfw['matched_pro'].items())+'</details><p>同名でも別番地または別電話のPRO店は適用外。ホームセンター側と別の購入品・レシート・受付条件を同一としない。</p></div>')
+        if qid=='wood-10' and dfw.get('workshop_examples'):
+            out.append('<div class="card" id="wood-staff-dated-examples"><h4>スタッフ加工とセルフ工作を使い分けた具体的な製作例</h4><p>過去の製作例であり現行の機械の最大寸法・加工精度・持込・納期を保証しません。</p>'+''.join('<p>'+E(stores[x['store_id']]['official_name'])+'（'+E(x['year'])+'）：'+E(x['example'])+' <a href="'+E(ds[x['source_id']]['url'])+'">'+('外部取材' if x.get('external') else '公式過去記事')+'</a>'+(' '+official_links([x['address_source_id']]) if x.get('address_source_id') else '')+'</p>' for x in dfw['workshop_examples'])+'</div>')
         np=payload.get('nameplate_lead_time',{})
         if qid=='nameplate' and np.get('models'):
             out.append('<div class="card" id="nameplate-maker-lead-time"><h4>表札の製作実稼働日とカタログ別の参考価格</h4><p>'+E(np['scope'])+'。メーカー年末年始休業：2026年12月29日〜2027年1月4日。'+official_links(np['source_ids'])+'</p>'+table(['製品記号','区分','メーカー税込掲載価格','製作実稼働日','サイズ・変更条件'],[(x['model'],'・'.join(x['badges']),f"{x['price_yen']:,}円",str(x['days'])+'日',x['size']+'／'+x['detail']) for x in np['models']])+official_links([x['source_id'] for x in np['models']])+'<details><summary>DCMメーカー取扱店区分 '+str(len(np['dcm_dealers']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']]+([x['address_source_id']] if x.get('address_source_id') else []))+'</p>' for i,x in np['dcm_dealers'].items())+'</details><details><summary>コーナン・メーカー取扱店一覧照合 '+str(len(np['kohnan_directory_candidates']))+'店（比較表とは別）</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']])+'</p>' for i,x in np['kohnan_directory_candidates'].items())+'</details><p>製作初日を12/28または1/5と仮定した稼働日計算。土日、年末年始休業、1/11の祝日を除く。完成日や店頭受取の約束ではなく、校正・正式発注・出荷・配送は別。</p>'+table(['製品記号','12/28製作開始例','1/5製作開始例'],[(x['model'],x['example_dec28'],x['example_jan05']) for x in np['models']])+'</div>')

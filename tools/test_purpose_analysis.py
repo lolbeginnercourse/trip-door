@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21034)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10705)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21104)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10635)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -1202,6 +1202,30 @@ class PurposeTests(unittest.TestCase):
         self.assertIn('carry_in',m['kohnan:573','store_pickup_order']['unknown_fields'])
         self.assertIn('carry_in',m['kohnan:804','store_pickup_order']['unknown_fields'])
         self.assertIn('camp-bbq-takeback',Page(render(self.p)['facility-purpose-analysis.html']).ids)
+    def test_dual_format_workshop(self):
+        v=self.p['dual_format_workshop_routes']
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(set(v['matched_pro']),{'kohnan:153','kohnan:154','kohnan:171','kohnan:180','kohnan:353','kohnan:370','kohnan:383','kohnan:802','kohnan:803','kohnan:806','kohnan:807','kohnan:831'})
+        self.assertEqual(set(v['unmatched_pro']),{'kohnan:100','kohnan:183','kohnan:230','kohnan:78','kohnan:85'})
+        for i,x in v['matched_pro'].items():
+            r=m[i,'hemming']
+            self.assertTrue(any(z.get('source_id')==x['source_id'] and z['scope']=='store_specific_official_directory' and x['phone'] in z['value'] for z in r['fields']['provider']))
+            for k in ('procedure','quantities','prohibited','same_day'):
+                self.assertTrue(any(z.get('source_id')=='sdsk:k_hemming_pro' and z['scope']=='provider_policy_for_verified_store' for z in r['fields'][k]))
+            for k in ('carry_in','reservation','equipment','service_hours','delivery'):
+                self.assertIn(k,r['unknown_fields'])
+        for i in v['unmatched_pro']:
+            self.assertFalse(any(z.get('source_id')=='sdsk:k_hemming_pro' for z in m[i,'hemming']['fields'].get('quantities',[])))
+            self.assertIn('carry_in',m[i,'hemming']['unknown_fields'])
+        for i in ('dcm:03_3207','dcm:03_3206'):
+            r=m[i,'staff_wood_processing_workshop']
+            self.assertTrue(any(z['scope']=='dated_store_official_reference' and '現行' in z['value'] for z in r['fields']['quantities']))
+            self.assertIn('carry_in',r['unknown_fields'])
+            self.assertIn('same_day',r['unknown_fields'])
+        self.assertEqual(len(v['new_keys']),70)
+        page=Page(render(self.p)['facility-purpose-analysis.html'])
+        self.assertIn('hemming-pro-verified-pairs',page.ids)
+        self.assertIn('wood-staff-dated-examples',page.ids)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:
