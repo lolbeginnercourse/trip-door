@@ -271,8 +271,31 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20385)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11354)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20434)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11305)
+    def test_tire_delivery_photo_and_cycle_routes(self):
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        v=self.p['tire_delivery_routes']
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(set(v['stores']),{'dcm:03_3006','dcm:02_4562','dcm:02_4063','dcm:02_4028'})
+        for i,r in v['stores'].items():
+            self.assertEqual(r['ticket_four_yen'],10520)
+            self.assertEqual(r['minimum_example_four_yen'],r['ticket_four_yen']+4*(r['valve_each_from_yen']+r['disposal_each_from_yen']))
+            self.assertEqual(r['minimum_example_difference_yen'],2160)
+            self.assertEqual(r['wheel_set_four_yen'],6600)
+            self.assertTrue(any('通常の持込' in f['value'] for f in m[i,'auto_in_car_pit']['fields']['delivery']))
+            self.assertNotIn('same_day',m[i,'auto_in_car_pit']['fields'])
+        self.assertIn('仮予約',v['generic_bring_scope'])
+        for i in ('dcm:01_0281','dcm:01_0305','dcm:01_0308'):
+            self.assertTrue(any('未公表' in f['value'] and f['scope']=='provider_policy_for_verified_store' for f in m[i,'certificate_photo']['fields']['fee']))
+        self.assertTrue(any(f['scope']=='third_party_store_reference_not_official' for f in m['dcm:02_4507','certificate_photo']['fields']['equipment']))
+        self.assertIn('provider',m['dcm:02_4507','certificate_photo']['unknown_fields'])
+        self.assertIn('bring_items',m['dcm:02_4453','certificate_photo']['unknown_fields'])
+        self.assertIn('purchase_condition',m['kohnan:831','bike_share']['unknown_fields'])
+        self.assertIn('purchase_condition',m['kohnan:101','bike_share']['unknown_fields'])
+        self.assertEqual(len(d['tire_delivery_photo_cycle_review']['hello_store_ids']),14)
+        self.assertEqual(len(d['tire_delivery_photo_cycle_review']['new_keys']),49)
+        self.assertTrue(any('個人所有車両' in f['value'] and f['scope']=='provider_policy_for_verified_store' for f in m['kohnan:144','bike_share']['fields']['carry_in']))
     def test_pet_care_appointment_detail_scope(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
@@ -777,7 +800,7 @@ class PurposeTests(unittest.TestCase):
         has('dcm:03_3207','certificate_photo','provider','住所表記','provider_policy_for_verified_store')
         has('dcm:01_0308','certificate_photo','equipment','Withスマホ','store_specific_official_directory')
         has('dcm:01_0305','certificate_photo','quantities','最大4ショット','provider_policy_for_verified_store')
-        self.assertIn('fee',rows['dcm:01_0305','certificate_photo']['unknown_fields'])
+        self.assertTrue(any(f['scope']=='provider_policy_for_verified_store' and '当該機の料金は未公表' in f['value'] for f in rows['dcm:01_0305','certificate_photo']['fields']['fee']))
     def test_cycle_pet_conditions_provider_scoping(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         info=d['cycle_pet_review']

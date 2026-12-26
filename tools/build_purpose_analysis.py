@@ -366,6 +366,7 @@ def build(evaluation_date=None):
         tool_reform_outlet_routes=detail.get('tool_reform_outlet_review',{}),
         pet_specialist_tire_routes=detail.get('pet_specialist_tire_review',{}),
         pet_registry_care_routes=detail.get('pet_registry_care_review',{}),
+        tire_delivery_routes=detail.get('tire_delivery_routes',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
 E=lambda value:html.escape(str(value),quote=True)
@@ -535,6 +536,14 @@ def render(payload):
             out.append('<div class="card" id="tire-cost-break-even-'+E(qid)+'"><h4>新品純正15インチ4本：店頭購入・ネット購入持込の工賃差</h4><p>国産乗用車・TPMSなしの適合する新品純正サイズについて、同じ組替・バランス調整、廃タイヤ処分、バルブ交換の税込掲載額を比較。タイヤ本体と配送費、現車の追加費用は別。店頭タイヤ4本の見積とネット配送込み4本の見積の差が下表の工賃差を超えた場合のみ、追加費用が同額ならネット購入持込の合計が安くなります。</p>')
             out.append(table(['店舗','店頭購入区分','店頭工賃4本','持込工賃4本','必要なネット購入価格差','17インチ持込掲載額（適用未確定）'],[(stores[i]['official_name'],v['in_store_category'],f"{v['in_store']['four_yen']:,}円",f"{v['bring_15']['four_yen']:,}円",f"{v['break_even_yen']:,}円超",f"{v['published_17_bring_unconfirmed']['four_yen']:,}円・要確認") for i,v in pst['tire_comparison'].items()]))
             out.append('<p>例：豊田店は8,360円対12,320円。ネット配送込みのセット見積が店頭より3,500円安くても工賃差3,960円のため総額で460円高い。4,500円安ければ540円安い（追加費用が同じ場合）。3,960円差なら同額。17インチの料金欄があっても持込共通条件は新品純正16インチまで、17インチの適用は個店確認。中古・輸入車・TPMS装着車、異なる作業範囲・車種にはこの比較を転用しません。南生駒は提供者・料金が未確認のため表に含めません。'+official_links([x['source_id'] for x in pst['tire_comparison'].values()])+'</p></div>')
+        tire_delivery=payload.get('tire_delivery_routes',{})
+        if qid in ('tire-general','tire-carry15') and tire_delivery.get('stores'):
+            out.append('<div class="card" id="tire-delivery-route-'+E(qid)+'"><h4>ネット購入タイヤを店舗へ直送する別予約経路（4店舗）</h4><p>'+E(tire_delivery['scope'])+'</p>')
+            def y(n): return f"{n:,}円"
+            out.append(table(['店舗','楽天Carの受付時間','タイヤのみ交換4本','バルブ・廃タイヤ各4本の下限','合算参考額','直接持込掲載額','差額（掲載下限比較）'],[(stores[i]['official_name'],v['platform_hours'],y(v['ticket_four_yen']),y(4*(v['valve_each_from_yen']+v['disposal_each_from_yen'])),y(v['minimum_example_four_yen']),y(v['direct_bring_four_yen']),y(v['minimum_example_difference_yen'])) for i,v in tire_delivery['stores'].items()]))
+            for i,v in tire_delivery['stores'].items():
+                out.append('<p>'+E(stores[i]['official_name'])+'：'+E(f"楽天Car個店掲載は扁平率{v['aspect_ratio_max']}まで、12〜16/17インチ。一般料金表の18インチ以上は個店適用未確認。")+official_links([v['source_id'],v['jca_source_id']])+'</p>')
+            out.append('<p>楽天市場対象タイヤと交換チケットを同時購入し、来店日時の通知を受けて車で来店する経路です。通常の持込とは異なりタイヤは店舗へ直送されます。直接持込の工賃と比較すると掲載下限で2,160円高く、配送差額・価格差・追加料金が実際の支払総額を左右します。ホイール付セット脱着のみ4本6,600円は組替・バランス調整を含むタイヤのみの比較とは別。'+official_links([next(iter(tire_delivery['stores'].values()))['guide_source_id']])+'</p><p>'+E(tire_delivery['generic_bring_scope'])+official_links([tire_delivery['generic_bring_source_id']])+'</p></div>')
         pcs=payload.get('pet_registry_care_routes',{})
         if qid in ('pet-overnight','pet-short') and pcs.get('national'):
             n=pcs['national']
