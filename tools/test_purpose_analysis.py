@@ -183,8 +183,24 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),17607)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),14132)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),17893)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),13846)
+    def test_shortcare_reform_scopes(self):
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertTrue(any('0138-47-3100' in f['value'] for f in m['dcm:03_3004','pet_temporary_care']['fields']['procedure']))
+        self.assertTrue(any('55×70×55cm' in f['value'] for f in m['dcm:12_0487','pet_temporary_care']['fields']['equipment']))
+        self.assertIn('carry_in',m['dcm:12_0487','pet_temporary_care']['unknown_fields'])
+        self.assertTrue(any('2時間まで550円' in f['value'] for f in m['kohnan:253','pet_temporary_care']['fields']['fee_scope']))
+        self.assertTrue(any('給餌は未確認' in f['value'] for f in m['kohnan:279','pet_temporary_care']['fields']['carry_in']))
+        self.assertTrue(any('買い取りは不可' in f['value'] for f in m['dcm:03_3003','welfare_support_department']['fields']['purchase_condition']))
+        self.assertTrue(any('通常来店での必須携行品ではない' in f['value'] for f in m['dcm:03_3011','welfare_support_department']['fields']['bring_items']))
+        d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())['shortcare_reform_review']
+        self.assertEqual(len(d['reform_directory_ids']),34)
+        self.assertEqual(len(d['shortcare_desk_ids']),12)
+        for i in d['reform_directory_ids']:
+            self.assertTrue(any('個店名・店舗コード一致' in f['value'] for f in m[i,'remodeling']['fields']['provider']))
+            self.assertIn('same_day',m[i,'remodeling']['unknown_fields'])
+            self.assertTrue(any('申込当日施工を意味しない' in f['value'] for f in m[i,'remodeling']['fields']['quantities']))
     def test_pet_hotel_detail_evidence(self):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertTrue(any('1頭ごと' in f['value'] and f['scope']=='store_specific_provider_reviewed' for f in m['kohnan:121','pet_grooming']['fields']['quantities']))
@@ -205,7 +221,7 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(len(v['k_convenience_ids']),47)
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         for i in v['helper_ids']:
-            self.assertIn('reservation',m[i,'living_support']['unknown_fields'])
+            self.assertTrue(any('浴室工種に限る受付例' in f['value'] and f['scope']=='chain_policy_for_listed_service' for f in m[i,'living_support']['fields']['reservation']))
             self.assertTrue(any('個店の配置人数' in f['value'] for f in m[i,'living_support']['fields']['provider']))
         for i in v['appliance_delivery_ids']:
             self.assertTrue(any('一般配送の日程' in f['value'] and '2～3日' in f['value'] for f in m[i,'product_delivery']['fields']['same_day']))
@@ -418,7 +434,7 @@ class PurposeTests(unittest.TestCase):
             row=rows[i,'living_support']
             self.assertTrue(any('受付番号' in x['value'] and '必須物とは断定しない' in x['value'] for x in row['fields']['bring_items']))
             self.assertTrue(any('2,000円' in x['value'] and '3,000円〜表示とは異なる' in x['value'] for x in row['fields']['fee']))
-            self.assertIn('reservation',row['unknown_fields'])
+            self.assertTrue(any('浴室工種に限る受付例' in f['value'] and f['scope']=='chain_policy_for_listed_service' for f in row['fields']['reservation']))
         for i in v['security_hours']:
             self.assertTrue(any(x['scope']=='direct_store_listing_condition' and '最終受付' in x['value'] for x in rows[i,'key_making']['fields']['service_hours']))
         self.assertFalse(any(x.get('source_id','').startswith('reformreception:') for row in rows.values() if row['chain']=='kohnan' for xs in row['fields'].values() for x in xs))
