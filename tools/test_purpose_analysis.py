@@ -3,7 +3,7 @@ import csv,json,unittest
 from collections import Counter
 from pathlib import Path
 from html.parser import HTMLParser
-from tools.build_purpose_analysis import build,render,POS,STATUS,FIELDS,QUESTION_DEFS,QUESTION_STATUS,detail_anchor,dated_price_outcome,pickup_to_wood_cut_outcome
+from tools.build_purpose_analysis import build,render,POS,STATUS,FIELDS,QUESTION_DEFS,QUESTION_STATUS,detail_anchor,dated_price_outcome,pickup_to_wood_cut_outcome,compact_purpose_payload
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
     def __init__(self,body):
@@ -23,6 +23,32 @@ class PurposeTests(unittest.TestCase):
         cls.snap=json.loads((ROOT/'data/listing-snapshot.json').read_text())
         cls.base={s['store_id']:s for s in cls.snap['stores']}
         cls.rules={r['id']:r for r in cls.p['rules']}
+    def test_compact_payload_is_lossless_except_null_locators(self):
+        packed=compact_purpose_payload(self.p)
+        self.assertIn('null',packed['provenance_locator_note'])
+        self.assertEqual({k:v for k,v in packed.items() if k not in ('condition_matrix','provenance_locator_note')},
+                         {k:v for k,v in self.p.items() if k!='condition_matrix'})
+        for old,new in zip(self.p['condition_matrix'],packed['condition_matrix'],strict=True):
+            self.assertEqual({k:v for k,v in old.items() if k!='fields'},{k:v for k,v in new.items() if k!='fields'})
+            self.assertEqual(old['fields'].keys(),new['fields'].keys())
+            for key in old['fields']:
+                for f,g in zip(old['fields'][key],new['fields'][key],strict=True):
+                    self.assertEqual({k:v for k,v in f.items() if k not in ('source_line','source_page') or v is not None},g)
+                    for loc in ('source_line','source_page'):
+                        self.assertEqual(f.get(loc),g.get(loc))
+    def test_security_tenant_specific_conditions(self):
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for i in ('dcm:01_0251','dcm:01_0268','dcm:01_0301'):
+            self.assertTrue(any(f['source_id'].startswith('securitydesk:aisapo_') for f in m[i,'watch_battery']['fields']['provider']))
+            self.assertIn('fee',m[i,'watch_battery']['unknown_fields'])
+            self.assertIn('reservation',m[i,'key_making']['unknown_fields'])
+        self.assertIn('service_hours',m['dcm:01_0208','key_making']['unknown_fields'])
+        self.assertIn('fee',m['dcm:01_0208','key_making']['unknown_fields'])
+        n=m['dcm:02_4563','key_making']['fields']
+        self.assertTrue(any(f['scope']=='third_party_store_reference_not_official' and '650円' in f['value'] for f in n['fee']))
+        self.assertTrue(any('差異' in f['value'] and '未確定' in f['value'] for f in n['prohibited']))
+        self.assertTrue(any('1月2日・3日' in f['value'] for f in n['service_hours']))
+        self.assertIn('same_day',m['dcm:02_4563','key_making']['unknown_fields'])
     def test_full_matrix(self):
         self.assertEqual(len(self.p['stores']),157)
         self.assertEqual(len(self.p['scenarios']),56)
@@ -197,8 +223,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20104)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11635)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),20138)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),11601)
     def test_registry_quantity_and_public_care_scope(self):
         v=self.p['pet_registry_care_routes'];m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         self.assertEqual(len(v['registry']),13)
