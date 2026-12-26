@@ -248,6 +248,19 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(sum(r['capability_evidence']=='product_specific_pickup_candidate' for r in self.p['condition_matrix']),7)
         self.assertEqual(sum(r['capability_evidence']=='brand_policy_with_closure_notice' for r in self.p['condition_matrix']),1)
         self.assertEqual(len({r['store_id'] for r in self.p['condition_matrix']}),157)
+    def test_kutchan_hachioji_dated_evidence_separation(self):
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        k=m['dcm:03_0706','self_workshop']
+        self.assertTrue(any('2015年' in f['value'] and '現存は確認できない' in f['value'] for f in k['fields']['equipment']))
+        self.assertIn('reservation',k['unknown_fields'])
+        self.assertIn('service_hours',k['unknown_fields'])
+        self.assertIn('carry_in',m['dcm:03_0706','staff_wood_processing_workshop']['unknown_fields'])
+        h=m['dcm:03_3206','pet_grooming']
+        self.assertTrue(any('旧' not in f['value'] and '2031/4/17' in f['value'] and f['scope']=='store_specific_provider_reviewed' for f in h['fields']['provider']))
+        self.assertTrue(any('協会' in f['value'] and '猫カット' in f['value'] for f in h['fields']['eligible_user']))
+        self.assertIn('reservation',h['unknown_fields'])
+        self.assertIn('same_day',h['unknown_fields'])
+        self.assertIn('reservation',m['dcm:03_3206','pet_hotel']['unknown_fields'])
     def test_editorial_dated_workshop_observations_keep_limits(self):
         m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
         for i,fs in [('kohnan:803',('same_day','quantities')),('kohnan:89',('same_day',))]:
@@ -282,8 +295,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21361)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10378)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21368)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10371)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']

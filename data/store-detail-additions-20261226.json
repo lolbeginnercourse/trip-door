@@ -21053,6 +21053,70 @@
       "sha256": "60c45f32681c238f7ff1be9bf7c610e4b8f31d68d7bcde2b24f11965de204d51",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_personal_blog_dated_firsthand_store_visit_reviewed"
+    },
+    {
+      "id": "kh55:kutchan_host",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_0706.html",
+      "title": "ＤＣＭ倶知安店（DCMホーマック 倶知安店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "9835092a2a5a5c464b6f7ed0aa2abe8f7d8239da3dcf74458cf1f80ab2fea8e8",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kh55:kutchan_interview",
+      "url": "https://www.nisekocentral.com/ja/blog/dcm-homac-is-re-open-in-kutchan",
+      "title": "DCMホーマックが移転し再オープン！！ | ニセコセントラル",
+      "sha256": "62bab8a37e11589af398586c66197851426b9e3f54f99ed2ef58ce0ce576f37c",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_local_business_dated_store_management_interview"
+    },
+    {
+      "id": "kh55:kutchan_news",
+      "url": "https://hre-net.com/keizai/ryutu/17053/",
+      "title": "蝦夷富士の見えるホームセンター、ＤＣＭホーマックが「倶知安店」移転新築オープン | リアルエコノミー",
+      "sha256": "375354ffdd55ee81572e4916fd5bf598dffdfff840a13a4716a99379367b3e37",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_local_trade_press_dated_opening_report"
+    },
+    {
+      "id": "kh55:hachi_host",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_3206.html",
+      "title": "ＤＣＭ八王子みなみ野店（DCMホーマック 八王子みなみ野店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "47f309d15e9d58836bc8eb286bf9028b15e76cb96881a319faf7e1b2af5e9cf4",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kh55:hachi_assoc",
+      "url": "https://zpk.or.jp/kaiin/shop.php?sirial=140732",
+      "title": "（有）ユーフォリア PCP八王子みなみ野",
+      "sha256": "3ef4ce461e5f557810a7d5c9e5d3aa7c4950d56ffc015e8b811230e6a637ab29",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_professional_association_dated_member_profile"
+    },
+    {
+      "id": "kh55:hachi_store",
+      "url": "https://www.petstation.jp/shop/euphoria",
+      "title": "PCP八王子みなみ野店の提供者掲載ページ",
+      "sha256": "20cc44ede8b33ca927ef317f94349de9a8fb5abd20cfb07d028fb720958ab62d",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_provider_authored_marketplace_profile_with_dated_posts"
+    },
+    {
+      "id": "kh55:hachi_pet_current",
+      "url": "https://www.petstation.jp/animal_detail.php?animal__id=911730",
+      "title": "PCP八王子みなみ野店の2026年掲載商品・店舗プロフィール",
+      "sha256": "c49a16bb11342dee6c02316656fdcef1632b26f72faf83b7356617f8aff279d2",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_provider_authored_current_listing_and_shop_profile"
+    },
+    {
+      "id": "kh55:hachi_dogbeauty",
+      "url": "https://dog-beauty.jp/salon/?shop_id=300221",
+      "title": "PCP八王子みなみ野店/ピーシーピーハチオウジミナミノテン｜ペットサロン・ペット美容室検索ドッグビューティー",
+      "sha256": "ff902bea5987bfd81035837c531d14e20b3e68c2d3ab8066f7d323f57186e4fd",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_dated_salon_profile_registration_discrepancy"
     }
   ],
   "records": [
@@ -243506,6 +243570,144 @@
       ],
       "price_examples": [],
       "status": "editorial_workshop_observations_20261226"
+    },
+    {
+      "store_id": "dcm:03_0706",
+      "service_id": "staff_wood_processing_workshop",
+      "source_id": "kh55:kutchan_interview",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "2015/11/26の移転開店当日、DCM総務担当者への現地取材は店頭購入木材のカスタムオーダーを紹介。現行公式同住所店もマイスター工房を掲載。現在の加工対象材・持込可否・費用は要確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "kh55:kutchan_interview"
+        }
+      ],
+      "price_examples": [],
+      "status": "kutchan_hachioji_provider_20261226"
+    },
+    {
+      "store_id": "dcm:03_0706",
+      "service_id": "self_workshop",
+      "source_id": "kh55:kutchan_interview",
+      "fields": [
+        {
+          "field": "same_day",
+          "value": "2015/11/26の移転開店取材では無料開放の工作室を随時利用できる案内。現行同住所店もセルフ型・申込不要の掲載がある。現在の利用枠・時間・事前予約の有無、スキー台の存続は別確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "kh55:kutchan_interview"
+        },
+        {
+          "field": "quantities",
+          "value": "2015年開店時の独立取材ではスキー・スノーボードのワックス掛け用ブース2台を紹介。現在の台数・使用時間・貸出機材・作業可否は未確認。通常の木工作業人数の上限には転用しない。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "kh55:kutchan_interview"
+        },
+        {
+          "field": "equipment",
+          "value": "2015年の開店時取材：備付け工作工具、ワックス用ブース2台を当時案内。現行公式は購入材加工のセルフ型を掲載、ウィンタースポーツ設備の現存は確認できない。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "kh55:kutchan_interview"
+        },
+        {
+          "field": "worker",
+          "value": "2015年の開店時取材では工作の利用者が工具の使い方等を専任者に質問できた。当時の案内であり現行の常駐・指導・スタッフ代行を保証しない。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "kh55:kutchan_interview"
+        }
+      ],
+      "price_examples": [],
+      "status": "kutchan_hachioji_provider_20261226"
+    },
+    {
+      "store_id": "dcm:03_3206",
+      "service_id": "pet_grooming",
+      "source_id": "kh55:hachi_host",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "現在のDCM個店の保管登録25東京都保第101451号（期限2031/4/17）、有限会社ユーフォリア。店住所と電話042-632-2266は独立協会と店舗投稿プロフィールにも一致。外部の20東京都保表記は更新前、ドッグビューティーの異なる登録番号を現行の根拠としない。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "kh55:hachi_host"
+        }
+      ],
+      "price_examples": [],
+      "status": "kutchan_hachioji_provider_20261226"
+    },
+    {
+      "store_id": "dcm:03_3206",
+      "service_id": "pet_hotel",
+      "source_id": "kh55:hachi_host",
+      "fields": [
+        {
+          "field": "provider",
+          "value": "現在のDCM個店の保管登録25東京都保第101451号（期限2031/4/17）、有限会社ユーフォリア。店住所と電話042-632-2266は独立協会と店舗投稿プロフィールにも一致。外部の20東京都保表記は更新前、ドッグビューティーの異なる登録番号を現行の根拠としない。",
+          "scope": "store_specific_provider_reviewed",
+          "source_id": "kh55:hachi_host"
+        }
+      ],
+      "price_examples": [],
+      "status": "kutchan_hachioji_provider_20261226"
+    },
+    {
+      "store_id": "dcm:03_3206",
+      "service_id": "pet_grooming",
+      "source_id": "kh55:hachi_assoc",
+      "fields": [
+        {
+          "field": "eligible_user",
+          "value": "全国ペット協会の同名・同所在地・電話一致の登録店情報に犬美容・猫美容を明記。協会登録の期限表記は更新前だが、現行DCMの同提供者・同番号更新と美容掲載、2026年12月24日更新の店投稿を照合。猫カット・犬種・年齢・接種の現行受付条件は要確認。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "kh55:hachi_assoc"
+        }
+      ],
+      "price_examples": [],
+      "status": "kutchan_hachioji_provider_20261226"
+    },
+    {
+      "store_id": "dcm:03_3206",
+      "service_id": "pet_grooming",
+      "source_id": "kh55:hachi_store",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "店舗名義プロフィールの2017/5/6のトリマー募集では犬1頭を仕上げられる経験者を歓迎。当時の採用要件であり現行の担当者の人数・在籍資格・指名可否は未確認。2026年12月の生体更新日を求人日と混同しない。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "kh55:hachi_store"
+        }
+      ],
+      "price_examples": [],
+      "status": "kutchan_hachioji_provider_20261226"
+    },
+    {
+      "store_id": "dcm:03_3206",
+      "service_id": "pet_grooming",
+      "source_id": "kh55:hachi_dogbeauty",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "2015/9/17更新の同電話・同所在地のサロン紹介にはガラス張りの美容室と見学例。掲載登録番号が現行のDCM記載と異なるため、歴史的設備の参考だけとし現行設備・見学可否・予約要否を保証しない。",
+          "scope": "third_party_store_reference_not_official",
+          "source_id": "kh55:hachi_dogbeauty"
+        }
+      ],
+      "price_examples": [],
+      "status": "kutchan_hachioji_provider_20261226"
+    },
+    {
+      "store_id": "dcm:03_3206",
+      "service_id": "pet_hotel",
+      "source_id": "kh55:hachi_store",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "現行提供者の2026年12月更新店舗プロフィールに一般問い合わせ（電話・メール・ログイン後チャット）の窓口。現行DCM個店の同電話とホテル掲載を照合。宿泊予約がメールやチャットで成立すること、空き、預入手続の詳細は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kh55:hachi_store"
+        }
+      ],
+      "price_examples": [],
+      "status": "kutchan_hachioji_provider_20261226"
     }
   ],
   "supplemental_services": [
@@ -270254,5 +270456,56 @@
       "ewo54:harbor_blog"
     ],
     "notes": "二次資料の現地取材・体験記に限定。店頭営業時間を工房営業時間に転用せず、他店・他チェーンの予約不要条件も適用しない。"
+  },
+  "kutchan_hachioji_review": {
+    "new_keys": [
+      [
+        "dcm:03_0706",
+        "self_workshop",
+        "quantities"
+      ],
+      [
+        "dcm:03_0706",
+        "self_workshop",
+        "same_day"
+      ],
+      [
+        "dcm:03_0706",
+        "staff_wood_processing_workshop",
+        "purchase_condition"
+      ],
+      [
+        "dcm:03_3206",
+        "pet_grooming",
+        "eligible_user"
+      ],
+      [
+        "dcm:03_3206",
+        "pet_grooming",
+        "equipment"
+      ],
+      [
+        "dcm:03_3206",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:03_3206",
+        "pet_hotel",
+        "procedure"
+      ]
+    ],
+    "known_field_updates": 4,
+    "source_ids": [
+      "kh55:kutchan_host",
+      "kh55:kutchan_interview",
+      "kh55:kutchan_news",
+      "kh55:hachi_host",
+      "kh55:hachi_assoc",
+      "kh55:hachi_store",
+      "kh55:hachi_pet_current",
+      "kh55:hachi_dogbeauty"
+    ],
+    "notes": "古い運営情報と現行公式を区別。倶知安ブース現存・現行台数不明、八王子旧登録・営業時間・無予約を現行条件に転用せず。"
   }
 }
