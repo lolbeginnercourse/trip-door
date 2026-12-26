@@ -20413,6 +20413,54 @@
       "sha256": "3987cf9b077c2acba38236d7f956167bd29c6b28397861bec6b37bca173bf864",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "bpc:kfaq",
+      "url": "https://www.hc-kohnan.com/contact/qanda/",
+      "title": "よくあるご質問 ｜ お問い合わせ｜コーナン商事",
+      "sha256": "7ac823f386841fc1960fa6e32aec26c9148c54a64853bf4702be1bd2a086a9dc",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "bpc:kefaq",
+      "url": "https://www.kohnan-eshop.com/shop/pages/faq.aspx",
+      "title": "よくあるご質問Q&A|ホームセンターコーナンの通販サイト",
+      "sha256": "4f107e6b485e4c10d6f961e77d8a13b7ce3cbba9668a183e5a348ca166462cbe",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "bpc:bike_a",
+      "url": "https://www.kohnan-eshop.com/shop/g/g4548927069213/",
+      "title": "SOUTHERNPORT　２６型電動アシスト自転車　内装３段　マットブラック　ＡＳＬ２６３ＫＤＺ－ＫＮ２: カー・自転車・レジャー|ホームセンターコーナンの通販サイト",
+      "sha256": "7b9fc933a31d60dda646d64c2e0fd8f230516e49d6ea9b5e56ab96be667028f8",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "bpc:bike_b",
+      "url": "https://www.kohnan-eshop.com/shop/g/g4548927069220/",
+      "title": "SOUTHERNPORT　２６型電動アシスト自転車　内装３段　クールグレー　ＡＳＬ２６３ＫＤＺ－ＫＮ２(クールグレー): カー・自転車・レジャー|ホームセンターコーナンの通販サイト",
+      "sha256": "4bc5204ec2afb5bf639708efc46fe6145de8b4dde3b146bb98086188a66edccb",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "bpc:bike_c",
+      "url": "https://www.kohnan-eshop.com/shop/g/g4548927067134/",
+      "title": "SOUTHERNPORT　２６型電動アシスト自転車　外装６段　マットネイビー　ＡＳＦＡＴ２６６ＫＤＺ－ＫＮ: カー・自転車・レジャー|ホームセンターコーナンの通販サイト",
+      "sha256": "74a73faeda8b9b3f470ef66668a50938be96d5d03a4a01c1ad4e288c88a9cc85",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "bpc:gardensmall",
+      "url": "https://umekita.com/sc/shop-detail/gardens_umekita_by_kohnan/",
+      "title": "gardens umekita by kohnan | GRAND GREEN OSAKA SHOPS & RESTAURANTS",
+      "sha256": "3029f6bf883e0c0c0cd774154329c70bdb8359361b78579377dd5cfcc71082d7",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -233568,6 +233616,1501 @@
       ],
       "price_examples": [],
       "status": "pet_window_reference_20261226"
+    },
+    {
+      "store_id": "kohnan:100",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:101",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:121",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:124",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:127",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:144",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:147",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:149",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:152",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:153",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:154",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:158",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:166",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:168",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:169",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:180",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:183",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:201",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:204",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:205",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:207",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:211",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:215",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:219",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:221",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:229",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:234",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:235",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:248",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:253",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:254",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:258",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:259",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:264",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:265",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:279",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:282",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:286",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:289",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:302",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:310",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:313",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:314",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:327",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:341",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:344",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:345",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:350",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:353",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:36",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:370",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:381",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:383",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:52",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:75",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:76",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:78",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:802",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:803",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:805",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:807",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:808",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:820",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:85",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
+    },
+    {
+      "store_id": "kohnan:89",
+      "service_id": "bike_repair",
+      "source_id": "bpc:kfaq",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "コーナン公式FAQでは当社購入商品の不具合・修理は購入店舗への電話相談を案内。自転車の簡易修理掲載店で購入した車の相談時に限定した経路。他店購入車の修理不可・購入必須とは判断できない。実作業の受入・保証適用は個別確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        },
+        {
+          "field": "procedure",
+          "value": "当社購入商品の不具合・修理は購入店へ電話で問い合わせる公式案内。確認・回答に時間を要する場合あり、営業時間外は問い合わせ受付なし。店頭修理受付時間・締切・整備士の在店・予約・当日完了は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "bpc:kfaq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "bike_purchase_contact_20261226"
     }
   ],
   "supplemental_services": [
@@ -258508,6 +260051,354 @@
       ],
       "checked": "2026-12-26",
       "note": "窓リノベ2027は2026年12月25日公表の予算案に基づく予定。予算成立が前提で申請開始前。断熱窓を含むリフォーム全体の着手が2026年12月25日以降、完了が2027年4月1日以降の両方。たとえば1月着工・3月完了は時期条件を満たさず、1月着工・4月完了は時期条件のみを満たす予定（補助の確約ではない）。窓リノベ2026は予算上限到達又は遅くとも12月31日で新規申請終了、2027年1月31日は提出済みの不備訂正の最終日。消費者による直接申請でなく登録施工事業者等が対象工事の完了後申請する制度。店舗の登録有無、対象製品、契約・施工条件、給付決定は別確認。給湯器・別制度への日付転用不可。"
+    }
+  },
+  "bike_purchase_contact_review": {
+    "new_keys": [
+      [
+        "kohnan:100",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:101",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:121",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:124",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:127",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:144",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:147",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:149",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:152",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:154",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:158",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:166",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:168",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:169",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:201",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:204",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:207",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:211",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:215",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:219",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:229",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:235",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:248",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:253",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:254",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:258",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:264",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:265",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:282",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:286",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:289",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:302",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:310",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:313",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:314",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:327",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:341",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:344",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:350",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:353",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:36",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:370",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:381",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:383",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:52",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:75",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:802",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:805",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:807",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:808",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:85",
+        "bike_repair",
+        "purchase_condition"
+      ],
+      [
+        "kohnan:89",
+        "bike_repair",
+        "purchase_condition"
+      ]
+    ],
+    "known_field_updates": 78,
+    "store_ids": [
+      "kohnan:100",
+      "kohnan:101",
+      "kohnan:121",
+      "kohnan:124",
+      "kohnan:127",
+      "kohnan:144",
+      "kohnan:147",
+      "kohnan:149",
+      "kohnan:152",
+      "kohnan:153",
+      "kohnan:154",
+      "kohnan:158",
+      "kohnan:166",
+      "kohnan:168",
+      "kohnan:169",
+      "kohnan:180",
+      "kohnan:183",
+      "kohnan:201",
+      "kohnan:204",
+      "kohnan:205",
+      "kohnan:207",
+      "kohnan:211",
+      "kohnan:215",
+      "kohnan:219",
+      "kohnan:221",
+      "kohnan:229",
+      "kohnan:234",
+      "kohnan:235",
+      "kohnan:248",
+      "kohnan:253",
+      "kohnan:254",
+      "kohnan:258",
+      "kohnan:259",
+      "kohnan:264",
+      "kohnan:265",
+      "kohnan:279",
+      "kohnan:282",
+      "kohnan:286",
+      "kohnan:289",
+      "kohnan:302",
+      "kohnan:310",
+      "kohnan:313",
+      "kohnan:314",
+      "kohnan:327",
+      "kohnan:341",
+      "kohnan:344",
+      "kohnan:345",
+      "kohnan:350",
+      "kohnan:353",
+      "kohnan:36",
+      "kohnan:370",
+      "kohnan:381",
+      "kohnan:383",
+      "kohnan:52",
+      "kohnan:75",
+      "kohnan:76",
+      "kohnan:78",
+      "kohnan:802",
+      "kohnan:803",
+      "kohnan:805",
+      "kohnan:807",
+      "kohnan:808",
+      "kohnan:820",
+      "kohnan:85",
+      "kohnan:89"
+    ],
+    "source_ids": [
+      "bpc:kfaq",
+      "bpc:kefaq"
+    ],
+    "product_sources": {
+      "4548927069213": "bpc:bike_a",
+      "4548927069220": "bpc:bike_b",
+      "4548927067134": "bpc:bike_c"
+    },
+    "note": "購入店で購入した車の不具合・修理の電話相談と、他店購入車を含む通常店頭修理は別。購入店舗営業時間外は電話相談を受け付けない。整備士の実在店・修理受付時間・予約・当日作業・他店購入車の可否は未確認のまま。eショップ注文品の修理は問い合わせフォームへ、氏名住所電話・商品機種名・注文日・症状を記載し取扱説明書を確認。修理部品供給終了の場合あり。保証書の対象期間と注文証明を確認。店頭持参必須・保証修理確約ではない。",
+    "product_note": "掲載の3商品は店舗受取限定、配送不可・取り寄せ注文後の取消不可、試乗不可、購入1台につき旧車1台無料引取、防犯登録は店頭で案内。購入時条件であり、通常店頭修理の可否ではない。対象店・在庫は未照合。",
+    "gardens_tax_reference": {
+      "source_id": "bpc:gardensmall",
+      "store_id": "kohnan:804",
+      "note": "商業施設公式の個店紹介に免税表示あり。固定比較の免税サービス掲載行は追加せず、実施方式、対象者、最低金額、受付時間は未確認。"
     }
   }
 }

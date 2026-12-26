@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21139)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10600)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21191)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10548)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -1288,6 +1288,24 @@ class PurposeTests(unittest.TestCase):
         self.assertFalse(any(z.get('source_id','').startswith('pwr:win') for r in self.p['condition_matrix'] for fs in r['fields'].values() for z in fs))
         page=Page(render(self.p)['facility-purpose-analysis.html'])
         self.assertIn('window-subsidy-2026-2027',page.ids)
+    def test_bike_purchase_contact_routes(self):
+        v=self.p['bike_purchase_contact_routes']
+        self.assertEqual(len(v['store_ids']),65)
+        self.assertEqual(len(v['new_keys']),52)
+        self.assertEqual(v['known_field_updates'],78)
+        self.assertEqual(len(v['product_sources']),3)
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for i in v['store_ids']:
+            r=m[i,'bike_repair']
+            self.assertTrue(any(x.get('source_id')=='bpc:kfaq' and x['scope']=='purpose_limited_chain_policy' and '他店購入車の修理不可・購入必須とは判断できない' in x['value'] for x in r['fields']['purchase_condition']))
+            self.assertTrue(any(x.get('source_id')=='bpc:kfaq' and '営業時間外は問い合わせ受付なし' in x['value'] for x in r['fields']['procedure']))
+            self.assertIn('service_hours',r['unknown_fields'])
+            self.assertIn('carry_in',r['unknown_fields'])
+            self.assertFalse(any(x.get('source_id','').startswith('bpc:') for k in ('reservation','same_day','bring_items') for x in r['fields'].get(k,[])))
+        self.assertNotIn(('kohnan:804','tax_free_service'),m)
+        page=Page(render(self.p)['facility-purpose-analysis.html'])
+        self.assertIn('bike-purchase-contact',page.ids)
+        self.assertIn('gardens-mall-tax-reference',page.ids)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:

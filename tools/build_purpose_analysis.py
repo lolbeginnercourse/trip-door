@@ -378,6 +378,7 @@ def build(evaluation_date=None):
         farm_model_recycling_routes=detail.get('farm_model_recycling_review',{}),
         welfare_product_trial_routes=detail.get('welfare_product_trial_review',{}),
         pet_window_reference_routes=detail.get('pet_window_reference_review',{}),
+        bike_purchase_contact_routes=detail.get('bike_purchase_contact_review',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
@@ -461,6 +462,12 @@ def render(payload):
         np=payload.get('nameplate_lead_time',{})
         if qid=='nameplate' and np.get('models'):
             out.append('<div class="card" id="nameplate-maker-lead-time"><h4>表札の製作実稼働日とカタログ別の参考価格</h4><p>'+E(np['scope'])+'。メーカー年末年始休業：2026年12月29日〜2027年1月4日。'+official_links(np['source_ids'])+'</p>'+table(['製品記号','区分','メーカー税込掲載価格','製作実稼働日','サイズ・変更条件'],[(x['model'],'・'.join(x['badges']),f"{x['price_yen']:,}円",str(x['days'])+'日',x['size']+'／'+x['detail']) for x in np['models']])+official_links([x['source_id'] for x in np['models']])+'<details><summary>DCMメーカー取扱店区分 '+str(len(np['dcm_dealers']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']]+([x['address_source_id']] if x.get('address_source_id') else []))+'</p>' for i,x in np['dcm_dealers'].items())+'</details><details><summary>コーナン・メーカー取扱店一覧照合 '+str(len(np['kohnan_directory_candidates']))+'店（比較表とは別）</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']])+'</p>' for i,x in np['kohnan_directory_candidates'].items())+'</details><p>製作初日を12/28または1/5と仮定した稼働日計算。土日、年末年始休業、1/11の祝日を除く。完成日や店頭受取の約束ではなく、校正・正式発注・出荷・配送は別。</p>'+table(['製品記号','12/28製作開始例','1/5製作開始例'],[(x['model'],x['example_dec28'],x['example_jan05']) for x in np['models']])+'</div>')
+        bpc=payload.get('bike_purchase_contact_routes',{})
+        if qid=='bike-today' and bpc.get('store_ids'):
+            out.append('<div class="card" id="bike-purchase-contact"><h4>購入した自転車の修理相談：購入店とネット注文の窓口を区別</h4><p>公式個店の簡易修理・調整掲載 '+str(len(bpc['store_ids']))+'店を照合。'+E(bpc['note'])+'</p>'+official_links(bpc['source_ids'])+'<p>'+E(bpc['product_note'])+'</p>'+official_links(list(bpc['product_sources'].values()))+'</div>')
+        if qid=='tax-refund' and bpc.get('gardens_tax_reference'):
+            v=bpc['gardens_tax_reference']
+            out.append('<div class="card" id="gardens-mall-tax-reference"><h4>ガーデンズうめきた：商業施設の個店情報</h4><p>'+E(v['note'])+'</p>'+official_links([v['source_id']])+'</div>')
         pwr=payload.get('pet_window_reference_routes',{})
         if qid=='remodel-home' and pwr.get('window'):
             v=pwr['window']
