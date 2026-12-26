@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21118)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10621)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21127)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10612)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -1249,6 +1249,27 @@ class PurposeTests(unittest.TestCase):
         page=Page(render(self.p)['facility-purpose-analysis.html'])
         self.assertIn('farm-model-aftercare-repair-brushcutter',page.ids)
         self.assertIn('key-manufacturer-direct-alternative',page.ids)
+    def test_welfare_product_trial_routes(self):
+        v=self.p['welfare_product_trial_routes']
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertEqual(len(v['new_keys']),9)
+        self.assertEqual(len(v['shoe']),6)
+        self.assertEqual(len(v['voice']),7)
+        self.assertEqual({i for i,x in v['sleep'].items() if x['verified_reservation']},{'dcm:03_3011','dcm:03_3012','dcm:03_3006'})
+        star=m['dcm:03_0205','welfare_support_department']
+        self.assertIn('reservation',star['unknown_fields'])
+        self.assertIn('carry_in',star['unknown_fields'])
+        self.assertEqual(v['sleep']['dcm:03_0205']['phone'],'0154-54-2115')
+        self.assertFalse(any(x.get('source_id')=='wpt:active_0205' for f in star['fields'].values() for x in f))
+        for i in v['voice']:
+            r=m[i,'welfare_support_department']
+            self.assertIn('same_day',r['unknown_fields'])
+            self.assertTrue(any('1週間' in z['value'] and '区別' in z['value'] for z in r['fields']['procedure']))
+        for i in v['shoe']:
+            r=m[i,'welfare_support_department']
+            self.assertTrue(any(z.get('source_id')=='wpt:ayumi_faq' and '補装具' in z['value'] and '未確認' in z['value'] for z in r['fields']['carry_in']))
+        page=Page(render(self.p)['facility-purpose-analysis.html'])
+        self.assertIn('welfare-product-trial-routes',page.ids)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:

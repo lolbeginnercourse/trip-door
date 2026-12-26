@@ -376,6 +376,7 @@ def build(evaluation_date=None):
         cycle_manufacturer_routes=detail.get('cycle_manufacturer_review',{}),
         dual_format_workshop_routes=detail.get('dual_format_workshop_review',{}),
         farm_model_recycling_routes=detail.get('farm_model_recycling_review',{}),
+        welfare_product_trial_routes=detail.get('welfare_product_trial_review',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
@@ -469,6 +470,9 @@ def render(payload):
             out.append('<div class="card" id="drain-cleaning-scope-comparison"><h4>排水管クリーニングの作業範囲と掲載価格を比較</h4>'+table(['提供者・経路','税込標準価格','作業範囲'],[('DCM専用受付','9,900円','屋外マス・専用10mノズル／約2時間'),('コーナン専用工事','54,780円','屋内器具配管・枝管・屋外マス・本管／約2時間')])+'<p>'+E(v['scope'])+official_links([v['dcm_source_id'],*v['kohnan_source_ids']])+'</p></div>')
             f=ar['fair']
             out.append('<div class="card" id="reform-winter-fair-2026"><h4>2026冬のリフォームフェア：対象店舗と標準価格例</h4><p>'+E(f['through'])+'まで、選定DCMリフォーム掲載店のうち'+str(len(f['store_ids']))+'店を公式開催店一覧で照合。'+E(f['scope'])+official_links(f['source_ids'])+'</p>'+table(['製品・プラン','掲載税込価格'],[(k,f"{v:,}円") for k,v in f['prices']])+'<details><summary>対象店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+' <a href="'+E(x['flyer_url'])+'">公式掲載チラシ</a></p>' for i,x in f['store_ids'].items())+'</details></div>')
+        wpt=payload.get('welfare_product_trial_routes',{})
+        if qid=='welfare-rental' and wpt.get('voice'):
+            out.append('<div class="card" id="welfare-product-trial-routes"><h4>福祉用具を選ぶ前に実物を試す：メーカー別の店舗・確認先</h4><p>'+E(wpt['scope'])+'</p><h5>Active Sleep：ベッドの製品体験</h5>'+table(['店舗','製品体験の予約経路','根拠'],[(stores[i]['official_name'],('電話予約：'+x['phone']) if x['verified_reservation'] else 'メーカー掲載電話が別店舗と一致。DCM専門窓口 '+x['phone']+' に確認',x['note']) for i,x in wpt['sleep'].items()])+''.join('<p>'+E(stores[i]['official_name'])+official_links(x['source_ids'] if x['verified_reservation'] else x['source_ids'][1:])+'</p>' for i,x in wpt['sleep'].items())+'<h5>あゆみシューズ：普段の補装具・靴下に合わせて靴を選ぶ</h5><p>メーカーのサイズ計測案内では補装具や靴下を着用して計測すること、左右別サイズ・片足購入（一部除く）が可能と説明。試着品・採寸対応・在庫は来店前に確認。'+official_links(wpt['shoe_source_ids'])+'</p>'+''.join('<p>'+E(stores[i]['official_name'])+' '+E(x['phone'])+official_links(x['source_ids'][:1])+'</p>' for i,x in wpt['shoe'].items())+'<h5>ユアトーン：購入前に電気式人工喉頭の実機を試す</h5><p>メーカーの取扱店一覧とFAQを照合。給付申請・適用条件は居住市区町村に確認し、見積書は販売店へ相談。1週間デモ貸出はメーカー又は第一医科への問い合わせ経路で、DCMでの貸出や当日利用の約束ではない。オンライン直販では日常生活用具給付の対象にならないと案内。'+official_links(wpt['voice_source_ids'])+'</p>'+''.join('<p>'+E(stores[i]['official_name'])+' '+E(x['phone'])+'</p>' for i,x in wpt['voice'].items())+'</div>')
         if qid=='welfare-rental' and ar.get('welfare_display'):
             v=ar['welfare_display']
             out.append('<div class="card" id="welfare-manufacturer-display"><h4>福祉用具のメーカー常設展示例</h4><p>RTワークス公式に掲載の製品型番。展示現況、試乗、購入・貸与在庫や予約の可否は要確認。石川店はメーカー掲載であり、固定比較の福祉用具サービス行を追加していません。'+official_links([v['source_id']])+'</p>'+table(['店舗','型番'],[(stores[i]['official_name'],x) for i,x in v['store_ids'].items()])+'</div>')

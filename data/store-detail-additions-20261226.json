@@ -19933,6 +19933,206 @@
       "sha256": "01a8473ea71384cebd91324d58fae5e2c2a71efa80d5ca41fe2a51f1102e42d4",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:ayumi",
+      "url": "https://www.tokutake.co.jp/navi/shoplist/",
+      "title": "『あゆみシューズ』推奨店 | 『あゆみシューズ』 | あゆみシューズの徳武産業株式会社",
+      "sha256": "47eacef610abb0e368f5bbee55157d223e6dfcadb088ae060ffd6c56086b68c6",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:ayumi_faq",
+      "url": "https://store.tokutake.co.jp/f/faq",
+      "title": "よくあるご質問",
+      "sha256": "a77a867c2de31160096c4938b2398c2f44fed3354f94c8b90f18e983da89fb50",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:welfare_list",
+      "url": "https://www.dcm-hc.co.jp/service/fukushi/shoplist/",
+      "title": "店舗情報｜ＤＣＭ福祉サポートショップ はぁ～とふるの森",
+      "sha256": "4c6b6681606167592ada3bd85e4012edcf3b0a8e96e79ab21ec95842b35549ac",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:yourtone_store",
+      "url": "https://www.yourtone.jp/kounyu.html",
+      "title": "電気式人工喉頭ユアトーン 発声補助器具 | DENCOM",
+      "sha256": "7616be57c22926068df6ef2d0e060e34ff198083c76d805dd2d11a2a5b3178bc",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:yourtone_qa",
+      "url": "https://www.yourtone.jp/qa.html",
+      "title": "電気式人工喉頭ユアトーン 発声補助器具 | DENCOM",
+      "sha256": "8e05d3cb406f541fc4b9a1135e3a794933a790cec619d174d57b26e3e52890f5",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:yourtone_news",
+      "url": "https://www.dencom.co.jp/info/info2020/20200527/20200527.html",
+      "title": "2020年5月27日記事 - DENCOM",
+      "sha256": "f7f29ff57122858e0e465c444371ee55dc630a278bfd15cb11c255ff0da00c4c",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:yourtone_contact",
+      "url": "https://www.yourtone.jp/toiawase.html",
+      "title": "電気式人工喉頭ユアトーン 発声補助器具 | DENCOM",
+      "sha256": "8076e599aa08e2f7ae89d9f54a4c173ec6eff571c06c6b146639839f5ccd333b",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:active",
+      "url": "https://activesleep.jp/stores/list/",
+      "title": "店舗 - Active Sleep",
+      "sha256": "0666d39820ea27f24e2af9b298e7f58d42899e92a65ff2d00cffca12338a2e47",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:host_0205",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_0205.html",
+      "title": "ＤＣＭ星が浦店（DCMホーマック 星が浦店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "ee1996b74f29e61cafa584fcc06bac9f332c453f7a1ea287f5de9455b699dcdb",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:host_3003",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_3003.html",
+      "title": "ＤＣＭ稲田店（DCMホーマック 稲田店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "e36f256a9ce34e5de0d20bc5d04514496fc0d64c58ed4c19480dd621825a45ce",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:ayumi_3003",
+      "url": "https://www.tokutake.co.jp/navi/shoplist/detail.php?id=179",
+      "title": "DCM福祉サポートショップ　はぁ～とふるの森　稲田店 | 『あゆみシューズ』 | あゆみシューズの徳武産業株式会社",
+      "sha256": "cff86d76a57ac71f222b38e2dc6e5fea52b6817d116d080169f1fa1721ade82d",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:host_3006",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_3006.html",
+      "title": "ＤＣＭ西岡店（DCMホーマック 西岡店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "d287d29d989c1cd63e6e0ff0002420ca3872305382b45d23be4e827552fc54e7",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:ayumi_3006",
+      "url": "https://www.tokutake.co.jp/navi/shoplist/detail.php?id=184",
+      "title": "DCM福祉サポートショップ　はぁ～とふるの森　西岡店 | 『あゆみシューズ』 | あゆみシューズの徳武産業株式会社",
+      "sha256": "37da3df445399c574af9ea18fc904f382e292eddbc9a46204d430c3fa2ca106e",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:host_3009",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_3009.html",
+      "title": "ＤＣＭ宮前店（DCMホーマック 宮前店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "7d90bf58c58eb1bfaa61fdc632f75691b5e1844def97537052f7f9eb5b590475",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:ayumi_3009",
+      "url": "https://www.tokutake.co.jp/navi/shoplist/detail.php?id=181",
+      "title": "DCM福祉サポートショップ　はぁ～とふるの森　宮前店 | 『あゆみシューズ』 | あゆみシューズの徳武産業株式会社",
+      "sha256": "6d2799c8237cb8f8410e9df5f0e9a3c9fde22fc4cc87d052c5a18f8fd22a3286",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:host_3011",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_3011.html",
+      "title": "ＤＣＭ発寒追分通店（DCMホーマック 発寒追分通店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "c8bf1d7915f6d927161e270d9304e44df38974fd19fd3f2adeb8b8ae913cab2d",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:ayumi_3011",
+      "url": "https://www.tokutake.co.jp/navi/shoplist/detail.php?id=182",
+      "title": "DCM福祉サポートショップ　はぁ～とふるの森　発寒追分通店　 | 『あゆみシューズ』 | あゆみシューズの徳武産業株式会社",
+      "sha256": "f79dbb33d3b71692a2050b83fbffb029eefed17e36dc4989b68fe4ce57c0bdac",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:host_3012",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_3012.html",
+      "title": "ＤＣＭ厚別東店（DCMホーマック 厚別東店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "fead1dee1cd9c5cc2cefc03c49d432801e29456d890c5f804d8f442df3a25177",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:ayumi_3012",
+      "url": "https://www.tokutake.co.jp/navi/shoplist/detail.php?id=183",
+      "title": "DCM福祉サポートショップ　はぁ～とふるの森　厚別東店 | 『あゆみシューズ』 | あゆみシューズの徳武産業株式会社",
+      "sha256": "510f445013b88b9f04a6bd7f59cfbd46995dd877c5c640eb2e46b067333281d9",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:host_3108",
+      "url": "https://www.dcm-hc.co.jp/shop/detail/03_3108.html",
+      "title": "ＤＣＭ盛南店（DCMホーマック 盛南店）｜店舗・チラシ｜ＤＣＭ（DCMホーマック）",
+      "sha256": "762fc1045187a97fbf59811619b8e73d564a17dc9495974a53e8dc0a69020bff",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:ayumi_3108",
+      "url": "https://www.tokutake.co.jp/navi/shoplist/detail.php?id=178",
+      "title": "DCM福祉サポートショップ　はぁ～とふるの森　盛南店 | 『あゆみシューズ』 | あゆみシューズの徳武産業株式会社",
+      "sha256": "67b1ec274de109964fde51b0eead48c3558db1b0d1597858d8dd050a0d99c5fa",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:active2_3012",
+      "url": "https://activesleep.jp/stores/dcm-%E5%8E%9A%E5%88%A5%E6%9D%B1%E5%BA%97-%E3%81%AF%E3%81%81%EF%BD%9E%E3%81%A8%E3%81%B5%E3%82%8B%E3%81%AE%E6%A3%AE/",
+      "title": "DCM 厚別東店 はぁ～とふるの森 - Active Sleep",
+      "sha256": "5645127d7a4236f2916af55f53b488abd2bc726ad9c58b6b12b955597c9c8fd4",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:active2_3006",
+      "url": "https://activesleep.jp/stores/dcm-%E8%A5%BF%E5%B2%A1%E5%BA%97-%E3%81%AF%E3%81%81%EF%BD%9E%E3%81%A8%E3%81%B5%E3%82%8B%E3%81%AE%E6%A3%AE/",
+      "title": "DCM 西岡店 はぁ～とふるの森 - Active Sleep",
+      "sha256": "981b7e43e341c6448f70e404e4cb7e1b7af5513ff0f7e901d2d8ec34c0817666",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:active_3011",
+      "url": "https://activesleep.jp/stores/dcm%E7%99%BA%E5%AF%92%E8%BF%BD%E5%88%86%E9%80%9A%E5%BA%97-%E3%81%AF%E3%81%81%EF%BD%9E%E3%81%A8%E3%81%B5%E3%82%8B%E3%81%AE%E6%A3%AE/",
+      "title": "DCM発寒追分通店 はぁ～とふるの森 - Active Sleep",
+      "sha256": "f030f80f534d3c00a5e01508a954d04b153343100d2f644489d38ea2643ef889",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "wpt:active_0205",
+      "url": "https://activesleep.jp/stores/dcm%E6%98%9F%E3%81%8C%E6%B5%A6%E5%BA%97-%E3%81%AF%E3%81%81%EF%BD%9E%E3%81%A8%E3%81%B5%E3%82%8B%E3%81%AE%E6%A3%AE/",
+      "title": "DCM星が浦店 はぁ～とふるの森 - Active Sleep",
+      "sha256": "e0fe2380567f1194ca16debb0f19f9fb7abf2bd58c49aecaa01cd832c6dd8799",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -232080,6 +232280,715 @@
       ],
       "price_examples": [],
       "status": "farm_model_recycling_20261226"
+    },
+    {
+      "store_id": "dcm:03_0205",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_store",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "製造元の公式取扱店一覧で電気式人工喉頭ユアトーンを星が浦店（福祉窓口）と個別照合。製造元FAQは店頭実機体験を案内。機種別の展示・在庫・貸出可否は訪問前に確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "ユアトーンのメーカー公式取扱店情報にDCM福祉専門窓口 0154-54-2115。修理・貸出のメーカー窓口と別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_0205",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_qa",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "ユアトーンの給付申請は居住市区町村に確認し、見積書は当該福祉窓口または第一医科へ相談。1週間デモ機貸出の問い合わせは第一医科または電制コムテック。DCMの1週間貸出とは区別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "日常生活用具給付の申請・助成は自治体の条件による。オンライン購入は給付対象外とメーカーが案内。店頭価格・自己負担額は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_store",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "製造元の公式取扱店一覧で電気式人工喉頭ユアトーンを稲田店（福祉窓口）と個別照合。製造元FAQは店頭実機体験を案内。機種別の展示・在庫・貸出可否は訪問前に確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "ユアトーンのメーカー公式取扱店情報にDCM福祉専門窓口 0155-49-1160。修理・貸出のメーカー窓口と別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_qa",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "ユアトーンの給付申請は居住市区町村に確認し、見積書は当該福祉窓口または第一医科へ相談。1週間デモ機貸出の問い合わせは第一医科または電制コムテック。DCMの1週間貸出とは区別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "日常生活用具給付の申請・助成は自治体の条件による。オンライン購入は給付対象外とメーカーが案内。店頭価格・自己負担額は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_3003",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "徳武産業公式のあゆみシューズ推奨店に個別掲載。靴・杖などの種類を選べる案内あり。特定サイズ・商品在庫と試着時間は個店へ。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3003",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "あゆみシューズ推奨店のメーカー個店ページで福祉専門電話 0155-49-1160 と店舗を照合。公式の専門窓口一覧と突合。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3003",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3003",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_faq",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "あゆみシューズ推奨店の試着に関連するメーカーのサイズ選び案内では、普段の補装具・靴下を着用した状態で採寸を推奨。装着した状態での靴選びのための限定的根拠。任意の持込品の修理・加工、店による採寸作業の確約は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "bring_items",
+          "value": "あゆみシューズ選びで普段着用する補装具・靴下を使用した採寸をメーカーが推奨。左右の足それぞれのサイズを確認する。持参が全福祉用具の必須要件という意味ではない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "quantities",
+          "value": "あゆみシューズはメーカー共通仕様で左右異なるサイズ・片足のみの購入が可能（一部商品除く）。個店の取り寄せ日数・対象品・在庫は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3006",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_store",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "製造元の公式取扱店一覧で電気式人工喉頭ユアトーンを西岡店（福祉窓口）と個別照合。製造元FAQは店頭実機体験を案内。機種別の展示・在庫・貸出可否は訪問前に確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "ユアトーンのメーカー公式取扱店情報にDCM福祉専門窓口 011-858-1717。修理・貸出のメーカー窓口と別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3006",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_qa",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "ユアトーンの給付申請は居住市区町村に確認し、見積書は当該福祉窓口または第一医科へ相談。1週間デモ機貸出の問い合わせは第一医科または電制コムテック。DCMの1週間貸出とは区別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "日常生活用具給付の申請・助成は自治体の条件による。オンライン購入は給付対象外とメーカーが案内。店頭価格・自己負担額は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3006",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_3006",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "徳武産業公式のあゆみシューズ推奨店に個別掲載。靴・杖などの種類を選べる案内あり。特定サイズ・商品在庫と試着時間は個店へ。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3006",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "あゆみシューズ推奨店のメーカー個店ページで福祉専門電話 011-858-1717 と店舗を照合。公式の専門窓口一覧と突合。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3006",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3006",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_faq",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "あゆみシューズ推奨店の試着に関連するメーカーのサイズ選び案内では、普段の補装具・靴下を着用した状態で採寸を推奨。装着した状態での靴選びのための限定的根拠。任意の持込品の修理・加工、店による採寸作業の確約は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "bring_items",
+          "value": "あゆみシューズ選びで普段着用する補装具・靴下を使用した採寸をメーカーが推奨。左右の足それぞれのサイズを確認する。持参が全福祉用具の必須要件という意味ではない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "quantities",
+          "value": "あゆみシューズはメーカー共通仕様で左右異なるサイズ・片足のみの購入が可能（一部商品除く）。個店の取り寄せ日数・対象品・在庫は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3009",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_store",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "製造元の公式取扱店一覧で電気式人工喉頭ユアトーンを宮前店（福祉窓口）と個別照合。製造元FAQは店頭実機体験を案内。機種別の展示・在庫・貸出可否は訪問前に確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "ユアトーンのメーカー公式取扱店情報にDCM福祉専門窓口 0166-39-1727。修理・貸出のメーカー窓口と別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3009",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_qa",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "ユアトーンの給付申請は居住市区町村に確認し、見積書は当該福祉窓口または第一医科へ相談。1週間デモ機貸出の問い合わせは第一医科または電制コムテック。DCMの1週間貸出とは区別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "日常生活用具給付の申請・助成は自治体の条件による。オンライン購入は給付対象外とメーカーが案内。店頭価格・自己負担額は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3009",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_3009",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "徳武産業公式のあゆみシューズ推奨店に個別掲載。靴・杖などの種類を選べる案内あり。特定サイズ・商品在庫と試着時間は個店へ。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3009",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "あゆみシューズ推奨店のメーカー個店ページで福祉専門電話 0166-39-1727 と店舗を照合。公式の専門窓口一覧と突合。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3009",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3009",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_faq",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "あゆみシューズ推奨店の試着に関連するメーカーのサイズ選び案内では、普段の補装具・靴下を着用した状態で採寸を推奨。装着した状態での靴選びのための限定的根拠。任意の持込品の修理・加工、店による採寸作業の確約は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "bring_items",
+          "value": "あゆみシューズ選びで普段着用する補装具・靴下を使用した採寸をメーカーが推奨。左右の足それぞれのサイズを確認する。持参が全福祉用具の必須要件という意味ではない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "quantities",
+          "value": "あゆみシューズはメーカー共通仕様で左右異なるサイズ・片足のみの購入が可能（一部商品除く）。個店の取り寄せ日数・対象品・在庫は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3011",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_store",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "製造元の公式取扱店一覧で電気式人工喉頭ユアトーンを発寒追分通店（福祉窓口）と個別照合。製造元FAQは店頭実機体験を案内。機種別の展示・在庫・貸出可否は訪問前に確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "ユアトーンのメーカー公式取扱店情報にDCM福祉専門窓口 011-669-3605。修理・貸出のメーカー窓口と別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3011",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_qa",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "ユアトーンの給付申請は居住市区町村に確認し、見積書は当該福祉窓口または第一医科へ相談。1週間デモ機貸出の問い合わせは第一医科または電制コムテック。DCMの1週間貸出とは区別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "日常生活用具給付の申請・助成は自治体の条件による。オンライン購入は給付対象外とメーカーが案内。店頭価格・自己負担額は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3011",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_3011",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "徳武産業公式のあゆみシューズ推奨店に個別掲載。靴・杖などの種類を選べる案内あり。特定サイズ・商品在庫と試着時間は個店へ。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3011",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "あゆみシューズ推奨店のメーカー個店ページで福祉専門電話 011-669-3605 と店舗を照合。公式の専門窓口一覧と突合。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3011",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3011",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_faq",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "あゆみシューズ推奨店の試着に関連するメーカーのサイズ選び案内では、普段の補装具・靴下を着用した状態で採寸を推奨。装着した状態での靴選びのための限定的根拠。任意の持込品の修理・加工、店による採寸作業の確約は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "bring_items",
+          "value": "あゆみシューズ選びで普段着用する補装具・靴下を使用した採寸をメーカーが推奨。左右の足それぞれのサイズを確認する。持参が全福祉用具の必須要件という意味ではない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "quantities",
+          "value": "あゆみシューズはメーカー共通仕様で左右異なるサイズ・片足のみの購入が可能（一部商品除く）。個店の取り寄せ日数・対象品・在庫は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3012",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_store",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "製造元の公式取扱店一覧で電気式人工喉頭ユアトーンを厚別東店（福祉窓口）と個別照合。製造元FAQは店頭実機体験を案内。機種別の展示・在庫・貸出可否は訪問前に確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "ユアトーンのメーカー公式取扱店情報にDCM福祉専門窓口 011-809-5008。修理・貸出のメーカー窓口と別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3012",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_qa",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "ユアトーンの給付申請は居住市区町村に確認し、見積書は当該福祉窓口または第一医科へ相談。1週間デモ機貸出の問い合わせは第一医科または電制コムテック。DCMの1週間貸出とは区別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "日常生活用具給付の申請・助成は自治体の条件による。オンライン購入は給付対象外とメーカーが案内。店頭価格・自己負担額は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3012",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_3012",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "徳武産業公式のあゆみシューズ推奨店に個別掲載。靴・杖などの種類を選べる案内あり。特定サイズ・商品在庫と試着時間は個店へ。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3012",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "あゆみシューズ推奨店のメーカー個店ページで福祉専門電話 011-809-5008 と店舗を照合。公式の専門窓口一覧と突合。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3012",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3012",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_faq",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "あゆみシューズ推奨店の試着に関連するメーカーのサイズ選び案内では、普段の補装具・靴下を着用した状態で採寸を推奨。装着した状態での靴選びのための限定的根拠。任意の持込品の修理・加工、店による採寸作業の確約は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "bring_items",
+          "value": "あゆみシューズ選びで普段着用する補装具・靴下を使用した採寸をメーカーが推奨。左右の足それぞれのサイズを確認する。持参が全福祉用具の必須要件という意味ではない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "quantities",
+          "value": "あゆみシューズはメーカー共通仕様で左右異なるサイズ・片足のみの購入が可能（一部商品除く）。個店の取り寄せ日数・対象品・在庫は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3108",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_store",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "製造元の公式取扱店一覧で電気式人工喉頭ユアトーンを盛南店（福祉窓口）と個別照合。製造元FAQは店頭実機体験を案内。機種別の展示・在庫・貸出可否は訪問前に確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "ユアトーンのメーカー公式取扱店情報にDCM福祉専門窓口 019-631-1582。修理・貸出のメーカー窓口と別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_store",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3108",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:yourtone_qa",
+      "fields": [
+        {
+          "field": "procedure",
+          "value": "ユアトーンの給付申請は居住市区町村に確認し、見積書は当該福祉窓口または第一医科へ相談。1週間デモ機貸出の問い合わせは第一医科または電制コムテック。DCMの1週間貸出とは区別。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        },
+        {
+          "field": "fee_scope",
+          "value": "日常生活用具給付の申請・助成は自治体の条件による。オンライン購入は給付対象外とメーカーが案内。店頭価格・自己負担額は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:yourtone_qa",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3108",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_3108",
+      "fields": [
+        {
+          "field": "equipment",
+          "value": "徳武産業公式のあゆみシューズ推奨店に個別掲載。靴・杖などの種類を選べる案内あり。特定サイズ・商品在庫と試着時間は個店へ。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3108",
+          "source_page": null
+        },
+        {
+          "field": "provider",
+          "value": "あゆみシューズ推奨店のメーカー個店ページで福祉専門電話 019-631-1582 と店舗を照合。公式の専門窓口一覧と突合。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_3108",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3108",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:ayumi_faq",
+      "fields": [
+        {
+          "field": "carry_in",
+          "value": "あゆみシューズ推奨店の試着に関連するメーカーのサイズ選び案内では、普段の補装具・靴下を着用した状態で採寸を推奨。装着した状態での靴選びのための限定的根拠。任意の持込品の修理・加工、店による採寸作業の確約は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "bring_items",
+          "value": "あゆみシューズ選びで普段着用する補装具・靴下を使用した採寸をメーカーが推奨。左右の足それぞれのサイズを確認する。持参が全福祉用具の必須要件という意味ではない。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        },
+        {
+          "field": "quantities",
+          "value": "あゆみシューズはメーカー共通仕様で左右異なるサイズ・片足のみの購入が可能（一部商品除く）。個店の取り寄せ日数・対象品・在庫は未確定。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:ayumi_faq",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3012",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:active2_3012",
+      "fields": [
+        {
+          "field": "reservation",
+          "value": "Active Sleepの製品体験はメーカー個店ページで電話予約を案内。住所・専門窓口電話が一致。介護保険貸与やその他商品相談の予約必須・当日の空きは未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:active2_3012",
+          "source_page": null
+        },
+        {
+          "field": "equipment",
+          "value": "パラマウントベッド Active Sleepの公式体験店舗に掲載。特定モデルの展示・体験枠は要確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:active2_3012",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3006",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:active2_3006",
+      "fields": [
+        {
+          "field": "reservation",
+          "value": "Active Sleepの製品体験はメーカー個店ページで電話予約を案内。住所・専門窓口電話が一致。介護保険貸与やその他商品相談の予約必須・当日の空きは未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:active2_3006",
+          "source_page": null
+        },
+        {
+          "field": "equipment",
+          "value": "パラマウントベッド Active Sleepの公式体験店舗に掲載。特定モデルの展示・体験枠は要確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:active2_3006",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
+    },
+    {
+      "store_id": "dcm:03_3011",
+      "service_id": "welfare_support_department",
+      "source_id": "wpt:active_3011",
+      "fields": [
+        {
+          "field": "reservation",
+          "value": "Active Sleepの製品体験はメーカー個店ページで電話予約を案内。住所・専門窓口電話が一致。介護保険貸与やその他商品相談の予約必須・当日の空きは未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:active_3011",
+          "source_page": null
+        },
+        {
+          "field": "equipment",
+          "value": "パラマウントベッド Active Sleepの公式体験店舗に掲載。特定モデルの展示・体験枠は要確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "wpt:active_3011",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "welfare_product_trial_20261226"
     }
   ],
   "supplemental_services": [
@@ -256664,5 +257573,238 @@
       ],
       "note": "メーカー純正キーを希望する場合の独立した公式経路。本人が所有/管理を許可された鍵のみ対象とし、賃貸は管理者に相談。鍵番号や画像を第三者へ送らない。店頭の複製受付や料金とは別。MIWA Directは原則注文受付完了から2営業日以内の出荷（休業日・遅延あり）。GOAL直接注文は代金引換郵便、製品代別で送料手数料税込1,144円、受注生産の都合取消/返品交換不可。"
     }
+  },
+  "welfare_product_trial_review": {
+    "new_keys": [
+      [
+        "dcm:03_3003",
+        "welfare_support_department",
+        "carry_in"
+      ],
+      [
+        "dcm:03_3006",
+        "welfare_support_department",
+        "carry_in"
+      ],
+      [
+        "dcm:03_3006",
+        "welfare_support_department",
+        "reservation"
+      ],
+      [
+        "dcm:03_3009",
+        "welfare_support_department",
+        "carry_in"
+      ],
+      [
+        "dcm:03_3011",
+        "welfare_support_department",
+        "carry_in"
+      ],
+      [
+        "dcm:03_3011",
+        "welfare_support_department",
+        "reservation"
+      ],
+      [
+        "dcm:03_3012",
+        "welfare_support_department",
+        "carry_in"
+      ],
+      [
+        "dcm:03_3012",
+        "welfare_support_department",
+        "reservation"
+      ],
+      [
+        "dcm:03_3108",
+        "welfare_support_department",
+        "carry_in"
+      ]
+    ],
+    "known_field_updates": 40,
+    "shoe": {
+      "dcm:03_3003": {
+        "source_ids": [
+          "wpt:ayumi_3003",
+          "wpt:ayumi",
+          "wpt:ayumi_faq",
+          "wpt:welfare_list",
+          "wpt:host_3003"
+        ],
+        "phone": "0155-49-1160"
+      },
+      "dcm:03_3006": {
+        "source_ids": [
+          "wpt:ayumi_3006",
+          "wpt:ayumi",
+          "wpt:ayumi_faq",
+          "wpt:welfare_list",
+          "wpt:host_3006"
+        ],
+        "phone": "011-858-1717"
+      },
+      "dcm:03_3009": {
+        "source_ids": [
+          "wpt:ayumi_3009",
+          "wpt:ayumi",
+          "wpt:ayumi_faq",
+          "wpt:welfare_list",
+          "wpt:host_3009"
+        ],
+        "phone": "0166-39-1727"
+      },
+      "dcm:03_3011": {
+        "source_ids": [
+          "wpt:ayumi_3011",
+          "wpt:ayumi",
+          "wpt:ayumi_faq",
+          "wpt:welfare_list",
+          "wpt:host_3011"
+        ],
+        "phone": "011-669-3605"
+      },
+      "dcm:03_3012": {
+        "source_ids": [
+          "wpt:ayumi_3012",
+          "wpt:ayumi",
+          "wpt:ayumi_faq",
+          "wpt:welfare_list",
+          "wpt:host_3012"
+        ],
+        "phone": "011-809-5008"
+      },
+      "dcm:03_3108": {
+        "source_ids": [
+          "wpt:ayumi_3108",
+          "wpt:ayumi",
+          "wpt:ayumi_faq",
+          "wpt:welfare_list",
+          "wpt:host_3108"
+        ],
+        "phone": "019-631-1582"
+      }
+    },
+    "sleep": {
+      "dcm:03_3012": {
+        "source_ids": [
+          "wpt:active2_3012",
+          "wpt:welfare_list",
+          "wpt:host_3012"
+        ],
+        "phone": "011-809-5008",
+        "verified_reservation": true,
+        "note": "メーカー個店ページで体験の電話予約を案内。"
+      },
+      "dcm:03_3006": {
+        "source_ids": [
+          "wpt:active2_3006",
+          "wpt:welfare_list",
+          "wpt:host_3006"
+        ],
+        "phone": "011-858-1717",
+        "verified_reservation": true,
+        "note": "メーカー個店ページで体験の電話予約を案内。"
+      },
+      "dcm:03_3011": {
+        "source_ids": [
+          "wpt:active_3011",
+          "wpt:welfare_list",
+          "wpt:host_3011"
+        ],
+        "phone": "011-669-3605",
+        "verified_reservation": true,
+        "note": "メーカー個店ページで体験の電話予約を案内。"
+      },
+      "dcm:03_0205": {
+        "source_ids": [
+          "wpt:active_0205",
+          "wpt:welfare_list",
+          "wpt:host_0205"
+        ],
+        "phone": "0154-54-2115",
+        "verified_reservation": false,
+        "note": "メーカー掲載の住所は星が浦だが掲載電話・地図リンクは発寒追分通店に一致。誤案内防止のためメーカー側の予約リンクは採用せず、DCM専門窓口の電話を確認先として提示。"
+      }
+    },
+    "voice": {
+      "dcm:03_0205": {
+        "source_ids": [
+          "wpt:yourtone_store",
+          "wpt:yourtone_qa",
+          "wpt:welfare_list",
+          "wpt:host_0205"
+        ],
+        "phone": "0154-54-2115"
+      },
+      "dcm:03_3003": {
+        "source_ids": [
+          "wpt:yourtone_store",
+          "wpt:yourtone_qa",
+          "wpt:welfare_list",
+          "wpt:host_3003"
+        ],
+        "phone": "0155-49-1160"
+      },
+      "dcm:03_3006": {
+        "source_ids": [
+          "wpt:yourtone_store",
+          "wpt:yourtone_qa",
+          "wpt:welfare_list",
+          "wpt:host_3006"
+        ],
+        "phone": "011-858-1717"
+      },
+      "dcm:03_3009": {
+        "source_ids": [
+          "wpt:yourtone_store",
+          "wpt:yourtone_qa",
+          "wpt:welfare_list",
+          "wpt:host_3009"
+        ],
+        "phone": "0166-39-1727"
+      },
+      "dcm:03_3011": {
+        "source_ids": [
+          "wpt:yourtone_store",
+          "wpt:yourtone_qa",
+          "wpt:welfare_list",
+          "wpt:host_3011"
+        ],
+        "phone": "011-669-3605"
+      },
+      "dcm:03_3012": {
+        "source_ids": [
+          "wpt:yourtone_store",
+          "wpt:yourtone_qa",
+          "wpt:welfare_list",
+          "wpt:host_3012"
+        ],
+        "phone": "011-809-5008"
+      },
+      "dcm:03_3108": {
+        "source_ids": [
+          "wpt:yourtone_store",
+          "wpt:yourtone_qa",
+          "wpt:welfare_list",
+          "wpt:host_3108"
+        ],
+        "phone": "019-631-1582"
+      }
+    },
+    "voice_source_ids": [
+      "wpt:yourtone_store",
+      "wpt:yourtone_qa",
+      "wpt:yourtone_news",
+      "wpt:yourtone_contact"
+    ],
+    "shoe_source_ids": [
+      "wpt:ayumi",
+      "wpt:ayumi_faq"
+    ],
+    "sleep_source_ids": [
+      "wpt:active"
+    ],
+    "scope": "介護保険貸与、靴の購入、電気式人工喉頭の給付・購入、ベッドの製品体験を別経路として扱う。メーカー掲載の実機試用は在庫や当日利用を保証しない。ユアトーンの1週間貸出は第一医科・電制コムテックへ問い合わせ。石川は固定母数の福祉行なしのため追加しない。"
   }
 }
