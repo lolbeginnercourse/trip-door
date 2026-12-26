@@ -245201,6 +245201,854 @@
       ],
       "price_examples": [],
       "status": "noah_clinic_conditions_20261227"
+    },
+    {
+      "store_id": "kohnan:100",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:101",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:121",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:124",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:127",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:144",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:147",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:149",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:152",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:154",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:158",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:166",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:168",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:169",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:201",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:204",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:207",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:211",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:215",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:219",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:229",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:235",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:248",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:253",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:254",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:258",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:265",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:282",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:286",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:289",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:302",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:310",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:313",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:314",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:327",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:341",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:344",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:345",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:350",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:353",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:36",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:370",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:383",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:52",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:75",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:802",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:805",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:807",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:808",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:85",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:89",
+      "service_id": "bike_repair",
+      "source_id": "brs:k_cycle_plan_current",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "新車購入当日加入のあんしんプラン通常版・対象地域の出張修理に限り、公式FAQは対象トラブルなら損傷2か所以上でも無償作業対象（部品代有償）と明記。搬送・出張修理合計年3回、搬送無料10kmまでという制度条件と併せて確認。通常店頭修理の作業数・料金・修理可能性は未確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "brs:k_cycle_plan_current",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:805",
+      "service_id": "pet_hotel",
+      "source_id": "phd:chiba_register",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "千葉県の2026-09-30第一種動物取扱業者登録簿p.29でペットプラザ松戸五香店（保管登録24-松健福438-7）の主として取り扱う動物の種類・数は犬9・猫1と記載。保管登録は美容・宿泊等を含み得る。ホテル専用定員、個室数、猫の現行受付、空き、追加枠を保証しない。",
+          "scope": "store_specific_official_directory",
+          "source_id": "phd:chiba_register",
+          "source_page": 29
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
+    },
+    {
+      "store_id": "kohnan:282",
+      "service_id": "pet_hotel",
+      "source_id": "phd:chiba_register",
+      "fields": [
+        {
+          "field": "quantities",
+          "value": "千葉県の2026-09-30第一種動物取扱業者登録簿p.31でペットプラザ南流山店（保管登録14-松健福267-7）の主として取り扱う動物の種類・数は犬3・猫3と記載。保管登録は美容・宿泊等を含み得る。ホテル専用定員、個室数、猫の現行受付、空き、追加枠を保証しない。",
+          "scope": "store_specific_official_directory",
+          "source_id": "phd:chiba_register",
+          "source_page": 31
+        }
+      ],
+      "price_examples": [],
+      "status": "priority_quantities_20261227"
     }
   ],
   "supplemental_services": [
@@ -272543,6 +273391,292 @@
       "東雁来公式詳細直接503",
       "厚別東求人直接取得失敗",
       "木場教室開催予定なし"
+    ]
+  },
+  "priority_quantities_review": {
+    "new_keys": [
+      [
+        "kohnan:100",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:101",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:121",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:124",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:127",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:144",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:147",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:149",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:152",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:154",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:158",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:166",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:168",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:169",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:201",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:204",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:207",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:211",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:215",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:219",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:229",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:235",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:248",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:253",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:254",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:258",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:265",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:282",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:282",
+        "pet_hotel",
+        "quantities"
+      ],
+      [
+        "kohnan:286",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:289",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:302",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:310",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:313",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:314",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:327",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:341",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:344",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:345",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:350",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:353",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:36",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:370",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:383",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:52",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:75",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:802",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:805",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:805",
+        "pet_hotel",
+        "quantities"
+      ],
+      [
+        "kohnan:807",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:808",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:85",
+        "bike_repair",
+        "quantities"
+      ],
+      [
+        "kohnan:89",
+        "bike_repair",
+        "quantities"
+      ]
+    ],
+    "rechecked_jst": "2026-12-27",
+    "source_ids": [
+      "brs:k_cycle_plan_current",
+      "phd:chiba_register"
+    ],
+    "sha256": [
+      "e718b08160f6f5d14a2e418544b3854a1defffcc0f7ef8474c529b283e58d49c",
+      "23f046aae9b7eb9050169703d64a736b132efe17f1356a5bdf9c679ed6b0bfe8"
+    ],
+    "not_transferred": [
+      "年度3回だけを既存併用欄から転記",
+      "補償の家族条件を出張修理資格と同一視",
+      "複数損傷の出張条件を通常店頭修理に転用",
+      "登録数を宿泊専用定員に転用",
+      "松戸の別店・販売登録数",
+      "道路サービスの再委託者を店舗整備事業者と同一視"
     ]
   }
 }
