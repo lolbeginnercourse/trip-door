@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21324)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10415)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21343)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10396)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -1378,6 +1378,25 @@ class PurposeTests(unittest.TestCase):
         page=Page(render(self.p)['facility-purpose-analysis.html'])
         for i in ('pro-advertisement-delivery-wood-transport','pro-advertisement-delivery-large-transport','pro-advertisement-delivery-furniture-delivery','pro-union-product-wood-fee'):
             self.assertIn(i,page.ids)
+    def test_kowa_groom_provider_and_trial_different_from_hotel(self):
+        v=self.p['kowa_groom_trial_routes']
+        self.assertEqual(len(v['new_keys']),19)
+        self.assertEqual(v['known_field_updates'],3)
+        self.assertEqual(len(v['groom']),9)
+        self.assertEqual(len(v['trial_stores']),5)
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for i in v['groom']:
+            r=m[i,'pet_grooming']
+            self.assertTrue(any(x.get('source_id')=='kg52:kowa_recruit' and '個店在席人数' in x['value'] for x in r['fields']['worker']))
+            self.assertTrue(any(x.get('source_id')=='kg52:kowa_home' and '個店の実施有無' in x['value'] for x in r['fields']['combination']))
+            self.assertIn('same_day',r['unknown_fields'])
+        s=m['dcm:01_0208','pet_grooming']
+        self.assertTrue(any(x.get('source_id')=='kg52:seto_promo' and '通常トリミングへの生体購入必須条件ではない' in x['value'] for x in s['fields']['purchase_condition']))
+        self.assertFalse(any(x.get('source_id','').startswith('kg52:') for r in self.p['condition_matrix'] if r['service_id']!='pet_grooming' for f in r['fields'].values() for x in f))
+        self.assertIn('税込11,000円',v['trial_note'])
+        page=Page(render(self.p)['facility-purpose-analysis.html'])
+        self.assertIn('kowa-groom-role-options',page.ids)
+        self.assertIn('kowa-purchase-dog-trial',page.ids)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:

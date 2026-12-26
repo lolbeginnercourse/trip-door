@@ -20861,6 +20861,46 @@
       "sha256": "2ad1dccd64abb4d5f4dc213c80a90df57c63220094ed5e4e25a4f9cccf3de5ff",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kg52:kowa_home",
+      "url": "https://www.kowapets.co.jp/",
+      "title": "【全国120店舗以上】ペットショップ｜コーワペッツ・ペッツフレンズ公式サイト",
+      "sha256": "81d208f484bdab7277ad25f436accd37a77a789a74fecc59c4bcfd14518c65b5",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kg52:kowa_recruit",
+      "url": "https://www.kowapets.co.jp/recruit/",
+      "title": "求人情報 | 【全国120店舗以上】ペットショップ｜コーワペッツ・ペッツフレンズ公式サイト",
+      "sha256": "2a120854725f0b3c4edee210e36600cbb9993ff0ec2efa0f6209f12806b1eb45",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_provider_role_description_reviewed"
+    },
+    {
+      "id": "kg52:seto_promo",
+      "url": "https://www.kowapets.co.jp/news/183961/",
+      "title": "期間限定！「可愛いがいっぱい♡ワンちゃんfair」開催！ | 【全国120店舗以上】ペットショップ｜コーワペッツ・ペッツフレンズ公式サイト",
+      "sha256": "2a6ab9926a8320c544ad598506f345dcdd660692114e3f5a83a859775542dadb",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "kg52:job_180",
+      "url": "https://petsfriends-job.jp/detail/kanagawa/ct_204/10077041/",
+      "title": "ペットプラザ 鎌倉大船店（犬・猫）のアルバイト・パート求人情報 （鎌倉市・ペットショップのトリマー） | 【ペッツフレンズコーポレーション】",
+      "sha256": "63d5d4b8edabf7cac4fe265e87676f4be9ba61da04951f31b06b2c3c4cc6fd96",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_provider_linked_recruitment_reviewed"
+    },
+    {
+      "id": "kg52:kowa_trial",
+      "url": "https://stay.kowapets.co.jp/",
+      "title": "【わんわんトライアル】コーワペッツコーポレーション",
+      "sha256": "1ec0a0ae02544113014393578a2bcbbe0482cc2c0dc657687da84f54b16c8200",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -242452,6 +242492,318 @@
       ],
       "price_examples": [],
       "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "dcm:01_0208",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_recruit",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "運営コーワペッツ・ペッツフレンズ公式の職務案内ではトリマーがシャンプー、カット、愛犬の状態と飼い主の希望の聞取、アドバイスを担当。犬美容を公式掲載する個店に限った運営共通の担当区分。個店在席人数、保有資格、担当指名、当日受入枠は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_recruit"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0208",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_home",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "運営公式のトリミングサロン案内にはPetEstheのシャンプーを用いる施術とアロママッサージ・タラソセラピー等のエステの提供例がある。犬美容掲載を照合した個店でこれらのオプションを相談する共通経路に限定。個店の実施有無、同時施術、追加料金や対象犬種は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_home"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0214",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_recruit",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "運営コーワペッツ・ペッツフレンズ公式の職務案内ではトリマーがシャンプー、カット、愛犬の状態と飼い主の希望の聞取、アドバイスを担当。犬美容を公式掲載する個店に限った運営共通の担当区分。個店在席人数、保有資格、担当指名、当日受入枠は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_recruit"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0214",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_home",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "運営公式のトリミングサロン案内にはPetEstheのシャンプーを用いる施術とアロママッサージ・タラソセラピー等のエステの提供例がある。犬美容掲載を照合した個店でこれらのオプションを相談する共通経路に限定。個店の実施有無、同時施術、追加料金や対象犬種は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_home"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0251",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_recruit",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "運営コーワペッツ・ペッツフレンズ公式の職務案内ではトリマーがシャンプー、カット、愛犬の状態と飼い主の希望の聞取、アドバイスを担当。犬美容を公式掲載する個店に限った運営共通の担当区分。個店在席人数、保有資格、担当指名、当日受入枠は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_recruit"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0251",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_home",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "運営公式のトリミングサロン案内にはPetEstheのシャンプーを用いる施術とアロママッサージ・タラソセラピー等のエステの提供例がある。犬美容掲載を照合した個店でこれらのオプションを相談する共通経路に限定。個店の実施有無、同時施術、追加料金や対象犬種は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_home"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0268",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_recruit",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "運営コーワペッツ・ペッツフレンズ公式の職務案内ではトリマーがシャンプー、カット、愛犬の状態と飼い主の希望の聞取、アドバイスを担当。犬美容を公式掲載する個店に限った運営共通の担当区分。個店在席人数、保有資格、担当指名、当日受入枠は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_recruit"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0268",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_home",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "運営公式のトリミングサロン案内にはPetEstheのシャンプーを用いる施術とアロママッサージ・タラソセラピー等のエステの提供例がある。犬美容掲載を照合した個店でこれらのオプションを相談する共通経路に限定。個店の実施有無、同時施術、追加料金や対象犬種は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_home"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0281",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_recruit",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "運営コーワペッツ・ペッツフレンズ公式の職務案内ではトリマーがシャンプー、カット、愛犬の状態と飼い主の希望の聞取、アドバイスを担当。犬美容を公式掲載する個店に限った運営共通の担当区分。個店在席人数、保有資格、担当指名、当日受入枠は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_recruit"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0281",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_home",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "運営公式のトリミングサロン案内にはPetEstheのシャンプーを用いる施術とアロママッサージ・タラソセラピー等のエステの提供例がある。犬美容掲載を照合した個店でこれらのオプションを相談する共通経路に限定。個店の実施有無、同時施術、追加料金や対象犬種は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_home"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0300",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_recruit",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "運営コーワペッツ・ペッツフレンズ公式の職務案内ではトリマーがシャンプー、カット、愛犬の状態と飼い主の希望の聞取、アドバイスを担当。犬美容を公式掲載する個店に限った運営共通の担当区分。個店在席人数、保有資格、担当指名、当日受入枠は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_recruit"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0300",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_home",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "運営公式のトリミングサロン案内にはPetEstheのシャンプーを用いる施術とアロママッサージ・タラソセラピー等のエステの提供例がある。犬美容掲載を照合した個店でこれらのオプションを相談する共通経路に限定。個店の実施有無、同時施術、追加料金や対象犬種は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_home"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0301",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_recruit",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "運営コーワペッツ・ペッツフレンズ公式の職務案内ではトリマーがシャンプー、カット、愛犬の状態と飼い主の希望の聞取、アドバイスを担当。犬美容を公式掲載する個店に限った運営共通の担当区分。個店在席人数、保有資格、担当指名、当日受入枠は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_recruit"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0301",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_home",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "運営公式のトリミングサロン案内にはPetEstheのシャンプーを用いる施術とアロママッサージ・タラソセラピー等のエステの提供例がある。犬美容掲載を照合した個店でこれらのオプションを相談する共通経路に限定。個店の実施有無、同時施術、追加料金や対象犬種は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_home"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0302",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_recruit",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "運営コーワペッツ・ペッツフレンズ公式の職務案内ではトリマーがシャンプー、カット、愛犬の状態と飼い主の希望の聞取、アドバイスを担当。犬美容を公式掲載する個店に限った運営共通の担当区分。個店在席人数、保有資格、担当指名、当日受入枠は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_recruit"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0302",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_home",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "運営公式のトリミングサロン案内にはPetEstheのシャンプーを用いる施術とアロママッサージ・タラソセラピー等のエステの提供例がある。犬美容掲載を照合した個店でこれらのオプションを相談する共通経路に限定。個店の実施有無、同時施術、追加料金や対象犬種は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_home"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0323",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_recruit",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "運営コーワペッツ・ペッツフレンズ公式の職務案内ではトリマーがシャンプー、カット、愛犬の状態と飼い主の希望の聞取、アドバイスを担当。犬美容を公式掲載する個店に限った運営共通の担当区分。個店在席人数、保有資格、担当指名、当日受入枠は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_recruit"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0323",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:kowa_home",
+      "fields": [
+        {
+          "field": "combination",
+          "value": "運営公式のトリミングサロン案内にはPetEstheのシャンプーを用いる施術とアロママッサージ・タラソセラピー等のエステの提供例がある。犬美容掲載を照合した個店でこれらのオプションを相談する共通経路に限定。個店の実施有無、同時施術、追加料金や対象犬種は未確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:kowa_home"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "dcm:01_0208",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:seto_promo",
+      "fields": [
+        {
+          "field": "purchase_condition",
+          "value": "2026年10月3〜12日の瀬戸店限定の対象犬の成約特典として美容割引券を配布した過去例。通常トリミングへの生体購入必須条件ではない。2026年12月の配布・適用可否、券の有効期限は未確認。",
+          "scope": "dated_store_official_reference",
+          "source_id": "kg52:seto_promo"
+        },
+        {
+          "field": "fee_scope",
+          "value": "上記10月限定成約特典は初回50%引き、2・3回目30%引きの券。基準コース料金・有効期間・現行配布は未確認、通常価格には使用しない。",
+          "scope": "dated_store_official_reference",
+          "source_id": "kg52:seto_promo"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
+    },
+    {
+      "store_id": "kohnan:180",
+      "service_id": "pet_grooming",
+      "source_id": "kg52:job_180",
+      "fields": [
+        {
+          "field": "worker",
+          "value": "提供者公式求人の鎌倉大船店（ホームセンター内岡本1188-1）で犬のカット・シャンプー担当のトリマーを募集。職務に体調確認・ブロー・仕上げ・カルテ記入・お見送りを掲載。現行人数/資格/当日枠は不明。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:job_180"
+        },
+        {
+          "field": "procedure",
+          "value": "個店求人の職務例：来店時に体調確認、洗浄・ブロー、カット・セット、カルテ記入後お見送り。現行の施術手順・受入条件・予約成立は個店に確認。",
+          "scope": "provider_policy_for_verified_store",
+          "source_id": "kg52:job_180"
+        }
+      ],
+      "price_examples": [],
+      "status": "kowa_groom_trial_20261226"
     }
   ],
   "supplemental_services": [
@@ -268879,5 +269231,179 @@
     "union_source_id": "pro51:pro_union",
     "delivery_note": "公式PRO広告（2026年11月10日〜2027年1月6日）掲載商品の電話注文・配達は対象外。同一住所・代表電話のHC/PRO両方で商品配送掲載を照合した12店のPRO売場に限定。通常の購入品配送と広告商品は別であり、在庫や通常配送の可否は個店に確認。期間終了後に一般配送禁止と読み替えない。",
     "union_note": "提携建設・土建労働組合の組合員は指定証明書等を会計時に提示し、対象商品は3%優待。木材カット等のサービス料金、一部商品は対象外。他割引と重複不可、精算後は適用不可。対象商品10,000円なら割引300円、9,700円の計算例（加工料金・配送費は別、実際の割引対象商品・端数処理は店頭確認）。公式提携店舗一覧で照合したPRO売場のみ。"
+  },
+  "kowa_groom_trial_review": {
+    "new_keys": [
+      [
+        "dcm:01_0208",
+        "pet_grooming",
+        "combination"
+      ],
+      [
+        "dcm:01_0208",
+        "pet_grooming",
+        "purchase_condition"
+      ],
+      [
+        "dcm:01_0208",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:01_0214",
+        "pet_grooming",
+        "combination"
+      ],
+      [
+        "dcm:01_0214",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:01_0251",
+        "pet_grooming",
+        "combination"
+      ],
+      [
+        "dcm:01_0251",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:01_0268",
+        "pet_grooming",
+        "combination"
+      ],
+      [
+        "dcm:01_0268",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:01_0281",
+        "pet_grooming",
+        "combination"
+      ],
+      [
+        "dcm:01_0281",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:01_0300",
+        "pet_grooming",
+        "combination"
+      ],
+      [
+        "dcm:01_0300",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:01_0301",
+        "pet_grooming",
+        "combination"
+      ],
+      [
+        "dcm:01_0301",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:01_0302",
+        "pet_grooming",
+        "combination"
+      ],
+      [
+        "dcm:01_0302",
+        "pet_grooming",
+        "worker"
+      ],
+      [
+        "dcm:01_0323",
+        "pet_grooming",
+        "combination"
+      ],
+      [
+        "dcm:01_0323",
+        "pet_grooming",
+        "worker"
+      ]
+    ],
+    "known_field_updates": 3,
+    "groom": {
+      "dcm:01_0208": {
+        "source_id": "gap2:kowa_seto",
+        "phone": "0561-42-8010"
+      },
+      "dcm:01_0214": {
+        "source_id": "gap2:kowa_ginan",
+        "phone": "058-259-3375"
+      },
+      "dcm:01_0251": {
+        "source_id": "gap2:kowa_toyohashi",
+        "phone": "0532-48-1211"
+      },
+      "dcm:01_0268": {
+        "source_id": "gap2:kowa_hamamatsu",
+        "phone": "053-468-6686"
+      },
+      "dcm:01_0281": {
+        "source_id": "gap2:kowa_atsuta",
+        "phone": "052-881-6300"
+      },
+      "dcm:01_0300": {
+        "source_id": "gap2:kowa_inazawa",
+        "phone": "0587-81-3001"
+      },
+      "dcm:01_0301": {
+        "source_id": "gap2:kowa_johoku",
+        "phone": "052-508-9530"
+      },
+      "dcm:01_0302": {
+        "source_id": "gap2:kowa_mizuho",
+        "phone": "058-322-9755"
+      },
+      "dcm:01_0323": {
+        "source_id": "gap2:kowa_toyokawa",
+        "phone": "0533-65-8111"
+      }
+    },
+    "groom_sources": [
+      "kg52:kowa_home",
+      "kg52:kowa_recruit"
+    ],
+    "promo_source_id": "kg52:seto_promo",
+    "job_source_id": "kg52:job_180",
+    "trial_source_id": "kg52:kowa_trial",
+    "trial_stores": {
+      "dcm:01_0208": {
+        "provider": "ペットエキスポ瀬戸店",
+        "phone": "0561-42-8010",
+        "source_id": "gap2:kowa_seto"
+      },
+      "dcm:01_0268": {
+        "provider": "ペットエキスポ浜松店",
+        "phone": "053-468-6686",
+        "source_id": "gap2:kowa_hamamatsu"
+      },
+      "dcm:01_0301": {
+        "provider": "ペットコート名古屋城北店",
+        "phone": "052-508-9530",
+        "source_id": "gap2:kowa_johoku"
+      },
+      "dcm:01_0302": {
+        "provider": "ペットコート瑞穂店",
+        "phone": "058-322-9755",
+        "source_id": "gap2:kowa_mizuho"
+      },
+      "dcm:01_0323": {
+        "provider": "ペットエキスポ豊川正岡店",
+        "phone": "0533-65-8111",
+        "source_id": "gap2:kowa_toyokawa"
+      }
+    },
+    "groom_note": "コーワペッツ・ペッツフレンズの公式職務・美容案内を、運営確認・犬美容掲載を照合したDCM9店に限定。トリマーが洗浄・カット、愛犬の状態と飼い主の希望を聞く業務。ペットエステ（アロマ・タラソ等）の提供例もあるが、各店の実施有無・組合せ・追加費用・当日枠は未確認。個店への相談先を掲載する。瀬戸2026年10月購入特典の初回50%・2/3回30%割引券は過去例で、通常の購入必須条件や現在の料金ではない。",
+    "trial_note": "自分のペットを店舗に預けるホテルとは逆方向。提供者の対象10店の在籍犬について自宅1泊2日（延泊不可）の迎入れ前体験。固定店舗との照合5店のみ別カードに掲載しホテル・短時間預かりの件数や可否を変えない。税込11,000円、購入成立時は生体代へ充当、不成立時は利用料。原則平日、翌日18時までに同店へ戻す、猫不可・1頭のみ、飼育可能な住居と写真付き身分証を用意。ケージ・フード・トイレ用品・食器等を準備（在庫により無料貸出相談）。店頭相談または来店予約、体調等により利用できない場合あり。接種未完了犬の散歩・先住犬との接触は不可。実際の対象犬・空き・予約成立は未確認。"
   }
 }
