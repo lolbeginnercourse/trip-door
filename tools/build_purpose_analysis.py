@@ -380,6 +380,7 @@ def build(evaluation_date=None):
         pet_window_reference_routes=detail.get('pet_window_reference_review',{}),
         bike_purchase_contact_routes=detail.get('bike_purchase_contact_review',{}),
         dcm_faq_wood_workshop_routes=detail.get('dcm_faq_wood_workshop_review',{}),
+        dcm_delivery_repair_pit_routes=detail.get('dcm_delivery_repair_pit_review',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
@@ -463,6 +464,17 @@ def render(payload):
         np=payload.get('nameplate_lead_time',{})
         if qid=='nameplate' and np.get('models'):
             out.append('<div class="card" id="nameplate-maker-lead-time"><h4>表札の製作実稼働日とカタログ別の参考価格</h4><p>'+E(np['scope'])+'。メーカー年末年始休業：2026年12月29日〜2027年1月4日。'+official_links(np['source_ids'])+'</p>'+table(['製品記号','区分','メーカー税込掲載価格','製作実稼働日','サイズ・変更条件'],[(x['model'],'・'.join(x['badges']),f"{x['price_yen']:,}円",str(x['days'])+'日',x['size']+'／'+x['detail']) for x in np['models']])+official_links([x['source_id'] for x in np['models']])+'<details><summary>DCMメーカー取扱店区分 '+str(len(np['dcm_dealers']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']]+([x['address_source_id']] if x.get('address_source_id') else []))+'</p>' for i,x in np['dcm_dealers'].items())+'</details><details><summary>コーナン・メーカー取扱店一覧照合 '+str(len(np['kohnan_directory_candidates']))+'店（比較表とは別）</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']])+'</p>' for i,x in np['kohnan_directory_candidates'].items())+'</details><p>製作初日を12/28または1/5と仮定した稼働日計算。土日、年末年始休業、1/11の祝日を除く。完成日や店頭受取の約束ではなく、校正・正式発注・出荷・配送は別。</p>'+table(['製品記号','12/28製作開始例','1/5製作開始例'],[(x['model'],x['example_dec28'],x['example_jan05']) for x in np['models']])+'</div>')
+        ddrp=payload.get('dcm_delivery_repair_pit_routes',{})
+        if qid=='wood-transport' and ddrp.get('delivery_store_ids'):
+            out.append('<div class="card" id="dcm-purchase-delivery-conditions"><h4>DCM：購入商品の配送と私物の持込配送を区別</h4><p>'+E(ddrp['delivery_note'])+'</p>'+official_links(ddrp['delivery_sources'])+'</div>')
+        if qid=='bike-today' and ddrp.get('repair_store_ids'):
+            out.append('<div class="card" id="dcm-other-purchase-repair"><h4>DCM：別の店舗で購入した商品の故障相談</h4><p>'+E(ddrp['repair_note'])+'</p>'+official_links(ddrp['repair_sources']+ddrp['warranty_sources'])+'</div>')
+        if qid=='online-pickup' and ddrp.get('pickup_sources'):
+            out.append('<div class="card" id="dcm-store-order-pickup"><h4>ネット注文とは別：DCM店頭取り寄せ品の本人確認</h4><p>'+E(ddrp['pickup_note'])+'</p>'+official_links(ddrp['pickup_sources'])+'</div>')
+        if qid=='tire-general' and ddrp.get('pit_stores'):
+            out.append('<div class="card" id="jca-pit-same-visit"><h4>購入したタイヤを買い物中に交換する予約の確認先</h4><p>'+E(ddrp['pit_note'])+'</p>'+official_links(ddrp['pit_sources'])+''.join('<p>'+E(stores[i]['official_name'])+official_links([v['source_id']])+'</p>' for i,v in ddrp['pit_stores'].items())+'</div>')
+        if qid=='diy-lesson' and ddrp.get('ishikawa_source_id'):
+            out.append('<div class="card" id="dcm-ishikawa-pinball"><h4>石川店の1月講座：自宅で色を付けるピンボール</h4><p>2027年1月9日の公開講座は木工用接着剤と釘で組立、無塗装で完成後、自宅で着色する例。参加費1,000円の掲載、配送・空き・予約成立は未確認。</p>'+official_links([ddrp['ishikawa_source_id']])+'</div>')
         dfw2=payload.get('dcm_faq_wood_workshop_routes',{})
         if qid in ('wood-10','wood-transport') and dfw2.get('wood_store_ids'):
             out.append('<div class="card" id="dcm-wood-cut-delivery-'+E(qid)+'"><h4>切った木材を自宅に届けてもらいたい場合</h4><p>'+E(dfw2['wood_note'])+'</p>'+official_links(dfw2['wood_source_ids'])+'<details><summary>個店公式で木材カット・商品配達の両掲載 '+str(len(dfw2['wood_store_ids']))+'店</summary>'+''.join('<p><a href="'+E(stores[i]['source_url'])+'">'+E(stores[i]['official_name'])+'</a></p>' for i in dfw2['wood_store_ids'])+'</details></div>')

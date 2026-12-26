@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21285)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10454)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21312)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10427)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -285,7 +285,8 @@ class PurposeTests(unittest.TestCase):
             self.assertEqual(r['minimum_example_difference_yen'],2160)
             self.assertEqual(r['wheel_set_four_yen'],6600)
             self.assertTrue(any('通常の持込' in f['value'] for f in m[i,'auto_in_car_pit']['fields']['delivery']))
-            self.assertNotIn('same_day',m[i,'auto_in_car_pit']['fields'])
+            self.assertFalse(any(x.get('source_id','').startswith('tdpc:') for x in m[i,'auto_in_car_pit']['fields'].get('same_day',[])))
+            self.assertTrue(all(x.get('source_id')=='ddrp:jca_products' and '持込タイヤの即日可否' in x['value'] for x in m[i,'auto_in_car_pit']['fields'].get('same_day',[])))
         self.assertIn('仮予約',v['generic_bring_scope'])
         for i in ('dcm:01_0281','dcm:01_0305','dcm:01_0308'):
             self.assertTrue(any('未公表' in f['value'] and f['scope']=='provider_policy_for_verified_store' for f in m[i,'certificate_photo']['fields']['fee']))
@@ -1330,6 +1331,32 @@ class PurposeTests(unittest.TestCase):
         self.assertFalse(any(x.get('source_id','') in (v['photo_event']['source_ids']+[v['cleaning_web']['source_id']]) for r in self.p['condition_matrix'] for f in r['fields'].values() for x in f))
         page=Page(render(self.p)['facility-purpose-analysis.html'])
         for id in ('dcm-wood-cut-delivery-wood-transport','dcm-self-workshop-same-visit','dcm-ebisu-lesson-takehome','dcm-ginan-photo-event','dcm-web-cleaning-discount'):
+            self.assertIn(id,page.ids)
+    def test_dcm_delivery_repair_pit_routes(self):
+        v=self.p['dcm_delivery_repair_pit_routes']
+        self.assertEqual(len(v['new_keys']),27)
+        self.assertEqual(v['known_field_updates'],191)
+        self.assertEqual(len(v['delivery_store_ids']),41)
+        self.assertEqual(len(v['repair_store_ids']),42)
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        for i in v['delivery_store_ids']:
+            r=m[i,'product_delivery']
+            self.assertTrue(any(x.get('source_id')=='ddrp:delivery_carry' and '持込荷物は受け付けない' in x['value'] for x in r['fields']['carry_in']))
+            self.assertIn('eligible_user',r['unknown_fields'])
+        for i in v['repair_store_ids']:
+            r=m[i,'bike_repair']
+            self.assertTrue(any(x.get('source_id')=='ddrp:repair_thirdparty' and '実際の店頭持込' in x['value'] and x['scope']=='purpose_limited_chain_policy' for x in r['fields']['purchase_condition']))
+            self.assertFalse(any(x.get('source_id','').startswith('ddrp:') for k in ('carry_in','bring_items','reservation','same_day') for x in r['fields'].get(k,[])))
+            self.assertIn('service_hours',r['unknown_fields'])
+        self.assertEqual(len(v['pit_stores']),5)
+        for i,x in v['pit_stores'].items():
+            r=m[i,'auto_in_car_pit']
+            self.assertTrue(any(a.get('source_id')=='ddrp:jca_products' and '当日枠' in a['value'] for a in r['fields']['same_day']))
+            self.assertTrue(any(a.get('source_id')==x['source_id'] and '予約送信はしておらず' in a['value'] for a in r['fields']['reservation']))
+        self.assertIn('same_day',m['dcm:02_4453','auto_in_car_pit']['unknown_fields'])
+        self.assertTrue(any('自宅で色塗り' in x['value'] for x in m['dcm:03_3004','diy_class']['fields']['delivery']))
+        page=Page(render(self.p)['facility-purpose-analysis.html'])
+        for id in ('dcm-purchase-delivery-conditions','dcm-other-purchase-repair','dcm-store-order-pickup','jca-pit-same-visit','dcm-ishikawa-pinball'):
             self.assertIn(id,page.ids)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
