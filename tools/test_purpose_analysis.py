@@ -272,8 +272,8 @@ class PurposeTests(unittest.TestCase):
         self.assertEqual(self.get('repair-brushcutter','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:831'),'conditional_candidate')
         self.assertEqual(self.get('farm-rental','kohnan:63'),'unknown')
-        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21312)
-        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10427)
+        self.assertEqual(sum(len(r['fields']) for r in self.p['condition_matrix' ]),21324)
+        self.assertEqual(sum(len(r['unknown_fields']) for r in self.p['condition_matrix' ]),10415)
     def test_tire_delivery_photo_and_cycle_routes(self):
         d=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         v=self.p['tire_delivery_routes']
@@ -1358,6 +1358,26 @@ class PurposeTests(unittest.TestCase):
         page=Page(render(self.p)['facility-purpose-analysis.html'])
         for id in ('dcm-purchase-delivery-conditions','dcm-other-purchase-repair','dcm-store-order-pickup','jca-pit-same-visit','dcm-ishikawa-pinball'):
             self.assertIn(id,page.ids)
+    def test_pro_advertisement_and_union_are_scope_limited(self):
+        v=self.p['pro_flyer_union_routes']
+        self.assertEqual(len(v['new_keys']),12)
+        self.assertEqual(v['known_field_updates'],11)
+        self.assertEqual(len(v['wood']),11)
+        m={(r['store_id'],r['service_id']):r for r in self.p['condition_matrix']}
+        self.assertNotIn(('kohnan:644','product_delivery'),m)
+        for i in v['delivery']:
+            r=m[i,'product_delivery']
+            values=[a for a in r['fields']['prohibited'] if a.get('source_id')=='pro51:pro_flyer']
+            self.assertEqual(len(values),1)
+            self.assertIn('2027年1月6日',values[0]['value'])
+            self.assertIn('通常のホームセンター購入品配送',values[0]['value'])
+            self.assertEqual(values[0]['scope'],'purpose_limited_chain_policy')
+            self.assertFalse(any(a.get('source_id','').startswith('pro51:') for k in ('reservation','eligible_user','delivery') for a in r['fields'].get(k,[])))
+        for i in v['wood']:
+            self.assertTrue(any(a.get('source_id')=='pro51:pro_union' and 'サービス料金は対象外' in a['value'] for a in m[i,'wood_cut']['fields']['fee_scope']))
+        page=Page(render(self.p)['facility-purpose-analysis.html'])
+        for i in ('pro-advertisement-delivery-wood-transport','pro-advertisement-delivery-large-transport','pro-advertisement-delivery-furniture-delivery','pro-union-product-wood-fee'):
+            self.assertIn(i,page.ids)
     def test_reference_prices_are_not_total(self):
         for q in self.p['scenarios'].values():
             for m in q['definition']['methods']:

@@ -381,6 +381,7 @@ def build(evaluation_date=None):
         bike_purchase_contact_routes=detail.get('bike_purchase_contact_review',{}),
         dcm_faq_wood_workshop_routes=detail.get('dcm_faq_wood_workshop_review',{}),
         dcm_delivery_repair_pit_routes=detail.get('dcm_delivery_repair_pit_review',{}),
+        pro_flyer_union_routes=detail.get('pro_flyer_union_review',{}),
         independent_farm_rental_reference=detail.get('independent_farm_rental_reference',{}),
         special_pickup_receipt_routes=detail.get('special_pickup_receipt_review',{}),
         stores={i:{k:s[k] for k in ('official_name','prefecture','prefecture_code','municipality','address','chain_key','source_url','source_checked_at')} for i,s in stores.items()})
@@ -464,6 +465,11 @@ def render(payload):
         np=payload.get('nameplate_lead_time',{})
         if qid=='nameplate' and np.get('models'):
             out.append('<div class="card" id="nameplate-maker-lead-time"><h4>表札の製作実稼働日とカタログ別の参考価格</h4><p>'+E(np['scope'])+'。メーカー年末年始休業：2026年12月29日〜2027年1月4日。'+official_links(np['source_ids'])+'</p>'+table(['製品記号','区分','メーカー税込掲載価格','製作実稼働日','サイズ・変更条件'],[(x['model'],'・'.join(x['badges']),f"{x['price_yen']:,}円",str(x['days'])+'日',x['size']+'／'+x['detail']) for x in np['models']])+official_links([x['source_id'] for x in np['models']])+'<details><summary>DCMメーカー取扱店区分 '+str(len(np['dcm_dealers']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']]+([x['address_source_id']] if x.get('address_source_id') else []))+'</p>' for i,x in np['dcm_dealers'].items())+'</details><details><summary>コーナン・メーカー取扱店一覧照合 '+str(len(np['kohnan_directory_candidates']))+'店（比較表とは別）</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'：'+E(x['badge'])+official_links([x['source_id']])+'</p>' for i,x in np['kohnan_directory_candidates'].items())+'</details><p>製作初日を12/28または1/5と仮定した稼働日計算。土日、年末年始休業、1/11の祝日を除く。完成日や店頭受取の約束ではなく、校正・正式発注・出荷・配送は別。</p>'+table(['製品記号','12/28製作開始例','1/5製作開始例'],[(x['model'],x['example_dec28'],x['example_jan05']) for x in np['models']])+'</div>')
+        pro51=payload.get('pro_flyer_union_routes',{})
+        if qid in ('large-transport','wood-transport','furniture-delivery') and pro51.get('delivery'):
+            out.append('<div class="card" id="pro-advertisement-delivery-'+E(qid)+'"><h4>PRO限定広告の商品配送と通常配送は別の条件</h4><p>'+E(pro51['delivery_note'])+'</p>'+official_links(pro51['source_ids'])+'<details><summary>所在地・電話一致のPRO売場 '+str(len(pro51['delivery']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'／'+E(x['pro_name'])+official_links([x['source_id'],x['host_source_id']])+'</p>' for i,x in pro51['delivery'].items())+'</details></div>')
+        if qid=='wood-10' and pro51.get('wood'):
+            out.append('<div class="card" id="pro-union-product-wood-fee"><h4>組合員優待：材料代と加工料金を分けて計算</h4><p>'+E(pro51['union_note'])+'</p>'+official_links([pro51['union_source_id']])+'<details><summary>提携PRO売場 '+str(len(pro51['wood']))+'店</summary>'+''.join('<p>'+E(stores[i]['official_name'])+'／'+E(x['pro_name'])+(official_links([x['source_id'],x['host_source_id']]) if x.get('source_id') else '')+'</p>' for i,x in pro51['wood'].items())+'</details></div>')
         ddrp=payload.get('dcm_delivery_repair_pit_routes',{})
         if qid=='wood-transport' and ddrp.get('delivery_store_ids'):
             out.append('<div class="card" id="dcm-purchase-delivery-conditions"><h4>DCM：購入商品の配送と私物の持込配送を区別</h4><p>'+E(ddrp['delivery_note'])+'</p>'+official_links(ddrp['delivery_sources'])+'</div>')

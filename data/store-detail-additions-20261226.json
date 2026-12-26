@@ -20837,6 +20837,30 @@
       "sha256": "d1f9d02b9d8d91044be3527b3217fe0a1448ea41ae88e478f008fe7fa837f19a",
       "checked_jst": "2026-12-26",
       "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pro51:pro_6401",
+      "url": "https://kohnan-pro.com/event/6401/",
+      "title": "コ－ナンPRO おすすめアイテム！　2027年1月6日まで　※一部の店舗を除きます ｜ コーナンＰＲＯ | 職人専門店コーナンプロ | コーナン商事",
+      "sha256": "81ef38c9cabd8c6b41653c6c6ed568280c21854002add490408a7bfdb01919d1",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
+    },
+    {
+      "id": "pro51:pro_flyer",
+      "url": "https://kohnan-pro.com/wp-content/uploads/2026/11/2711A-KN-92-01pro.pdf",
+      "title": "コーナンPROおすすめアイテム 2027年1月6日まで",
+      "sha256": "492666cb93b96c0bf3cddd2d365e02c0eead5e9a1b0cfd19f19d621e9e8065e8",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_pdf_visual_review_page_1"
+    },
+    {
+      "id": "pro51:pro_union",
+      "url": "https://kohnan-pro.com/union/",
+      "title": "建設労働組合・土建労働組合情報 ｜ コーナンＰＲＯ | 職人専門店コーナンプロ | コーナン商事",
+      "sha256": "2ad1dccd64abb4d5f4dc213c80a90df57c63220094ed5e4e25a4f9cccf3de5ff",
+      "checked_jst": "2026-12-26",
+      "retrieval": "direct_official_public_page_reviewed"
     }
   ],
   "records": [
@@ -242060,6 +242084,374 @@
       ],
       "price_examples": [],
       "status": "dcm_delivery_repair_pit_20261226"
+    },
+    {
+      "store_id": "kohnan:153",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:154",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:171",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:180",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:353",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:370",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:383",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:802",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:803",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:806",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:807",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:831",
+      "service_id": "product_delivery",
+      "source_id": "pro51:pro_flyer",
+      "fields": [
+        {
+          "field": "prohibited",
+          "value": "同一所在地・代表電話のPRO売場限定。2026年11月10日〜2027年1月6日の当該広告掲載商品について電話注文・配達は対象外（PDF1ページ下部）。通常のホームセンター購入品配送や他の広告・商品の配送、店舗受取の可否には転用しない。当該商品の在庫・価格も個店確認。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_flyer",
+          "source_page": 1
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:153",
+      "service_id": "wood_cut",
+      "source_id": "pro51:pro_union",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "PRO公式の提携建設・土建労働組合優待では組合証等をレジで提示する場合の対象商品3%割引を案内する一方、木材カット等のサービス料金は対象外。提携店舗一覧と当該PRO売場を照合。割引併用・精算後の適用不可。通常加工単価や他のHC売場・他の会員割引とは別。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_union",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:171",
+      "service_id": "wood_cut",
+      "source_id": "pro51:pro_union",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "PRO公式の提携建設・土建労働組合優待では組合証等をレジで提示する場合の対象商品3%割引を案内する一方、木材カット等のサービス料金は対象外。提携店舗一覧と当該PRO売場を照合。割引併用・精算後の適用不可。通常加工単価や他のHC売場・他の会員割引とは別。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_union",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:180",
+      "service_id": "wood_cut",
+      "source_id": "pro51:pro_union",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "PRO公式の提携建設・土建労働組合優待では組合証等をレジで提示する場合の対象商品3%割引を案内する一方、木材カット等のサービス料金は対象外。提携店舗一覧と当該PRO売場を照合。割引併用・精算後の適用不可。通常加工単価や他のHC売場・他の会員割引とは別。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_union",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:353",
+      "service_id": "wood_cut",
+      "source_id": "pro51:pro_union",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "PRO公式の提携建設・土建労働組合優待では組合証等をレジで提示する場合の対象商品3%割引を案内する一方、木材カット等のサービス料金は対象外。提携店舗一覧と当該PRO売場を照合。割引併用・精算後の適用不可。通常加工単価や他のHC売場・他の会員割引とは別。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_union",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:383",
+      "service_id": "wood_cut",
+      "source_id": "pro51:pro_union",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "PRO公式の提携建設・土建労働組合優待では組合証等をレジで提示する場合の対象商品3%割引を案内する一方、木材カット等のサービス料金は対象外。提携店舗一覧と当該PRO売場を照合。割引併用・精算後の適用不可。通常加工単価や他のHC売場・他の会員割引とは別。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_union",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:802",
+      "service_id": "wood_cut",
+      "source_id": "pro51:pro_union",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "PRO公式の提携建設・土建労働組合優待では組合証等をレジで提示する場合の対象商品3%割引を案内する一方、木材カット等のサービス料金は対象外。提携店舗一覧と当該PRO売場を照合。割引併用・精算後の適用不可。通常加工単価や他のHC売場・他の会員割引とは別。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_union",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:803",
+      "service_id": "wood_cut",
+      "source_id": "pro51:pro_union",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "PRO公式の提携建設・土建労働組合優待では組合証等をレジで提示する場合の対象商品3%割引を案内する一方、木材カット等のサービス料金は対象外。提携店舗一覧と当該PRO売場を照合。割引併用・精算後の適用不可。通常加工単価や他のHC売場・他の会員割引とは別。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_union",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:806",
+      "service_id": "wood_cut",
+      "source_id": "pro51:pro_union",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "PRO公式の提携建設・土建労働組合優待では組合証等をレジで提示する場合の対象商品3%割引を案内する一方、木材カット等のサービス料金は対象外。提携店舗一覧と当該PRO売場を照合。割引併用・精算後の適用不可。通常加工単価や他のHC売場・他の会員割引とは別。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_union",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:807",
+      "service_id": "wood_cut",
+      "source_id": "pro51:pro_union",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "PRO公式の提携建設・土建労働組合優待では組合証等をレジで提示する場合の対象商品3%割引を案内する一方、木材カット等のサービス料金は対象外。提携店舗一覧と当該PRO売場を照合。割引併用・精算後の適用不可。通常加工単価や他のHC売場・他の会員割引とは別。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_union",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:831",
+      "service_id": "wood_cut",
+      "source_id": "pro51:pro_union",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "PRO公式の提携建設・土建労働組合優待では組合証等をレジで提示する場合の対象商品3%割引を案内する一方、木材カット等のサービス料金は対象外。提携店舗一覧と当該PRO売場を照合。割引併用・精算後の適用不可。通常加工単価や他のHC売場・他の会員割引とは別。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_union",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
+    },
+    {
+      "store_id": "kohnan:644",
+      "service_id": "wood_cut",
+      "source_id": "pro51:pro_union",
+      "fields": [
+        {
+          "field": "fee_scope",
+          "value": "PRO公式の提携建設・土建労働組合優待では組合証等をレジで提示する場合の対象商品3%割引を案内する一方、木材カット等のサービス料金は対象外。提携店舗一覧と当該PRO売場を照合。割引併用・精算後の適用不可。通常加工単価や他のHC売場・他の会員割引とは別。",
+          "scope": "purpose_limited_chain_policy",
+          "source_id": "pro51:pro_union",
+          "source_page": null
+        }
+      ],
+      "price_examples": [],
+      "status": "pro_flyer_union_20261226"
     }
   ],
   "supplemental_services": [
@@ -268232,5 +268624,260 @@
     "repair_note": "DCM公式一般商品修理FAQ：取扱メーカーなら他社購入商品も受付、DCMの別支店でも相談可、商品状態により対応が異なる。自転車修理掲載42店の相談経路に限定。現物持込の受付、対象メーカー/車種、実作業、当日枠は未確認。保証期間はメーカー保証に準じ、購入証明書と保証書を保管、部品取り寄せはメーカーが供給可能な場合。保証書の物理持参必須とは断定しない。",
     "pickup_note": "DCM店頭取り寄せ（閉店した旧オンラインとは別）：メーカーが取り寄せ可能なら受注、支払いは商品受渡し時でも可。見積書（注文控え）がないと原則受渡し不可、身分証明書で本人確認できる場合は受取り可能。入荷状況は受付店舗に電話確認。固定対象のコーナン店舗受取・DCM旧オンラインには適用しない。",
     "pit_note": "AUTO IN/JCAの公式5個店から直接リンクされる公開予約画面でタイヤ交換等のメニューを確認。一般案内は販売タイヤをその場で取り付ける買い物中の作業例。WEB予約は24時間利用可能だが当日枠・所要時間・作業完了は個店確認。別の無料タイヤチェックは空気圧・残溝・偏摩耗・ひび割れ等、交換工賃や現行枠とは別。南生駒は運営同一性未確認につき除外。"
+  },
+  "pro_flyer_union_review": {
+    "new_keys": [
+      [
+        "kohnan:153",
+        "product_delivery",
+        "prohibited"
+      ],
+      [
+        "kohnan:154",
+        "product_delivery",
+        "prohibited"
+      ],
+      [
+        "kohnan:171",
+        "product_delivery",
+        "prohibited"
+      ],
+      [
+        "kohnan:180",
+        "product_delivery",
+        "prohibited"
+      ],
+      [
+        "kohnan:353",
+        "product_delivery",
+        "prohibited"
+      ],
+      [
+        "kohnan:370",
+        "product_delivery",
+        "prohibited"
+      ],
+      [
+        "kohnan:383",
+        "product_delivery",
+        "prohibited"
+      ],
+      [
+        "kohnan:802",
+        "product_delivery",
+        "prohibited"
+      ],
+      [
+        "kohnan:803",
+        "product_delivery",
+        "prohibited"
+      ],
+      [
+        "kohnan:806",
+        "product_delivery",
+        "prohibited"
+      ],
+      [
+        "kohnan:807",
+        "product_delivery",
+        "prohibited"
+      ],
+      [
+        "kohnan:831",
+        "product_delivery",
+        "prohibited"
+      ]
+    ],
+    "known_field_updates": 11,
+    "delivery": {
+      "kohnan:153": {
+        "pro_name": "コーナンPRO 本羽田萩中店",
+        "source_id": "dfw:pro_153",
+        "host_source_id": "dfw:hostk_153",
+        "address": "東京都大田区本羽田２丁目３ー１",
+        "phone": "03-5735-5861",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:154": {
+        "pro_name": "コーナンPRO 宇品店",
+        "source_id": "dfw:pro_154",
+        "host_source_id": "dfw:hostk_154",
+        "address": "広島県広島市南区宇品西6⁻5⁻3",
+        "phone": "082-250-6030",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:171": {
+        "pro_name": "コーナンPRO 名谷店",
+        "source_id": "dfw:pro_171",
+        "host_source_id": "dfw:hostk_171",
+        "address": "兵庫県神戸市垂水区名谷町 字向井畑3487-2",
+        "phone": "078-797-7507",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:180": {
+        "pro_name": "コーナンPRO 鎌倉大船店",
+        "source_id": "dfw:pro_180",
+        "host_source_id": "dfw:hostk_180",
+        "address": "神奈川県鎌倉市岡本1188番地1",
+        "phone": "0467-42-8301",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:353": {
+        "pro_name": "コーナンPRO 国道171号向日町店",
+        "source_id": "dfw:pro_353",
+        "host_source_id": "dfw:hostk_353",
+        "address": "京都府向日市森本町佃15番地",
+        "phone": "075-921-2102",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:370": {
+        "pro_name": "コーナンPRO ゆめモール西条店",
+        "source_id": "dfw:pro_370",
+        "host_source_id": "dfw:hostk_370",
+        "address": "広島県東広島市西条町助実1198番地２",
+        "phone": "082-431-5711",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:383": {
+        "pro_name": "コーナンPRO 明石二見店",
+        "source_id": "dfw:pro_383",
+        "host_source_id": "dfw:hostk_383",
+        "address": "兵庫県明石市二見町西二見１５７番地３",
+        "phone": "078-941-5750",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:802": {
+        "pro_name": "コーナンPRO 西大和店",
+        "source_id": "dfw:pro_802",
+        "host_source_id": "dfw:hostk_802",
+        "address": "奈良県北葛城郡河合町中山台二丁目7番地1",
+        "phone": "0745-33-5770",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:803": {
+        "pro_name": "コーナンPRO 京葉船橋インター店",
+        "source_id": "dfw:pro_803",
+        "host_source_id": "dfw:hostk_803",
+        "address": "千葉県船橋市海神町三丁目124番地3",
+        "phone": "047-495-5700",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:806": {
+        "pro_name": "コーナンPRO 大垣北店",
+        "source_id": "dfw:pro_806",
+        "host_source_id": "dfw:hostk_806",
+        "address": "岐阜県大垣市室村町一丁目1番地1",
+        "phone": "0584-77-5711",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:807": {
+        "pro_name": "コーナンPRO 八王子高尾店",
+        "source_id": "dfw:pro_807",
+        "host_source_id": "dfw:hostk_807",
+        "address": "東京都八王子市東浅川町５４６−２０",
+        "phone": "042-668-8057",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:831": {
+        "pro_name": "コーナンPRO 近江八幡店",
+        "source_id": "dfw:pro_831",
+        "host_source_id": "dfw:hostk_831",
+        "address": "滋賀県近江八幡市土田町1359番地1",
+        "phone": "0748-32-5711",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      }
+    },
+    "wood": {
+      "kohnan:153": {
+        "pro_name": "コーナンPRO 本羽田萩中店",
+        "source_id": "dfw:pro_153",
+        "host_source_id": "dfw:hostk_153",
+        "address": "東京都大田区本羽田２丁目３ー１",
+        "phone": "03-5735-5861",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:171": {
+        "pro_name": "コーナンPRO 名谷店",
+        "source_id": "dfw:pro_171",
+        "host_source_id": "dfw:hostk_171",
+        "address": "兵庫県神戸市垂水区名谷町 字向井畑3487-2",
+        "phone": "078-797-7507",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:180": {
+        "pro_name": "コーナンPRO 鎌倉大船店",
+        "source_id": "dfw:pro_180",
+        "host_source_id": "dfw:hostk_180",
+        "address": "神奈川県鎌倉市岡本1188番地1",
+        "phone": "0467-42-8301",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:353": {
+        "pro_name": "コーナンPRO 国道171号向日町店",
+        "source_id": "dfw:pro_353",
+        "host_source_id": "dfw:hostk_353",
+        "address": "京都府向日市森本町佃15番地",
+        "phone": "075-921-2102",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:383": {
+        "pro_name": "コーナンPRO 明石二見店",
+        "source_id": "dfw:pro_383",
+        "host_source_id": "dfw:hostk_383",
+        "address": "兵庫県明石市二見町西二見１５７番地３",
+        "phone": "078-941-5750",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:802": {
+        "pro_name": "コーナンPRO 西大和店",
+        "source_id": "dfw:pro_802",
+        "host_source_id": "dfw:hostk_802",
+        "address": "奈良県北葛城郡河合町中山台二丁目7番地1",
+        "phone": "0745-33-5770",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:803": {
+        "pro_name": "コーナンPRO 京葉船橋インター店",
+        "source_id": "dfw:pro_803",
+        "host_source_id": "dfw:hostk_803",
+        "address": "千葉県船橋市海神町三丁目124番地3",
+        "phone": "047-495-5700",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:806": {
+        "pro_name": "コーナンPRO 大垣北店",
+        "source_id": "dfw:pro_806",
+        "host_source_id": "dfw:hostk_806",
+        "address": "岐阜県大垣市室村町一丁目1番地1",
+        "phone": "0584-77-5711",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:807": {
+        "pro_name": "コーナンPRO 八王子高尾店",
+        "source_id": "dfw:pro_807",
+        "host_source_id": "dfw:hostk_807",
+        "address": "東京都八王子市東浅川町５４６−２０",
+        "phone": "042-668-8057",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:831": {
+        "pro_name": "コーナンPRO 近江八幡店",
+        "source_id": "dfw:pro_831",
+        "host_source_id": "dfw:hostk_831",
+        "address": "滋賀県近江八幡市土田町1359番地1",
+        "phone": "0748-32-5711",
+        "pro_policy_source_id": "sdsk:k_hemming_pro"
+      },
+      "kohnan:644": {
+        "pro_name": "コーナンPRO 関目店"
+      }
+    },
+    "source_ids": [
+      "pro51:pro_6401",
+      "pro51:pro_flyer"
+    ],
+    "union_source_id": "pro51:pro_union",
+    "delivery_note": "公式PRO広告（2026年11月10日〜2027年1月6日）掲載商品の電話注文・配達は対象外。同一住所・代表電話のHC/PRO両方で商品配送掲載を照合した12店のPRO売場に限定。通常の購入品配送と広告商品は別であり、在庫や通常配送の可否は個店に確認。期間終了後に一般配送禁止と読み替えない。",
+    "union_note": "提携建設・土建労働組合の組合員は指定証明書等を会計時に提示し、対象商品は3%優待。木材カット等のサービス料金、一部商品は対象外。他割引と重複不可、精算後は適用不可。対象商品10,000円なら割引300円、9,700円の計算例（加工料金・配送費は別、実際の割引対象商品・端数処理は店頭確認）。公式提携店舗一覧で照合したPRO売場のみ。"
   }
 }
