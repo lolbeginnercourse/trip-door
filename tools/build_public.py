@@ -45,6 +45,7 @@ def meta_descriptions(body):
             found.append((match,parser.attrs.get('content','')))
     return found
 def page_modified_date(path):
+    if path.startswith('expansion100-') or path=='facility-expansion-100.html':return '2026-12-28'
     # Date of the substantive editorial/generator revision, not evidence freshness
     # or the time a build happens. Historical/other pages keep their original dates.
     if path.startswith(('store-','purpose-','expansion-store-','expansion-chain-')) or path in {'index.html','facility-search.html','method-current.html',HUB,practical.HUB,practical.HOURS,'facility-expansion-review.html'}:
@@ -78,6 +79,12 @@ def head(body,name,desc=None,structured=None,archive=False):
                 key=next(k for k in CHAIN_COUNTS if name.startswith('expansion-store-'+k+'-'))
                 labels={'cainz':'カインズ','minit':'ミスターミニット','kinkos':'キンコーズ','hands':'ハンズ','magic':'マジックミシン','kitamura':'カメラのキタムラ','petemo':'ペテモ'}
                 crumbs.append({'@type':'ListItem','position':3,'name':labels[key]+'の店舗比較','item':DOMAIN+'expansion-chain-'+key+'.html'})
+            crumbs.append({'@type':'ListItem','position':len(crumbs)+1,'name':title,'item':canon})
+            graph['@graph'][1]['itemListElement']=crumbs
+        if name.startswith('expansion100-') or name=='facility-expansion-100.html':
+            crumbs=[{'@type':'ListItem','position':1,'name':'ホーム','item':DOMAIN}]
+            if name!='facility-expansion-100.html':
+                crumbs.append({'@type':'ListItem','position':2,'name':'100ブランド店舗比較','item':DOMAIN+'facility-expansion-100.html'})
             crumbs.append({'@type':'ListItem','position':len(crumbs)+1,'name':title,'item':canon})
             graph['@graph'][1]['itemListElement']=crumbs
         extra+='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')+'</script>'
@@ -339,7 +346,7 @@ def publication_release(out,manifest,settings):
                 policies_review_completed=bool(settings.get('policies_approved')),
                 blocked_by=[],advisories=[] if strict_review else ['情報源の利用条件・著作権確認は未完了','正式なデータ利用条件・プライバシーポリシーの確認は継続中'],
                 post_release_checks=['公開サーバーのHTTP取得・サイトマップ到達確認','実クローラー・検索掲載・AI引用の確認'])
-def build(out,settings_override=None,include_expansion=False):
+def build(out,settings_override=None,include_expansion=False,include_expansion100=False):
     if out.resolve()==ROOT or ROOT in out.resolve().parents and out.name!='dist':raise ValueError('output must be outside source or dist')
     if out.exists():shutil.rmtree(out)
     out.mkdir(parents=True)
@@ -710,6 +717,16 @@ def build(out,settings_override=None,include_expansion=False):
             body=(out/n).read_text()
             body=body.replace('</h1>','</h1><p><a href="'+expansion_hub+'">追加7社93店舗のサービス・利用条件比較</a>。既存157店舗の比較集計とは別です。</p>',1)
             write(out,n,body)
+    expansion100_stats=None
+    if include_expansion100:
+        from tools.expansion_100 import generate as generate_100,HUB as expansion100_hub
+        expansion100_stats=generate_100(out,head,write)
+        for n in ('index.html','facility-search.html','method-current.html','facility-expansion-review.html'):
+            if not (out/n).exists():continue
+            body=(out/n).read_text()
+            link='<p><a href="'+expansion100_hub+'">追加100ブランドの店舗・サービス比較</a>。根拠のある個店条件・選定理由を企業別に確認できます。既存の集計とは別の調査範囲です。</p>'
+            body=body.replace('</h1>','</h1>'+link,1)
+            write(out,n,body)
     for f in out.rglob('*.html'):
         rel=f.relative_to(out)
         prefix='../'*max(0,len(rel.parts)-1)
@@ -742,6 +759,7 @@ def build(out,settings_override=None,include_expansion=False):
         manifest['blocked_by']=['正式なデータ利用条件・プライバシーポリシーの承認待ち','情報源の利用条件・著作権確認待ち','公開承認未実施','実クローラー・検索掲載未検証']
         manifest['contact_method']='operator_supplied_public_contact'
     if expansion_stats is not None:manifest['expansion_research_stats']=expansion_stats
+    if expansion100_stats is not None:manifest['expansion100_research_stats']=expansion100_stats
     manifest['source_rights_inventory']=rights_inventory(out)
     return publication_release(out,manifest,settings)
 
@@ -785,11 +803,11 @@ def verify(out,approved_pages=()):
     assert not (out/'tools').exists() and not (out/'docs').exists() and not (out/'data/citation-benchmark.csv').exists()
     print('deployable HTML',len(pages),'links',sum(len(x.links) for x in pages.values()),'errors',len(errors),'indexable',len(approved))
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,default=ROOT/'dist');ap.add_argument('--manifest',type=Path);ap.add_argument('--expansion',action='store_true');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,default=ROOT/'dist');ap.add_argument('--manifest',type=Path);ap.add_argument('--expansion',action='store_true');ap.add_argument('--expansion100',action='store_true');a=ap.parse_args()
     production=os.environ.get('VERCEL_ENV')=='production'
     release_path=ROOT/'tools/production-release-20261227.json'
     override=json.loads(release_path.read_text()) if production and release_path.exists() else None
-    manifest=build(a.out,override,include_expansion=a.expansion);verify(a.out,manifest['approved_pages'])
+    manifest=build(a.out,override,include_expansion=a.expansion,include_expansion100=a.expansion100);verify(a.out,manifest['approved_pages'])
     if os.environ.get('VERCEL_ENV')=='production' and manifest['mode']!='approved_indexing':
         raise SystemExit('Production deployment blocked: source rights, policies and release are not approved.')
     if a.manifest:a.manifest.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
