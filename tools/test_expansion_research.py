@@ -67,3 +67,16 @@ class ExpansionResearchTests(unittest.TestCase):
    t=self.stores['kitamura:'+sid]['services']['photo_gallery']
    self.assertIn(22000,[p['yen'] for p in t['price_examples']])
   self.assertFalse(any(p['yen']==2500 for p in self.stores['kitamura:shinjuku']['services']['self_photo_studio']['price_examples']))
+ def test_hands_scope_and_minit_service_price(self):
+  j=self.stores['hands:map-shinjuku']['services']
+  h=self.stores['hands:map-hakata']['services']
+  self.assertIn('約5日',j['knife_sharpening']['conditions']['same_day']['value'])
+  self.assertIn('2丁',h['knife_sharpening']['conditions']['same_day']['value'])
+  self.assertIn(70,[p['yen'] for p in j['wood_cut']['price_examples']])
+  self.assertIn('ハンズで購入',j['bag_repair']['conditions']['purchase_condition']['value'])
+  n=self.stores['minit:normal']['services']
+  self.assertIn(1980,[p['yen'] for p in n['watch_battery']['price_examples']])
+  self.assertIn('2025年11月',n['shoe_sole']['price_examples'][-1]['condition'])
+  self.assertEqual(n['shoe_sole']['price_examples'][-1]['scope'],'dated_official_announcement')
+  photo=self.stores['kitamura:normal']['services']['photo_print']
+  self.assertTrue({59,69}<={p['yen'] for p in photo['price_examples']})
