@@ -80,3 +80,14 @@ class ExpansionResearchTests(unittest.TestCase):
   self.assertEqual(n['shoe_sole']['price_examples'][-1]['scope'],'dated_official_announcement')
   photo=self.stores['kitamura:normal']['services']['photo_print']
   self.assertTrue({59,69}<={p['yen'] for p in photo['price_examples']})
+ def test_pet_run_exception_scopes(self):
+  p=self.stores
+  a=p['petemo:takamatsu']['services']['dog_run']
+  self.assertIn('抗体価',a['conditions']['bring_items']['value'])
+  n=p['petemo:niihama']['services']['dog_run']
+  self.assertIn('アプリ',n['conditions']['eligible_user']['value'])
+  h=p['petemo:hiroshima']['services']
+  self.assertEqual(h['dog_run_outdoor']['conditions']['service_hours']['status'],'根拠不足')
+  self.assertIn(110,[v['yen'] for v in h['dog_run_indoor']['price_examples']])
+  self.assertIn('水曜',p['petemo:hinode-shop']['services']['dog_run']['conditions']['combination']['value'])
+  self.assertIn('iPad',p['petemo:makuhari']['services']['dog_run_indoor']['conditions']['procedure']['value'])
