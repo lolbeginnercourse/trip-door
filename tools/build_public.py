@@ -327,7 +327,7 @@ def publication_release(out,manifest,settings):
                 policies_review_completed=bool(settings.get('policies_approved')),
                 blocked_by=[],advisories=[] if strict_review else ['情報源の利用条件・著作権確認は未完了','正式なデータ利用条件・プライバシーポリシーの確認は継続中'],
                 post_release_checks=['公開サーバーのHTTP取得・サイトマップ到達確認','実クローラー・検索掲載・AI引用の確認'])
-def build(out,settings_override=None):
+def build(out,settings_override=None,include_expansion=False):
     if out.resolve()==ROOT or ROOT in out.resolve().parents and out.name!='dist':raise ValueError('output must be outside source or dist')
     if out.exists():shutil.rmtree(out)
     out.mkdir(parents=True)
@@ -685,6 +685,14 @@ def build(out,settings_override=None):
     # Make editorial accountability reachable from every published page, including
     # generated store/purpose pages, using a relative static HTML link. Keep the
     # shared large condition hub comfortably below its existing size limit.
+    expansion_stats=None
+    if include_expansion:
+        from tools.expansion_research import generate,HUB as expansion_hub
+        expansion_stats=generate(out,head,write)
+        for n in ('index.html','facility-search.html','method-current.html'):
+            body=(out/n).read_text()
+            body=body.replace('</h1>','</h1><p><a href="'+expansion_hub+'">追加7社93店舗の調査・検索（確認版）</a>。既存157店舗の比較集計とは別です。</p>',1)
+            write(out,n,body)
     for f in out.rglob('*.html'):
         rel=f.relative_to(out)
         prefix='../'*max(0,len(rel.parts)-1)
@@ -716,6 +724,7 @@ def build(out,settings_override=None):
         configure_public_contact(out,settings)
         manifest['blocked_by']=['正式なデータ利用条件・プライバシーポリシーの承認待ち','情報源の利用条件・著作権確認待ち','公開承認未実施','実クローラー・検索掲載未検証']
         manifest['contact_method']='operator_supplied_public_contact'
+    if expansion_stats is not None:manifest['expansion_research_stats']=expansion_stats
     manifest['source_rights_inventory']=rights_inventory(out)
     return publication_release(out,manifest,settings)
 
@@ -759,11 +768,11 @@ def verify(out,approved_pages=()):
     assert not (out/'tools').exists() and not (out/'docs').exists() and not (out/'data/citation-benchmark.csv').exists()
     print('deployable HTML',len(pages),'links',sum(len(x.links) for x in pages.values()),'errors',len(errors),'indexable',len(approved))
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,default=ROOT/'dist');ap.add_argument('--manifest',type=Path);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,default=ROOT/'dist');ap.add_argument('--manifest',type=Path);ap.add_argument('--expansion',action='store_true');a=ap.parse_args()
     production=os.environ.get('VERCEL_ENV')=='production'
     release_path=ROOT/'tools/production-release-20261227.json'
     override=json.loads(release_path.read_text()) if production and release_path.exists() else None
-    manifest=build(a.out,override);verify(a.out,manifest['approved_pages'])
+    manifest=build(a.out,override,include_expansion=a.expansion);verify(a.out,manifest['approved_pages'])
     if os.environ.get('VERCEL_ENV')=='production' and manifest['mode']!='approved_indexing':
         raise SystemExit('Production deployment blocked: source rights, policies and release are not approved.')
     if a.manifest:a.manifest.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
