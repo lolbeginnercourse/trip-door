@@ -46,7 +46,7 @@ def meta_descriptions(body):
 def page_modified_date(path):
     # Date of the substantive editorial/generator revision, not evidence freshness
     # or the time a build happens. Historical/other pages keep their original dates.
-    if path.startswith(('store-','purpose-')) or path in {'index.html','facility-search.html','method-current.html',HUB,practical.HUB,practical.HOURS}:
+    if path.startswith(('store-','purpose-','expansion-store-','expansion-chain-')) or path in {'index.html','facility-search.html','method-current.html',HUB,practical.HUB,practical.HOURS,'facility-expansion-review.html'}:
         return '2026-12-27'
     return None
 def head(body,name,desc=None,structured=None,archive=False):
@@ -68,6 +68,17 @@ def head(body,name,desc=None,structured=None,archive=False):
     extra='<link rel="canonical" href="'+E(canon)+'">'
     if structured:
         graph={'@context':'https://schema.org','@graph':[{'@type':'WebPage','name':title,'url':canon,'inLanguage':'ja','description':desc,'dateModified':page_modified_date(name) or '2026-12-26'}, {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'ホーム','item':DOMAIN},{'@type':'ListItem','position':2,'name':'店舗比較','item':DOMAIN+'facility-purpose-analysis.html'},{'@type':'ListItem','position':3,'name':title,'item':canon}]}]}
+        if name.startswith(('expansion-store-','expansion-chain-')) or name=='facility-expansion-review.html':
+            crumbs=[{'@type':'ListItem','position':1,'name':'ホーム','item':DOMAIN}]
+            if name!='facility-expansion-review.html':
+                crumbs.append({'@type':'ListItem','position':2,'name':'7社93店舗のサービス比較','item':DOMAIN+'facility-expansion-review.html'})
+            if name.startswith('expansion-store-'):
+                from tools.expansion_research import CHAIN_COUNTS
+                key=next(k for k in CHAIN_COUNTS if name.startswith('expansion-store-'+k+'-'))
+                labels={'cainz':'カインズ','minit':'ミスターミニット','kinkos':'キンコーズ','hands':'ハンズ','magic':'マジックミシン','kitamura':'カメラのキタムラ','petemo':'ペテモ'}
+                crumbs.append({'@type':'ListItem','position':3,'name':labels[key]+'の店舗比較','item':DOMAIN+'expansion-chain-'+key+'.html'})
+            crumbs.append({'@type':'ListItem','position':len(crumbs)+1,'name':title,'item':canon})
+            graph['@graph'][1]['itemListElement']=crumbs
         extra+='<script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')+'</script>'
     return body.replace('</head>',extra+'</head>',1)
 def publisher():
@@ -691,7 +702,7 @@ def build(out,settings_override=None,include_expansion=False):
         expansion_stats=generate(out,head,write)
         for n in ('index.html','facility-search.html','method-current.html'):
             body=(out/n).read_text()
-            body=body.replace('</h1>','</h1><p><a href="'+expansion_hub+'">追加7社93店舗の調査・検索（確認版）</a>。既存157店舗の比較集計とは別です。</p>',1)
+            body=body.replace('</h1>','</h1><p><a href="'+expansion_hub+'">追加7社93店舗のサービス・利用条件比較</a>。既存157店舗の比較集計とは別です。</p>',1)
             write(out,n,body)
     for f in out.rglob('*.html'):
         rel=f.relative_to(out)

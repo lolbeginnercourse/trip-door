@@ -65,53 +65,109 @@ def stats(d):
     conditions=Counter(c['status'] for s in d['stores'] for z in s['services'].values() for c in z['conditions'].values())
     scopes=Counter(c['scope'] for s in d['stores'] for z in s['services'].values() for c in z['conditions'].values() if c['status'] in ('確認済み','条件付き'))
     return dict(stores=len(d['stores']),chains=dict(Counter(s['chain'] for s in d['stores'])),facility=dict(facility),listings=dict(listings),conditions=dict(conditions),condition_scopes=dict(scopes),sources=len(d['sources']),price_examples=sum(len(z['price_examples']) for s in d['stores'] for z in s['services'].values()))
+# Editorial projection: the audit source retains all unknowns, but public-facing
+# pages show only sourced facts, applicable conditions and explicit non-offers.
+UNKNOWN_COPY=re.compile(r'未確認|根拠不足|未確定|未公表|不明|確認できな|未特定|未調査')
+PUBLIC_SCOPE={**SCOPE,'provider_policy_not_store_confirmed':'提供者共通案内（個店の条件とは別）','chain_policy_for_listed_service':'チェーン共通案内（店舗での運用は要確認）','dated_official_announcement':'日付付き公式告知（現在の運用は要確認）'}
+def clean_fact(x):
+    if not isinstance(x,str):return x
+    # Drop an explicitly uncertain parenthetical or independent clause, never
+    # replace it with a positive assertion. Preserve actual eligibility limits.
+    x=re.sub(r'（[^（）]*）',lambda m:'' if UNKNOWN_COPY.search(m[0]) else m[0],x)
+    parts=re.split(r'(。)',x)
+    kept=[]
+    for k in range(0,len(parts),2):
+        v=parts[k].strip()
+        if UNKNOWN_COPY.search(v):
+            chunks=v.split('、')
+            if len(chunks)>1 and UNKNOWN_COPY.search(chunks[-1]) and not any(UNKNOWN_COPY.search(a) for a in chunks[:-1]):
+                v='、'.join(chunks[:-1])
+            else:continue
+        if v and v!='当日利用可とは判断しない':kept.append(v)
+    return '。'.join(kept).strip('、。 ・')
+def visible(c):
+    return c['status'] not in ('根拠不足','掲載候補') and c['value'] is not None and bool(clean_fact(c['value']))
+def chain_path(key):return 'expansion-chain-'+key+'.html'
 def generate(out,head,write):
     d=load();src=validate(d);summary=stats(d)
     def cite(k):
         s=src[k]
-        return '<a href="'+E(s['url'])+'">公式根拠 '+E(s['checked_jst'])+'</a>'
-    def value(c):
+        return '<a href="'+E(s['url'])+'">公式情報（'+E(s['checked_jst'])+'確認）</a>'
+    def val(c,labels):
         x=c['value']
-        if x is None:return E(c['status'])
         if isinstance(x,list):
             if any(isinstance(v,dict) for v in x):
-                return '<ul>'+''.join('<li>'+E(v['service_id'])+'：'+E(v['value'])+'（'+E(SCOPE[v['scope']])+ '） '+cite(v['source_id'])+'</li>' for v in x)+'</ul>'
-            return E('、'.join(map(str,x)))
-        return E(x)
-    def row(label,c):
-        return '<tr><th scope="row">'+E(label)+'</th><td>'+value(c)+'</td><td>'+E(c['status'])+'</td><td>'+E(SCOPE.get(c['scope'],''))+'</td><td>'+(cite(c['source_id']) if c['source_id'] else '')+'</td></tr>'
+                return '<ul>'+''.join('<li>'+E(labels.get(v['service_id'],v['service_id']))+'：'+E(clean_fact(v['value']))+'（'+E(PUBLIC_SCOPE[v['scope']])+ '） '+cite(v['source_id'])+'</li>' for v in x if clean_fact(v['value']))+'</ul>'
+            return E('、'.join(str(clean_fact(v)) for v in x if clean_fact(v)))
+        return E(clean_fact(x))
+    def row(label,c,labels):
+        return '<tr><th scope="row">'+E(label)+'</th><td>'+val(c,labels)+'</td><td>'+E(c['status'])+'</td><td>'+E(PUBLIC_SCOPE.get(c['scope'],''))+'</td><td>'+cite(c['source_id'])+'</td></tr>'
     def table(rows):
-        return '<div style="overflow-x:auto"><table><thead><tr><th>項目</th><th>内容</th><th>確認状態</th><th>範囲</th><th>根拠</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>'
+        rows=list(rows)
+        return '<div style="overflow-x:auto"><table><thead><tr><th>項目</th><th>内容</th><th>確認状態</th><th>適用範囲</th><th>出典</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>' if rows else ''
+    def listed(s):
+        return [(i,z) for i,z in sorted(s['services'].items()) if z['listing']['status']=='掲載確認']
+    def current(s):
+        return [(i,z) for i,z in listed(s) if z['listing']['scope']!='dated_official_announcement']
+    def highlighted(s):
+        return [z['label'] for i,z in current(s) if i not in ordinary[s['chain_key']]]
     groups=defaultdict(list)
+    ordinary={s['chain_key']:set(i for i,z in current(s)) for s in d['stores'] if s['selection']=='ordinary_reference'}
     for s in d['stores']:
-        groups[s['chain']].append(s)
-        result=page(s['official_name']+'｜追加店舗調査')
-        result.append('<p><a href="'+HUB+'">7社93店舗の追加調査一覧</a>。確認版・既存DCM/コーナン157店の利用目的判定とは別。掲載は受付成立を意味しません。通常店は比較基準として選んだ店舗で、非掲載の機能が存在しないとは断定しません。</p>')
-        result.append('<section><h2>店舗基本情報と確認状態</h2>'+table(row(FACILITY_LABELS[f],c) for f,c in s['fields'].items() if f not in ('service_list','fee','same_day','reservation','carry_in','prohibited','service_hours','duration','quantity','delivery','combination','eligible_user','membership','staff_service','self_service'))+'</section>')
-        result.append('<section><h2>利用できるサービスの掲載と条件</h2><p>料金例の適用条件、個店固有の確認、共通規定、根拠不足を区別しています。表示は調査記録であり、現地利用を保証しません。</p>')
-        for id,z in sorted(s['services'].items()):
-            result.append('<details id="'+E(id)+'"><summary>'+E(z['label'])+'｜'+E(z['listing']['status'])+'</summary><p>'+E(SCOPE[z['listing']['scope']])+' '+cite(z['listing']['source_id'])+'</p>')
-            if z['listing']['status']!='利用不可':
-                result.append(table(row(CONDITION_LABELS[f],c) for f,c in z['conditions'].items()))
-                if z['price_examples']:
-                    result.append('<ul>'+''.join('<li>'+E(f'{p["yen"]:,}円／{p["unit"]}（{p["tax"]}） {p["condition"]}')+' '+cite(p['source_id'])+'</li>' for p in z['price_examples'])+'</ul>')
-            result.append('</details>')
-        result.append('</section><h2>調査上の注意</h2><ul>'+''.join('<li>'+E(n)+'</li>' for n in s['notes'])+'<li>根拠不足は利用不可ではありません。個店の条件・空き・最終料金は訪問前に確認してください。</li></ul>')
-        write(out,path(s),head(close(result),path(s),s['official_name']+'のサービス掲載・利用条件・料金例・設備・根拠を分けた確認版。'+s['store_id'],True))
-    hub=page('7社93店舗の追加調査・比較候補')
-    hub.append('<p>通常比較店7店と特徴店舗86店。既存157店の目的・条件集計にはまだ混ぜていません。追加データは調査・確認版です。'+E(d['checked_jst'])+'。</p>')
-    hub.append('<p>店舗基本項目28・サービス別条件17。公式の根拠が確認できたものと未確認・明示的非対応を区別します。</p>')
-    hub.append('<label for="expansion-query">追加店舗・サービス検索</label> <input id="expansion-query" type="search" placeholder="例：刺繍、スーツケース、ドッグラン"><p id="expansion-count" aria-live="polite"></p>')
+        groups[s['chain_key']].append(s)
+        items=current(s);different=highlighted(s);labels={i:z['label'] for i,z in s['services'].items()}
+        result=page(s['official_name']+'｜サービス・利用条件・料金')
+        result.append('<p><a href="'+HUB+'">7社93店舗の一覧</a> / <a href="'+chain_path(s['chain_key'])+'">'+E(s['chain'])+'の店舗比較</a></p>')
+        result.append('<section><h2>この店舗で案内されているサービス</h2><p>'+E(s['official_name'])+'（'+E(s['fields']['address']['value'])+'）の公式案内で確認したサービスは'+str(len(items))+'件です。受付・空き・料金は利用前に公式窓口でご確認ください。</p>')
+        if different:
+            result.append('<p>同じチェーンの通常比較店の掲載一覧に見られないサービス：'+E('、'.join(different))+'。掲載内容の比較であり、他店にサービスがないことを示すものではありません。</p>')
+        result.append('<ul>'+''.join('<li><a href="#'+E(i)+'">'+E(z['label'])+'</a></li>' for i,z in items)+'</ul></section>')
+        result.append('<section><h2>店舗基本情報</h2>'+table(row(FACILITY_LABELS[f],c,labels) for f,c in s['fields'].items() if visible(c) and f not in ('service_list','fee','same_day','reservation','carry_in','prohibited','service_hours','duration','quantity','delivery','combination','eligible_user','membership','staff_service','self_service','unique_features'))+'</section>')
+        result.append('<section><h2>各サービスの利用条件・料金</h2><p>個店の公式案内と、チェーン・提供者共通の案内を区別しています。日付付き告知は恒常サービスと同じ扱いにしません。</p>')
+        for i,z in items:
+            result.append('<article id="'+E(i)+'"><h3>'+E(z['label'])+'</h3><p>'+E(PUBLIC_SCOPE[z['listing']['scope']])+' '+cite(z['listing']['source_id'])+'</p>')
+            result.append(table(row(CONDITION_LABELS[f],c,labels) for f,c in z['conditions'].items() if visible(c)))
+            prices=[p for p in z['price_examples'] if clean_fact(p['condition'])]
+            if prices:
+                result.append('<h4>公式案内の料金例</h4><ul>'+''.join('<li>'+E(f'{p["yen"]:,}円／{p["unit"]}（{p["tax"]}） {clean_fact(p["condition"])}')+'（'+E(PUBLIC_SCOPE[p['scope']])+'） '+cite(p['source_id'])+'</li>' for p in prices)+'</ul>')
+            result.append('</article>')
+        result.append('</section>')
+        dated=[z for i,z in listed(s) if z['listing']['scope']=='dated_official_announcement']
+        if dated:
+            result.append('<section><h2>日付付きの公式告知</h2><ul>'+''.join('<li>'+E(z['label'])+'（現在の運用は要確認） '+cite(z['listing']['source_id'])+'</li>' for z in dated)+'</ul></section>')
+        no=[z for z in s['services'].values() if z['listing']['status']=='利用不可']
+        if no:result.append('<details><summary>公式案内で非対応と示されているサービス（'+str(len(no))+'件）</summary><ul>'+''.join('<li>'+E(z['label'])+' '+cite(z['listing']['source_id'])+'</li>' for z in sorted(no,key=lambda z:z['label']))+'</ul></details>')
+        result.append('<h2>情報の読み方</h2><p>公開されている公式資料に基づく比較です。サービス一覧は全機能の網羅を保証するものではありません。個店の条件・空き・最終料金は訪問前に確認してください。<a href="method-current.html">調査方法</a>。</p>')
+        desc=s['official_name']+'で案内されている'+ '、'.join(z['label'] for i,z in items[:5])+'などの利用条件・料金・店舗情報を公式根拠とともに整理。'
+        write(out,path(s),head(close(result),path(s),desc,True))
+    hub=page('7社93店舗のサービス・利用条件比較')
+    hub.append('<p>通常比較店7店と特徴店舗86店を、公式案内に基づき整理しました。既存DCM・コーナン157店の目的別比較とは別の選定店舗群です。'+E(d['checked_jst'])+'確認。</p>')
+    hub.append('<p>掲載されているサービスの利用条件、料金、設備、条件の出典を店舗別に確認できます。</p>')
+    hub.append('<label for="expansion-query">店舗・サービス検索</label> <input id="expansion-query" type="search" placeholder="例：刺繍、スーツケース、ドッグラン"><p id="expansion-count" aria-live="polite"></p>')
     for brand,stores in groups.items():
-        hub.append('<section><h2>'+E(brand)+'（'+str(len(stores))+'店舗）</h2><ul>')
-        for s in sorted(stores,key=lambda x:(x['selection']!='ordinary_reference',x['official_name'])):
-            feature=s['fields']['unique_features']['value'] or '通常比較店'
-            labels=' '.join(z['label'] for z in s['services'].values() if z['listing']['status']!='利用不可')
-            hub.append('<li class="expansion-result" data-search="'+E(labels)+'"><a href="'+path(s)+'">'+E(s['official_name'])+'</a>｜'+E(feature)+'｜'+E(s['fields']['address']['value'])+'</li>')
+        name=stores[0]['chain']
+        hub.append('<section><h2><a href="'+chain_path(brand)+'">'+E(name)+'（'+str(len(stores))+'店舗）</a></h2><ul>')
+        chain=page(name+'｜'+str(len(stores))+'店舗のサービス比較')
+        chain.append('<p><a href="'+HUB+'">7社93店舗の比較一覧</a>。選定した通常比較店1店舗と特徴店舗の公式掲載情報を比較します。全国全店の集計ではありません。</p>')
+        chain.append('<section><h2>店舗ごとの掲載サービス</h2><ul>')
+        services=defaultdict(list)
+        for st in sorted(stores,key=lambda x:(x['selection']!='ordinary_reference',x['official_name'])):
+            labels=' '.join(z['label'] for i,z in current(st)); dif=highlighted(st)
+            selection='通常比較店' if st['selection']=='ordinary_reference' else '特徴店舗'
+            summary_text='・'.join(dif[:5]) if dif else '・'.join(z['label'] for i,z in current(st)[:5])
+            line='<a href="'+path(st)+'">'+E(st['official_name'])+'</a>｜'+E(selection)+'｜'+E(st['fields']['address']['value'])+'｜'+E(summary_text)
+            hub.append('<li class="expansion-result" data-search="'+E(labels)+'">'+line+'</li>')
+            chain.append('<li>'+line+'</li>')
+            for i,z in current(st):services[i].append((st,z))
         hub.append('</ul></section>')
-    hub.append('<p>掲載確認 '+str(summary['listings'].get('掲載確認',0))+'件・掲載候補 '+str(summary['listings'].get('掲載候補',0))+'件・明示非対応 '+str(summary['listings'].get('利用不可',0))+'件。<a href="facility-search.html">既存157店の目的別検索</a></p>')
-    hub.append('<script>const q=document.getElementById("expansion-query"),r=[...document.querySelectorAll(".expansion-result")],c=document.getElementById("expansion-count");function filter(){const terms=q.value.normalize("NFKC").toLowerCase().trim().split(/\\s+/).filter(Boolean);let n=0;for(const x of r){const text=(x.textContent+" "+x.dataset.search).normalize("NFKC").toLowerCase();x.hidden=!terms.every(t=>text.includes(t));if(!x.hidden)n++}c.textContent=n+"店舗（調査候補・条件適合を保証しない）"}q.addEventListener("input",filter);filter();</script>')
-    write(out,HUB,head(close(hub),HUB,'7社93店舗の追加比較調査。通常店舗と特別なサービスを持つ候補を公式根拠・確認状態別に整理。',True))
+        chain.append('</ul></section><section><h2>サービスから店舗を比較</h2><p>選定店舗の公式掲載件数。掲載されていないことは非対応を意味しません。個別条件は各店舗のサービス欄で確認してください。</p>')
+        for i,group in sorted(services.items(),key=lambda item:(-len(item[1]),item[1][0][1]['label'])):
+            chain.append('<h3>'+E(group[0][1]['label'])+'（'+str(len(group))+'店舗）</h3><ul>'+''.join('<li><a href="'+path(st)+'#'+E(i)+'">'+E(st['official_name'])+'</a></li>' for st,z in group)+'</ul>')
+        chain.append('</section>')
+        write(out,chain_path(brand),head(close(chain),chain_path(brand),name+'の選定'+str(len(stores))+'店舗を、通常比較店と特徴店舗のサービス掲載・利用条件へのリンクで比較。',True))
+    hub.append('<p><a href="facility-search.html">DCM・コーナン157店の目的別検索</a></p>')
+    hub.append('<script>const q=document.getElementById("expansion-query"),r=[...document.querySelectorAll(".expansion-result")],c=document.getElementById("expansion-count");function filter(){const terms=q.value.normalize("NFKC").toLowerCase().trim().split(/\\s+/).filter(Boolean);let n=0;for(const x of r){const text=(x.textContent+" "+x.dataset.search).normalize("NFKC").toLowerCase();x.hidden=!terms.every(t=>text.includes(t));if(!x.hidden)n++}c.textContent=n+"店舗（公式掲載サービスの検索結果）"}q.addEventListener("input",filter);filter();</script>')
+    write(out,HUB,head(close(hub),HUB,'7社93店舗のサービス・設備・利用条件を公式根拠とともに比較。通常比較店と特徴店舗の違いを確認できます。',True))
     return summary
 if __name__=='__main__':
     d=load();validate(d);print(json.dumps(stats(d),ensure_ascii=False,indent=2))

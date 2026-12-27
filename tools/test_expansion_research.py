@@ -14,12 +14,26 @@ class ExpansionResearchTests(unittest.TestCase):
  def tearDownClass(cls):cls.tmp.cleanup()
  def test_cohort_scope(self):
   self.assertEqual(len(self.stores),93)
-  self.assertEqual(len(list(self.out.rglob('*.html'))),437)
+  self.assertEqual(len(list(self.out.rglob('*.html'))),444)
   self.assertEqual(self.manifest['expansion_research_stats'],stats(self.d))
   self.assertFalse(self.manifest['approved_pages'])
   self.assertNotIn(HUB,self.manifest['candidate_pages'])
   self.assertIn(HUB,(self.out/'index.html').read_text())
   verify(self.out)
+ def test_public_projection(self):
+  from tools.expansion_research import clean_fact,chain_path,CHAIN_COUNTS
+  from html.parser import HTMLParser
+  self.assertEqual(clean_fact('店舗スタッフが修理相談を受付。実際の作業主体は未確認'),'店舗スタッフが修理相談を受付')
+  self.assertEqual(clean_fact('裁断機と作業台（機種別仕様・設置台数は未確認）'),'裁断機と作業台')
+  for s in self.stores.values():
+   body=(self.out/path(s)).read_text()
+   for word in ('根拠不足','掲載候補','未確認','未確定','未調査'):
+    self.assertNotIn(word,body,(s['store_id'],word))
+   for k,z in s['services'].items():
+    if z['listing']['status']=='掲載確認' and z['listing']['scope']!='dated_official_announcement':
+     self.assertIn('id="'+k+'"',body)
+  for k in CHAIN_COUNTS:self.assertTrue((self.out/chain_path(k)).is_file())
+  self.assertEqual(stats(self.d)['conditions']['根拠不足'],5573)
  def test_ahb_school_and_kitamura_distinct_services(self):
   s=self.stores['cainz:yoshikawa']['services']
   self.assertIn('登園10',s['dog_nursery']['conditions']['service_hours']['value'])
