@@ -107,7 +107,17 @@ class PublicBuildTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'exact reviewed artifact'):
                 publication_release(target,self.manifest,bad)
             self.assertFalse((target/'sitemap.xml').exists())
-            approved=publication_release(target,self.manifest,settings)
+            # The existing recorded production approval is bound to an older
+            # artifact. New selection reasons and links must invalidate it.
+            with self.assertRaisesRegex(ValueError,'exact reviewed artifact'):
+                publication_release(target,self.manifest,settings)
+            self.assertFalse((target/'sitemap.xml').exists())
+            # A hypothetical new decision is constructed solely inside this
+            # temporary test fixture. Never write it to the actual settings.
+            fixture=deepcopy(settings)
+            fixture['operator_release_decision']['review_artifact_sha256']=self.manifest['source_rights_inventory']['review_artifact_sha256']
+            fixture['operator_release_decision']['source_set_sha256']=self.manifest['source_rights_inventory']['source_set_sha256']
+            approved=publication_release(target,self.manifest,fixture)
             self.assertEqual(approved['release_basis'],'explicit_operator_deployment_instruction')
             self.assertFalse(approved['source_rights_review_completed'])
             self.assertFalse(approved['policies_review_completed'])
