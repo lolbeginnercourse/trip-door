@@ -445,7 +445,8 @@ def generate(out,head,write):
                 body.append('<p><strong>'+E(lab)+'・'+E(CONDITION_LABELS[k])+'：</strong>'+E(clean_public(r['value']))+' <small>'+E(r['status'])+'｜'+E(SCOPES[r['scope']])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small></p>')
             body.append('</section>')
             body.extend(['<p>'+same_address_note(s)+'</p>' if same_address_note(s) else '',detail(s,reasons,distinctions,True,common_map),comparison_markup(s,comparisons,slug(bid)),'<!--analysis:'+s['id']+'-->'])
-            finish(name,f'{label} {s["name"]}でできること',body,f'{label} {s["name"]}（{s["address"]}）の'+('・'.join(sorted(direct_labels)[:2]))+'等の個店条件と他店比較、根拠。')
+            display=s['name'] if unicodedata.normalize('NFKC',s['name']).strip().startswith(unicodedata.normalize('NFKC',label).strip()) else label+' '+s['name']
+            finish(name,display+'でできること',body,display+'（'+s['address']+'）の'+('・'.join(sorted(direct_labels)[:2]))+'等の個店条件と他店比較、根拠。')
             # Strict candidate gate: only reviewed standalone selection. Not
             # an approval to publish or index.
             release_candidates.add(name)
@@ -537,12 +538,18 @@ def generate(out,head,write):
         brand_title=f'{label}｜個店根拠のある{direct_n}拠点のサービス比較' if direct_n else f'{label}｜選定施設の案内と所在地'
         finish(slug(bid),brand_title,part,f'{label}の選定{len(stores)}拠点。個店サービスの根拠がある{direct_n}拠点と施設案内の掲載範囲を区別し、地域別の根拠と確認日を整理。')
     # All target anchors are now available, including stores in later brands.
+    from tools.near_review import new_focus
+    near_records={}
     for sid in sorted(independent):
         s=lookup[sid];path=store_path(s)
         from tools.expansion100_focus import focus,brand_comparison,GROUPS,guide_path,group_anchor
         focused,n=focus(s,lookup,targets,refs)
         if n:
             analysis.stats['focused_comparison_pages']+=1;analysis.stats['focused_comparison_axes']+=n
+        priority,records_near=new_focus(s,targets,refs)
+        if records_near:
+            near_records[path]=records_near
+            pages[path]=pages[path].replace('</h1>','</h1>'+priority,1)
         pages[path]=pages[path].replace('<!--analysis:'+sid+'-->',focused+analysis.store_markup(s,targets,refs))
     for path,body in list(pages.items()):
         if '<!--profile:' in body:
@@ -618,6 +625,10 @@ def generate(out,head,write):
             part.append('</tbody></table></div></section>')
         part.append(parity.legacy_topic_markup(k))
         part.append(analysis.scenario_markup(k,targets,refs))
+        if k=='truck':
+            from tools.near_review import truck_review
+            focused_truck,truck_count=truck_review(confirmed,targets,refs)
+            if truck_count:part.append(focused_truck);analysis.stats['near_truck_examples']=truck_count
         if k=='kerosene-delivery':part.append(fuel_markup(fuel_examples,targets,refs))
         if k=='accessory-workshop':part.append(course_markup(course_examples,targets,refs))
         if k=='pet-hotel':part.append('<p><a href="'+PET_GUIDE+'">コーナン・DCMと追加ブランドのペットホテル8条件比較</a>。猫、大型犬、年齢、初回予約、連泊、投薬、夜間管理などの根拠を比べます。</p>')
@@ -662,7 +673,9 @@ def generate(out,head,write):
     release_candidates.add(HUB)
     write(out,'expansion100.css','.exp100-list li{margin:1rem 0;line-height:1.6}.purpose dt{font-weight:bold;margin:.6rem 0}.purpose dd{margin:0 0 .65rem 0;padding-left:.5rem}.purpose dd p{margin:.25rem 0 .8rem}.purpose details{background:white;padding:.7em;border:1px solid #ddd;border-radius:5px}.purpose summary{cursor:pointer;font-weight:600}.purpose section{scroll-margin-top:1rem}.purpose small{overflow-wrap:anywhere}#exp100-search-form input,#exp100-search-form select{max-width:100%;margin:.4rem 0}.purpose table td{overflow-wrap:anywhere}@media(max-width:600px){.purpose{padding:.75rem}.purpose section{padding:.7rem}.purpose dd{padding-left:0}}')
     cfg=dict(schema='expansion100-search-v2',topics={k:dict(title=t[0],aliases=t[2]) for k,t in TOPICS.items()},prefectures=PREFS,cities={**CITY_PREF,**geo()['cities']},cityCandidates=geo().get('city_candidates',{}),brands=[v[0]['brand'] for v in by.values()],records=search_records)
+    from tools.search_compact import compact_config
     write(out,'data/expansion100-search.json',json.dumps(cfg,ensure_ascii=False,separators=(',',':')))
+    write(out,'data/expansion100-search-compact.json',json.dumps(compact_config(cfg),ensure_ascii=False,separators=(',',':')))
     write(out,'expansion100-search.js',(ROOT/'tools/expansion100-search.js').read_text())
     for p,body in pages.items():write(out,p,body)
     assert set(targets)=={s['id'] for s in d['stores']}
@@ -670,7 +683,7 @@ def generate(out,head,write):
     focus_support={store_path(lookup[sid]) for group in GROUPS for sid in group[1]}
     release_candidates-=focus_support
     assert release_candidates<=set(pages)
-    return dict(d['stats'],brands=len(by),standalone=len(independent),consolidated=len(d['stores'])-len(independent),comparison_pages=len(pages)-len(independent)-len(purpose_pages)-len(common_groups)-3,purpose_pages=len(purpose_pages),html_pages=len(pages),review=review,shared_repeated_observations_omitted=shared_removed,shared_unique_conditions=shared_unique,shared_pages=len(common_groups),region_classification=geo()['counts'],same_address_groups=len(same_addr_groups),same_address_records=sum(len(v) for v in same_addr_groups),release_candidates=sorted(release_candidates),release_candidate_count=len(release_candidates),decision_analysis=dict(analysis.stats),parity_analysis=dict(parity.stats),cross_cohort_pet=petstats,condition_guides=2,dated_fuel_examples=len(fuel_examples),dated_course_examples=len(course_examples))
+    return dict(d['stats'],near_threshold_review=near_records,brands=len(by),standalone=len(independent),consolidated=len(d['stores'])-len(independent),comparison_pages=len(pages)-len(independent)-len(purpose_pages)-len(common_groups)-3,purpose_pages=len(purpose_pages),html_pages=len(pages),review=review,shared_repeated_observations_omitted=shared_removed,shared_unique_conditions=shared_unique,shared_pages=len(common_groups),region_classification=geo()['counts'],same_address_groups=len(same_addr_groups),same_address_records=sum(len(v) for v in same_addr_groups),release_candidates=sorted(release_candidates),release_candidate_count=len(release_candidates),decision_analysis=dict(analysis.stats),parity_analysis=dict(parity.stats),cross_cohort_pet=petstats,condition_guides=2,dated_fuel_examples=len(fuel_examples),dated_course_examples=len(course_examples))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--project',required=True);args=ap.parse_args();d=save_projection(args.project);by,ids,reasons,freqs,distinctions,comparisons,review=classify(d)

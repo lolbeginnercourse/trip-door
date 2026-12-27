@@ -16,6 +16,9 @@ class PublicBuildTests(unittest.TestCase):
         cls.rows={(r['scenario_id'],r['store_id']):r for r in cls.p['results']}
     @classmethod
     def tearDownClass(cls):cls.temp.cleanup()
+    def _mock_migration_review(self,settings):
+        plan=self.manifest['migration_plan'];removed=sorted(set(plan['baseline']['paths'])-set(settings['approved_paths']))
+        settings['migration_review']={'baseline_sha256':plan['baseline']['sitemap_sha256'],'plan_sha256':plan['plan_sha256'],'approved_paths':settings['approved_paths'],'approved_withdrawals':removed,'reviewed_on':'TEST ONLY','withdrawal_decisions':{p:{'action':'retain_detail_noindex','reason':'TEST ONLY'} for p in removed}}
     def test_full_build_link_and_metadata(self):
         with contextlib.redirect_stdout(io.StringIO()):verify(self.out)
         self.assertEqual(len(list(self.out.rglob('*.html'))),343+self.manifest['legacy_shared_stats']['pages']+len(self.manifest['quality_comparison_guides']))
@@ -116,6 +119,12 @@ class PublicBuildTests(unittest.TestCase):
                 publication_release(target,self.manifest,missing)
             with self.assertRaises(ValueError):
                 publication_release(target,self.manifest,dict(settings,approved_data_version='obsolete'))
+            with self.assertRaisesRegex(ValueError,'Delivery confirmation'):
+                publication_release(target,self.manifest,settings)
+            settings['contact_delivery_verification']={'address':settings['correction_contact_url'],'status':'confirmed_received','verified_on':'TEST ONLY'}
+            with self.assertRaisesRegex(ValueError,'Index migration review missing'):
+                publication_release(target,self.manifest,settings)
+            self._mock_migration_review(settings)
             approved=publication_release(target,self.manifest,settings)
             self.assertEqual(approved['mode'],'approved_indexing')
             self.assertEqual(set(approved['approved_pages']),set(settings['approved_paths']))
@@ -123,7 +132,7 @@ class PublicBuildTests(unittest.TestCase):
             urls={x.text for x in ET.parse(target/'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
             self.assertIn(DOMAIN,urls)
             urls_meta={x.find('s:loc',{'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}).text:x.findtext('s:lastmod',namespaces={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}) for x in ET.parse(target/'sitemap.xml').getroot()}
-            self.assertEqual(urls_meta[DOMAIN],'2026-12-27')
+            self.assertEqual(urls_meta[DOMAIN],'2026-12-28')
             self.assertNotIn(DOMAIN+'facility-history.html',urls)
             self.assertIn('https://example.test/contact',(target/'operator.html').read_text())
             self.assertNotIn('お問い合わせフォームは準備中です。',(target/'operator.html').read_text())
@@ -163,6 +172,8 @@ class PublicBuildTests(unittest.TestCase):
                 publication_release(target,self.manifest,fixture)
             fixture['approved_paths']=sorted(set(fixture['approved_paths'])&allowed)
             fixture['operator_release_decision']['approved_paths']=fixture['approved_paths']
+            fixture['contact_delivery_verification']={'address':fixture['correction_contact_url'],'status':'confirmed_received','verified_on':'TEST ONLY'}
+            self._mock_migration_review(fixture)
             approved=publication_release(target,self.manifest,fixture)
             self.assertEqual(approved['release_basis'],'explicit_operator_deployment_instruction')
             self.assertFalse(approved['source_rights_review_completed'])
@@ -276,7 +287,7 @@ class PublicBuildTests(unittest.TestCase):
         self.assertNotIn('datePublished',o)
         for f in ('store-dcm-02_4507.html','purpose-tire-carry15.html'):
             web=next(n for m in JSONLD.finditer((self.out/f).read_text()) for n in json.loads(m[2]).get('@graph',[]) if n.get('@type')=='WebPage')
-            self.assertEqual(web['dateModified'],'2026-12-27')
+            self.assertEqual(web['dateModified'],'2026-12-28')
     def test_privacy_notice_does_not_claim_approved_contact(self):
         privacy=(self.out/'privacy.html').read_text()
         self.assertIn('正式なポリシーとしての承認',privacy)

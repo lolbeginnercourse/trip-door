@@ -175,7 +175,7 @@ def search_conditions(s,labels):
         if out[name]=='yes':
             v,u,q,d=min(positives,key=lambda q:len(q[0]));evidence[name]=dict(value=clean_public(v)+('｜適用範囲：'+clean_public(q) if q else '')+('｜確認日：'+d if d else ''),url=u)
     assign('bring',['carry_in','prohibited','purchase_condition'],r'持[ち]?込(?:み)?(?:が|は)?(?:可|可能|対応)|持参可|持[ち]?込.*受[け]?付',r'持[ち]?込(?:み)?(?:は|が)?(?:不可|禁止|できない|お断り)|持込.*非対応|当店購入品に限|購入品(?:のみ|に限)')
-    assign('free',['fee','fee_scope'],r'無料貸出|無料(?:で貸|で利用|で作業)|(?:貸出|利用|作業|加工|修理|サービス|料金|工賃|持込)(?:は|が)?無料|^無料。?$|(?:利用料|工賃|料金)(?:は|が|：)?0円',r'無料ではない|無料対象外|有料のみ|無料対応なし|(?:見積|査定|相談)(?:り|もり|は|が)?無料')
+    assign('free',['fee','fee_scope'],r'基本のお手入れ無料|無料貸出|無料(?:で貸|で利用|で作業)|(?:貸出|利用|作業|加工|修理|サービス|料金|工賃|持込)(?:は|が)?無料|^無料。?$|(?:利用料|工賃|料金)(?:は|が|：)?0円',r'無料ではない|無料対象外|有料のみ|無料対応なし|(?:見積|査定|相談)(?:り|もり|は|が)?無料')
     assign('freeEstimate',['fee','fee_scope'],r'(?:見積|査定|相談)(?:り|もり|は|が)?無料|無料(?:見積|査定|相談)',r'(?:見積|査定|相談)(?:料|料金)?有料')
     assign('sameDay',['same_day'],r'(?:当日|即日)(?:予約|対応|利用|仕上げ|受付)?(?:も|は|が)?(?:可|可能)',r'(?:当日|即日)(?:予約|対応|利用|仕上げ|受付)?(?:は|が)?(?:不可|禁止|できない|非対応)')
     assign('sameDayComplete',['same_day','quantities','procedure'],r'当日仕上げ(?:可|可能)|即日仕上げ|当日スピード現像の対象|即日15.{0,8}分|当日完了(?:可|可能)',r'当日(?:仕上げ|完了)(?:は|が)?(?:不可|非対応)|引渡しは後日')
@@ -221,6 +221,9 @@ def search_conditions(s,labels):
     assign('tireUsed',['carry_in','prohibited','eligible_user'],r'中古タイヤ(?:も|の)?(?:持込|取付)(?:可|可能|対応)',r'中古タイヤ(?:の持ち?込み|の取付)?(?:は|が)?(?:不可|非対応)|新品のみ')
     assign('foreignEligibility',['eligible_user','prohibited','procedure'],r'外国人(?:も|の方も)(?:利用|貸出)(?:可|可能)',r'外国人(?:は|が)?(?:利用|貸出)?不可')
     assign('halfFilm',['quantities','fee_scope','eligible_user','carry_in'],r'ハーフサイズ.{0,55}2本分の料金|ハーフサイズ(?:のフィルム)?(?:も|は)?(?:現像可|受付可)',r'ハーフサイズ.{0,15}(?:不可|対象外)')
+    assign('unvaccinated',['eligible_user','prohibited','carry_in'],r'(?:ワクチン|予防接種)(?:の)?(?:未接種|なし).{0,16}(?:も利用可|でも受付可|でも預かり可)',r'(?:接種|ワクチン).{0,35}(?:済みの.{0,15}のみ|証明.{0,15}(?:必要|必須)|証明書.{0,12}必須|提示.{0,10}必要)|(?:未接種|未実施).{0,30}(?:受付不可|預かり不可|お断り)|(?:接種|ワクチン).{0,12}(?:済み|済)[の・、 ]{0,3}(?:ペット|犬猫|犬|猫).{0,7}のみ|所定予防接種未実施.{0,50}不可|毎年の混合ワクチン・ノミダニ予防未実施は不可|毎年混合ワクチン接種、ノミダニ予防済みの犬・猫|接種証明必須')
+    assign('bookingRequired',['reservation','same_day'],r'完全予約制|事前予約(?:制|必須|が必要)|事前に予約が必要|予約必須',r'予約不要|予約なしでも受付可能|事前予約なしで利用可能')
+    assign('catGroom',['eligible_user','carry_in','fee','prohibited'],r'猫(?:の|も)(?:トリミング|美容|シャンプー).{0,12}(?:受付|対象|対応|円)|猫用.{0,18}(?:美容|シャンプー).{0,15}円',r'猫.{0,12}(?:美容|トリミング|シャンプー).{0,12}(?:不可|対象外)|犬のみ')
     return out,evidence
 
 def numeric_limits(s,labels):
@@ -234,9 +237,11 @@ def numeric_limits(s,labels):
             patterns={'toolDays':r'(?:最長|最大)(\d+)日|(?:レンタル期間|予約期間)(?:は|が)?(\d+)日間まで'}
         elif re.search(r'手荷物.*預かり|クローク',lab):
             patterns={'luggageCm':r'3辺(?:合計|計)(?:は|が)?(\d+)cm(?:以内|以下)','luggageKg':r'(\d+)kg(?:以内|以下)'}
+        elif re.search(r'アクセアカフェ|時間貸し個室',lab):
+            patterns={'meetingSeats':r'(?:貸会議室|ミーティングルーム|会議室)\s*[(（]?(\d+)名(?:用)?|最大(\d+)名収容の貸し?会議室'}
         else:continue
         for k,rows in s['services'][lab].items():
-            if k not in ('quantities','prohibited','eligible_user','carry_in','fee_scope','reservation'):continue
+            if k not in ('quantities','prohibited','eligible_user','carry_in','fee_scope','reservation','equipment'):continue
             for r in rows:
                 if r['scope'] not in ('store_specific','store_specific_official_directory','co_located_facility') or r['status'] not in ('確認済み','条件付き'):continue
                 v=normalize(r['value']);q=r.get('qualifier','')

@@ -137,6 +137,24 @@ def scenario_guide(p,ids,expanded,storefile,sources,detail):
             out.append('<h3>'+E(method['title'])+'</h3><p>'+E(method['reason'])+'。'+source_rules(method,rules,sources)+'</p>')
             pe=method.get('price_example')
             if pe:out.append('<p>掲載料金例：'+E(str(pe['yen'])+'円・'+pe['unit']+'。'+pe['formula']+'。'+pe['scope'])+'</p>')
+        # Actual named examples from the same evaluated condition / primary
+        # route. No substitute, unsupported listing, or other region is silently
+        # promoted to a confirmed result.
+        from tools.practical_insights import claim_anchor
+        examples=[]
+        for chain in ('dcm','kohnan'):
+            for wanted in (QUALIFIED,{'condition_excluded'}):
+                hit=next((r for r in results[q].values() if r['chain']==chain and r['status'] in wanted and any(route['kind']=='primary' and route['status']==r['status'] and route.get('rule_ids') for route in r['routes'])),None)
+                if not hit:continue
+                rt=next(v for v in hit['routes'] if v['kind']=='primary' and v['status']==hit['status'] and v.get('rule_ids'))
+                examples.append((hit,rt))
+        if examples:
+            out.append('<h3>この条件の個店判定例</h3><ul>')
+            from tools.build_purpose_analysis import STATUS
+            for hit,rt in examples:
+                sid=hit['store_id'];st=p['stores'][sid]
+                out.append('<li>'+hlink(storefile(sid)+'#'+claim_anchor(q),st['official_name'])+'（'+E(st['prefecture'])+'）：'+E(STATUS[hit['status']])+'。'+source_rules(rt,rules,sources)+'</li>')
+            out.append('</ul><p>判定例であり最寄り・最安・予約確約ではありません。</p>')
         out.append('<p>'+hlink('purpose-'+q+'.html','個別の判定・全対象店舗・根拠')+'</p></section>')
     if 'tire-carry15' in expanded:
         out.append('<section><h2>新品持込・純正15インチ4本の実在公開料金例</h2>'+table_start(['対象店舗','4本の掲載料金','料金範囲・出典']))

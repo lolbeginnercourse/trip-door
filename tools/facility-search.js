@@ -335,7 +335,7 @@ if(typeof module!=='undefined')module.exports=facilitySearch;
 if(typeof document!=='undefined'){
   const input=document.getElementById('facility-query'),output=document.getElementById('facility-results'),status=document.getElementById('facility-count');
   if(input&&output&&status){
-    let entries=[],loaded=false,page=1,filter='all',last=null;const size=20;
+    let entries=[],loaded=false,page=1,filter='all',last=null,guideMap={};const size=20;
     const filters=document.getElementById('facility-result-filter'),prev=document.getElementById('facility-prev'),next=document.getElementById('facility-next'),pageInfo=document.getElementById('facility-page');
     const show=r=>filter==='all'||r.status==='purpose_guide'||(filter==='positive'&&facilitySearch.positive.has(r.status))||(filter==='leads'&&facilitySearch.leads.has(r.status))||(filter==='excluded'&&r.status==='condition_excluded')||(filter==='stores'&&r.status==='store_match');
     function render(){
@@ -349,6 +349,7 @@ if(typeof document!=='undefined'){
         a.href=r.path;a.textContent=r.title+'（'+r.type+'）';badge.textContent=r.statusLabel;li.append(a,document.createTextNode('　'),badge);
         p.textContent=[r.purposeTitle&&r.type==='店舗'?'利用目的：'+r.purposeTitle:'',r.reason,r.queryExtra?.length?'追加条件未検証：'+r.queryExtra.join('・'):'',r.selectionReason?'選定理由：'+r.selectionReason:'',r.summary].filter(Boolean).join('。');li.append(p);
         if(r.purposePath){const l=document.createElement('a');l.href=r.purposePath;l.textContent='目的別の根拠・条件を見る';li.append(l);}
+        const g=guideMap[String(r.path||'').split('#')[0]]||guideMap[String(r.purposePath||'').split('#')[0]];if(g){const a=document.createElement('a');a.href=g.target;a.textContent='条件比較：'+g.title;li.append(document.createElement('br'),a);}
         output.append(li);
       }
       if(prev&&next&&pageInfo){prev.disabled=page<=1;next.disabled=page>=pages;pageInfo.textContent=hits.length?page+' / '+pages:'0 / 0';}
@@ -359,6 +360,7 @@ if(typeof document!=='undefined'){
     filters?.addEventListener('change',()=>{filter=filters.value;page=1;render();});
     prev?.addEventListener('click',()=>{if(page>1){page--;render();}});next?.addEventListener('click',()=>{page++;render();});
     const query=new URLSearchParams(location.hash.slice(1)).get('q')||new URLSearchParams(location.search).get('q');if(query)input.value=query;
+    fetch('data/quality-guide-map.json').then(r=>r.ok?r.json():{}).then(g=>{guideMap=g;if(loaded)render()}).catch(()=>{});
     fetch('data/facility-search-index.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(r=>{entries=r;loaded=true;run();}).catch(()=>status.textContent='検索データ取得失敗。下の静的一覧を利用してください。');
   }
 }

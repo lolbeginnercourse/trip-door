@@ -52,7 +52,8 @@ def page_modified_date(path):
     if path.startswith(('expansion100-','legacy-common-')) or path=='facility-expansion-100.html':return '2026-12-28'
     # Date of the substantive editorial/generator revision, not evidence freshness
     # or the time a build happens. Historical/other pages keep their original dates.
-    if path.startswith(('store-','purpose-','expansion-store-','expansion-chain-')) or path in {'index.html','facility-search.html','method-current.html',HUB,practical.HUB,practical.HOURS,'facility-expansion-review.html'}:
+    if path.startswith(('store-','purpose-')) or path in {'index.html','facility-search.html','method-current.html',HUB}:return '2026-12-28'
+    if path.startswith(('expansion-store-','expansion-chain-')) or path in {practical.HUB,practical.HOURS,'facility-expansion-review.html'}:
         return '2026-12-27'
     return None
 def head(body,name,desc=None,structured=None,archive=False):
@@ -217,8 +218,8 @@ def configure_public_contact(out,settings):
     contact=settings.get('correction_contact_url','').strip()
     if not contact:
         return False
-    if not settings.get('contact_verified'):
-        raise ValueError('Public contact not operator-confirmed')
+    if not (settings.get('contact_verified') or settings.get('contact_address_supplied')):
+        raise ValueError('Public contact address not supplied by operator')
     u=urlsplit(contact)
     if not ((u.scheme=='https' and u.hostname and not u.username and not u.password) or
             (u.scheme=='mailto' and re.fullmatch(r'[^@\s?]+@[^@\s?]+',u.path) and not u.query and not u.fragment)):
@@ -227,6 +228,7 @@ def configure_public_contact(out,settings):
         raise ValueError('Informational page is not a contact endpoint')
     link='<a href="'+E(contact)+'">'+(E(u.path) if u.scheme=='mailto' else 'お問い合わせ窓口を開く')+'</a>'
     note=('メールソフトが開きます。開かない場合は上記アドレスをコピーしてください。' if u.scheme=='mailto' else '外部のお問い合わせ窓口へ移動します。')
+    if not settings.get('contact_verified'):note+=' アドレスは運営者から提示されたものです。受信・返信の動作確認は公開審査前に行います。'
     f=out/'operator.html';body=f.read_text()
     body=body.replace('サイト内お問い合わせフォーム（準備中）','訂正・お問い合わせ窓口')
     body=body.replace('現在、受付窓口を準備しています。','受付先は下記の窓口です。')
@@ -306,6 +308,14 @@ def publication_release(out,manifest,settings):
         raise ValueError('Approve foundations and reviewed candidate pages only')
     if any(not (out/path).is_file() for path in approved):
         raise ValueError('Approved page missing')
+    verification=settings.get('contact_delivery_verification')
+    if not isinstance(verification,dict) or verification.get('address')!=settings['correction_contact_url'] or verification.get('status')!='confirmed_received' or not verification.get('verified_on'):
+        raise ValueError('Delivery confirmation required for public correction contact')
+    from tools.release_transition import require_migration_review
+    require_migration_review(manifest['migration_plan'],approved,settings.get('migration_review'))
+    missing_old=[p for p in manifest['migration_plan']['baseline']['paths'] if not (out/p).is_file()]
+    if missing_old:raise ValueError('Existing production URLs must remain reachable: '+str(missing_old[:10]))
+
     if u.scheme=='https' and u.hostname==urlsplit(DOMAIN).hostname:
         path=unquote(u.path.lstrip('/')) or 'index.html'
         if path not in approved or not (out/path).is_file():
@@ -404,6 +414,8 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
                 key=(row['chain'],row['service_id'],field,norm)
                 legacy_fact_coverage[key].add(sid)
                 legacy_unique[sid].append((key,row,v))
+    from tools.near_review import LEGACY_NEAR,legacy_material_sort,harbor_focus
+    near_review_records={}
     legacy_quality_stats=Counter()
     local_comparisons=LegacyComparisons(matrices,stores)
     from tools.decision_quality import LABELS
@@ -510,10 +522,12 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
         # shared service policies. Rarity refers to documentation, not service
         # exclusivity or a claim of nationwide coverage.
         selected_local=[];seen_local=set()
-        for key,row,v in sorted(legacy_unique[i],key=lambda z:(len(legacy_fact_coverage[z[0]]),z[0][2] not in ('fee','carry_in','eligible_user','reservation','prohibited','quantities'),len(z[2]['value']))):
+        for key,row,v in sorted(legacy_unique[i],key=lambda z:(len(legacy_fact_coverage[z[0]]),legacy_material_sort(*z) if i in LEGACY_NEAR else (z[0][2] not in ('fee','carry_in','eligible_user','reservation','prohibited','quantities'),len(z[2]['value'])))):
             if len(legacy_fact_coverage[key])!=1 or key[:3] in seen_local:continue
             seen_local.add(key[:3]);selected_local.append((key,row,v))
         stable_local=[z for z in selected_local if not re.search(r'(?:202[67]年\d{1,2}月|202[67]/\d{1,2}/\d{1,2}).{0,30}(?:講座|教室|講習|開催|告知|価格)|講座.{0,30}202[67]年|2027年1月',z[2]['value'])]
+        if i in LEGACY_NEAR:
+            near_review_records[storefile(i)]={'peer':storefile(LEGACY_NEAR[i]),'visible_facts':[{'service':key[1],'field':key[2],'value':v['value'],'source_url':v.get('source_url'),'checked_jst':v.get('checked_jst')} for key,row,v in selected_local[:3]],'review':'material source examples prioritized; no claim of exclusivity'}
         if selected_local:
             legacy_quality_stats['stores_with_unique_local_conditions']+=1
             out_html.append('<section><h2>この店舗の個別条件から選ぶ</h2><p>同チェーンの選定店舗の個店根拠を照合し、当店の記載が異なる具体的な条件を抜粋しています。表記の差をサービス独占とは扱いません。</p><ul>')
@@ -522,6 +536,8 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
                 out_html.append('<li><strong>'+E(label+'・'+field_labels[field])+'</strong>：'+E(v['value'])+' '+ ' / '.join(fact_annotations(row,[v]))+'｜<a href="#'+E(practical.field_anchor(svc,field))+'">個店根拠の詳細</a></li>')
             out_html.append('</ul></section>')
             legacy_quality_stats['visible_unique_examples']+=min(3,len(selected_local))
+        harbor=harbor_focus(i,matrices,source_by_id)
+        if harbor:out_html.insert(3,harbor)
         focused_local=dcm_focus(i,matrices,source_by_id)
         if focused_local:
             out_html.insert(3,focused_local);legacy_quality_stats['dcm_focused_pages']+=1
@@ -626,6 +642,7 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
             labs=list(dict.fromkeys(sdata[i]['listings'].get(k[1],{}).get('label',lq_label(k[1])) for k,row,v in selected_local[:3]))
             if labs:
                 precise_title=st['official_name']+'｜'+'・'.join(labs[:2])+'の個店条件と比較'
+                if i=='kohnan:89':precise_title=st['official_name']+'｜猫の宿泊上限と犬30kg以上の相談条件'
                 original=close(out_html)
                 original=re.sub(r'<title>.*?</title>','<title>'+E(precise_title)+'｜できること百科</title>',original,count=1,flags=re.S)
                 original=re.sub(r'<h1>.*?</h1>','<h1>'+E(precise_title)+'</h1>',original,count=1,flags=re.S)
@@ -878,6 +895,27 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
             write(out,n,body)
     from tools.quality_consolidation import apply as consolidate_quality
     candidate_pages,quality_mapping,quality_stats,quality_guides=consolidate_quality(out,candidate_pages,p,detail,matrices,stores,sdata,source_by_id,fact_annotations,storefile,page,close,head,write,include_expansion100)
+    # Related comparisons are discoverable in both search cohorts. Keep the
+    # underlying store and purpose links intact, add the primary guide route.
+    guide_map={k:{'target':v[0],'title':v[1]} for k,v in quality_mapping.items()}
+    write(out,'data/quality-guide-map.json',json.dumps(guide_map,ensure_ascii=False,separators=(',',':')))
+    if include_expansion100:
+        from tools.search_compact import compact_config
+        cfg=json.loads((out/'data/expansion100-search.json').read_text())
+        cfg['guideMap']=guide_map
+        write(out,'data/expansion100-search.json',json.dumps(cfg,ensure_ascii=False,separators=(',',':')))
+        write(out,'data/expansion100-search-compact.json',json.dumps(compact_config(cfg),ensure_ascii=False,separators=(',',':')))
+        # Same query executes both engines. Cohort results are never merged into
+        # a single denominator or a common 'confirmed' ranking.
+        expanded=(out/'facility-expansion-100.html').read_text()
+        form=re.search(r'<section id="expansion100-search">.*?</section>',expanded,re.S)
+        if not form:raise ValueError('Expansion search form missing')
+        panel=form[0].replace('<h2>地域・目的から探す</h2>','<h2>追加100ブランド・3,788選定拠点の検索結果</h2><p>上のDCM・コーナン検索と同じ入力で、別の調査範囲を検索します。件数は合算しません。個別の地域・目的絞り込みも利用できます。</p>',1)
+        panel+='<script src="expansion100-search.js" defer></script>'
+        search_page=out/'facility-search.html';body=search_page.read_text()
+        body=body.replace('<section id="store-tree">',panel+'<section id="store-tree">',1)
+        body=body.replace('<h1>店舗・利用目的検索</h1>','<h1>店舗・利用目的検索</h1><p>DCM・コーナン157店と追加100ブランド3,788選定拠点を同じ質問で検索します。別調査のため結果は別々に表示します。追加7社は店舗一覧から選択できます。</p><h2>DCM・コーナンの条件判定</h2>',1)
+        write(out,'facility-search.html',body)
     for f in out.rglob('*.html'):
         rel=f.relative_to(out)
         prefix='../'*max(0,len(rel.parts)-1)
@@ -906,6 +944,7 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     manifest['quality_consolidations']={k:{'target':v[0],'title':v[1]} for k,v in quality_mapping.items()}
     manifest['quality_comparison_guides']=quality_guides
     manifest['quality_comparison_stats']=quality_stats
+    manifest['near_threshold_review']=near_review_records
     manifest['legacy_shared_stats']=dict(legacy_pool.stats)
     manifest['legacy_quality_stats']=dict(legacy_quality_stats)
     manifest['legacy_similarity_review_holds']={storefile(k):v for k,v in lq.REVIEW_HOLD.items()}
@@ -920,6 +959,19 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     if expansion_stats is not None:manifest['expansion_research_stats']=expansion_stats
     if expansion100_stats is not None:manifest['expansion100_research_stats']=expansion100_stats
     manifest['source_rights_inventory']=rights_inventory(out)
+    from tools.release_transition import migration_plan
+    manifest['migration_plan']=migration_plan(set(manifest['candidate_pages'])|RELEASE_FOUNDATIONS,manifest['quality_consolidations'],manifest['legacy_similarity_review_holds'],out)
+    manifest['post_release_verification_plan']={
+        'status':'pending_publication',
+        'technical':'tools/check_public_readiness.py checks exact approved sitemap, HTTP, canonical and robots; UA simulation only',
+        'search_console':'submit approved sitemap; inspect representative old retained and new guides, record indexed/snippet eligibility and actual Googlebot fetch',
+        'bing':'verify sitemap/index coverage and AI Performance citations by URL and prompt when available',
+        'oai':'verify actual OAI-SearchBot request logs/IP allow rules; run citation tests for exact condition questions',
+        'citation_evaluation':'compare returned citation URL, source scope, conditions, freshness and whether answer is supported; never count a local UA test as citation',
+        'review_period':'recheck after release and after search engine processing; do not promise ranking or inclusion'
+    }
+    manifest['blocked_by'] += ['既存サイトマップとの差分・撤回URLごとの移行判断待ち']
+    if not settings.get('contact_verified'):manifest['blocked_by'] += ['訂正メールの受信確認待ち']
     return publication_release(out,manifest,settings)
 
 class LinkCheck(HTMLParser):
