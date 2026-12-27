@@ -73,6 +73,25 @@ class ExpansionResearchTests(unittest.TestCase):
     self.assertIn(6710,[p['yen'] for p in x['services']['poster_print']['price_examples']])
   for x in self.stores.values():
    if x['chain_key']=='petemo':self.assertNotEqual(x['fields']['contact']['status'],'根拠不足')
+ def test_provider_specific_hotel_and_shinjuku_studio(self):
+  a=self.stores['cainz:map-asaka']['services']['pet_hotel']
+  self.assertIn('休止中',a['conditions']['same_day']['value'])
+  self.assertNotEqual(a['listing']['status'],'利用不可')
+  for k,n in [('map-tomiya',4500),('map-shingu',3000),('map-lect',3000)]:
+   z=self.stores['cainz:'+k]['services']['pet_hotel']
+   self.assertIn(n,[p['yen'] for p in z['price_examples'] if p['scope']=='store_specific'])
+   self.assertEqual(z['conditions']['service_hours']['value'],'ホテル受付10:00〜18:00（営業日）')
+   self.assertEqual(z['conditions']['same_day']['status'],'根拠不足')
+  x=self.stores['kitamura:shinjuku']['services']
+  self.assertIn(3800,[p['yen'] for p in x['self_photo_studio']['price_examples']])
+  self.assertIn('30日',x['self_photo_studio']['conditions']['delivery']['value'])
+  self.assertIn('ペット同伴不可',x['self_photo_studio']['conditions']['prohibited']['value'])
+  self.assertIn('14日',x['other_sh_reversal']['conditions']['same_day']['value'])
+  self.assertIn('40人',x['photo_gallery']['conditions']['quantities']['value'])
+  k=self.stores['kinkos:n001']['services']['other_7b943c27aebf']
+  self.assertIn('図面の宅配受付',k['label'])
+  self.assertIn('見積り',k['conditions']['fee']['value'])
+  self.assertEqual(self.stores['kinkos:n003']['services']['other_fb0e47d43c0e']['conditions']['fee_scope']['scope'],'provider_policy_not_store_confirmed')
  def test_empty_gap_csv(self):
   from tools.expansion_gap_triage import write_csv,CSV_FIELDS
   import csv
