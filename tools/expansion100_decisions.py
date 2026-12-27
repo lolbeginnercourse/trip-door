@@ -145,6 +145,41 @@ SCENARIOS={
  'buyer-id':('used','買取依頼の本人確認書類',r'中古買取|買取と店頭販売',('carry_in','eligible_user','procedure'),r'本人確認書類を用意|本人確認書類を持参',r'本人確認書類がない場合.{0,5}不可'),
  'print-poster':('print','ポスター印刷の受付',r'大判.*(?:印刷|出力|コピー)|ポスター印刷',('fee','equipment','procedure'),r'ポスター(?:印刷|出力)(?!不可|非対応)',r'ポスター(?:印刷|出力)(?:不可|非対応)'),
 }
+
+# Additional exact questions grounded in existing individual records.
+# Qualifiers and source references remain attached to each observation.
+SCENARIOS.update({
+ 'shoe-heel-time':('shoe','女性用特殊かかと補修の時間・料金目安',r'靴.*修理|靴・鞄修理',('fee','same_day'),r'レディース特殊.{0,12}かかと補修',r'かかと補修.{0,12}不可'),
+ 'shoe-brandstone':('shoe','ブランドストーンのソール交換の持込相談',r'靴.*修理|靴・鞄修理',('reservation','prohibited'),r'ブランドストーンのソール修理は事前予約なし',r'ブランドストーンのソール交換.{0,40}修理不可の場合'),
+ 'shoe-safe-walk':('shoe','セーフウォーキング両足の料金・時間',r'靴.*修理|靴・鞄修理',('fee','quantities'),r'セーフウォーキング両足',r'セーフウォーキング.{0,10}不可'),
+ 'bag-zipper':('bag','バッグの持ち手・ファスナー交換の料金例',r'^バッグ修理$',('fee',),r'持ち手交換.{0,20}円.{0,12}ファスナー交換',r'ファスナー交換不可'),
+ 'bag-dropoff':('bag','バッグを預ける際の持参・引渡し条件',r'^バッグ修理$',('carry_in','same_day','prohibited'),r'バッグを店頭へ持参し預ける|予約なし持込受付可.{0,20}引渡しは後日|バッグの中身等.{0,25}取り除く',r'持込受付不可'),
+ 'umbrella-parts':('bag','傘の骨・露先・骨関節の補修料金例',r'^傘の修理$',('fee','carry_in'),r'露先・ハトメ|骨が折れたり曲がった傘',r'傘.{0,10}修理不可'),
+ 'copy-own-paper':('copy','自分の用紙でセルフコピーできる条件',r'^セルフコピー$',('carry_in','purchase_condition','prohibited'),r'持込用紙出力可|適合用紙を自身で用意',r'インクジェット専用用紙不可'),
+ 'copy-walk-in':('copy','予約なしでセルフコピーできるか',r'^セルフコピー$',('reservation',),r'来店予約不要',r'完全予約制|来店予約必須'),
+ 'pc-beginner-demo':('pc-display','PCゲーム初心者の実機試用',r'^ゲーミングPC実機展示$',('eligible_user',),r'PCゲーム初心者も対象.{0,70}実機を試用',r'初心者.{0,12}対象外'),
+ 'clinic-appointment':('pet-clinic','一般診察の予約方式・当日予約',r'動物病院|動物クリニック',('reservation','same_day'),r'一般診察は来院順で予約不要|一般診療・ワクチンは予約なし',r'予約診療のみ|平日は当日予約のみ|完全予約制'),
+ 'clinic-carrier':('pet-clinic','猫を受診させる際のキャリー条件',r'動物病院|動物クリニック',('carry_in','prohibited'),r'猫.{0,20}(?:キャリー|キャリーバッグ|洗濯ネット)',r'猫.{0,15}診療対象外'),
+ 'fab-kit-cutoff':('fabrication','体験キットの当日参加とWeb予約締切',r'^Fab体験キット$',('eligible_user','same_day','procedure'),r'空き枠次第で当日参加も可|空き枠がある場合電話・店頭にて受付|開始2時間前までWeb予約',r'当日参加不可'),
+ 'tire-storage-only':('tire','交換作業なしでタイヤ保管だけを依頼できるか',r'^タイヤ保管$',('carry_in','prohibited'),r'保管のみ(?:も|は)(?:受付可|可能)',r'持参だけの保管申込は対象外|作業を伴わないタイヤ保管のみの受付は行わない'),
+ 'tire-storage-own':('tire','購入店舗とタイヤ保管の受付条件',r'^タイヤ保管$',('carry_in','purchase_condition'),r'他店購入タイヤ.{0,12}(?:受付可|対応可)',r'当店購入者限定|当店でタイヤを購入した顧客に限定'),
+ 'tire-storage-pickup':('tire','タイヤの返却場所と自宅配送',r'^タイヤ保管$',('delivery',),r'自宅.{0,12}配送可能',r'自宅等.{0,25}配送(?:は)?不可'),
+ 'tire-storage-new':('tire','新規タイヤ預け入れ時の予約',r'^タイヤ保管$',('reservation','same_day'),r'新規タイヤ預け入れは事前予約不要|新規タイヤの即日店頭預け入れ可能',r'新規.{0,15}事前予約必須'),
+ 'groom-age-limit':('pet-groom','犬の大きさによるトリミング年齢上限',r'^トリミング$',('eligible_user',),r'年齢上限は大型犬9歳、中型犬10歳、小型犬12歳',r'高齢犬.{0,12}受付不可'),
+ 'groom-booking':('pet-groom','トリミングの事前予約方式',r'^トリミング$',('reservation',),r'予約不要',r'完全予約制|事前予約必須'),
+ 'hotel-check-in':('pet-hotel','チェックインから24時間を1泊と数える条件',r'^ペットホテル$',('service_hours','quantities'),r'チェックインから24時間を1泊として計算',r'24時間.{0,12}1泊の対象外'),
+ 'hotel-webcam':('pet-hotel','宿泊室のWebカメラ',r'^ペットホテル$',('equipment','procedure'),r'全室ウェブカメラ|宿泊室のWebカメラ視聴用ID',r'カメラ.{0,15}利用不可'),
+ 'event-owned-setup':('event','依頼者が所有する機材の設置を頼めるか',r'イベント.*設営',('carry_in','prohibited'),r'依頼者所有の機材の設置.{0,12}対応可',r'依頼者所有の機材の設置作業は原則引受対象外'),
+ 'event-individual':('event','個人の行事・レンタル依頼',r'イベント.*(?:相談|設営|レンタル)',('eligible_user',),r'個人も利用可|一般個人・企業・団体.{0,30}相談対応',r'法人のみ|個人.{0,8}利用不可'),
+ 'event-initial-id':('event','初回レンタル時の本人確認・支払い',r'イベント.*(?:設営|レンタル)',('eligible_user',),r'初回貸出前に身分証提示・現金払いが基本',r'本人確認不要'),
+ 'event-return-counter':('event','貸出・返却を行う商品センター',r'イベント.*レンタル',('delivery','prohibited'),r'店頭貸出・返却希望時は仙台商品センター',r'来店貸出・返却は営業センターではなく別所在地'),
+ 'event-consult-free':('event','イベント相談と見積りの費用',r'イベント相談・見積',('fee',),r'相談・見積・カタログ発送無料',r'相談.{0,12}有料'),
+ 'luggage-delivery-booking':('luggage-delivery','当日手荷物配送の事前予約',r'^当日手荷物配送$',('reservation',),r'当日手荷物配送は事前予約なしで申し込み可能',r'事前予約必須'),
+ 'luggage-delivery-cutoff':('luggage-delivery','発送締切に間に合った場合の当日配送',r'^当日手荷物配送$',('same_day',),r'当日発送締切までの受付で同日配送',r'当日配送不可'),
+ 'leather-care-free':('leather-care','対象革製品の基本ケアにかかる費用',r'^革製品のお手入れ$',('fee',),r'基本のお手入れ無料',r'基本のお手入れ有料'),
+ 'leather-care-booking':('leather-care','革製品の基本ケアの予約と持参条件',r'^革製品のお手入れ$',('reservation','carry_in'),r'基本のお手入れは予約不要|対象の土屋鞄大人向け皮革製品を店舗スタッフへ持参',r'完全予約制'),
+})
+
 # Outputs may be multiple evidence rows for the same branch. A contrary row
 # does not become a universal "no": it may have a narrower scope/plan.
 def decisions(store,tm):

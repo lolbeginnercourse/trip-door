@@ -539,7 +539,11 @@ def generate(out,head,write):
     # All target anchors are now available, including stores in later brands.
     for sid in sorted(independent):
         s=lookup[sid];path=store_path(s)
-        pages[path]=pages[path].replace('<!--analysis:'+sid+'-->',analysis.store_markup(s,targets,refs))
+        from tools.expansion100_focus import focus,brand_comparison
+        focused,n=focus(s,lookup,targets,refs)
+        if n:
+            analysis.stats['focused_comparison_pages']+=1;analysis.stats['focused_comparison_axes']+=n
+        pages[path]=pages[path].replace('<!--analysis:'+sid+'-->',focused+analysis.store_markup(s,targets,refs))
     for path,body in list(pages.items()):
         if '<!--profile:' in body:
             pages[path]=re.sub(r'<!--profile:([a-f0-9]+)-->',lambda m:parity.compact_markup(lookup[m[1]],targets),body)
@@ -547,7 +551,9 @@ def generate(out,head,write):
     # Add genuinely comparable monetary groups to the applicable brand pages.
     for bid in by:
         path=slug(bid)
-        addition=parity.brand_reference_markup(bid,targets)+analysis.brand_markup(bid,targets,refs)
+        focused_brand,brand_axes=brand_comparison(bid,lookup,targets,refs)
+        analysis.stats['focused_brand_axes']+=brand_axes
+        addition=focused_brand+parity.brand_reference_markup(bid,targets)+analysis.brand_markup(bid,targets,refs)
         if addition:pages[path]=pages[path].replace('</main>',addition+'</main>',1)
         groups=[g for g in analysis.price_groups if g[0]==bid]
         if groups:
@@ -614,7 +620,7 @@ def generate(out,head,write):
         for s,obj in sorted(confirmed,key=lambda q:locorder(q[0])):regions[area(s['address'])[0] or '所在地別'].append((s,obj))
         part.append('<h2>都道府県別の店舗・窓口</h2>')
         for pre,locs in regions.items():
-            part.append(f'<details><summary>{E(pre)}（{len(locs)}拠点）</summary><ul>'+''.join(f'<li><a href="{E(targets[s["id"]].split("#")[0]+"#"+slug_label(s,obj["labels"][0]))}">{E(s["brand"])} {E(s["name"])}</a>｜{E(s["address"])}｜{E("・".join(obj["labels"]))}</li>' for s,obj in locs)+'</ul></details>')
+            part.append(f'<details><summary>{E(pre)}（{len(locs)}拠点）</summary><ul>'+''.join(f'<li><a href="{E(targets[s["id"]].split("#")[0]+"#"+slug_label(s,obj["labels"][0]))}">{E(s["brand"])} {E(s["name"])}</a>｜{E(area(s["address"])[1] if k in ("shoe","bag") else s["address"])}｜{E("・".join(obj["labels"]))}</li>' for s,obj in locs)+'</ul></details>')
         if leads:
             part.append('<details><summary>施設案内に対象サービスの記載がある候補（個店条件の確定とは別）</summary><ul>'+''.join(f'<li><a href="{E(targets[s["id"]])}">{E(s["brand"])} {E(s["name"])}</a>｜{E(s["address"])}</li>' for s,obj in leads)+'</ul></details>')
         finish(p,title+'が利用できる店舗・窓口の比較',part,f'{title}について、{len(brands_counter)}ブランド、選定{len(confirmed)}拠点の個店の利用条件・根拠・地域別の候補を比較。')

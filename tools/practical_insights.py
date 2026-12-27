@@ -200,6 +200,19 @@ def decorate_store_claims(body,sid,p,rows,questions,source_by_id):
         needle=re.compile(r'(<li id="'+re.escape(E(claim_anchor(q)))+r'"><a[^>]+>[^<]*</a>：'+re.escape(E(STATUS[r['status']]))+r')')
         body,n=needle.subn(lambda m:m[0]+rule_link,body,count=1)
         if n!=1:raise ValueError('Claim state mismatch '+sid+' '+q)
+    # The exact full service fact is already in its cited service section.
+    # Keep all link destinations, claim IDs and statuses; replace repeating
+    # long link labels by a short citation label on later appearances.
+    seen_service=set()
+    def compact_service(match):
+        u,label=match.group(1),match.group(2)
+        if label.startswith('個店条件（掲載・提供主体・受付の確認範囲）'):
+            return '<a href="'+u+'">個店根拠</a>'
+        if u in seen_service:
+            return '<a href="'+u+'">個店根拠</a>'
+        seen_service.add(u)
+        return match[0]
+    body=re.sub(r'<a href="([^"]+--[^"]+)">(個店条件[^<]*)</a>',compact_service,body)
     notshown=[];unresolved_anchors=[]
     for q in [*sc,*questions]:
         if q in seen:continue

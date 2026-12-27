@@ -118,7 +118,7 @@ def compact_method_lists(section,stores):
         if int(m[2])<12:return m[0]
         items=re.findall(r'<li>.*?</li>',m[4],re.S)
         if not items:return m[0]
-        new=[];seen=set()
+        new=[];seen=set();grouped=defaultdict(list)
         for item in items:
             # Never remove or break an existing named anchor.
             if re.search(r'\bid=',item):new.append(item);continue
@@ -136,10 +136,12 @@ def compact_method_lists(section,stores):
             specific=detail.startswith('個店条件：') and len(detail)>15
             if specific and detail not in seen:
                 seen.add(detail);new.append(item);continue
-            link='<a href="facility-purpose-store-matrix.html#'+E(sid)+'">'+E(st['official_name'])+'</a>（'+E(st['prefecture']+' '+st['municipality'])+'）：'+status+'。'
-            if service:link+=' <a href="'+E(service[1])+'">個店根拠</a>'
-            new.append('<li>'+link+'</li>')
+            link='<a href="facility-purpose-store-matrix.html#'+E(sid)+'">'+E(st['official_name'])+'</a>（'+E(st['municipality'])+'）'
+            if service:link+=' <a href="'+E(service[1])+'">根拠</a>'
+            grouped[(st['prefecture'],status)].append(link)
             stats['compacted_rows']+=1
+        for (pre,status),ls in sorted(grouped.items()):
+            new.append('<li><strong>'+E(pre)+'・'+E(status)+'</strong>：'+' ／ '.join(ls)+'</li>')
         stats['compacted_method_lists']+=1
         return m[1]+m[2]+'店の判定・個店根拠'+m[3]+''.join(new)+m[5]
     return pattern.sub(transform,section),stats

@@ -16,6 +16,7 @@ from tools import practical_insights as practical
 from tools.store_selection import legacy_reasons,reason_markup,directory_item
 from tools.legacy_shared import LegacyShared
 from tools import legacy_quality as lq
+from tools.decision_quality import LegacyComparisons, contrast, dcm_focus
 
 ROOT=Path(__file__).resolve().parents[1]
 DOMAIN='https://mainitiworakunisuru.com/'
@@ -403,6 +404,9 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
                 legacy_fact_coverage[key].add(sid)
                 legacy_unique[sid].append((key,row,v))
     legacy_quality_stats=Counter()
+    local_comparisons=LegacyComparisons(matrices,stores)
+    from tools.decision_quality import LABELS
+    def lq_label(svc):return LABELS.get(svc,{'pet_temporary_care':'ペット一時預かり'}.get(svc,svc))
 
     def fact_annotations(row,items):
         annotations=[]
@@ -517,6 +521,14 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
                 out_html.append('<li><strong>'+E(label+'・'+field_labels[field])+'</strong>：'+E(v['value'])+' '+ ' / '.join(fact_annotations(row,[v]))+'｜<a href="#'+E(practical.field_anchor(svc,field))+'">個店根拠の詳細</a></li>')
             out_html.append('</ul></section>')
             legacy_quality_stats['visible_unique_examples']+=min(3,len(selected_local))
+        focused_local=dcm_focus(i,matrices,source_by_id)
+        if focused_local:
+            out_html.insert(3,focused_local);legacy_quality_stats['dcm_focused_pages']+=1
+        local_html,n_local=local_comparisons.markup(i,storefile,source_by_id)
+        if n_local:
+            out_html.insert(4,local_html)
+            legacy_quality_stats['new_local_comparison_rows']+=n_local
+            legacy_quality_stats['new_local_comparison_pages']+=1
         out_html.append(lq.pit_table(p,source_by_id,storefile,i))
         out_html.append(lq.port_table(detail,matrices,stores,source_by_id,storefile,i))
         # Surface store-specific factual distinctions rather than repeated listing prose.
@@ -538,6 +550,7 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
               for sid,label,field,v in proof)+'</ul><p>公開資料から整理した個店条件。ほかのサービスや店舗への適用、現在の受付・総額を保証しません。</p>')
         # Keep basic historical store context once; old service anchors now lead to the canonical evidence list.
         context=re.sub(r'<details\b[^>]*>.*?</details>','',c[i],flags=re.S)
+        context=re.sub(r'／未確認 [0-9]+（掲載対象[0-9]+欄、対象外[0-9]+欄）','',context)
         out_html.append(context)
         # List every known condition and every unresolved field. Chain rules are never individual facts.
         coverage_row=coverage['by_store'][i]
@@ -555,6 +568,13 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
                     shared=legacy_pool.target(row,field,fact,items)
                     if shared:
                         pooled_links[shared].add(field_labels[field]);continue
+                    local_shared=legacy_pool.local_target(row,field,fact,items)
+                    if local_shared:
+                        field_id=''
+                        if not anchored:
+                            field_id=' id="'+E(practical.field_anchor(svc,field))+'"';anchored=True
+                        out_html.append('<li'+field_id+'>'+E(field_labels[field])+'：<a href="'+E('#'.join(local_shared))+'">同一条件文・当店の個別出典</a> '+ ' / '.join(dict.fromkeys(fact_annotations(row,items)))+'</li>')
+                        continue
                     annotations=fact_annotations(row,items)
                     field_id=''
                     if not anchored and any(v['scope'] in DETAIL_SCOPES for v in items):
@@ -602,7 +622,7 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
             dest,why=lq.REVIEW_HOLD[i]
             out_html.append('<section><h2>条件が近い店舗との比較</h2><p>根拠が重なる店舗は一つの条件比較に整理しています。<a href="'+E(dest)+'">'+E(why)+'</a>。個店の資料と適用範囲はこのページと店舗別データを参照できます。</p></section>')
         if selected_local:
-            labs=list(dict.fromkeys(sdata[i]['listings'].get(k[1],{}).get('label',k[1]) for k,row,v in selected_local[:3]))
+            labs=list(dict.fromkeys(sdata[i]['listings'].get(k[1],{}).get('label',lq_label(k[1])) for k,row,v in selected_local[:3]))
             if labs:
                 precise_title=st['official_name']+'｜'+'・'.join(labs[:2])+'の個店条件と比較'
                 original=close(out_html)
@@ -677,6 +697,13 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
             for r in sorted(detail['tire_price_examples'],key=lambda r:r['yen']):
                 content.append('<li><a href="'+storefile(r['store_id'])+'">'+E(stores[r['store_id']]['official_name'])+'</a>：'+E(f'{r["yen"]:,}円')+'。<a href="'+E(stores[r['store_id']]['source_url'])+'">公式店舗・個店根拠は店舗ページ</a></li>')
             content.append('</ul>')
+        contrast_html,contrast_n=contrast(i,p,storefile,source_by_id)
+        if contrast_n:
+            content.insert(2,contrast_html)
+            legacy_quality_stats['new_purpose_contrasts']+=1
+        if i in ('laser-own-self','laser-staff'):
+            from tools.decision_quality import laser_answer
+            content.insert(2,laser_answer(i,p,source_by_id))
         if i=='drill-2n':
             content.insert(2,lq.duration_table(p,source_by_id,storefile))
         if i=='drill-4n':
