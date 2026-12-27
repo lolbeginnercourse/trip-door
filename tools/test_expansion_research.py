@@ -30,6 +30,18 @@ class ExpansionResearchTests(unittest.TestCase):
    t=self.stores['kitamura:'+k]['services']
    self.assertEqual(t['portrait_studio']['listing']['status'],'掲載確認')
   self.assertIn('モールディング背景なし',self.stores['kitamura:4994']['services']['self_photo_studio']['conditions']['equipment']['value'])
+ def test_space_hands_and_petemo_local_conditions(self):
+  s=self.stores['cainz:map-urawa']['services']
+  self.assertIn('最大4時間',s['diy_space_rental']['conditions']['quantities']['value'])
+  self.assertIn('他店購入',s['diy_space_rental']['conditions']['carry_in']['value'])
+  self.assertIn('免税対象商品',s['other_4af6c463a258']['conditions']['prohibited']['value'])
+  self.assertNotIn('diy_space_rental',self.stores['cainz:normal']['services'])
+  a=self.stores['hands:map-shinjuku']['services']['seal_order']['price_examples']
+  b=self.stores['hands:map-hakata']['services']['seal_order']['price_examples']
+  self.assertEqual([x['yen'] for x in a],[3300,550])
+  self.assertEqual([x['yen'] for x in b],[2200,220])
+  self.assertIn('4名',self.stores['petemo:takamatsu']['services']['dog_run']['conditions']['quantities']['value'])
+  self.assertIn('1時間',self.stores['petemo:hiroshima']['services']['dog_run_outdoor']['conditions']['quantities']['value'])
  def test_nonoffering_and_scope(self):
   self.assertEqual(self.stores['minit:normal']['services']['shoe_waterproof']['listing']['status'],'利用不可')
   s=self.stores['minit:2007']
