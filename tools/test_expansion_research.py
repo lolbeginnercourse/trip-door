@@ -92,6 +92,29 @@ class ExpansionResearchTests(unittest.TestCase):
   self.assertIn('図面の宅配受付',k['label'])
   self.assertIn('見積り',k['conditions']['fee']['value'])
   self.assertEqual(self.stores['kinkos:n003']['services']['other_fb0e47d43c0e']['conditions']['fee_scope']['scope'],'provider_policy_not_store_confirmed')
+ def test_provider_tariff_and_terms_scope(self):
+  u=self.stores['cainz:map-urawa']['services']
+  self.assertIn('猫のトリミングは現在受付停止',u['pet_grooming']['conditions']['prohibited']['value'])
+  self.assertIn(4200,[p['yen'] for p in u['pet_grooming']['price_examples']])
+  self.assertIn(1200,[p['yen'] for p in u['tool_rental']['price_examples']])
+  y=self.stores['cainz:yoshikawa']['services']
+  self.assertIn(4890,[p['yen'] for p in y['pet_hotel']['price_examples']])
+  self.assertIn('猫のトリミング予約は安全面から電話のみ',y['pet_grooming']['conditions']['reservation']['value'])
+  self.assertIn('2週間未満',y['pet_grooming']['conditions']['prohibited']['value'])
+  self.assertEqual('根拠不足',self.stores['cainz:map-lect']['services']['pet_grooming']['conditions']['service_hours']['status'])
+  m=self.stores['petemo:makuhari']['services']
+  self.assertIn(3300,[p['yen'] for p in m['pet_medical_listing']['price_examples']])
+  self.assertIn('事前電話必須',m['pet_emergency']['conditions']['reservation']['value'])
+  self.assertIn(6380,[p['yen'] for p in m['dog_training_overnight']['price_examples']])
+  h=self.stores['petemo:hinode-shop']['services']['pet_medical_listing']
+  self.assertIn(1045,[p['yen'] for p in h['price_examples']])
+  j=self.stores['magic:kemigawahama']['services']
+  self.assertIn('3か月',j['name_embroidery']['conditions']['delivery']['value'])
+  self.assertIn('余り革返却なし',j['other_492cd62407ab']['conditions']['prohibited']['value'])
+  self.assertEqual(j['onepoint_embroidery']['conditions']['fee']['status'],'根拠不足')
+  k=self.stores['hands:map-shinsaibashi']['services']
+  self.assertIn('予約必須ではない',k['other_c2313c4501f2']['conditions']['reservation']['value'])
+  self.assertIn('保証',k['other_d739a07eea6b']['conditions']['fee_scope']['value'])
  def test_empty_gap_csv(self):
   from tools.expansion_gap_triage import write_csv,CSV_FIELDS
   import csv
