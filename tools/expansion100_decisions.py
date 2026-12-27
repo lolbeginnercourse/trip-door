@@ -27,12 +27,21 @@ SCENARIOS={
  'truck-free':('truck','無料の貸出時間が設定されている',r'トラック',('fee','fee_scope','quantities'),r'無料(?:貸出|利用|で貸|時間|サービス)|(?:分|時間).{0,4}無料',r'無料(?:対象外|ではない)|有料のみ'),
  'truck-member':('truck','会員条件のあるトラック貸出',r'トラック',('eligible_user','purchase_condition'),r'(?:カード|会員).{0,8}(?:限定|のみ|が必要|必須)',r'会員登録不要|非会員(?:も|でも)利用可'),
  'tool-bring':('tool-rental','工具を借りる際の本人確認',r'工具|機械レンタル',('eligible_user','bring_items','procedure','reservation'),r'(?:本人確認|身分証|運転免許証).{0,12}(?:必要|提示|持参|確認)',r'本人確認不要'),
- 'hotel-cat':('pet-hotel','猫の預かりが対象',r'ペットホテル|猫.*ホテル|ペット.*一時預かり',('eligible_user','carry_in'),r'犬[・、と及び/／]猫(?:の預かり|が対象|を預か|の宿泊)|猫(?:の預かり|も対象|も可|を預か)',r'犬(?:のみ|専用|限定)|猫(?:は|が)?(?:不可|対象外|非対応)'),
- 'hotel-cat-night':('pet-hotel','猫の宿泊料金・宿泊対象',r'ペットホテル|猫.*ホテル',('fee','eligible_user','quantities'),r'猫(?:用|の)?.{0,12}(?:1泊|一泊|宿泊)|(?:1泊|一泊).{0,95}猫.{0,12}(?:円|用)|犬[・、]猫の一時預かり・宿泊',r'猫.{0,10}(?:宿泊不可|宿泊対象外)'),
- 'hotel-night':('pet-hotel','宿泊プランがある',r'ペットホテル|犬.*ホテル|猫.*ホテル',('fee','quantities','eligible_user','reservation'),r'(?:1泊|一泊|お泊り|宿泊).{0,14}(?:円|以上|プラン|受付|可能|預か|対応)|宿泊料金',r'日帰り(?:のみ|限定)|宿泊(?:不可|非対応)'),
- 'hotel-sameday':('pet-hotel','当日予約の受付条件',r'ペットホテル|犬.*ホテル|猫.*ホテル',('same_day','reservation'),r'当日予約(?:も|は|が)?(?:可[能。]|受付)',r'当日(?:予約|預かり)(?:は|が)?(?:不可|非対応)|前日までの予約'),
- 'hotel-vaccine':('pet-hotel','予防接種・証明書の条件',r'ペットホテル|犬.*ホテル|猫.*ホテル',('eligible_user','bring_items','prohibited'),r'(?:ワクチン|狂犬病).{0,35}(?:済み|証明書|必要|必須|提示|のみ)',r'(?:ワクチン|狂犬病).{0,15}不要'),
- 'hotel-food':('pet-hotel','普段の食事・フードを持参',r'ペットホテル|犬.*ホテル|猫.*ホテル',('carry_in','bring_items'),r'(?:フード|食事|ごはん).{0,35}(?:持参可|持参を案内|持参ください|持参が必要|持参必須|持ち込み可)',r'(?:フード|食事).{0,10}(?:持参不可|持込不可)'),
+ 'hotel-cat':('pet-hotel','猫の預かりが対象',r'ペットホテル|ドッグホテル|猫.*ホテル|ペット.*一時預かり',('eligible_user','carry_in'),r'犬[・、と及び/／]猫(?:の預かり|が対象|を預か|の宿泊)|猫(?:の預かり|も対象|も可|を預か)',r'犬(?:のみ|専用|限定)|猫(?:の預かり|の宿泊)?(?:は|が)?(?:不可|対象外|非対応)'),
+ 'hotel-cat-night':('pet-hotel','猫の宿泊料金・宿泊対象',r'ペットホテル|ドッグホテル|猫.*ホテル',('fee','eligible_user','quantities','prohibited'),r'猫(?:用|の)?.{0,12}(?:1泊|一泊).{0,14}(?:円|料金|プラン)|(?:1泊|一泊).{0,95}猫.{0,12}(?:円|用)|犬[・、]猫の一時預かり・宿泊',r'猫.{0,10}(?:宿泊不可|宿泊対象外)|大型犬・猫不可'),
+ 'hotel-large-dog':('pet-hotel','大型犬の宿泊・体格条件',r'ペットホテル|ドッグホテル|犬.*ホテル',('eligible_user','prohibited','quantities','fee'),r'大型犬(?:も|の)?(?:宿泊可|預かり可|対象)|(?:1泊|宿泊).{0,85}大型犬.{0,12}円',r'大型犬(?:・猫)?(?:の宿泊)?(?:は|が)?不可|体長\d+cm.{0,35}以上.{0,20}(?:できません|不可)'),
+ 'hotel-age-10':('pet-hotel','10歳の犬を預ける際の年齢条件',r'ペットホテル|ドッグホテル|犬.*ホテル',('eligible_user','prohibited','procedure'),r'原則健康な10歳までの犬|10歳までの健康な犬',r'10歳未満|10歳以上.{0,35}不可|9歳まで|1歳から8歳に限る|10歳以上の高齢犬.{0,40}不可'),
+ 'hotel-new-online':('pet-hotel','初回の予約方法に関する明示条件',r'ペットホテル|ドッグホテル|犬.*ホテル|猫.*ホテル',('reservation','same_day','procedure','eligible_user'),r'初回.{0,12}(?:オンライン|WEB|Web|ネット)予約(?:可|可能)',r'初回.{0,35}(?:電話予約|来店予約)|初回.{0,35}(?:電話|来店).{0,15}予約'),
+ 'hotel-initial-id':('pet-hotel','初回受付時の身分証・同意書',r'ペットホテル|ドッグホテル|犬.*ホテル|猫.*ホテル',('procedure','eligible_user'),r'初回.{0,35}(?:身分証|同意書|規約同意)',r'初回.{0,15}身分証不要'),
+ 'hotel-first-no-trial':('pet-hotel','初回の試し預かり・練習条件',r'ペットホテル|ドッグホテル|犬.*ホテル',('reservation','same_day','procedure','eligible_user'),r'初回.{0,20}(?:練習|試し預かり)不要',r'初回.{0,45}(?:事前練習|一時預かり練習|試し預かり)|初回・久しぶり.{0,35}事前練習'),
+ 'hotel-eight-nights':('pet-hotel','8泊以上の連泊条件',r'ペットホテル|ドッグホテル|犬.*ホテル',('quantities','eligible_user','prohibited','procedure'),r'8泊(?:以上)?(?:も|に)?(?:対応|可能)|8泊.{0,8}円',r'8泊以上.{0,70}(?:受付不可|不可)|最大7泊'),
+ 'hotel-medication':('pet-hotel','宿泊中に投薬が必要な場合',r'ペットホテル|ドッグホテル|犬.*ホテル|猫.*ホテル',('eligible_user','carry_in','prohibited','procedure'),r'投薬が必要なら薬と獣医師指示書持参|投薬(?:も|に)?(?:対応|可)',r'(?:服薬中|投薬|要投薬).{0,55}(?:預かり不可|受付不可|は不可)|持病・投薬等.{0,25}不可の場合'),
+ 'hotel-staff-24h':('pet-hotel','24時間スタッフ常駐の条件',r'ペットホテル|ドッグホテル|犬.*ホテル|猫.*ホテル',('service_hours','procedure','equipment'),r'24時間(?:スタッフ|職員).{0,10}常駐|スタッフが24時間常駐',r'24時間体制ではない|夜間スタッフ不在|営業時間外は無人'),
+ 'hotel-day':('pet-hotel','数時間の日帰り預かり',r'ペットホテル|ドッグホテル|犬.*ホテル|猫.*ホテル',('quantities','fee','reservation'),r'一時利用は3時間単位|一時預かりは1時間単位|日帰り.{0,12}円|一時預かり及び1泊以上に対応',r'日帰り(?:不可|非対応)|宿泊のみ'),
+ 'hotel-night':('pet-hotel','宿泊プランがある',r'ペットホテル|ドッグホテル|犬.*ホテル|猫.*ホテル',('fee','quantities','eligible_user','reservation'),r'(?:1泊|一泊|お泊り|宿泊).{0,14}(?:円|以上|プラン|受付|可能|預か|対応)|宿泊料金',r'日帰り(?:のみ|限定)|宿泊(?:不可|非対応)'),
+ 'hotel-sameday':('pet-hotel','当日予約の受付条件',r'ペットホテル|ドッグホテル|犬.*ホテル|猫.*ホテル',('same_day','reservation'),r'当日予約(?:も|は|が)?(?:可[能。]|受付)',r'当日(?:予約|預かり)(?:は|が)?(?:不可|非対応)|前日までの予約'),
+ 'hotel-vaccine':('pet-hotel','予防接種・証明書の条件',r'ペットホテル|ドッグホテル|犬.*ホテル|猫.*ホテル',('eligible_user','bring_items','prohibited'),r'(?:ワクチン|狂犬病).{0,35}(?:済み|証明書|必要|必須|提示|のみ)',r'(?:ワクチン|狂犬病).{0,15}不要'),
+ 'hotel-food':('pet-hotel','普段の食事・フードを持参',r'ペットホテル|ドッグホテル|犬.*ホテル|猫.*ホテル',('carry_in','bring_items'),r'(?:フード|食事|ごはん).{0,35}(?:持参可|持参を案内|持参ください|持参が必要|持参必須|持ち込み可)',r'(?:フード|食事).{0,10}(?:持参不可|持込不可)'),
  'wash-self':('pet-groom','飼い主が自分で洗う設備',r'セルフウォッシュ',('carry_in','equipment','worker','eligible_user'),r'飼い主.{0,20}(?:洗う|洗浄)|セルフ(?:設備|洗浄|シャンプー)|自分で.{0,12}(?:洗|シャンプー)',r'スタッフ(?:のみ|専用)'),
  'wash-tools':('pet-groom','シャンプーや道具の持参条件',r'セルフウォッシュ',('carry_in','bring_items'),r'(?:シャンプー|タオル|ブラシ).{0,40}(?:持参|持込)',r'(?:シャンプー|タオル).{0,15}(?:持参不可|持込不可)'),
  'bag-reservation':('luggage','事前予約なしの手荷物預かり',r'手荷物.*預かり|クローク',('reservation','same_day'),r'事前予約なしで利用可能|予約がなくても.{0,20}(?:持込可能|受付)|予約不要',r'完全予約制|事前予約(?:が必要|必須)'),
@@ -86,7 +95,12 @@ SCENARIOS={
  'clothes-bring':('clothes-repair','衣類の現物持込みによるお直し',r'衣類お直し|パンツ裾上げ|作業ズボン裾上げ',('carry_in','prohibited'),r'現物を店頭に持参|お直し品を持参',r'素材やデザイン.{0,40}お直し不可'),
  'bike-visit':('bike','出張修理の対応地域・費用',r'出張修理受付',('eligible_user','fee','prohibited'),r'富士市内.{0,20}片道20分以内|出張費片道',r'対象エリア外.{0,20}出張修理は行わない'),
  'water-bottle':('water','マイボトルでの給水',r'^給水$',('carry_in','eligible_user','fee'),r'マイボトルで給水|誰でも利用できる|^無料。?$',r'マイボトル.{0,10}不可'),
-  'print-poster':('print','ポスター印刷の受付',r'大判.*(?:印刷|出力|コピー)|ポスター印刷',('fee','equipment','procedure'),r'ポスター(?:印刷|出力)(?!不可|非対応)',r'ポスター(?:印刷|出力)(?:不可|非対応)'),
+  'clothes-outside':('clothes-repair','他店で買ったパンツの裾上げ',r'衣類お直し|パンツ裾上げ|作業ズボン裾上げ',('carry_in','purchase_condition','prohibited'),r'購入品を問わず受付|他店購入品.{0,10}(?:受付|可)',r'自店購入品のみ|他店購入品不可'),
+ 'workshop-time':('workshop-rental','レンタル工房の利用時間・人数',r'レンタル工房|制作スペース|アトリエ',('quantities','eligible_user','reservation'),r'1時間以上30分単位|1枠1名|保護者1名同伴必須',r'個人(?:利用)?不可'),
+ 'clothes-bedding':('cleaning','布団専門窓口と衣類の受付条件',r'ふとんクリーニング',('prohibited','eligible_user','carry_in'),r'布団持込者を対象|布団専門',r'衣類のクリーニング受付なし'),
+ 'delivery-area':('luggage-delivery','当日配送の対象地域・受付時間',r'当日手荷物配送|ホテル.*配送',('delivery','eligible_user','service_hours','carry_in'),r'宿泊先限定|鹿児島県本土|ホテル.{0,16}配送',r'対象エリア外.{0,20}(?:不可|対象外)'),
+ 'copy-duplex':('copy','両面コピー・データ出力の条件',r'セルフコピー|^コピー$',('equipment','prohibited','carry_in'),r'両面コピー(?:可|可能)|USB.{0,10}出力可',r'両面コピー.{0,55}不可|USB・CDからの出力.{0,40}不可'),
+ 'print-poster':('print','ポスター印刷の受付',r'大判.*(?:印刷|出力|コピー)|ポスター印刷',('fee','equipment','procedure'),r'ポスター(?:印刷|出力)(?!不可|非対応)',r'ポスター(?:印刷|出力)(?:不可|非対応)'),
 }
 # Outputs may be multiple evidence rows for the same branch. A contrary row
 # does not become a universal "no": it may have a narrower scope/plan.
@@ -381,7 +395,7 @@ class Analysis:
                 counts['併記']+=bool('both' in states or ('support' in states and 'limit' in states))
                 counts['肯定記載']+=states=={'support'}
                 counts['制限記載']+=states=={'limit'}
-            out.append('<h3>'+E(title)+'</h3><p>'+E('、'.join(f'{x} {n}拠点' for x,n in counts.items() if n))+'（当該条件の根拠がある選定拠点のみ）。</p><ul>')
+            out.append('<h3 id="condition-'+E(k)+'">'+E(title)+'</h3><p>'+E('、'.join(f'{x} {n}拠点' for x,n in counts.items() if n))+'（当該条件の根拠がある選定拠点のみ）。</p><ul>')
             seen=set();ex=[]
             for s,ms in data:
                 for lab,f,r,state in ms:
@@ -400,6 +414,25 @@ class Analysis:
             for s,lab,r,state in chosen:
                 out.append('<li><a href="'+E(targets[s['id']].split('#')[0]+'#'+slug_label(s,lab))+'">'+E(s['brand']+' '+s['name'])+'</a>｜'+E(lab)+'：'+E(clean_public(r['value']))+' <small>'+E(r['status'])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small></li>')
             out.append('</ul>')
+            # Every evidenced location, grouped by actual prefecture and
+            # question state. A link leads to the exact service record.
+            by_region=defaultdict(list)
+            for st,ms in data:by_region[area(st['address'])[0] or '所在地別'].append((st,ms))
+            out.append('<details><summary>この条件の根拠がある地域・拠点一覧（'+str(len(data))+'拠点）</summary>')
+            for pre,rr in sorted(by_region.items()):
+                out.append('<h4>'+E(pre)+'（'+str(len(rr))+'拠点）</h4><ul>')
+                for st,ms in rr:
+                    states={m[-1] for m in ms}
+                    status='肯定と制限の併記' if 'both' in states or len(states)>1 else '肯定記載' if states=={'support'} else '制限記載'
+                    out.append('<li>'+E(status)+'：')
+                    linked=set()
+                    for lab,f,r,stt in ms:
+                        if lab in linked:continue
+                        linked.add(lab)
+                        out.append('<a href="'+E(targets[st['id']].split('#')[0]+'#'+slug_label(st,lab))+'">'+E(st['brand']+' '+st['name']+'／'+lab)+'</a>　')
+                    out.append('</li>')
+                out.append('</ul>')
+            out.append('</details>')
         return '<section><h2>条件を変えて選ぶための比較</h2><p>肯定・制限・両方の記載を分けています。掲載がないことを利用不可とみなさず、条件が異なる事例を一律の可否にしません。</p>'+''.join(out)+'</section>' if out else ''
 
     def combination_markup(self,topic,targets):

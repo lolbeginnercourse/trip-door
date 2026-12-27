@@ -15,7 +15,7 @@ TOPICS={
  'truck':('軽トラック・トラックの貸出',r'(?:軽)?トラック貸出|トラックレンタル',['軽トラック','トラック貸出','トラックを借','軽トラ']),
  'shoe':('靴・かかとの修理',r'靴.*(?:修理|補修|直し)|靴・鞄修理|靴修理|シュー.*リペア|かかと.*補修',['靴修理','靴の修理','靴のかかと','かかと','靴を直','靴・鞄修理']),
  'bag':('かばん・傘・革製品の修理',r'鞄.*修理|バッグ.*修理|傘の修理|革製品.*修理',['傘の修理','傘修理','かばん修理','バッグ修理','革製品修理']),
- 'pet-hotel':('犬・猫を預けるペットホテル',r'ペットホテル|犬.*ホテル|猫.*ホテル|ペット.*一時預かり',['ペットホテル','猫を一泊','犬を一泊','猫を預け','犬を預け','ペットを預け','ペット預かり','犬猫ホテル']),
+ 'pet-hotel':('犬・猫を預けるペットホテル',r'ペットホテル|ドッグホテル|犬.*ホテル|猫.*ホテル|ペット.*一時預かり',['ペットホテル','猫を一泊','犬を一泊','猫を預け','犬を預け','ペットを預け','ペット預かり','犬猫ホテル']),
  'pet-groom':('ペットのトリミング・セルフ洗浄',r'トリミング|セルフウォッシュ|犬.*シャンプー',['トリミング','ペットシャンプー','セルフウォッシュ','犬を洗']),
  'luggage':('旅行の手荷物預かり',r'手荷物.*預かり|クローク|手荷物一時保管',['手荷物一時預かり','手荷物預かり','荷物を預け','荷物預かり','スーツケースを預け','手荷物を預け','クローク']),
  'luggage-delivery':('手荷物の当日配送・ホテル配送',r'当日手荷物配送|手荷物.*配送|ホテル.*配送|らくちん便',['手荷物配送','ホテルまで荷物','ホテルへ荷物','荷物を配送','宿泊先まで荷物','ホテル配送']),
@@ -134,19 +134,33 @@ def examples(s,labels,n=3):
 
 
 def search_conditions(s,labels):
-    rr=field_rows(s,labels);facts=defaultdict(list)
-    for lab,k,r in rr:facts[k].append((r['value'],r['status'],r['url']))
+    facts=defaultdict(list)
+    for lab in labels:
+        for k,rows in s['services'][lab].items():
+            if k not in ('eligible_user','carry_in','prohibited','fee','fee_scope','reservation','same_day','equipment','service_hours','quantities','delivery','bring_items','provider','procedure','purchase_condition','worker'):continue
+            for r in rows:
+                if r['scope'] not in ('store_specific','store_specific_official_directory','co_located_facility','explicit_non_offering') or len(r['value'])>300:continue
+                # Temporal special offers/dated restrictions must not become
+                # general current eligibility in natural-language search.
+                if re.search(r'期間限定|キャンペーン|年末年始|イベント期間|取得日限定|取得日時点',r['value']):continue
+                # General caution about separately announced holiday changes
+                # is not an expiry date for the cited normal service.
+                qualifier=r.get('qualifier','')
+                if re.search(r'期間限定|キャンペーン|イベント期間|取得日限定|取得日時点|年末年始(?:限定|期間中|の条件)',qualifier):continue
+                facts[k].append((normalize(r['value']),r['status'],r['url'],r.get('qualifier',''),r.get('date','')))
     out={};evidence={}
     def assign(name,fields,yes,no):
-        vv=[(v,st,u) for k in fields for v,st,u in facts.get(k,[])]
-        positives=[(v,u) for v,st,u in vv if st in ('確認済み','条件付き') and re.search(yes,v) and not re.search(no,v)]
-        negatives=[(v,u) for v,st,u in vv if re.search(no,v) and st in ('確認済み','条件付き','利用不可')]
+        vv=[(v,st,u,q,d) for k in fields for v,st,u,q,d in facts.get(k,[])]
+        positives=[(v,u,q,d) for v,st,u,q,d in vv if st in ('確認済み','条件付き') and re.search(yes,v) and not re.search(no,v)]
+        # A limitation phrased as possible/conditional is not a definitive
+        # rejection of every requested case. Use it as an unresolved lead.
+        negatives=[(v,u,q,d) for v,st,u,q,d in vv if st in ('確認済み','条件付き','利用不可') and any(re.search(no,clause) and not re.search(r'不可の場合|不可となる場合|断る場合|対象外の場合|できない場合',clause) for clause in re.split(r'[。；;]',v))]
         out[name]='yes' if positives and not negatives else 'no' if negatives and not positives else 'unknown'
         if out[name]=='yes':
-            v,u=min(positives,key=lambda q:len(q[0]));evidence[name]=dict(value=clean_public(v),url=u)
+            v,u,q,d=min(positives,key=lambda q:len(q[0]));evidence[name]=dict(value=clean_public(v)+('｜適用範囲：'+clean_public(q) if q else '')+('｜確認日：'+d if d else ''),url=u)
     assign('bring',['carry_in','prohibited','purchase_condition'],r'持[ち]?込(?:み)?(?:が|は)?(?:可|可能|対応)|持参可|持[ち]?込.*受[け]?付',r'持[ち]?込(?:み)?(?:は|が)?(?:不可|禁止|できない|お断り)|持込.*非対応|当店購入品に限|購入品(?:のみ|に限)')
     assign('free',['fee','fee_scope'],r'無料|(?<![0-9])0円',r'無料ではない|無料対象外|有料のみ|無料対応なし')
-    assign('sameDay',['same_day'],r'当日(?:予約|対応|利用|仕上げ|受付)?(?:も|は|が)?(?:可|可能)|即日',r'当日(?:予約|対応|利用|仕上げ|受付)?(?:は|が)?(?:不可|禁止|できない|非対応)')
+    assign('sameDay',['same_day'],r'(?:当日|即日)(?:予約|対応|利用|仕上げ|受付)?(?:も|は|が)?(?:可|可能)',r'(?:当日|即日)(?:予約|対応|利用|仕上げ|受付)?(?:は|が)?(?:不可|禁止|できない|非対応)')
     assign('cat',['eligible_user'],r'犬[・、及びと/／]猫|猫(?:の預かり|対象|可|も)|猫を預か',r'犬(?:専用|のみ|限定)|猫(?:は|が)?(?:不可|非対応|対象外)')
     assign('overnight',['quantities','eligible_user','fee','same_day','procedure'],r'宿泊|お泊り|一泊|1泊|泊まり',r'日帰りのみ|宿泊不可|一泊不可')
     assign('dispatch',['delivery','service_hours','procedure','eligible_user'],r'発送受付|空港発|空港.*ホテル.*配送|ホテル.*発送',r'受取専用|受け取り専用|発送不可|発送受付なし')
@@ -166,4 +180,20 @@ def search_conditions(s,labels):
     assign('beginner',['eligible_user'],r'初心者(?:から|も|向け|対象|可)',r'初心者(?:不可|対象外)')
     assign('importCar',['eligible_user','prohibited','carry_in'],r'輸入車(?:も|に)?(?:対応|可能)',r'輸入車(?:の作業)?(?:は|が)?(?:不可|非対応|対象外)')
     assign('nonmember',['eligible_user','purchase_condition'],r'非会員(?:も|でも)利用可|会員登録不要|一般利用者の基本料金',r'(?:カード|会員).{0,6}(?:限定|のみ|必須)')
+    # These are the same specific pet-hotel questions used in the legacy
+    # DCM/Kohnan condition pages. A combined cat + overnight finding needs
+    # an actual cat lodging record, not two unrelated plan entries.
+    assign('catNight',['eligible_user','fee','quantities','prohibited'],r'猫(?:用|の)?.{0,12}(?:1泊|一泊).{0,14}(?:円|料金|プラン)|(?:1泊|一泊).{0,95}猫.{0,12}(?:円|用)|犬[・、]猫の一時預かり・宿泊',r'猫.{0,10}(?:宿泊不可|宿泊対象外)|大型犬・猫不可|犬(?:のみ|専用|限定)')
+    if out['catNight']=='yes' and (out['cat']=='no' or out['overnight']=='no'):
+        out['catNight']='unknown';evidence.pop('catNight',None)
+    elif out['catNight']=='unknown' and (out['cat']=='no' or out['overnight']=='no'):
+        out['catNight']='no'
+    assign('largeDog',['eligible_user','fee','quantities','prohibited'],r'大型犬(?:も|の)?(?:宿泊可|預かり可|対象)|(?:1泊|宿泊).{0,85}大型犬.{0,12}円',r'大型犬(?:・猫)?(?:の宿泊)?(?:は|が)?不可')
+    assign('age10',['eligible_user','prohibited'],r'原則健康な10歳までの犬|10歳までの健康な犬',r'10歳未満|10歳以上.{0,35}不可|9歳まで|1歳から8歳に限る')
+    assign('firstOnline',['reservation','procedure','same_day'],r'初回.{0,12}(?:オンライン|WEB|Web|ネット)予約(?:可|可能)',r'初回.{0,35}(?:電話予約|来店予約)|初回.{0,35}(?:電話|来店).{0,15}予約')
+    assign('noTrial',['reservation','same_day','procedure','eligible_user'],r'初回.{0,20}(?:練習|試し預かり)不要',r'初回.{0,45}(?:事前練習|一時預かり練習|試し預かり)|初回・久しぶり.{0,35}事前練習')
+    assign('eightNights',['quantities','eligible_user','fee','prohibited','procedure'],r'8泊(?:以上)?(?:も|に)?(?:対応|可能)|8泊.{0,8}円',r'8泊以上.{0,70}(?:受付不可|不可)|最大7泊')
+    assign('medication',['eligible_user','carry_in','prohibited','procedure'],r'投薬が必要なら薬と獣医師指示書持参|投薬(?:も|に)?(?:対応|可)',r'(?:服薬中|要投薬|投薬が必要な場合).{0,55}(?:預かり不可|受付不可|は不可)|投薬中.{0,20}不可')
+    assign('staff24h',['service_hours','procedure','equipment','worker'],r'24時間(?:スタッフ|職員).{0,10}常駐|スタッフが24時間常駐',r'24時間体制ではない|夜間スタッフ不在|営業時間外は無人')
+    assign('hotelDay',['quantities','fee','reservation'],r'一時利用は3時間単位|一時預かりは1時間単位|日帰り.{0,12}円|一時預かり及び1泊以上に対応',r'日帰り(?:不可|非対応)|宿泊のみ')
     return out,evidence

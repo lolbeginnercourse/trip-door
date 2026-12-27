@@ -92,6 +92,58 @@ class Expansion100Test(unittest.TestCase):
         self.assertIsNone(wash_estimate(rr('最初30分550円、延長料金は別途確認')))
         self.assertTrue(all(stable(r) for st,lab,r,parsed in a.wash))
 
+    def test_full_parity_profiles_and_independence(self):
+        from tools.expansion100_decisions import Analysis,service_kind
+        from tools.expansion100_parity import Parity,PET_KEYS
+        tm={s['id']:topic_matches(s,verified_services(s)) for s in self.d['stores']}
+        a=Analysis(self.d['stores'],tm);p=Parity(self.d['stores'],a)
+        self.assertEqual(len(p.profiles),3788)
+        self.assertEqual(p.stats['condition_profiles'],2529)
+        self.assertEqual(p.stats['direct_profiles'],2530)
+        self.assertEqual(p.stats['facility_lead_profiles'],1258)
+        self.assertEqual(p.stats['combination_profiles'],576)
+        kept,audit=p.independent_gate(self.ind)
+        self.assertEqual(len(kept),153)
+        self.assertEqual(len(self.ind-kept),29)
+        self.assertTrue(all(audit[k]['stable_unique_fields']>=2 or (audit[k]['stable_unique_fields']>=1 and (audit[k]['comparable_price'] or audit[k]['rare_documented_combination'])) for k in kept))
+        for sid,prof in p.profiles.items():
+            s=p.stores[sid]
+            if not prof['direct_labels']:
+                self.assertFalse(prof['condition_fields'])
+            for lab,n,(q,l) in p.alternatives(s):
+                self.assertNotEqual(q['id'],sid)
+                self.assertNotEqual(q['address'],s['address'])
+                self.assertTrue(area(s['address'])[0] and area(s['address'])[0]==area(q['address'])[0])
+                self.assertTrue(l in p.labels[q['id']] and lab in p.labels[sid])
+        self.assertEqual(len(PET_KEYS),8)
+        self.assertEqual(len(p.legacy['stores']),157)
+        self.assertGreaterEqual(len(a.scenarios),70)
+        self.assertTrue(a.scenarios['hotel-first-no-trial'])
+        self.assertTrue(a.scenarios['hotel-eight-nights'])
+        self.assertTrue(a.scenarios['hotel-staff-24h'])
+        # Online booking cannot be classified as excluded from ID check-in
+        # or an initial in-person identification requirement alone.
+        self.assertFalse(a.scenarios['hotel-new-online'])
+        self.assertTrue(a.scenarios['hotel-initial-id'])
+
+    def test_precise_pet_search_does_not_mix_plans(self):
+        from tools.expansion100_topics import search_conditions
+        def row(v,field='eligible_user'):
+            return dict(value=v,status='条件付き',scope='store_specific',url='https://example.com',date='2026-12-28',qualifier='対象プラン限定')
+        st={'name':'店','services':{'ペットホテル':{'eligible_user':[row('犬・猫の預かり。')],'fee':[row('小型犬1泊2日3000円')]}}}
+        c,ev=search_conditions(st,['ペットホテル'])
+        self.assertNotEqual(c['catNight'],'yes')
+        st['services']['ペットホテル']['fee']=[row('猫用1泊2日3500円')]
+        c,ev=search_conditions(st,['ペットホテル'])
+        self.assertEqual(c['catNight'],'yes')
+        self.assertIn('対象プラン限定',ev['catNight']['value'])
+        st['services']['ペットホテル']['procedure']=[row('初回は身分証明書提示。')]
+        c,_=search_conditions(st,['ペットホテル'])
+        self.assertEqual(c['firstOnline'],'unknown')
+        st['services']['ペットホテル']['prohibited']=[row('8泊以上不可。')]
+        c,_=search_conditions(st,['ペットホテル'])
+        self.assertEqual(c['eightNights'],'no')
+
     def test_exact_shared_scope(self):
         groups,mapping,removed,unique=common_pool(self.d)
         self.assertGreater(removed,40000)

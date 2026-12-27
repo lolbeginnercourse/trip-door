@@ -14,6 +14,7 @@ from tools.expansion_research import FACILITY_LABELS, CONDITION_LABELS
 from tools.expansion100_topics import TOPICS,topic_path,area,topic_matches,field_rows,examples,clean_public,slug_label,normalize,PREFS,CITY_PREF,search_conditions,geo
 
 from tools.expansion100_decisions import Analysis, comparable_fee, extension_interval
+from tools.expansion100_parity import Parity, PET_GUIDE, CONDITION_HUB
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA='data/expansion-100-public-projection-20261228.json.gz'
@@ -348,6 +349,7 @@ def service_rows(s,lab,fields,common_map):
 
 def detail(s,reasons,distinctions,standalone=False,common_map=None):
     rr=s['fields'];out=[f'<section id="{E(anchor(s))}"><h2>{E(s["name"])}</h2><p><strong>選定理由：</strong>{E(reasons[s["id"]])}</p><p>{E(s["address"])}｜<a href="{E(s["location_url"])}" rel="nofollow">個店・所在地の案内</a>（{E(s["location_date"])}）</p>']
+    out.append('<!--profile:'+s['id']+'-->')
     if standalone:out.append(distinctive_markup(s,distinctions))
     for k in ('facility_type','operator','opening_hours','operating_status','contact','service_list','equipment_list','unique_features'):
         if k in rr:out.append('<dl>'+row_markup(k,rr[k],FACILITY_LABELS)+'</dl>')
@@ -405,13 +407,17 @@ def generate(out,head,write):
     # another store or unnamed service.
     tm={s['id']:topic_matches(s,verified_services(s)) for s in d['stores']}
     analysis=Analysis(d['stores'],tm)
+    parity=Parity(d['stores'],analysis)
+    independent,quality_gate=parity.independent_gate(independent)
+    review['parity_gate_consolidated']=parity.stats['independent_consolidated']
+    review['parity_gate_kept']=len(independent)
     for bid,stores0 in sorted(by.items()):
         stores=sorted(stores0,key=locorder);label=stores[0]['brand'];f=freqs[bid]
         pooled=[s for s in stores if s['id'] not in independent]
         rendered={s['id']:detail(s,reasons,distinctions,common_map=common_map) for s in pooled}
         batches=[];batch=[];used=0
         for s in pooled:
-            size=len(rendered[s['id']].encode('utf-8'))
+            size=len(rendered[s['id']].encode('utf-8'))+1800
             if batch and (len(batch)>=12 or used+size>220000):
                 batches.append(batch);batch=[];used=0
             batch.append(s);used+=size
@@ -507,10 +513,14 @@ def generate(out,head,write):
     for sid in sorted(independent):
         s=lookup[sid];path=store_path(s)
         pages[path]=pages[path].replace('<!--analysis:'+sid+'-->',analysis.store_markup(s,targets,refs))
+    for path,body in list(pages.items()):
+        if '<!--profile:' in body:
+            pages[path]=re.sub(r'<!--profile:([a-f0-9]+)-->',lambda m:parity.compact_markup(lookup[m[1]],targets),body)
+    assert parity.stats['rendered_profiles']==len(d['stores'])
     # Add genuinely comparable monetary groups to the applicable brand pages.
     for bid in by:
         path=slug(bid)
-        addition=analysis.brand_markup(bid,targets,refs)
+        addition=parity.brand_reference_markup(bid,targets)+analysis.brand_markup(bid,targets,refs)
         if addition:pages[path]=pages[path].replace('</main>',addition+'</main>',1)
         groups=[g for g in analysis.price_groups if g[0]==bid]
         if groups:
@@ -554,7 +564,9 @@ def generate(out,head,write):
                 link=targets[s['id']].split('#')[0]+'#'+slug_label(s,lab)
                 part.append(f'<tr><th scope="row"><a href="{E(link)}">{E(s["brand"])} {E(s["name"])}</a><br><small>{E(s["address"])}</small></th><td>{E(lab)}・{E(CONDITION_LABELS[field])}</td><td>{E(clean_public(r["value"]))}<br><small>{E(r["status"])}｜{E(SCOPES[r["scope"]])}'+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small></td></tr>')
             part.append('</tbody></table></div></section>')
+        part.append(parity.legacy_topic_markup(k))
         part.append(analysis.scenario_markup(k,targets,refs))
+        if k=='pet-hotel':part.append('<p><a href="'+PET_GUIDE+'">コーナン・DCMと追加ブランドのペットホテル8条件比較</a>。猫、大型犬、年齢、初回予約、連泊、投薬、夜間管理などの根拠を比べます。</p>')
         if k=='pet-groom' and analysis.wash:
             seen=set();wash=[]
             for w in analysis.wash:
@@ -572,6 +584,10 @@ def generate(out,head,write):
             part.append('<details><summary>施設案内に対象サービスの記載がある候補（個店条件の確定とは別）</summary><ul>'+''.join(f'<li><a href="{E(targets[s["id"]])}">{E(s["brand"])} {E(s["name"])}</a>｜{E(s["address"])}</li>' for s,obj in leads)+'</ul></details>')
         finish(p,title+'が利用できる店舗・窓口の比較',part,f'{title}について、{len(brands_counter)}ブランド、選定{len(confirmed)}拠点の個店の利用条件・根拠・地域別の候補を比較。')
         if len(brands_counter)>=2 and len(ex)>=2:release_candidates.add(p)
+    petparts,petstats=parity.pet_guide(targets,refs)
+    finish(PET_GUIDE,'ペットホテル8条件の個店比較｜DCM・コーナンと追加ブランド',petparts,'猫・大型犬・年齢・初回予約・事前練習・連泊・投薬・夜間スタッフの条件を、既存157店と追加ブランドの個店根拠から比較。')
+    finish(CONDITION_HUB,'具体的な利用条件から店舗を探す',parity.condition_guide(targets),'選定100ブランドの具体的な利用条件・制限を、サービス・地域・個店根拠から比較する利用目的案内。')
+    release_candidates.update((PET_GUIDE,CONDITION_HUB))
     part=['<p>街でできることを、店舗や窓口ごとの根拠から探せる比較一覧です。既存のDCM・コーナン・追加7社の集計とは別の調査範囲です。</p>',
           f'<p>調査候補{d["stats"]["candidates"]:,}件、掲載する選定拠点{len(d["stores"]):,}件、{len(by)}ブランド。個別ページは独立した利用条件の差がある店舗だけに設け、類似店舗は比較ページにまとめました。</p>',
           '<p>一覧の掲載数は調査範囲内の件数です。利用できるという保証や全国の提供率ではありません。地域分類は店舗の所在地表記と<a href="https://www.post.japanpost.jp/service/search/zipcode/download/utf-zip.html" rel="nofollow">日本郵便の公式郵便番号一覧</a>（2026年11月30日更新）を照合しています。</p>']
@@ -580,6 +596,7 @@ def generate(out,head,write):
     purpose_options=''.join('<option value="'+E(k)+'">'+E(t[0])+'</option>' for k,t in TOPICS.items() if k in purpose_pages)
     part.append('<section id="expansion100-search"><h2>地域・目的から探す</h2><p>自然な言葉・地域・店舗名で候補を絞り込みます。指定条件は根拠のある範囲のみ表示し、個店の予約成立や実利用は保証しません。</p><form id="exp100-search-form" role="search"><label for="exp100-q">店舗・地域・サービス</label> <input id="exp100-q" type="search" placeholder="例：東京都内で猫を一泊預けたい"><br><label for="exp100-region">都道府県</label> <select id="exp100-region"><option value="">指定なし</option>'+region_options+'</select><br><label for="exp100-purpose">利用目的</label> <select id="exp100-purpose"><option value="">指定なし</option>'+purpose_options+'</select> <button>検索</button></form><p id="exp100-search-status" role="status" aria-live="polite"></p><ul id="exp100-results"></ul><button id="exp100-prev" type="button" disabled>前の20件</button> <button id="exp100-next" type="button" disabled>次の20件</button><noscript>下の目的・ブランド一覧から店舗を探せます。</noscript></section><script src="expansion100-search.js" defer></script>')
     part.append('<section><h2>利用条件を比較する際の判断基準</h2><p>対象サービスと条件の根拠が一致する記録だけを集計し、条件の記載がない拠点を利用不可と扱いません。同じ拠点に複数サービスが掲載されても同時利用は保証せず、料金比較は同一の記載区分または明示された利用時間での試算に限定します。</p></section>')
+    part.append('<section><h2>具体的な条件から比較する</h2><p><a href="'+CONDITION_HUB+'">具体条件別の根拠・地域別候補一覧</a>／<a href="'+PET_GUIDE+'">ペットホテルの8条件をDCM・コーナンと比較</a>。選定全拠点の案内に利用目的・条件の比較カードを設けています。</p></section>')
     part.append('<section><h2>利用目的別の比較</h2><ul>'+''.join(f'<li><a href="{p}">{E(TOPICS[k][0])}</a>（{count_by_topic[k]}拠点に個店条件の根拠）</li>' for k,p in purpose_pages.items())+'</ul></section>')
     part.append('<section><h2>ブランド別一覧（100ブランド）</h2><ul>'+''.join(f'<li><a href="{slug(bid)}">{E(stores[0]["brand"])}</a>（選定{len(stores)}拠点）</li>' for bid,stores in sorted(by.items()))+'</ul></section>')
     finish(HUB,'100ブランドの店舗・サービス比較',part,'日本国内の店舗や施設で利用できるサービスを、選定100ブランドの個店条件と公式資料に基づき比較する一覧。')
@@ -591,7 +608,7 @@ def generate(out,head,write):
     for p,body in pages.items():write(out,p,body)
     assert set(targets)=={s['id'] for s in d['stores']}
     assert release_candidates<=set(pages)
-    return dict(d['stats'],brands=len(by),standalone=len(independent),consolidated=len(d['stores'])-len(independent),comparison_pages=len(pages)-len(independent)-len(purpose_pages)-len(common_groups)-1,purpose_pages=len(purpose_pages),html_pages=len(pages),review=review,shared_repeated_observations_omitted=shared_removed,shared_unique_conditions=shared_unique,shared_pages=len(common_groups),region_classification=geo()['counts'],same_address_groups=len(same_addr_groups),same_address_records=sum(len(v) for v in same_addr_groups),release_candidates=sorted(release_candidates),release_candidate_count=len(release_candidates),decision_analysis=dict(analysis.stats))
+    return dict(d['stats'],brands=len(by),standalone=len(independent),consolidated=len(d['stores'])-len(independent),comparison_pages=len(pages)-len(independent)-len(purpose_pages)-len(common_groups)-3,purpose_pages=len(purpose_pages),html_pages=len(pages),review=review,shared_repeated_observations_omitted=shared_removed,shared_unique_conditions=shared_unique,shared_pages=len(common_groups),region_classification=geo()['counts'],same_address_groups=len(same_addr_groups),same_address_records=sum(len(v) for v in same_addr_groups),release_candidates=sorted(release_candidates),release_candidate_count=len(release_candidates),decision_analysis=dict(analysis.stats),parity_analysis=dict(parity.stats),cross_cohort_pet=petstats,condition_guides=2)
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--project',required=True);args=ap.parse_args();d=save_projection(args.project);by,ids,reasons,freqs,distinctions,comparisons,review=classify(d)

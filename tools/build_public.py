@@ -724,11 +724,29 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
         # Editorial review candidates only; the existing publication gate,
         # source-rights hashes, and explicit approval remain mandatory.
         candidate_pages.extend(expansion100_stats['release_candidates'])
+        from tools.expansion100_parity import LEGACY_TOPICS, PET_KEYS, PET_GUIDE, CONDITION_HUB
+        from tools.expansion100_topics import TOPICS, topic_path
+        for topic,legacy_keys in LEGACY_TOPICS.items():
+            newpath=topic_path(topic)
+            if not (out/newpath).exists():continue
+            for key in legacy_keys:
+                oldpath=purposefile(key)
+                if (out/oldpath).exists():
+                    body=(out/oldpath).read_text()
+                    link='<p><a href="'+E(newpath)+'">追加ブランドの'+E(TOPICS[topic][0])+'比較</a>。指定条件の既存判定と、追加ブランドの個店根拠を別に比較できます。</p>'
+                    write(out,oldpath,body.replace('</h1>','</h1>'+link,1))
+        for key in PET_KEYS:
+            oldpath=purposefile(key)
+            if (out/oldpath).exists():
+                body=(out/oldpath).read_text()
+                write(out,oldpath,body.replace('</h1>','</h1><p><a href="'+PET_GUIDE+'#'+E(key)+'">追加ブランドも含むペットホテルの同じ質問の比較</a>。根拠の評価区分は別に示します。</p>',1))
+
         op=(out/'operator.html').read_text()
         new_coverage=('<section id="expansion100-coverage"><h2>追加100ブランドの調査範囲</h2>'
             +f'<p>別の調査として3,815候補から{expansion100_stats["published_locations"]:,}拠点・{expansion100_stats["brands"]}ブランドを選定しました。'
             +f'根拠のある個店ページ{expansion100_stats["standalone"]}件、目的別比較{expansion100_stats["purpose_pages"]}件を作成し、類似する店舗の情報は企業・地域別比較にまとめています。'
             +f'確認対象の施設情報{expansion100_stats["facility_fields"]:,}欄、サービス条件{expansion100_stats["service_conditions"]:,}欄。'
+            +f'選定全拠点に利用目的別の確認案内を設け、個店条件の根拠がある{expansion100_stats["parity_analysis"]["condition_profiles"]:,}拠点と施設案内の候補を明確に区別しています。'
             +'未確定や公開保留の調査記録は本文から除外し、該当サービス・対象店舗・期間の範囲を限定して記載しています。掲載数は提供率・予約成立・全国の店舗数ではありません。既存DCM・コーナンの母集団と合算していません。</p>'
             +'<p><a href="facility-expansion-100.html">追加100ブランドの比較・目的別検索</a></p></section>')
         op=op.replace('</main>',new_coverage+'</main>',1)

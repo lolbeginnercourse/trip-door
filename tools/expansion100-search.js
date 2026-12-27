@@ -22,12 +22,30 @@ function parse(query,cfg){
  pairs.sort((a,b)=>b[0].length-a[0].length);
  let topic=null;
  for(const [alias,key]of pairs){if(rest.includes(alias)){topic=key;rest=rest.replace(alias,' ');break;}}
+ // Recognize concrete pet-hotel questions even when the user uses numerals,
+ // a long natural-language phrase, or an unstated "ペットホテル" alias.
+ if(!topic&&(/(?:犬|猫|ペット).{0,25}(?:預け|宿泊|泊)|(?:ペット|ドッグ)ホテル/.test(q)))topic='pet-hotel';
  const criteria=[];
  if(/持ち?込|持参/.test(q))criteria.push('bring');
  if(/無料|タダ/.test(q))criteria.push('free');
  if(/当日|即日|今日/.test(q))criteria.push('sameDay');
- if(/猫/.test(q)&&topic==='pet-hotel')criteria.push('cat');
- if(/一泊|1泊|宿泊|泊め/.test(q)&&topic==='pet-hotel')criteria.push('overnight');
+ if(/猫/.test(q)&&topic==='pet-hotel'&&!/一泊|1泊|宿泊|泊め/.test(q))criteria.push('cat');
+ if(/一泊|1泊|宿泊|泊め/.test(q)&&topic==='pet-hotel'&&!/猫/.test(q))criteria.push('overnight');
+ if(topic==='pet-hotel'){
+  if(/猫/.test(q)&&/一泊|1泊|宿泊|泊め/.test(q))criteria.push('catNight');
+  if(/大型犬/.test(q))criteria.push('largeDog');
+  if(/(?<!\d)10歳/.test(q))criteria.push('age10');
+  else if(/\d+歳/.test(q))criteria.push('ageNotParsed');
+  if(/(?:初めて|初回|新規).*(?:ネット|オンライン|web).*(?:予約)|(?:ネット|オンライン|web).*初回.*予約/i.test(q))criteria.push('firstOnline');
+  if(/(?:試し預かり|事前練習|お試し).*(?:なし|無し|せず|不要)/.test(q))criteria.push('noTrial');
+  if(/(?<!\d)8泊/.test(q))criteria.push('eightNights');
+  else if(/\d+泊/.test(q)&&!/(?<!\d)1泊(?!\d)/.test(q))criteria.push('nightsNotParsed');
+  if(/投薬|服薬|薬を|薬が/.test(q))criteria.push('medication');
+  if(/24時間.*(?:常駐|スタッフ|職員)|(?:常駐|スタッフ|職員).*24時間/.test(q))criteria.push('staff24h');
+  if(/日帰り|数時間|一時預かり/.test(q))criteria.push('hotelDay');
+  if(/\d+(?:\.\d+)?(?:kg|キロ|cm)/i.test(q))criteria.push('sizeNotParsed');
+ }
+
  if(/から.*(?:ホテル|宿泊先|配送)/.test(q)&&topic==='luggage-delivery')criteria.push('dispatch');
  if(/パンク/.test(q)&&topic==='bike')criteria.push('puncture');
  if(/かかと/.test(q)&&topic==='shoe')criteria.push('heel');
