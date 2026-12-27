@@ -33,6 +33,13 @@ function parse(query,cfg){
  if(/かかと/.test(q)&&topic==='shoe')criteria.push('heel');
  if(/ポスター/.test(q)&&topic==='print')criteria.push('poster');
  if(/木材/.test(q)&&topic==='wood')criteria.push('woodMaterial');
+ if(topic==='luggage'&&/冷蔵/.test(q))criteria.push('refrigerated');
+ if(topic==='luggage'&&/冷凍/.test(q))criteria.push('frozen');
+ if(['luggage','pet-hotel','used','reuse-dropoff','pet-clinic','coworking'].includes(topic)&&/予約(?:なし|不要|せず)|予約しない/.test(q))criteria.push('noBooking');
+ if(['sewing','fabrication','accessory-workshop','wrapping','chopstick'].includes(topic)&&/初心者/.test(q))criteria.push('beginner');
+ if(topic==='tire'&&/輸入車/.test(q))criteria.push('importCar');
+ if(['truck','tool-rental','pet-groom'].includes(topic)&&/非会員|会員でなく|会員登録なし/.test(q))criteria.push('nonmember');
+
  let brands=[];
  const brandAliases={'ヤマト':'ヤマト運輸','佐川':'佐川急便','アミーゴ':'ペットワールドアミーゴ'};
  for(const [a,b] of Object.entries(brandAliases)){if(rest.includes(normalize(a))){brands.push(b);rest=rest.replace(normalize(a),' ');break;}}

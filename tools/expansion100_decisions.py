@@ -1,0 +1,415 @@
+"""Conservative store-level analyses over the existing, cited projection.
+
+A statement is evidence of the described condition, not a promise of live
+availability. Missing evidence never becomes a negative. Comparisons retain
+all source conditions and never rank stores from incomparable tariffs.
+"""
+from collections import defaultdict, Counter
+from itertools import combinations
+import re, unicodedata
+from tools.build_purpose_analysis import E
+from tools.expansion100_topics import TOPICS, area, slug_label, clean_public
+from tools.expansion_research import CONDITION_LABELS
+
+DIRECT={'store_specific','store_specific_official_directory','co_located_facility','explicit_non_offering'}
+POS={'確認済み','条件付き'}
+TEMP=r'期間限定|キャンペーン|年末年始|イベント期間|告知時点|取得日限定|取得日時点|確認日限定|休止期間'
+def norm(v):
+    return re.sub(r'\s+','',unicodedata.normalize('NFKC',v)).replace('，',',')
+def stable(r):
+    return r['scope'] in DIRECT and r['status'] in POS|{'利用不可'} and not re.search(TEMP,r['value']+' '+r.get('qualifier','')) and bool(r.get('url')) and bool(r.get('date'))
+# Scenarios match a specific service label, field and exact explicit wording.
+# No broad inference from keywords such as "猫" or "無料" on their own.
+# (topic, title, label regex, fields, supporting regex, restriction regex)
+SCENARIOS={
+ 'wood-bring':('wood','購入店を問わず木材を持ち込む',r'木材|資材加工|木工',('carry_in','prohibited','purchase_condition'),r'(?:他店購入|持[ち]?込(?:み)?木材|持[ち]?込(?:み)?品).{0,18}(?:可[能。]|対応|受付)',r'(?:持[ち]?込(?:み)?(?:木材|品)?(?:は|が)?(?:不可|禁止|お断り)|(?:当店|店舗)購入品(?:のみ|に限))'),
+ 'wood-own':('wood','購入品の加工受付条件',r'木材|資材加工|木工',('carry_in','purchase_condition','procedure'),r'(?:購入|お買い上げ).{0,23}(?:加工|カット|切断)',r'(?:加工|カット|切断)(?:不可|非対応)'),
+ 'truck-free':('truck','無料の貸出時間が設定されている',r'トラック',('fee','fee_scope','quantities'),r'無料(?:貸出|利用|で貸|時間|サービス)|(?:分|時間).{0,4}無料',r'無料(?:対象外|ではない)|有料のみ'),
+ 'truck-member':('truck','会員条件のあるトラック貸出',r'トラック',('eligible_user','purchase_condition'),r'(?:カード|会員).{0,8}(?:限定|のみ|が必要|必須)',r'会員登録不要|非会員(?:も|でも)利用可'),
+ 'tool-bring':('tool-rental','工具を借りる際の本人確認',r'工具|機械レンタル',('eligible_user','bring_items','procedure','reservation'),r'(?:本人確認|身分証|運転免許証).{0,12}(?:必要|提示|持参|確認)',r'本人確認不要'),
+ 'hotel-cat':('pet-hotel','猫の預かりが対象',r'ペットホテル|猫.*ホテル|ペット.*一時預かり',('eligible_user','carry_in'),r'犬[・、と及び/／]猫(?:の預かり|が対象|を預か|の宿泊)|猫(?:の預かり|も対象|も可|を預か)',r'犬(?:のみ|専用|限定)|猫(?:は|が)?(?:不可|対象外|非対応)'),
+ 'hotel-cat-night':('pet-hotel','猫の宿泊料金・宿泊対象',r'ペットホテル|猫.*ホテル',('fee','eligible_user','quantities'),r'猫(?:用|の)?.{0,12}(?:1泊|一泊|宿泊)|(?:1泊|一泊).{0,95}猫.{0,12}(?:円|用)|犬[・、]猫の一時預かり・宿泊',r'猫.{0,10}(?:宿泊不可|宿泊対象外)'),
+ 'hotel-night':('pet-hotel','宿泊プランがある',r'ペットホテル|犬.*ホテル|猫.*ホテル',('fee','quantities','eligible_user','reservation'),r'(?:1泊|一泊|お泊り|宿泊).{0,14}(?:円|以上|プラン|受付|可能|預か|対応)|宿泊料金',r'日帰り(?:のみ|限定)|宿泊(?:不可|非対応)'),
+ 'hotel-sameday':('pet-hotel','当日予約の受付条件',r'ペットホテル|犬.*ホテル|猫.*ホテル',('same_day','reservation'),r'当日予約(?:も|は|が)?(?:可[能。]|受付)',r'当日(?:予約|預かり)(?:は|が)?(?:不可|非対応)|前日までの予約'),
+ 'hotel-vaccine':('pet-hotel','予防接種・証明書の条件',r'ペットホテル|犬.*ホテル|猫.*ホテル',('eligible_user','bring_items','prohibited'),r'(?:ワクチン|狂犬病).{0,35}(?:済み|証明書|必要|必須|提示|のみ)',r'(?:ワクチン|狂犬病).{0,15}不要'),
+ 'hotel-food':('pet-hotel','普段の食事・フードを持参',r'ペットホテル|犬.*ホテル|猫.*ホテル',('carry_in','bring_items'),r'(?:フード|食事|ごはん).{0,35}(?:持参可|持参を案内|持参ください|持参が必要|持参必須|持ち込み可)',r'(?:フード|食事).{0,10}(?:持参不可|持込不可)'),
+ 'wash-self':('pet-groom','飼い主が自分で洗う設備',r'セルフウォッシュ',('carry_in','equipment','worker','eligible_user'),r'飼い主.{0,20}(?:洗う|洗浄)|セルフ(?:設備|洗浄|シャンプー)|自分で.{0,12}(?:洗|シャンプー)',r'スタッフ(?:のみ|専用)'),
+ 'wash-tools':('pet-groom','シャンプーや道具の持参条件',r'セルフウォッシュ',('carry_in','bring_items'),r'(?:シャンプー|タオル|ブラシ).{0,40}(?:持参|持込)',r'(?:シャンプー|タオル).{0,15}(?:持参不可|持込不可)'),
+ 'bag-reservation':('luggage','事前予約なしの手荷物預かり',r'手荷物.*預かり|クローク',('reservation','same_day'),r'事前予約なしで利用可能|予約がなくても.{0,20}(?:持込可能|受付)|予約不要',r'完全予約制|事前予約(?:が必要|必須)'),
+ 'bag-day':('luggage','当日に引き取る手荷物預かり',r'手荷物.*預かり|クローク',('same_day','quantities','service_hours'),r'当日預け.{0,40}当日.{0,20}返却|当日中.{0,15}(?:引取|受取|返却)',r'当日(?:引取|返却)(?:不可|非対応)'),
+ 'bag-cold':('luggage','冷蔵品・冷凍品の取扱条件',r'手荷物.*預かり|クローク',('carry_in','prohibited'),r'(?:冷蔵品|冷凍品).{0,20}(?:預かり可|受付可|対応)',r'(?:冷蔵品|冷凍品|生鮮品).{0,12}(?:不可|禁止|対象外)'),
+ 'bag-big':('luggage','大型の荷物やスポーツ用品を預ける',r'手荷物.*預かり|クローク',('carry_in','quantities'),r'(?:ゴルフバッグ|スキー用品|サーフボード).{0,45}(?:対象|預か|受付)',r'(?:ゴルフバッグ|スキー用品|サーフボード).{0,15}(?:不可|対象外)'),
+ 'delivery-dispatch':('luggage-delivery','発送・ホテルへの配送受付',r'手荷物.*配送|ホテル.*配送|らくちん便',('delivery','service_hours','procedure'),r'発送受付|空港発|空港.*ホテル.*配送|ホテル.*発送',r'受取専用|受け取り専用|発送不可|発送受付なし'),
+ 'tire-bring':('tire','持込タイヤの交換・取付',r'タイヤ.*(?:交換|脱着|組み換え|取付)',('carry_in','eligible_user','prohibited'),r'持込取付.{0,20}(?:掲載|対象|対応)|他店購入.{0,15}(?:対応|受付)|ネット通販.{0,25}購入品にも対応',r'持[ち]?込(?:み)?(?:タイヤ|品)?(?:は|が)?(?:不可|禁止)|当店購入品のみ'),
+ 'tire-one':('tire','タイヤ1本単位の作業',r'タイヤ.*(?:交換|脱着|組み換え|取付)',('quantities','fee_scope','fee'),r'1本から対応|1本単位|1本あたり|1本につき',r'4本セットのみ|1本(?:は|の作業は)?不可'),
+ 'tire-import':('tire','輸入車の作業条件',r'タイヤ.*(?:交換|脱着|組み換え|取付)',('prohibited','eligible_user','carry_in'),r'輸入車(?:も|に)?(?:対応|可[能。])',r'輸入車(?:の作業)?(?:は|が)?(?:不可|非対応|対象外)'),
+ 'photo-today':('photo','当日のスピード現像',r'フィルム.*現像|写真プリント|写真印刷',('same_day','eligible_user'),r'当日スピード現像の対象|当日店頭仕上げが対象|当日仕上げ(?:可[能。]|対応)',r'当日仕上げ(?:は|が)?(?:不可|非対応)'),
+ 'photo-film':('photo','35mmカラーネガの店頭現像',r'フィルム.*現像',('carry_in','eligible_user'),r'35mm.{0,50}(?:カラーネガ|フィルム).{0,25}(?:対象|現像|受付)',r'35mm.{0,10}(?:不可|対象外)'),
+ 'photo-half':('photo','ハーフサイズフィルムの転送料金単位',r'フィルム.*現像',('quantities','fee_scope','fee'),r'ハーフサイズ.{0,55}2本分の料金',r'ハーフサイズ.{0,20}(?:不可|対象外)'),
+ 'sew-book':('sewing','ソーイング体験の事前予約',r'ソーイング|手芸教室|芸術学院',('reservation','same_day'),r'体験(?:レッスン)?(?:は)?事前予約制|体験.{0,10}予約(?:が必要|必須)',r'体験.{0,10}予約不要'),
+ 'sew-start':('sewing','初心者のソーイング体験',r'ソーイング|手芸教室|芸術学院',('eligible_user','procedure'),r'初心者(?:から|も|向け|対象)',r'初心者(?:不可|対象外)'),
+ 'bike-puncture':('bike','パンク修理の受付',r'自転車.*修理|パンク修理',('carry_in','fee','equipment','procedure'),r'パンク修理(?!不可|非対応)',r'パンク修理(?:不可|非対応)'),
+ 'storage-inspect':('bike-storage','バイク収納契約前の内覧',r'バイク収納|バイク.*保管|バイクガレージ',('reservation','procedure'),r'(?:契約前|契約前の現地)内覧(?:が|は)?必要',r'契約前内覧不要'),
+ 'storage-repair':('bike-storage','収納場所での洗車・修理制限',r'バイク収納|バイク.*保管|バイクガレージ',('prohibited',),r'洗車・修理(?:可|可能)',r'洗車・修理.{0,90}禁止'),
+ 'clean-visit':('housecleaning','業者が自宅へ訪問する方式',r'ハウスクリーニング|エアコン.*クリーニング',('carry_in','procedure','worker','delivery'),r'(?:指定業者|スタッフ).{0,15}訪問|訪問清掃',r'訪問(?:不可|非対応)'),
+ 'clean-old':('housecleaning','古いエアコンの受付制限',r'ハウスクリーニング|エアコン.*クリーニング',('prohibited','eligible_user'),r'製造8年以上.{0,20}受付可',r'製造8年以上.{0,55}受付不可'),
+ 'phone-water':('phone','対象端末の防水検査',r'スマートフォン修理|スマホ修理|iPhone修理|Google Pixel修理|店頭修理受付',('equipment','procedure','prohibited'),r'防水性能検査を実施|防水検査機',r'防水検査(?:は|が)?(?:対象外|不可)'),
+
+ 'event-free-estimate':('event','イベント見積りの無料案内',r'イベント.*(?:企画|設営|レンタル|相談)',('fee',),r'見積(?:り|もり)?無料|無料見積',r'見積(?:り|もり)?有料'),
+ 'event-one':('event','備品1点からの相談',r'イベント.*(?:企画|設営|レンタル|相談)',('quantities','eligible_user'),r'1点のみでも問い合わせ可|テーブル1台・椅子1脚から|1点から.{0,12}(?:相談|受付)',r'1点(?:のみ|では)(?:不可|受付不可)'),
+ 'event-own':('event','顧客所有機材の設置条件',r'イベント.*(?:企画|設営|レンタル|相談)',('carry_in','prohibited'),r'顧客所有機材の設置(?:も|は)?(?:可[能。]|対応)',r'(?:顧客|利用者)所有.{0,30}(?:設置|設営).{0,15}(?:対象外|不可|受け付けない)'),
+ 'event-cancel':('event','レンタル品の貸出後キャンセル',r'イベント.*(?:企画|設営|レンタル|相談)',('prohibited','fee'),r'貸出後のキャンセル(?:も|は)?可[能。]',r'貸出後のキャンセル.{0,25}(?:不可|できない)'),
+ 'beads-book':('accessory-workshop','講習会の予約・受付締切',r'講習会|ワークショップ',('reservation','same_day'),r'予約受付あり|事前予約(?:可|制)|開催日前日までの受付',r'当日申込の受付なし|当日申込(?:不可|非対応)'),
+ 'beads-tools':('accessory-workshop','掲載講習回の工具持参条件',r'講習会|ワークショップ',('carry_in','bring_items'),r'必要工具の持参|工具.{0,12}持参',r'工具の持参不要'),
+ 'cowork-dropin':('coworking','当日ドロップインの条件',r'アクセアカフェ|時間貸し個室',('same_day','reservation'),r'ドロップイン当日利用は.{0,30}可能|当日ドロップイン.{0,20}可',r'ドロップイン(?:不可|非対応)'),
+ 'cowork-food':('coworking','飲食物・アルコール持込み条件',r'アクセアカフェ|時間貸し個室',('carry_in','prohibited'),r'飲食物の持[ち]?込(?:み)?可',r'アルコール.{0,20}(?:不可|禁止)'),
+ 'cowork-room':('coworking','個室・テレワークブースの予約条件',r'アクセアカフェ|時間貸し個室',('reservation','same_day'),r'個室テレワークブースは予約制|個室.{0,15}前日予約',r'個室予約不可'),
+ 'cowork-minor':('coworking','18歳未満の利用条件',r'アクセアカフェ|時間貸し個室',('eligible_user','prohibited'),r'18歳未満.{0,20}保護者同伴',r'18歳未満.{0,10}利用不可'),
+ 'embroidery-own':('embroidery','他店購入品・ネット購入品への刺繍',r'刺繍|刺しゅう|名入れ',('carry_in','prohibited','purchase_condition'),r'他店.{0,15}(?:購入品|持込).{0,20}(?:可[能。]|対応)',r'(?:他店・ネット購入品|他店購入品|ネット購入品).{0,60}(?:不可|対象外)'),
+ 'embroidery-art':('embroidery','持参イラストの刺繍',r'刺繍|刺しゅう|名入れ',('carry_in','quantities','prohibited'),r'持参イラストによる刺繍も案内|手描きのイラストも持参可能',r'手描きイラスト.{0,12}(?:不可|非対応)'),
+ 'embroidery-lead':('embroidery','オリジナル図柄の仕上げ期間',r'刺繍|刺しゅう|名入れ',('quantities','same_day','procedure'),r'オリジナル図柄は仕上げまで.{0,20}(?:日|週間)',r'オリジナル図柄.{0,12}(?:即日不可|当日不可)'),
+ 'reuse-book':('reuse-dropoff','予約なしの不要品持込み',r'不要品持ち込み|不要品回収窓口',('reservation','same_day'),r'予約不要|事前予約なしで.{0,20}持込',r'完全予約制|事前予約必須'),
+ 'buy-fee':('used','買取査定手数料の無料案内',r'買取サロン|店頭買取|中古買取',('fee','fee_scope'),r'査定.{0,30}手数料は無料|査定無料',r'査定料.{0,6}有料'),
+ 'buy-age':('used','20歳未満の買取利用制限',r'買取サロン|店頭買取|中古買取',('eligible_user','prohibited'),r'20歳未満.{0,15}利用可[能。]',r'20歳未満.{0,10}利用不可'),
+ 'buy-walkin':('used','予約なしでの買取受付',r'買取サロン|店頭買取|中古買取',('same_day','reservation'),r'予約なしでも受付可能|予約不要',r'完全予約制|来店予約必須'),
+ 'wash-bedding':('laundry','布団の乾燥条件',r'乾燥機専用|セルフランドリー|コインランドリー',('carry_in','prohibited'),r'布団.{0,10}乾燥可能',r'布団.{0,12}乾燥不可'),
+ 'wash-delicate':('laundry','乾燥機の素材・品物制限',r'乾燥機専用|セルフランドリー|コインランドリー',('prohibited','carry_in'),r'毛・革製品.{0,10}乾燥可能',r'毛・革製品.{0,75}乾燥不可|ペット用品は乾燥不可'),
+ 'fab-training':('fabrication','加工機操作講習の受講条件',r'デジタル工作機器|デジタル加工|レーザーカッター|Fab加工機講習会',('eligible_user','reservation','procedure'),r'操作講習を受講した人|講習受講後|受講後に.{0,16}予約',r'講習不要'),
+ 'fab-beginners':('fabrication','初心者・手ぶらの体験キット',r'Fab体験キット',('eligible_user','carry_in'),r'初心者可|手ぶらで参加可',r'初心者不可|材料持参必須'),
+ 'chopstick-beginner':('chopstick','初心者・家族の箸作り参加',r'箸(?:作り|づくり)体験',('eligible_user',),r'初心者.{0,20}参加が可能|初心者参加可',r'初心者不可'),
+ 'clinic-book':('pet-clinic','予約なし診察の条件',r'動物病院|動物クリニック',('same_day','reservation'),r'予約なしでも診察(?:可|可能)',r'完全予約制|予約なし不可'),
+ 'dogrun-small':('dog-run','一般開放日の対象犬種・大きさ',r'ドッグラン',('eligible_user','prohibited'),r'一般開放日は原則小型犬|中型犬も利用できる日',r'大型犬.{0,10}(?:不可|対象外)'),
+ 'photo-id-bg':('id-photo','証明写真の背景色変更条件',r'スタジオ.*証明写真|一般証明写真',('prohibited','procedure'),r'背景色.{0,20}変更.{0,10}撮影時のみ',r'撮影後の背景色変更.{0,15}(?:受け付けない|不可|案内ではない)'),
+ 'photo-id-units':('id-photo','証明写真のプリント枚数',r'スタジオ.*証明写真|一般証明写真',('quantities','fee_scope'),r'(?:4枚|2枚)1組',r'1枚のみ受付不可'),
+ 'wrap-entry':('wrapping','ラッピング入門講座の参加条件',r'ラッピング講習会|ラッピング自習室',('eligible_user','reservation'),r'初心者参加可|男性も参加可能|開催日を選択し事前申し込み',r'初心者不可'),
+ 'copy-paper':('copy','持参原稿・用紙の条件',r'セルフコピー|^コピー$',('carry_in','prohibited'),r'原稿.{0,20}持参',r'コピー用紙.{0,10}持込利用不可|持込コピー用紙.{0,20}不可'),
+ 'clothes-bring':('clothes-repair','衣類の現物持込みによるお直し',r'衣類お直し|パンツ裾上げ|作業ズボン裾上げ',('carry_in','prohibited'),r'現物を店頭に持参|お直し品を持参',r'素材やデザイン.{0,40}お直し不可'),
+ 'bike-visit':('bike','出張修理の対応地域・費用',r'出張修理受付',('eligible_user','fee','prohibited'),r'富士市内.{0,20}片道20分以内|出張費片道',r'対象エリア外.{0,20}出張修理は行わない'),
+ 'water-bottle':('water','マイボトルでの給水',r'^給水$',('carry_in','eligible_user','fee'),r'マイボトルで給水|誰でも利用できる|^無料。?$',r'マイボトル.{0,10}不可'),
+  'print-poster':('print','ポスター印刷の受付',r'大判.*(?:印刷|出力|コピー)|ポスター印刷',('fee','equipment','procedure'),r'ポスター(?:印刷|出力)(?!不可|非対応)',r'ポスター(?:印刷|出力)(?:不可|非対応)'),
+}
+# Outputs may be multiple evidence rows for the same branch. A contrary row
+# does not become a universal "no": it may have a narrower scope/plan.
+def decisions(store,tm):
+    out={}
+    for key,(topic,title,labpat,fields,yes,no) in SCENARIOS.items():
+        labels=tm.get(topic,{}).get('labels',[])
+        # A negative may exist in explicit service rows without a positive.
+        labs={l for l in store['services'] if re.search(labpat,l) and (l in labels or any(r['status']=='利用不可' for f in store['services'][l].values() for r in f))}
+        matches=[]
+        for lab in sorted(labs):
+            for k in fields:
+                for r in store['services'][lab].get(k,[]):
+                    if not stable(r):continue
+                    txt=norm(r['value'])
+                    p=bool(re.search(yes,txt)) and r['status'] in POS
+                    n=bool(re.search(no,txt))
+                    if not p and not n:continue
+                    matches.append((lab,k,r,'both' if p and n else 'limit' if n else 'support'))
+        if matches:
+            # Prefer a concise independent statement, preserve both kinds.
+            group={}
+            for m in sorted(matches,key=lambda q:(len(q[2]['value']),q[0],q[1])):
+                group.setdefault(m[-1],m)
+            out[key]=list(group.values())
+    return out
+
+MONEY=re.compile(r'(?<!\d)(\d[\d,]*)円')
+def tariff_signature(r):
+    """Exact tariff context with prices masked, not a general price parser."""
+    if not stable(r) or r['status'] not in POS:return None
+    value=norm(r['value'])
+    if re.search(r'目安|参考|程度|場合|別料金|要確認|問い合わせ|から|〜|～|以上|以下|未満|下限|税込と税別|キャンペーン',value):
+        return None
+    amounts=tuple(int(m.replace(',','')) for m in MONEY.findall(value))
+    if not amounts or len(amounts)>5:return None
+    # Retain entire context, including quantity, duration, tax, eligibility.
+    return (MONEY.sub('【金額】円',value),norm(r.get('qualifier','')),r['scope'],r['status']),amounts
+def comparable_fee(a,b):
+    x,y=tariff_signature(a),tariff_signature(b)
+    return bool(x and y and x[0]==y[0] and x[1]!=y[1])
+def service_kind(topic,label):
+    # Exact labels are always the first basis. For known broad topics only
+    # narrowly equivalent variants qualify, not all results in the topic.
+    groups={
+      'pet-groom':[(r'セルフウォッシュ','セルフウォッシュ'),(r'トリミング','トリミング')],
+      'tire':[(r'保管','タイヤ保管'),(r'組み換え','組み換え'),(r'ホイール.*脱着','ホイール脱着')],
+      'luggage':[(r'手荷物.*預かり','手荷物預かり')],
+      'bike':[(r'パンク修理','パンク修理'),(r'自転車.*修理','自転車修理')],
+      'truck':[(r'軽トラック','軽トラック貸出'),(r'^トラック貸出$','トラック貸出')],
+      'shoe':[(r'靴.*修理','靴修理')],
+      'pet-hotel':[(r'^ペットホテル$','ペットホテル')],
+      'sewing':[(r'ソーイングスクール','ソーイングスクール')],
+    }
+    for p,k in groups.get(topic,[]):
+        if re.search(p,label):return k
+    return norm(label)
+def extension_interval(r):
+    if not stable(r) or r['status'] not in POS:return None
+    v=norm(r['value'])
+    m=re.search(r'(?:以降|延長)(\d+)分(?:単位|ごと|につき)',v)
+    return int(m[1]) if m else None
+
+def wash_estimate(r):
+    if not stable(r) or r['status'] not in POS:return None
+    v=norm(r['value'])
+    # Exact known tariff forms. Reject unparsed suffixes, ranges, ambiguity,
+    # and member prices being mixed with base prices.
+    patterns=[
+        (r'^基本最初(\d+)分(\d+)円、会員\d+円。以降(\d+)分ごと基本(\d+)円、会員\d+円$', '基本'),
+        (r'^最初の(\d+)分(\d+)円\(会員\d+円\)、延長(\d+)分(\d+)円\(会員\d+円\)税込。?$', '基本'),
+        (r'^会員価格で最初(\d+)分(\d+)円、以降(\d+)分ごと(\d+)円$', '会員'),
+        (r'^最初(\d+)分(\d+)円、延長(\d+)分につき(\d+)円$', '料金区分の明示なし'),
+        (r'^(\d+)分(\d+)円税込、延長(\d+)分(\d+)円税込$', '料金区分の明示なし'),
+    ]
+    for pat,kind in patterns:
+        m=re.fullmatch(pat,v)
+        if not m:continue
+        minutes,base,step,extra=map(int,m.groups())
+        if not 0<minutes<=60 or step<=0 or (60-minutes)%step:return None
+        return minutes,base,step,extra,kind,'税込' if '税込' in v else '税区分は料金案内を参照',base+extra*((60-minutes)//step)
+    return None
+
+class Analysis:
+    def __init__(self,stores,tm):
+        self.stores={s['id']:s for s in stores};self.tm=tm
+        self.dec={s['id']:decisions(s,tm[s['id']]) for s in stores}
+        self.scenarios=defaultdict(list); self.region=defaultdict(list); self.pairs=defaultdict(list)
+        self.fees=defaultdict(list);self.fee_by_store=defaultdict(list);self.stats=Counter()
+        self.field_coverage=defaultdict(set);self.fact_coverage=defaultdict(set);self.facts=defaultdict(list)
+        self.brand_count=Counter(s['brand_id'] for s in stores)
+        useful={'fee','eligible_user','carry_in','reservation','prohibited','equipment','quantities','delivery','service_hours','same_day','purchase_condition','worker','bring_items'}
+        for st in stores:
+            for lab,fields in st['services'].items():
+                for field in useful & set(fields):
+                    for r in fields[field]:
+                        if not stable(r) or len(r['value'])>220 or len(r['value'])<5:continue
+                        val=norm(r['value']).replace(norm(st['name']),'【店舗】').replace(norm(st['address']),'【所在地】')
+                        val=re.sub(r'(?<![0-9])0[0-9]{1,4}[-ー][0-9]{1,4}[-ー][0-9]{3,4}','【電話】',val)
+                        if re.fullmatch(r'(?:店舗|個店|公式|事前)?(?:へ)?(?:要)?(?:問い合わせ|確認)(?:が必要|してください)?。?',val):continue
+                        key=(st['brand_id'],lab,field);fact=(key,val,r['status'])
+                        self.field_coverage[key].add(st['id']);self.fact_coverage[fact].add(st['id'])
+                        self.facts[st['id']].append((key,fact,r))
+        for s in stores:
+            sid=s['id'];pre,city=area(s['address'])
+            ts=sorted(k for k,o in tm[sid].items() if o['labels'])
+            for k,ms in self.dec[sid].items():self.scenarios[k].append((s,ms))
+            for k in ts:
+                if pre:self.region[(pre,k)].append(sid)
+            for pair in combinations(ts,2):
+                # Two separate service options, not two synonyms for one.
+                if not any(a!=b for a in tm[sid][pair[0]]['labels'] for b in tm[sid][pair[1]]['labels']):continue
+                self.pairs[pair].append(sid)
+            for lab,fields in s['services'].items():
+                for r in fields.get('fee',[]):
+                    t=tariff_signature(r)
+                    if not t:continue
+                    # Different storage units may have different dimensions; an
+                    # identical room number is not a comparable product. Baggage
+                    # tariffs need an explicit size tier, not merely per item.
+                    if 'バイク収納' in lab:continue
+                    if '手荷物' in lab and not re.search(r'(?:cm|サイズ)',norm(r['value']),re.I):continue
+                    self.fees[(s['brand_id'],lab,t[0])].append((sid,r,t[1]))
+        # Discard ambiguous stores with multiple price vectors for the same
+        # exact template. No cross-chain price comparisons with mismatched scope.
+        self.price_groups=[]
+        for (bid,lab,ctx),rows in self.fees.items():
+            per=defaultdict(dict)
+            for sid,r,am in rows:per[sid].setdefault(am,r)
+            clean=[(sid,next(iter(vals.values())),next(iter(vals))) for sid,vals in per.items() if len(vals)==1]
+            if len(clean)<2 or len({am for sid,r,am in clean})<2:continue
+            # Only a real difference in an explicitly equivalent single price
+            # or entire same tariff template. Do not compare mixed totals.
+            group=(bid,lab,ctx,clean);self.price_groups.append(group)
+            for sid,r,am in clean:self.fee_by_store[sid].append(group)
+        self.wash=[]
+        for st in stores:
+            entries=[]
+            for lab,fields in st['services'].items():
+                if 'セルフウォッシュ' not in lab:continue
+                for r in fields.get('fee',[]):
+                    parsed=wash_estimate(r)
+                    if parsed:entries.append((lab,r,parsed))
+            # conflicting tariff variants at one store remain separate, no rank
+            if len({(x[0],x[2]) for x in entries})==1 and entries:self.wash.append((st,*entries[0]))
+        self.stats.update(wash_estimate_stores=len(self.wash),scenario_types=len(self.scenarios),scenario_store_cases=sum(len(v) for v in self.scenarios.values()),scenario_supported_stores=sum(bool(x) for x in self.dec.values()),combination_types=len(self.pairs),combination_store_cases=sum(len(v) for v in self.pairs.values()),price_groups=len(self.price_groups),price_stores=len(self.fee_by_store))
+
+    def store_markup(self,s,targets,refs):
+        sid=s['id'];out=[];pre,city=area(s['address']);tm=self.tm[sid]
+        pairs=[]
+        for key,fact,r in self.facts[sid]:
+            # Prioritize decision-relevant, non-identical local evidence rather
+            # than listing common text again. Compare documentation coverage,
+            # never infer other stores cannot perform the service.
+            if len(self.fact_coverage[fact])!=1:continue
+            field=key[2]
+            score=(field not in ('fee','carry_in','eligible_user','reservation','prohibited','quantities'),-len(self.field_coverage[key]),len(r['value']))
+            pairs.append((score,key,fact,r))
+        chosen=[];seen=set()
+        for score,key,fact,r in sorted(pairs,key=lambda q:q[0]):
+            if key in seen:continue
+            seen.add(key);chosen.append((key,fact,r))
+            if len(chosen)==3:break
+        if chosen:
+            out.append('<section><h2>店舗固有の条件を選定範囲内で比較</h2><p>同ブランドの選定'+str(self.brand_count[s['brand_id']])+'拠点について、サービス名・条件項目ごとの根拠の掲載範囲を比較しました。表記や出典範囲の違いもあるため、当店だけで利用できるという判定ではありません。</p><ul>')
+            for key,fact,r in chosen:
+                _,lab,field=key;n=len(self.field_coverage[key])
+                out.append('<li><strong>'+E(lab)+'・'+E(CONDITION_LABELS.get(field,field))+'</strong>：'+E(clean_public(r['value']))+' <small>'+E(r['status'])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small><br>同じサービス・条件項目の根拠がある選定拠点：'+str(n)+'拠点。正規化した記載内容と確認状態の組合せが一致したのは当店の記録のみ。</li>')
+            out.append('</ul></section>');self.stats['store_coverage_comparison_pages']+=1
+            self.stats['store_coverage_condition_examples']+=len(chosen)
+        if self.dec[sid]:
+            out.append('<section><h2>具体的な利用条件と制限</h2><p>下記は個店・対象サービスの根拠がある条件です。開催日や特定回の案内はその回に限ります。予約の成立やすべての利用資格を保証する判定ではありません。</p><ul>')
+            for k,ms in list(self.dec[sid].items())[:8]:
+                out.append('<li><strong>'+E(SCENARIOS[k][1])+'</strong><ul>')
+                for lab,f,r,state in ms:
+                    out.append('<li>'+E(lab)+'：'+E(clean_public(r['value']))+' <small>'+E(r['status'])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small></li>')
+                out.append('</ul></li>')
+            out.append('</ul></section>');self.stats['store_condition_pages']+=1
+        combos=[(a,b) for (a,b),ids in self.pairs.items() if sid in ids]
+        if combos:
+            out.append('<section><h2>同じ拠点で案内されている複数の利用目的</h2><p>各サービス別の根拠を確認できます。同時利用、同一窓口、当日の連続利用を保証するものではありません。</p><ul>')
+            for a,b in combos[:5]:
+                aa,bb=next((x,y) for x in tm[a]['labels'] for y in tm[b]['labels'] if x!=y)
+                out.append('<li><a href="#'+slug_label(s,aa)+'">'+E(aa)+'</a> ＋ <a href="#'+slug_label(s,bb)+'">'+E(bb)+'</a></li>')
+            out.append('</ul></section>');self.stats['store_combo_pages']+=1
+        alts=[]
+        if pre:
+            for k,obj in tm.items():
+                if not obj['labels']:continue
+                kinds={service_kind(k,l) for l in obj['labels']}
+                candidates=[]
+                for x in self.region[(pre,k)]:
+                    if x==sid or self.stores[x]['address']==s['address']:continue
+                    q=self.stores[x]
+                    match=[l for l in self.tm[x][k]['labels'] if service_kind(k,l) in kinds]
+                    if match:candidates.append((q,match[0]))
+                candidates.sort(key=lambda q:(area(q[0]['address'])[1]!=city,q[0]['brand_id']==s['brand_id'],q[0]['name']))
+                if candidates:alts.append((k,candidates[:3]))
+        if alts:
+            out.append('<section><h2>同じ都道府県で比較できる別の利用先</h2><p>所在地とサービス種別が一致する掲載候補です。距離順・同条件での利用可否・空き状況ではありません。</p>')
+            for k,qs in alts[:4]:
+                out.append('<h3>'+E(TOPICS[k][0])+'</h3><ul>')
+                for q,lab in qs:
+                    link=targets[q['id']].split('#')[0]+'#'+slug_label(q,lab)
+                    out.append('<li><a href="'+E(link)+'">'+E(q['brand']+' '+q['name'])+'</a>｜'+E(q['address'])+'｜'+E(lab)+'</li>')
+                out.append('</ul>')
+            out.append('</section>');self.stats['store_alternative_pages']+=1
+        # Where a concrete condition is documented, show same-prefecture
+        # alternatives with actual affirmative evidence for that same question.
+        # A contrary/combined observation is not a matching alternative.
+        actionable={'wood-bring','truck-free','hotel-cat','hotel-cat-night','hotel-night','hotel-sameday','hotel-food','wash-self','bag-reservation','bag-day','bag-cold','bag-big','delivery-dispatch','tire-bring','tire-one','photo-today','photo-film','bike-puncture'}
+        alt_conditions=[]
+        if pre:
+            for k in self.dec[sid]:
+                if k not in actionable:continue
+                possible=[]
+                for q,ms in self.scenarios[k]:
+                    if q['id']==sid or q['address']==s['address'] or area(q['address'])[0]!=pre or {m[-1] for m in ms}!={'support'}:continue
+                    possible.append((q,ms[0]))
+                possible.sort(key=lambda q:(area(q[0]['address'])[1]!=city,q[0]['brand_id']==s['brand_id'],q[0]['name']))
+                if possible:alt_conditions.append((k,possible[:2]))
+        if alt_conditions:
+            out.append('<section><h2>同じ地域で指定条件の根拠がある別の候補</h2><p>この条件について肯定的な記載がある候補です。対象物・会員資格・空き状況など、根拠にある適用条件を必ず確認してください。</p><ul>')
+            for k,qs in alt_conditions[:3]:
+                out.append('<li><strong>'+E(SCENARIOS[k][1])+'</strong><ul>')
+                for q,(lab,f,r,state) in qs:
+                    out.append('<li><a href="'+E(targets[q['id']].split('#')[0]+'#'+slug_label(q,lab))+'">'+E(q['brand']+' '+q['name'])+'</a>｜'+E(q['address'])+'：'+E(clean_public(r['value']))+' <small>'+E(r['status'])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small></li>')
+                out.append('</ul></li>')
+            out.append('</ul></section>');self.stats['store_condition_alternative_pages']+=1
+        wh=[x for x in self.wash if x[0]['id']==sid]
+        if wh:
+            out.append('<section><h2>セルフウォッシュ60分の掲載料金試算</h2>'+self.wash_markup(wh,targets,refs)+'</section>');self.stats['store_wash_pages']+=1
+        pg=self.fee_by_store.get(sid,[])
+        if pg:
+            out.append('<section><h2>同じ料金記載区分での公表金額の比較</h2>'+self.price_markup(pg[:3],targets,refs,sid)+'</section>');self.stats['store_price_pages']+=1
+        return ''.join(out)
+
+    def price_markup(self,groups,targets,refs,sid=None):
+        out=['<p>サービス名、金額以外の料金記載、適用範囲、確認状態が一致する料金例のみ比較しています。荷物サイズ・個店の受付制限、税・追加費用、現地見積りを別途確認してください。</p>']
+        for bid,lab,ctx,rows in groups:
+            # Show an actual contrast, not first two identical prices.
+            ordered=sorted(rows,key=lambda x:(x[2],x[0]))
+            chosen=[ordered[0],ordered[-1]]
+            if sid:
+                me=next(x for x in rows if x[0]==sid)
+                other=next((x for x in ordered if x[2]!=me[2]),None)
+                if other:chosen=[me,other]
+            out.append('<h3>'+E(lab)+'</h3><ul>')
+            for loc,r,am in chosen:
+                st=self.stores[loc]
+                out.append('<li><a href="'+E(targets[loc].split('#')[0]+'#'+slug_label(st,lab))+'">'+E(st['brand']+' '+st['name'])+'</a>：'+E(clean_public(r['value']))+' <small>'+E(r['status'])+'｜'+E(clean_public(r.get('qualifier','')))+'｜'+refs(r)+'</small></li>')
+            out.append('</ul>')
+            if len(chosen[0][2])==1:
+                gap=abs(chosen[0][2][0]-chosen[1][2][0])
+                out.append('<p>上記掲載区分の金額差：'+f'{gap:,}'+'円（価格記載の差であり、支払総額の差とは限りません）。</p>')
+        return ''.join(out)
+
+    def wash_markup(self,rows,targets,refs):
+        out=['<p>最初の利用枠と延長単位が明示された料金だけを60分に換算。会員・基本・区分記載なしを分け、税区分や追加料金の条件を原文の根拠で確認できます。支払総額や最安店舗の断定ではありません。</p><ul>']
+        for st,lab,r,(minutes,base,step,extra,kind,tax,total) in rows:
+            out.append('<li><a href="'+E(targets[st['id']].split('#')[0]+'#'+slug_label(st,lab))+'">'+E(st['brand']+' '+st['name'])+'</a>｜'+E(kind)+'・'+E(tax)+'：'+f'{base:,}円＋{extra:,}円×{(60-minutes)//step}＝{total:,}円'+'（'+E(clean_public(r['value']))+'） <small>'+E(r['status'])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small></li>')
+        return ''.join(out)+'</ul>'
+
+    def brand_markup(self,bid,targets,refs):
+        out=[]
+        for key,rows in self.scenarios.items():
+            records=[(st,ms) for st,ms in rows if st['brand_id']==bid]
+            if not records:continue
+            states=Counter()
+            for st,ms in records:
+                ss={m[-1] for m in ms}
+                states['併記' if 'both' in ss or len(ss)>1 else '肯定記載' if ss=={'support'} else '制限記載']+=1
+            out.append('<li><strong>'+E(SCENARIOS[key][1])+'</strong>：'+E('、'.join(f'{x} {n}拠点' for x,n in states.items()))+'。')
+            seen=set()
+            for st,ms in records:
+                for lab,f,r,state in ms:
+                    if state in seen:continue
+                    seen.add(state)
+                    out.append('<br><a href="'+E(targets[st['id']].split('#')[0]+'#'+slug_label(st,lab))+'">'+E(st['name'])+'</a>：'+E(clean_public(r['value']))+' <small>'+E(r['status'])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small>')
+            out.append('</li>')
+        if not out:return ''
+        self.stats['brand_condition_pages']+=1
+        return '<section><h2>サービス別の利用条件・制限の根拠</h2><p>選定店舗内の記載範囲の集計です。条件の記載がない拠点を利用不可とは扱いません。</p><ul>'+''.join(out)+'</ul></section>'
+
+    def scenario_markup(self,topic,targets,refs):
+        out=[]
+        for k,(t,title,*_) in SCENARIOS.items():
+            if t!=topic or not self.scenarios.get(k):continue
+            data=self.scenarios[k];counts=Counter()
+            for s,ms in data:
+                states={m[-1] for m in ms}
+                counts['併記']+=bool('both' in states or ('support' in states and 'limit' in states))
+                counts['肯定記載']+=states=={'support'}
+                counts['制限記載']+=states=={'limit'}
+            out.append('<h3>'+E(title)+'</h3><p>'+E('、'.join(f'{x} {n}拠点' for x,n in counts.items() if n))+'（当該条件の根拠がある選定拠点のみ）。</p><ul>')
+            seen=set();ex=[]
+            for s,ms in data:
+                for lab,f,r,state in ms:
+                    sig=(lab,r['value'],r.get('qualifier',''),state)
+                    if sig in seen:continue
+                    seen.add(sig);ex.append((s,lab,r,state))
+            ex.sort(key=lambda q:(q[-1]=='support',len(q[2]['value'])))
+            # At least one example of each observed type before additional rows.
+            chosen=[]
+            for state in ('support','limit','both'):
+                m=next((x for x in ex if x[-1]==state),None)
+                if m:chosen.append(m)
+            for m in ex:
+                if m not in chosen:chosen.append(m)
+                if len(chosen)>=4:break
+            for s,lab,r,state in chosen:
+                out.append('<li><a href="'+E(targets[s['id']].split('#')[0]+'#'+slug_label(s,lab))+'">'+E(s['brand']+' '+s['name'])+'</a>｜'+E(lab)+'：'+E(clean_public(r['value']))+' <small>'+E(r['status'])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small></li>')
+            out.append('</ul>')
+        return '<section><h2>条件を変えて選ぶための比較</h2><p>肯定・制限・両方の記載を分けています。掲載がないことを利用不可とみなさず、条件が異なる事例を一律の可否にしません。</p>'+''.join(out)+'</section>' if out else ''
+
+    def combination_markup(self,topic,targets):
+        pairs=[(p,ids) for p,ids in self.pairs.items() if topic in p and len(ids)>=2]
+        if not pairs:return ''
+        out=['<section><h2>複数の目的を同じ拠点で検討する</h2><p>別々のサービスに個店根拠が重なる拠点数です。同時・連続利用の可否は別条件です。</p><ul>']
+        for pair,ids in sorted(pairs,key=lambda x:-len(x[1]))[:6]:
+            other=next(k for k in pair if k!=topic)
+            out.append('<li>'+E(TOPICS[other][0])+f'：{len(ids)}拠点。例：')
+            for sid in ids[:4]:
+                st=self.stores[sid];out.append('<a href="'+E(targets[sid])+'">'+E(st['brand']+' '+st['name'])+'</a>　')
+            out.append('</li>')
+        return ''.join(out)+'</ul></section>'

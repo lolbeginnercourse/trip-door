@@ -13,6 +13,8 @@ from tools.build_purpose_analysis import E, page, close
 from tools.expansion_research import FACILITY_LABELS, CONDITION_LABELS
 from tools.expansion100_topics import TOPICS,topic_path,area,topic_matches,field_rows,examples,clean_public,slug_label,normalize,PREFS,CITY_PREF,search_conditions,geo
 
+from tools.expansion100_decisions import Analysis, comparable_fee, extension_interval
+
 ROOT=Path(__file__).resolve().parents[1]
 DATA='data/expansion-100-public-projection-20261228.json.gz'
 HUB='facility-expansion-100.html'
@@ -192,7 +194,6 @@ def compare_conditions(s,peer):
         return (r['status'] in ('確認済み','条件付き','利用不可') and r['scope'] in DIRECT
                 and not any(w in v for w in ('期間限定','キャンペーン','年末年始','イベント期間','告知時点','要問い合わせ'))
                 and len(r['value'])<=220)
-    units=re.compile(r'(\d+(?:[.,]\d+)?)(?:\s*)(円|分|時間|時|cm|mm|kg|泊|個|本|頭|リットル|L|kg|㎡)')
     for lab in set(s['services'])&set(peer['services']):
         for field in useful & set(s['services'][lab]) & set(peer['services'][lab]):
             aa=[r for r in s['services'][lab][field] if stable(r)]
@@ -200,17 +201,23 @@ def compare_conditions(s,peer):
             for a in aa:
                 va=normalized(a['value'],s)
                 if not va or len(va)<5:continue
-                fa=set(units.findall(va))
                 for b in bb:
                     vb=normalized(b['value'],peer)
                     if va==vb or not vb:continue
-                    fb=set(units.findall(vb))
-                    numerical=bool(fa and fb and {x[1] for x in fa}&{x[1] for x in fb} and fa!=fb)
-                    # Explicit contrary permitted/prohibited states are useful
-                    # only within the stated service, never inferred from omission.
-                    opposite=(a['status']=='利用不可')!=(b['status']=='利用不可')
+                    numerical=(field=='fee' and comparable_fee(a,b))
+                    if field=='quantities' and 'セルフウォッシュ' in lab:
+                        xa,xb=extension_interval(a),extension_interval(b)
+                        numerical=bool(xa and xb and xa!=xb)
+                    # Status difference alone may concern different plans/items;
+                    # only compare literally equivalent context with explicit
+                    # affirmative/negative polarity, not arbitrary wording.
+                    def polarity(v):
+                        return re.sub(r'利用不可|利用可能|利用可|非対応|対応可能|対応可|不可|可能|可','【可否】',v)
+                    opposite=((a['status']=='利用不可')!=(b['status']=='利用不可')
+                              and polarity(va)==polarity(vb)
+                              and a.get('qualifier','')==b.get('qualifier',''))
                     if numerical or opposite:
-                        pairs.append((lab,field,a,b,'数値・単位の異なる掲載例' if numerical else '明示された利用条件の違い'))
+                        pairs.append((lab,field,a,b,'同一記載区分の金額・延長単位の差' if numerical else '明示された利用条件の違い'))
                         break
                 if pairs and pairs[-1][:2]==(lab,field):break
     unique={}
@@ -383,11 +390,21 @@ def generate(out,head,write):
         if not peers:return ''
         return '<br><small>同じ所在地表記の別掲載窓口：'+E('、'.join(q['name'] for q in peers))+'（独立した物理施設数とは区別）</small>'
     def location_item(s):
-        return f'<li><a href="{E(targets[s["id"]])}"><strong>{E(s["name"])}</strong></a><br>{E(reasons[s["id"]])}<br><small>{E(s["address"])}｜<a href="{E(s["location_ref"])}" rel="nofollow">所在地の根拠（{E(s["location_date"])}）</a></small>'+same_address_note(s)+'</li>'
+        feature=''
+        if s['id'] in distinctions:
+            lab,k,r=distinctions[s['id']]
+            if len(r['value'])<=130:
+                feature='<br><small>比較条件：'+E(lab)+'・'+E(CONDITION_LABELS.get(k,k))+'：'+E(clean_public(r['value']))+'｜'+refs(r)+'</small>'
+        if not feature and not verified_services(s):
+            choices=[(k,r) for k in ('unique_features','service_list','equipment_list') for r in s['fields'].get(k,[]) if r['scope'] in DIRECT and r['status'] in ('確認済み','条件付き') and 5<=len(r['value'])<=130]
+            if choices:
+                k,r=choices[0];feature='<br><small>個店案内：'+E(clean_public(r['value']))+'｜'+refs(r)+'</small>'
+        return f'<li><a href="{E(targets[s["id"]])}"><strong>{E(s["name"])}</strong></a><br>{E(reasons[s["id"]])}'+feature+f'<br><small>{E(s["address"])}｜<a href="{E(s["location_ref"])}" rel="nofollow">所在地の根拠（{E(s["location_date"])}）</a></small>'+same_address_note(s)+'</li>'
     count_by_topic=Counter();count_by_brand_topic=defaultdict(Counter)
     # Precompute direct and listing-only topics, without using conditions from
     # another store or unnamed service.
     tm={s['id']:topic_matches(s,verified_services(s)) for s in d['stores']}
+    analysis=Analysis(d['stores'],tm)
     for bid,stores0 in sorted(by.items()):
         stores=sorted(stores0,key=locorder);label=stores[0]['brand'];f=freqs[bid]
         pooled=[s for s in stores if s['id'] not in independent]
@@ -419,7 +436,7 @@ def generate(out,head,write):
             for lab,k,r in examples(s,sorted(direct_labels),2):
                 body.append('<p><strong>'+E(lab)+'・'+E(CONDITION_LABELS[k])+'：</strong>'+E(clean_public(r['value']))+' <small>'+E(r['status'])+'｜'+E(SCOPES[r['scope']])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small></p>')
             body.append('</section>')
-            body.extend(['<p>'+same_address_note(s)+'</p>' if same_address_note(s) else '',detail(s,reasons,distinctions,True,common_map),comparison_markup(s,comparisons,slug(bid))])
+            body.extend(['<p>'+same_address_note(s)+'</p>' if same_address_note(s) else '',detail(s,reasons,distinctions,True,common_map),comparison_markup(s,comparisons,slug(bid)),'<!--analysis:'+s['id']+'-->'])
             finish(name,f'{label} {s["name"]}でできること',body,f'{label} {s["name"]}（{s["address"]}）の'+('・'.join(sorted(direct_labels)[:2]))+'等の個店条件と他店比較、根拠。')
             # Strict candidate gate: only reviewed standalone selection. Not
             # an approval to publish or index.
@@ -486,6 +503,19 @@ def generate(out,head,write):
             menu=[clean_public(r['value']) for k in ('service_list','equipment_list') for r in s['fields'].get(k,[]) if len(r['value'])<=350][:3]
             search_records.append(dict(name=s['name'],brand=label,address=s['address'],prefecture=pref,city=city,municipality=municipality,path=targets[s['id']],services=sorted(verified_services(s)),menu=menu,topics=topic_map,reason=reasons[s['id']]))
         finish(slug(bid),f'{label}｜店舗ごとのサービス・利用条件比較',part,f'{label}の選定{len(stores)}店舗を地域とサービス条件で比較。店舗の特徴、利用条件、根拠と確認日。')
+    # All target anchors are now available, including stores in later brands.
+    for sid in sorted(independent):
+        s=lookup[sid];path=store_path(s)
+        pages[path]=pages[path].replace('<!--analysis:'+sid+'-->',analysis.store_markup(s,targets,refs))
+    # Add genuinely comparable monetary groups to the applicable brand pages.
+    for bid in by:
+        path=slug(bid)
+        addition=analysis.brand_markup(bid,targets,refs)
+        if addition:pages[path]=pages[path].replace('</main>',addition+'</main>',1)
+        groups=[g for g in analysis.price_groups if g[0]==bid]
+        if groups:
+            path=slug(bid)
+            pages[path]=pages[path].replace('</main>','<section><h2>同じ記載区分の公表金額比較</h2>'+analysis.price_markup(groups[:12],targets,refs)+'</section></main>',1)
     # Purpose-first cross-brand answer pages: only documented service or
     # explicit facility menu leads are included, never silently interchangeable.
     purpose_pages={};legacy={'wood':'purpose-own-wood.html','tool-rental':'purpose-drill-2n.html','truck':'purpose-heavy-truck.html','shoe':'purpose-shoe.html','pet-hotel':'purpose-pet-overnight.html','pet-groom':'purpose-pet-groom.html','bike':'purpose-bike-today.html','tire':'purpose-tire-general.html','photo':'purpose-photo-print.html','reform':'purpose-remodel-home.html','embroidery':'embroidery-report.html'}
@@ -524,6 +554,14 @@ def generate(out,head,write):
                 link=targets[s['id']].split('#')[0]+'#'+slug_label(s,lab)
                 part.append(f'<tr><th scope="row"><a href="{E(link)}">{E(s["brand"])} {E(s["name"])}</a><br><small>{E(s["address"])}</small></th><td>{E(lab)}・{E(CONDITION_LABELS[field])}</td><td>{E(clean_public(r["value"]))}<br><small>{E(r["status"])}｜{E(SCOPES[r["scope"]])}'+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small></td></tr>')
             part.append('</tbody></table></div></section>')
+        part.append(analysis.scenario_markup(k,targets,refs))
+        if k=='pet-groom' and analysis.wash:
+            seen=set();wash=[]
+            for w in analysis.wash:
+                sig=(w[0]['brand_id'],w[3])
+                if sig not in seen:seen.add(sig);wash.append(w)
+            part.append('<section><h2>セルフウォッシュ60分の掲載料金試算</h2>'+analysis.wash_markup(wash,targets,refs)+'</section>')
+        part.append(analysis.combination_markup(k,targets))
         part.append('<h2>ブランドごとの掲載範囲</h2><ul>'+''.join(f'<li><a href="{slug(next(s["brand_id"] for s,o in confirmed if s["brand"]==b))}">{E(b)}</a>：{n}拠点</li>' for b,n in brands_counter.most_common())+'</ul>')
         regions=defaultdict(list)
         for s,obj in sorted(confirmed,key=lambda q:locorder(q[0])):regions[area(s['address'])[0] or '所在地別'].append((s,obj))
@@ -541,6 +579,7 @@ def generate(out,head,write):
     region_options=''.join('<option value="'+E(x)+'">'+E(x)+'</option>' for x in PREFS)
     purpose_options=''.join('<option value="'+E(k)+'">'+E(t[0])+'</option>' for k,t in TOPICS.items() if k in purpose_pages)
     part.append('<section id="expansion100-search"><h2>地域・目的から探す</h2><p>自然な言葉・地域・店舗名で候補を絞り込みます。指定条件は根拠のある範囲のみ表示し、個店の予約成立や実利用は保証しません。</p><form id="exp100-search-form" role="search"><label for="exp100-q">店舗・地域・サービス</label> <input id="exp100-q" type="search" placeholder="例：東京都内で猫を一泊預けたい"><br><label for="exp100-region">都道府県</label> <select id="exp100-region"><option value="">指定なし</option>'+region_options+'</select><br><label for="exp100-purpose">利用目的</label> <select id="exp100-purpose"><option value="">指定なし</option>'+purpose_options+'</select> <button>検索</button></form><p id="exp100-search-status" role="status" aria-live="polite"></p><ul id="exp100-results"></ul><button id="exp100-prev" type="button" disabled>前の20件</button> <button id="exp100-next" type="button" disabled>次の20件</button><noscript>下の目的・ブランド一覧から店舗を探せます。</noscript></section><script src="expansion100-search.js" defer></script>')
+    part.append('<section><h2>利用条件を比較する際の判断基準</h2><p>対象サービスと条件の根拠が一致する記録だけを集計し、条件の記載がない拠点を利用不可と扱いません。同じ拠点に複数サービスが掲載されても同時利用は保証せず、料金比較は同一の記載区分または明示された利用時間での試算に限定します。</p></section>')
     part.append('<section><h2>利用目的別の比較</h2><ul>'+''.join(f'<li><a href="{p}">{E(TOPICS[k][0])}</a>（{count_by_topic[k]}拠点に個店条件の根拠）</li>' for k,p in purpose_pages.items())+'</ul></section>')
     part.append('<section><h2>ブランド別一覧（100ブランド）</h2><ul>'+''.join(f'<li><a href="{slug(bid)}">{E(stores[0]["brand"])}</a>（選定{len(stores)}拠点）</li>' for bid,stores in sorted(by.items()))+'</ul></section>')
     finish(HUB,'100ブランドの店舗・サービス比較',part,'日本国内の店舗や施設で利用できるサービスを、選定100ブランドの個店条件と公式資料に基づき比較する一覧。')
@@ -552,7 +591,7 @@ def generate(out,head,write):
     for p,body in pages.items():write(out,p,body)
     assert set(targets)=={s['id'] for s in d['stores']}
     assert release_candidates<=set(pages)
-    return dict(d['stats'],brands=len(by),standalone=len(independent),consolidated=len(d['stores'])-len(independent),comparison_pages=len(pages)-len(independent)-len(purpose_pages)-len(common_groups)-1,purpose_pages=len(purpose_pages),html_pages=len(pages),review=review,shared_repeated_observations_omitted=shared_removed,shared_unique_conditions=shared_unique,shared_pages=len(common_groups),region_classification=geo()['counts'],same_address_groups=len(same_addr_groups),same_address_records=sum(len(v) for v in same_addr_groups),release_candidates=sorted(release_candidates),release_candidate_count=len(release_candidates))
+    return dict(d['stats'],brands=len(by),standalone=len(independent),consolidated=len(d['stores'])-len(independent),comparison_pages=len(pages)-len(independent)-len(purpose_pages)-len(common_groups)-1,purpose_pages=len(purpose_pages),html_pages=len(pages),review=review,shared_repeated_observations_omitted=shared_removed,shared_unique_conditions=shared_unique,shared_pages=len(common_groups),region_classification=geo()['counts'],same_address_groups=len(same_addr_groups),same_address_records=sum(len(v) for v in same_addr_groups),release_candidates=sorted(release_candidates),release_candidate_count=len(release_candidates),decision_analysis=dict(analysis.stats))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--project',required=True);args=ap.parse_args();d=save_projection(args.project);by,ids,reasons,freqs,distinctions,comparisons,review=classify(d)

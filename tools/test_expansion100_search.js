@@ -27,4 +27,11 @@ for(const pref of cfg.prefectures){
 // Opposite evidence in different service labels must never be synthesized.
 let fake={...cfg,records:[{name:'仮',brand:'仮',address:'東京都',prefecture:'東京都',city:'',services:['ペットホテル'],menu:[],topics:{'pet-hotel':{direct:true,options:[{conditions:{cat:'yes',overnight:'no'}},{conditions:{cat:'no',overnight:'yes'}}]}}}]};
 assert.equal(search('猫を一泊預けたい',fake).hits.length,0);
-console.log('PASS 16 search scenarios, region 47, incorrect direction, same-service conditions');
+for(const [q,cond] of [['東京 手荷物預かり 冷蔵品','refrigerated'],['北海道 手荷物預かり 冷凍品','frozen'],['手荷物預かり 予約なし','noBooking'],['ソーイング 初心者','beginner'],['タイヤ交換 輸入車','importCar'],['軽トラック 非会員','nonmember']]){
+ const result=search(q,cfg);
+ assert.ok(result.parsed.criteria.includes(cond),q);
+ assert.ok(result.hits.filter(h=>h.rank===0).every(h=>h.t.conditions[cond]==='yes'),q);
+ assert.ok(result.hits.every(h=>!h.t?.conditions||h.t.conditions[cond]!=='no'),q);
+ console.log(q,result.hits.length,'候補',result.hits.filter(h=>h.rank===0).length,'条件根拠',result.excluded,'除外');
+}
+console.log('PASS 22 search scenarios, region 47, incorrect direction, same-service conditions');

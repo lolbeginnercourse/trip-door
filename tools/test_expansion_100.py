@@ -49,15 +49,48 @@ class Expansion100Test(unittest.TestCase):
 
     def test_audit_gate(self):
         self.assertEqual(self.review['S_consolidated'],60)
-        self.assertEqual(self.review['A_consolidated'],99)
-        self.assertEqual(self.review['A_kept'],11)
+        self.assertEqual(self.review['A_consolidated'],110)
+        self.assertEqual(self.review.get('A_kept',0),0)
         self.assertEqual(self.review['B_kept'],182)
-        self.assertEqual(len(self.ind),193)
+        self.assertEqual(len(self.ind),182)
         for sid,(peer,pairs) in self.comparisons.items():
             for lab,k,a,b,kind in pairs:
                 self.assertNotEqual(a['value'],b['value'])
                 self.assertIn(k,CONDITION_LABELS)
                 self.assertTrue(url_ok(a['url']) and url_ok(b['url']))
+
+    def test_conservative_decision_analysis(self):
+        from tools.expansion100_decisions import Analysis,SCENARIOS,stable,wash_estimate,comparable_fee,service_kind
+        tm={s['id']:topic_matches(s,verified_services(s)) for s in self.d['stores']}
+        a=Analysis(self.d['stores'],tm)
+        self.assertGreaterEqual(a.stats['scenario_types'],25)
+        self.assertGreater(a.stats['scenario_store_cases'],3000)
+        self.assertGreater(a.stats['combination_store_cases'],1500)
+        self.assertGreater(a.stats['price_groups'],0)
+        for key,rows in a.scenarios.items():
+            topic=SCENARIOS[key][0]
+            for st,ms in rows:
+                for lab,k,r,state in ms:
+                    self.assertIn(r,st['services'][lab][k])
+                    self.assertTrue(stable(r))
+                    self.assertIn(state,('support','limit','both'))
+        for pair,ids in a.pairs.items():
+            for sid in ids:
+                self.assertTrue(any(x!=y for x in tm[sid][pair[0]]['labels'] for y in tm[sid][pair[1]]['labels']))
+        for bid,lab,ctx,rows in a.price_groups:
+            self.assertTrue(all(a.stores[sid]['brand_id']==bid for sid,r,am in rows))
+            self.assertGreater(len({am for sid,r,am in rows}),1)
+        self.assertNotEqual(service_kind('pet-groom','セルフウォッシュ'),service_kind('pet-groom','トリミング'))
+        self.assertNotEqual(service_kind('tire','タイヤ保管'),service_kind('tire','タイヤ交換'))
+        rr=lambda v,**k:dict(value=v,status='確認済み',scope='store_specific',url='https://example.com/source',date='2026-12-28',qualifier='',**k)
+        self.assertFalse(comparable_fee(rr('初回30分：495円＋ドリンクバー385円＝880円'),rr('初回30分：880円')))
+        self.assertTrue(comparable_fee(rr('1個1日800円（税込）'),rr('1個1日1000円（税込）')))
+        self.assertFalse(comparable_fee(rr('1個1日800円（税込）'),rr('1個2日1000円（税込）')))
+        self.assertFalse(comparable_fee(rr('1個1日800円（税込）'),rr('1個1日800円（税込）')))
+        self.assertEqual(wash_estimate(rr('最初30分550円、延長30分につき330円'))[-1],880)
+        self.assertEqual(wash_estimate(rr('基本最初30分550円、会員490円。 以降15分ごと基本220円、会員190円'))[-1],990)
+        self.assertIsNone(wash_estimate(rr('最初30分550円、延長料金は別途確認')))
+        self.assertTrue(all(stable(r) for st,lab,r,parsed in a.wash))
 
     def test_exact_shared_scope(self):
         groups,mapping,removed,unique=common_pool(self.d)
