@@ -91,3 +91,17 @@ class ExpansionResearchTests(unittest.TestCase):
   self.assertIn(110,[v['yen'] for v in h['dog_run_indoor']['price_examples']])
   self.assertIn('水曜',p['petemo:hinode-shop']['services']['dog_run']['conditions']['combination']['value'])
   self.assertIn('iPad',p['petemo:makuhari']['services']['dog_run_indoor']['conditions']['procedure']['value'])
+ def test_print_alias_and_distinct_methods(self):
+  for sid in ('t012','t048','y003','n003'):
+   z=self.stores['kinkos:'+sid]['services']
+   self.assertIn('self_foil',z)
+   self.assertNotIn('other_dc2e566ea056',z)
+  a=self.stores['kinkos:akihabara']['services']
+  self.assertIn('fabric_poster',a)
+  self.assertNotIn('other_8f282996314e',a)
+  t=self.stores['kinkos:t012']['services']['other_cb7c27fdbed6']
+  self.assertIn('綿',t['conditions']['carry_in']['value'])
+  z=self.stores['kinkos:n001']['services']['heat_transfer_self']
+  self.assertIn('ポリエステル',z['conditions']['carry_in']['value'])
+  v=self.stores['cainz:map-asaka']['services']['other_5fb37599f902']
+  self.assertEqual(v['conditions']['fee_scope']['scope'],'provider_policy_not_store_confirmed')
