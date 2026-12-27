@@ -1,0 +1,30 @@
+'use strict';
+const fs=require('node:fs'), assert=require('node:assert/strict');
+const {parse,search}=require('./expansion100-search.js');
+const cfg=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+const queries=['ヤマト 羽田','コメリ 工具','東京都 木材加工','大阪 靴修理','木材を持ち込んで切ってもらえる店','猫を一泊預けたい','東京駅で荷物を預けたい','東京都内 ペットホテル','大阪市で靴のかかとを直したい','大判ポスター 当日印刷','無料で借りられる軽トラック','自転車のパンクを直したい','羽田からホテルまで荷物を配送','東京 ペットホテル','東京都 工具 レンタル','京都 手荷物一時預かり'];
+let nonempty=0;
+for(const q of queries){
+ const a=search(q,cfg);if(a.hits.length)nonempty++;
+ if(a.parsed.region)assert.ok(a.hits.every(h=>h.r.prefecture===a.parsed.region),q);
+ if(a.parsed.city)assert.ok(a.hits.every(h=>h.r.city===a.parsed.city||h.r.municipality===a.parsed.city),q);
+ for(const h of a.hits.filter(x=>x.rank===0&&x.criteria.length))assert.ok(h.criteria.every(c=>h.t.conditions[c]==='yes'),q);
+ console.log(q,a.hits.length,'候補',a.hits.filter(h=>h.rank===0).length,'根拠一致',a.excluded,'明示不一致');
+}
+assert.equal(nonempty,16);
+assert.equal(parse('京都 手荷物一時預かり',cfg).region,'京都府');
+assert.equal(parse('東京都内 ペットホテル',cfg).region,'東京都');
+assert.equal(parse('東京駅で荷物を預けたい',cfg).landmark,'東京駅');
+assert.ok(search('京都 手荷物一時預かり',cfg).hits.every(h=>h.r.prefecture==='京都府'));
+assert.ok(search('大阪市で靴のかかとを直したい',cfg).hits.every(h=>h.r.city==='大阪市'));
+assert.ok(search('羽田からホテルまで荷物を配送',cfg).hits.every(h=>!/[（(]受取[）)]/.test(h.r.name)));
+assert.equal(search('ランダム非存在文字123',cfg).hits.length,0);
+for(const pref of cfg.prefectures){
+ assert.equal(parse(pref+' ペットホテル',cfg).region,pref);
+ const a=search(pref+' ペットホテル',cfg);
+ assert.ok(a.hits.every(h=>h.r.prefecture===pref));
+}
+// Opposite evidence in different service labels must never be synthesized.
+let fake={...cfg,records:[{name:'仮',brand:'仮',address:'東京都',prefecture:'東京都',city:'',services:['ペットホテル'],menu:[],topics:{'pet-hotel':{direct:true,options:[{conditions:{cat:'yes',overnight:'no'}},{conditions:{cat:'no',overnight:'yes'}}]}}}]};
+assert.equal(search('猫を一泊預けたい',fake).hits.length,0);
+console.log('PASS 16 search scenarios, region 47, incorrect direction, same-service conditions');

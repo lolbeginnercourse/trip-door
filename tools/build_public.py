@@ -721,6 +721,18 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     if include_expansion100:
         from tools.expansion_100 import generate as generate_100,HUB as expansion100_hub
         expansion100_stats=generate_100(out,head,write)
+        # Editorial review candidates only; the existing publication gate,
+        # source-rights hashes, and explicit approval remain mandatory.
+        candidate_pages.extend(expansion100_stats['release_candidates'])
+        op=(out/'operator.html').read_text()
+        new_coverage=('<section id="expansion100-coverage"><h2>追加100ブランドの調査範囲</h2>'
+            +f'<p>別の調査として3,815候補から{expansion100_stats["published_locations"]:,}拠点・{expansion100_stats["brands"]}ブランドを選定しました。'
+            +f'根拠のある個店ページ{expansion100_stats["standalone"]}件、目的別比較{expansion100_stats["purpose_pages"]}件を作成し、類似する店舗の情報は企業・地域別比較にまとめています。'
+            +f'確認対象の施設情報{expansion100_stats["facility_fields"]:,}欄、サービス条件{expansion100_stats["service_conditions"]:,}欄。'
+            +'未確定や公開保留の調査記録は本文から除外し、該当サービス・対象店舗・期間の範囲を限定して記載しています。掲載数は提供率・予約成立・全国の店舗数ではありません。既存DCM・コーナンの母集団と合算していません。</p>'
+            +'<p><a href="facility-expansion-100.html">追加100ブランドの比較・目的別検索</a></p></section>')
+        op=op.replace('</main>',new_coverage+'</main>',1)
+        write(out,'operator.html',op)
         for n in ('index.html','facility-search.html','method-current.html','facility-expansion-review.html'):
             if not (out/n).exists():continue
             body=(out/n).read_text()

@@ -6,7 +6,7 @@ class Expansion100Test(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.d=load()
-        cls.by,cls.ind,cls.reasons,cls.freq,cls.dist=classify(cls.d)
+        cls.by,cls.ind,cls.reasons,cls.freq,cls.dist,cls.comparisons,cls.review=classify(cls.d)
 
     def test_scope_and_source(self):
         d=self.d
@@ -46,6 +46,45 @@ class Expansion100Test(unittest.TestCase):
         self.assertEqual(clean('購入品に限り加工。持込は不可。'),'購入品に限り加工。 持込は不可。')
         self.assertFalse(url_ok('javascript:alert(1)'))
         self.assertFalse(url_ok('https://name:password@example.com/'))
+
+    def test_audit_gate(self):
+        self.assertEqual(self.review['S_consolidated'],60)
+        self.assertEqual(self.review['A_consolidated'],99)
+        self.assertEqual(self.review['A_kept'],11)
+        self.assertEqual(self.review['B_kept'],182)
+        self.assertEqual(len(self.ind),193)
+        for sid,(peer,pairs) in self.comparisons.items():
+            for lab,k,a,b,kind in pairs:
+                self.assertNotEqual(a['value'],b['value'])
+                self.assertIn(k,CONDITION_LABELS)
+                self.assertTrue(url_ok(a['url']) and url_ok(b['url']))
+
+    def test_exact_shared_scope(self):
+        groups,mapping,removed,unique=common_pool(self.d)
+        self.assertGreater(removed,40000)
+        self.assertGreater(unique,800)
+        byid={s['id']:s for s in self.d['stores']}
+        for bid,entries in groups.items():
+            for aid,ids,rows in entries:
+                self.assertGreaterEqual(len(ids),5)
+                for key,r in rows:
+                    _,lab,k,*unused=key
+                    for sid in ids:
+                        s=byid[sid]
+                        self.assertEqual(s['brand_id'],bid)
+                        self.assertTrue(any(common_key(s,lab,k,q)==key for q in s['services'][lab][k]))
+                        self.assertIn((sid,key),mapping)
+        self.assertEqual(len(mapping)-unique,removed)
+
+    def test_verified_region_mapping(self):
+        from tools.expansion100_topics import area,geo
+        self.assertEqual(area('〒144-0041東京都大田区羽田空港3-4-2'),('東京都','大田区'))
+        self.assertEqual(area('京都市下京区東塩小路町717-2 JTB京都駅前1階'),('京都府','京都市'))
+        self.assertEqual(sum(geo()['counts'].values()),3788)
+        self.assertEqual(geo()['counts']['未分類'],18)
+        for s in self.d['stores']:
+            if s['address'].startswith('東京都') or '東京都' in s['address'][:16]:
+                self.assertNotEqual(area(s['address'])[0],'京都府')
 
     def test_nonlocal_policy_is_not_standalone_source(self):
         d=dict(id='a',name='店',address='住所',services={'x':{'reservation':[dict(status='条件付き',scope='chain_policy_for_listed_service',value='予約可',qualifier='')]}})
