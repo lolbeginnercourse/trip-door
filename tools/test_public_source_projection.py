@@ -2,7 +2,7 @@ import unittest,copy,json
 from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 from tools.build_purpose_analysis import read,QUALIFIED
-from tools.public_source_projection import project_inputs,make_projection,MEMBER_ID,SOURCE,api_source
+from tools.public_source_projection import project_inputs,make_projection,MEMBER_ID,SOURCE,api_source,PICKUP_WASTE_ID,PICKUP_CYCLE_ID,PICKUP_FAQ_ID
 from tools.release_transition import migration_plan,require_migration_review
 from tools.prepare_release_review import draft
 
@@ -25,6 +25,25 @@ class SourceProjectionTests(unittest.TestCase):
                     self.assertIn('会員登録',f['value'])
         self.assertTrue(any(s['id']==MEMBER_ID and s['url']==SOURCE['url'] for s in self.detail['sources']))
         self.assertTrue(any(s['id']=='fastgap:k_pet_flow' for s in self.raw['sources']))
+    def test_pickup_rechecked_scope_and_provider_vaccine_preserved(self):
+        self.assertEqual(self.stats['pickup_observations_rederived'],377)
+        self.assertEqual(self.stats['redundant_vaccine_observations_withheld'],25)
+        self.assertEqual(self.stats['generic_grooming_observations_withheld'],164)
+        from collections import defaultdict
+        alternate=defaultdict(list)
+        for r in self.detail['records']:
+            for f in r['fields']:
+                if r['service_id']=='pet_grooming' and f['field']=='bring_items':
+                    alternate[r['store_id']].append(f)
+                if f['source_id'] in (PICKUP_WASTE_ID,PICKUP_CYCLE_ID,PICKUP_FAQ_ID):
+                    self.assertEqual(f['scope'],'chain_policy_for_listed_service')
+                    self.assertNotIn('source_line',f)
+                    self.assertIn('確認',f['value'])
+        original={r['store_id'] for r in self.raw['records'] if r['service_id']=='pet_grooming' and any(f['source_id']=='fastgap:k_pet_flow' and f['field']=='bring_items' for f in r['fields'])}
+        reduced={sid for sid in original if not any(f['source_id']=='fastgap:k_pet_flow' for f in alternate[sid])}
+        self.assertEqual(len(reduced),25)
+        for sid in reduced:
+            self.assertTrue(any('ワクチン' in f['value'] and f['scope'].startswith(('store_specific_provider','provider_policy_for_verified_store')) for f in alternate[sid]))
     def test_no_api_or_diyclub_dependent_facts(self):
         self.assertEqual(self.stats['api_observations_withheld'],24)
         self.assertEqual(self.stats['api_sources_withheld'],21)

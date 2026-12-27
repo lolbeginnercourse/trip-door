@@ -19,6 +19,17 @@ SERVICE_ID='editorial20261228:kohnan_corporate_services'
 SERVICE_SOURCE=dict(id=SERVICE_ID,url='https://www.hc-kohnan.com/service/stores/',title='コーナン商事：店舗サービス（ペット関連）',checked_jst=DATE,retrieval='official_public_web_recheck',source_type='official_public_corporate_information')
 SOURCE=dict(id=MEMBER_ID,url=CORPORATE,title='コーナン商事：ペットトリミング・ホテルのオンライン予約案内',
             checked_jst=DATE,retrieval='official_public_web_recheck',source_type='official_public_corporate_information')
+PICKUP_WASTE_ID='editorial20261228:kohnan_corporate_waste'
+PICKUP_CYCLE_ID='editorial20261228:kohnan_corporate_cycle'
+PICKUP_FAQ_ID='editorial20261228:kohnan_corporate_faq'
+PICKUP_EXTRA_SOURCES=[
+    dict(id=i,url=u,title=t,checked_jst=DATE,retrieval='official_public_web_recheck',source_type='official_public_corporate_information')
+    for i,u,t in [
+        (PICKUP_WASTE_ID,'https://www.hc-kohnan.com/service/stores/waste_collection/','コーナン商事：購入品に対応する引取り'),
+        (PICKUP_CYCLE_ID,'https://www.hc-kohnan.com/service/stores/cycle_supportpack/','コーナン商事：新車購入時の自転車サポート'),
+        (PICKUP_FAQ_ID,'https://www.hc-kohnan.com/contact/qanda/','コーナン商事：店頭購入材の加工案内'),
+    ]
+]
 REPLACEMENT_VALUES={
     '公式Pet Plazaのオンライン予約・利用にはコーナンプラス会員登録が必要との案内。電話・店頭の可否や動物の受入条件とは別。':
     'Pet Plazaのオンライン予約はコーナンプラス会員登録が条件。電話予約の案内もあるが、当該窓口の空き・動物の受入条件・店頭予約は個別に確認。',
@@ -33,10 +44,19 @@ def project_inputs(ev,detail,snap=None):
     ev=deepcopy(ev);detail=deepcopy(detail)
     api_ids={s['id'] for s in detail['sources'] if api_source(s)}
     diy_ids={s['id'] for s in detail['sources'] if urlsplit(s['url']).hostname=='dcm-diyclub.com'}
-    replaced=0;removed=0;manual_removed=0;diy_removed=0;narrowed=0;local_rederived=0
+    replaced=0;removed=0;manual_removed=0;diy_removed=0;narrowed=0;local_rederived=0;pickup_rederived=0;vaccine_deduplicated=0;generic_grooming_held=0
     local={x['store_id']:x for x in (snap or {}).get('stores',[])}
     contexts={x['store_id']:x['source_id'] for x in detail['contexts']}
     sources={x['id']:x for x in detail['sources']}
+    # Prefer specific provider documentation over an e-shop chain-wide
+    # vaccination generalization, preserving exact exceptions and scope.
+    vaccine_specific=set()
+    for r in detail['records']:
+        if r['service_id']=='pet_grooming':
+            if any(f['field']=='bring_items' and 'ワクチン' in f['value'] and
+                   f['scope'].startswith(('store_specific_provider','provider_policy_for_verified_store')) and
+                   urlsplit(sources[f['source_id']]['url']).hostname not in ('www.kohnan-eshop.com','contents.kohnan-eshop.com') for f in r['fields']):
+                vaccine_specific.add(r['store_id'])
     for r in detail['records']:
         new=[]
         for f in r['fields']:
@@ -78,6 +98,35 @@ def project_inputs(ev,detail,snap=None):
                         f=dict(f,source_id=src,scope='store_co_listing_not_combination_confirmed',
                              value='この店舗の公式サービス一覧にはペットホテルとペット一時預かりを別々に掲載。料金・条件の共通適用や同時利用は未確認。')
                         f.pop('source_line',None);f.pop('source_page',None);local_rederived+=1
+            # The generic check-in sequence and ordinary dryer use do not
+            # establish a particular branch's acceptance conditions, equipment
+            # model, availability or distinct service. Retain individual
+            # provider steps and equipment, verified booking/fee/conditions,
+            # and all historical research. Do not infer negative capability.
+            if (r['service_id']=='pet_grooming' and ident=='fastgap:k_pet_flow' and
+                    f['field'] in ('procedure','equipment')):
+                generic_grooming_held+=1
+                continue
+            if (r['service_id']=='pet_grooming' and ident=='fastgap:k_pet_flow' and
+                    f['field']=='bring_items' and r['store_id'] in vaccine_specific):
+                vaccine_deduplicated+=1
+                continue
+            if r['service_id']=='store_pickup_order':
+                replacement=None
+                if ident in ('ptd:k_eshop_order','spr:order') and f['field'] in ('carry_in','combination'):
+                    replacement=(PICKUP_WASTE_ID,'対象となるオンライン購入品は、原則購入1点につき同等の旧品1点を店舗持参で無料引取り。品目・必要書類・受付店は事前確認。商品受取と同時に引き取れるとは限らない。')
+                    if 'ホームストック' in f['value']:
+                        replacement=(PICKUP_WASTE_ID,replacement[1]+' ホームストックは自転車引取り対象外。')
+                elif ident=='cdel:k_bike_pickup' and f['field']=='provider':
+                    replacement=(SERVICE_ID,'コーナン商事の案内ではネット注文した自転車の店舗受取が可能で、配送料は無料。個店の対象商品、組立・点検の方法、引渡し日はそれぞれ確認。')
+                elif ident=='cdel:k_bike_pickup' and f['field']=='combination':
+                    replacement=(PICKUP_CYCLE_ID,'新車購入当日限定の有料あんしんプランと、有料防犯登録のみの選択肢あり。ネット注文品の受取時に加入・登録できるか、対象地域や金額は店舗へ確認。')
+                elif ident=='pwcu:k_order' and f['field']=='combination':
+                    replacement=(PICKUP_FAQ_ID,'店頭購入の木材を対象とする有料直線カットの一般案内あり。オンライン注文品の店舗受取と同時に加工できるかは別条件で、受取店舗への事前確認が必要。')
+                if replacement:
+                    f=dict(f,source_id=replacement[0],value=replacement[1],scope='chain_policy_for_listed_service')
+                    f.pop('source_line',None);f.pop('source_page',None)
+                    pickup_rederived+=1
             new.append(f)
         r['fields']=new
     detail['records']=[r for r in detail['records'] if r['fields'] or r.get('price_examples')]
@@ -99,7 +148,7 @@ def project_inputs(ev,detail,snap=None):
     detail['dcm_faq_wood_workshop_review']['ebisu_source_ids']=[]
     detail['dcm_delivery_repair_pit_review']['ishikawa_source_id']=None
     for sid in diy_ids:detail['photo_reprint_wood_review']['verified'].pop(sid,None)
-    detail['sources']=[s for s in detail['sources'] if s['id'] not in api_ids|diy_ids]+[deepcopy(SOURCE),deepcopy(SERVICE_SOURCE)]
+    detail['sources']=[s for s in detail['sources'] if s['id'] not in api_ids|diy_ids]+[deepcopy(SOURCE),deepcopy(SERVICE_SOURCE)]+deepcopy(PICKUP_EXTRA_SOURCES)
     # This general rule was from the distinct e-shop page. The corporate
     # page substantiates membership, not the vaccine evidence.
     ev['sources'].append(deepcopy(SOURCE))
@@ -114,7 +163,7 @@ def project_inputs(ev,detail,snap=None):
     leftovers=[i for i in api_ids|diy_ids if i in all_data]
     if leftovers:raise ValueError('Unresolved stock endpoint dependencies: '+str(leftovers))
     if '/api/storestock.aspx' in all_data:raise ValueError('Restricted API link left in projection')
-    summary={'membership_observations_rechecked':replaced,'corporate_facts_narrowed':narrowed,'independent_store_colistings':local_rederived,'api_observations_withheld':removed,
+    summary={'membership_observations_rechecked':replaced,'pickup_observations_rederived':pickup_rederived,'redundant_vaccine_observations_withheld':vaccine_deduplicated,'generic_grooming_observations_withheld':generic_grooming_held,'corporate_facts_narrowed':narrowed,'independent_store_colistings':local_rederived,'api_observations_withheld':removed,
              'api_sources_withheld':len(api_ids),'dependent_model_observations_withheld':manual_removed,
              'diyclub_observations_withheld':diy_removed,'diyclub_sources_withheld':len(diy_ids),
              'camp_store_selection_records_withheld':camp_count,'bbq_product_selection_records_withheld':bbq_count,

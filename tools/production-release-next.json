@@ -396,9 +396,9 @@
       "store-kohnan-85.html",
       "store-kohnan-89.html"
     ],
-    "data_version": "97f7faf237b573b081113291fe7e39d01f7e515722491a73fd6efc9c01c35db3",
+    "data_version": "099284450ab9895fab5081143c88bdc9dede6a2f7cb9ca6ee47ac7b0219a2f79",
     "source_set_sha256": "272cad913ed1a5bb423217e74edd6809d70770dde8d8a34eb271be91f993d3af",
-    "review_artifact_sha256": "9caae5c813792ac8cf00d61b66031a5c5fec7f1d140801291aff224345c112fe",
+    "review_artifact_sha256": "967d7a657d4c2b18009af7c66afade182d3f13ef18027d4c3e6daff514c4e74f",
     "baseline_sha256": "a5fa9a604dd0a3ae3dee137ab7f17a885dd9c46113d18125702afc53f695159b",
     "plan_sha256": "a337e3bc7fe37a91f8bc20aa7397d75172a51d22b9ea5fbfeb24855e80f4eb47",
     "proposed_withdrawals": [],
@@ -944,6 +944,9 @@
     "source_rights": "not_approved",
     "source_projection": {
       "membership_observations_rechecked": 334,
+      "pickup_observations_rederived": 377,
+      "redundant_vaccine_observations_withheld": 25,
+      "generic_grooming_observations_withheld": 164,
       "corporate_facts_narrowed": 212,
       "independent_store_colistings": 65,
       "api_observations_withheld": 24,
@@ -1005,8 +1008,8 @@
         "www.kohnan-eshop.com": {
           "policy_url": "https://www.kohnan-eshop.com/shop/pages/kiyaku.aspx",
           "review_note": "私的利用以外の情報利用に関する制限。適用範囲要確認。",
-          "direct_observations": 959,
-          "distinct_service_field_value_source": 181,
+          "direct_observations": 393,
+          "distinct_service_field_value_source": 173,
           "associated_rules": [
             "gap_k_pickup_bike",
             "gap_k_pickup_locker",
