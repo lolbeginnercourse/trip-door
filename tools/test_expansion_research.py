@@ -34,6 +34,17 @@ class ExpansionResearchTests(unittest.TestCase):
    self.assertIn('noindex,follow',p.read_text())
   self.assertFalse((self.out/'data/expansion-research-20261227.json.gz').exists())
 
+ def test_special_print_and_adoption_conditions(self):
+  t=self.stores['kinkos:t012']['services']
+  self.assertIn('スタッフ加工が可能',t['other_cb7c27fdbed6']['conditions']['carry_in']['value'])
+  self.assertIn('金銀は店頭',t['other_cb7c27fdbed6']['conditions']['purchase_condition']['value'])
+  self.assertEqual(t['other_c05678df4742']['price_examples'][0]['scope'],'dated_official_announcement')
+  sakae=self.stores['kinkos:n003']['services']['other_cb7c27fdbed6']
+  self.assertEqual(sakae['conditions']['reservation']['value'],'利用は予約制')
+  self.assertIn('スタッフ加工は持参不可',sakae['conditions']['carry_in']['value'])
+  self.assertIn('2〜3週間',self.stores['kitamura:normal']['services']['camera_repair']['conditions']['same_day']['value'])
+  self.assertEqual(self.stores['petemo:inage']['services']['pet_adoption']['conditions']['service_hours']['value'],'10:00〜17:00')
+  self.assertEqual(self.stores['petemo:makuhari']['services']['pet_adoption']['conditions']['service_hours']['value'],'10:00〜20:00')
  def test_gap_triage_exact_partition(self):
   from tools.expansion_gap_triage import triage,summaries
   rows=triage(self.d);ss=summaries(rows)
