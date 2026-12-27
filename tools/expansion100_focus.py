@@ -46,6 +46,7 @@ PRIMARY={
  'b00f903a0259391a':('自分の紙を持ち込んでセルフコピーするには','セルフコピー','carry_in','prohibited'),
 }
 def group_anchor(group):return 'focused-comparison-'+group[1][0]
+def guide_path(group):return 'expansion100-compare-'+group[1][0]+'.html'
 def focus(s,stores,targets,refs):
     sid=s['id'];group=next((g for g in GROUPS if sid in g[1]),None)
     if not group:return '',0
@@ -60,7 +61,7 @@ def focus(s,stores,targets,refs):
             count+=1;break
     if sid=='9e4084e27a36abd2':
         out.append('<p>配送の締切は当日配送欄の10:30と預かり欄の14:00の記載が一致しません。どちらの時刻を適用できるかは窓口に確認し、遅い方で間に合うとは判定しません。</p>')
-    out.append('<p><a href="expansion100-brand-'+str(s['brand_id']).zfill(3)+'.html#'+group_anchor(group)+'">'+E(title)+'</a>：選定店舗を同じ表で比較できます。</p></section>')
+    out.append('<p><a href="'+guide_path(group)+'#'+group_anchor(group)+'">'+E(title)+'</a>：選定店舗を同じ表で比較できます。</p></section>')
     return ''.join(out),count
 
 def brand_comparison(bid,stores,targets,refs):

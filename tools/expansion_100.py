@@ -539,7 +539,7 @@ def generate(out,head,write):
     # All target anchors are now available, including stores in later brands.
     for sid in sorted(independent):
         s=lookup[sid];path=store_path(s)
-        from tools.expansion100_focus import focus,brand_comparison
+        from tools.expansion100_focus import focus,brand_comparison,GROUPS,guide_path,group_anchor
         focused,n=focus(s,lookup,targets,refs)
         if n:
             analysis.stats['focused_comparison_pages']+=1;analysis.stats['focused_comparison_axes']+=n
@@ -553,7 +553,20 @@ def generate(out,head,write):
         path=slug(bid)
         focused_brand,brand_axes=brand_comparison(bid,lookup,targets,refs)
         analysis.stats['focused_brand_axes']+=brand_axes
-        addition=focused_brand+parity.brand_reference_markup(bid,targets)+analysis.brand_markup(bid,targets,refs)
+        focused_link=''
+        if focused_brand:
+            group=next(g for g in GROUPS if lookup[g[1][0]]['brand_id']==bid)
+            gp=guide_path(group);title=group[0]
+            # Put the actual sourced matrix on one focused primary guide, not
+            # copied to each location and also to the generic brand directory.
+            part=['<p>'+E(lookup[group[1][0]]['brand'])+'の選定'+str(len(group[1]))+'拠点の比較。公式根拠にある項目を利用目的別に整理しました。予約成立・現在の空き・全店提供を保証しません。<a href="'+path+'">ブランドの地域別一覧</a>。</p>',focused_brand]
+            if group[1][0]=='07bc36b43e4c9b58':
+                part.append('<p>JUNGLIA OKINAWAの当日配送欄と預かり欄で締切時刻の記載が異なります。遅い方で間に合うと判定しません。<a href="'+E(targets['9e4084e27a36abd2'])+'">当該窓口の根拠を確認</a>。</p>')
+            finish(gp,title+'｜選定拠点の個別条件比較',part,title+'。'+E(lookup[group[1][0]]['brand'])+'の対象窓口・公式根拠・制限を比較。')
+            release_candidates.add(gp)
+            focused_link='<section id="'+group_anchor(group)+'"><h2>'+E(title)+'</h2><p><a href="'+gp+'">具体的な条件と個店根拠を一つの表で比較</a>。</p></section>'
+            analysis.stats['focused_primary_guides']+=1
+        addition=focused_link+parity.brand_reference_markup(bid,targets)+analysis.brand_markup(bid,targets,refs)
         if addition:pages[path]=pages[path].replace('</main>',addition+'</main>',1)
         groups=[g for g in analysis.price_groups if g[0]==bid]
         if groups:
@@ -653,6 +666,9 @@ def generate(out,head,write):
     write(out,'expansion100-search.js',(ROOT/'tools/expansion100-search.js').read_text())
     for p,body in pages.items():write(out,p,body)
     assert set(targets)=={s['id'] for s in d['stores']}
+    from tools.expansion100_focus import GROUPS
+    focus_support={store_path(lookup[sid]) for group in GROUPS for sid in group[1]}
+    release_candidates-=focus_support
     assert release_candidates<=set(pages)
     return dict(d['stats'],brands=len(by),standalone=len(independent),consolidated=len(d['stores'])-len(independent),comparison_pages=len(pages)-len(independent)-len(purpose_pages)-len(common_groups)-3,purpose_pages=len(purpose_pages),html_pages=len(pages),review=review,shared_repeated_observations_omitted=shared_removed,shared_unique_conditions=shared_unique,shared_pages=len(common_groups),region_classification=geo()['counts'],same_address_groups=len(same_addr_groups),same_address_records=sum(len(v) for v in same_addr_groups),release_candidates=sorted(release_candidates),release_candidate_count=len(release_candidates),decision_analysis=dict(analysis.stats),parity_analysis=dict(parity.stats),cross_cohort_pet=petstats,condition_guides=2,dated_fuel_examples=len(fuel_examples),dated_course_examples=len(course_examples))
 

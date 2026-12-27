@@ -48,6 +48,7 @@ def meta_descriptions(body):
             found.append((match,parser.attrs.get('content','')))
     return found
 def page_modified_date(path):
+    if path in ('facility-kohnan-local-choice.html','facility-dcm-local-choice.html','facility-workshop-plan.html','facility-laser-choice.html','facility-tire-choice.html','facility-pet-hotel-choice.html'):return '2026-12-28'
     if path.startswith(('expansion100-','legacy-common-')) or path=='facility-expansion-100.html':return '2026-12-28'
     # Date of the substantive editorial/generator revision, not evidence freshness
     # or the time a build happens. Historical/other pages keep their original dates.
@@ -875,6 +876,8 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
             link='<p><a href="'+expansion100_hub+'">追加100ブランドの店舗・サービス比較</a>。根拠のある個店条件・選定理由を企業別に確認できます。既存の集計とは別の調査範囲です。</p>'
             body=body.replace('</h1>','</h1>'+link,1)
             write(out,n,body)
+    from tools.quality_consolidation import apply as consolidate_quality
+    candidate_pages,quality_mapping,quality_stats,quality_guides=consolidate_quality(out,candidate_pages,p,detail,matrices,stores,sdata,source_by_id,fact_annotations,storefile,page,close,head,write,include_expansion100)
     for f in out.rglob('*.html'):
         rel=f.relative_to(out)
         prefix='../'*max(0,len(rel.parts)-1)
@@ -900,6 +903,9 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     # This is a private candidate manifest, not a public sitemap. Approved pages are currently zero.
     manifest={'price_label_group_count':len(prices),'dated_exception_count':sum(len(x['dated_exceptions']) for x in hours.values()),'mode':'review_noindex','candidate_pages':sorted(candidate_pages),'approved_pages':[],'blocked_by':['正式な訂正窓口・データ利用条件・プライバシーポリシー承認待ち（現行実装の説明は掲載）','情報源の利用条件・著作権確認待ち','公開承認未実施','実クローラー・検索掲載未検証'],'data_version':p['data_version']}
     manifest['release_foundations']=sorted(RELEASE_FOUNDATIONS)
+    manifest['quality_consolidations']={k:{'target':v[0],'title':v[1]} for k,v in quality_mapping.items()}
+    manifest['quality_comparison_guides']=quality_guides
+    manifest['quality_comparison_stats']=quality_stats
     manifest['legacy_shared_stats']=dict(legacy_pool.stats)
     manifest['legacy_quality_stats']=dict(legacy_quality_stats)
     manifest['legacy_similarity_review_holds']={storefile(k):v for k,v in lq.REVIEW_HOLD.items()}

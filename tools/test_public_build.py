@@ -18,9 +18,22 @@ class PublicBuildTests(unittest.TestCase):
     def tearDownClass(cls):cls.temp.cleanup()
     def test_full_build_link_and_metadata(self):
         with contextlib.redirect_stdout(io.StringIO()):verify(self.out)
-        self.assertEqual(len(list(self.out.rglob('*.html'))),343+self.manifest['legacy_shared_stats']['pages'])
+        self.assertEqual(len(list(self.out.rglob('*.html'))),343+self.manifest['legacy_shared_stats']['pages']+len(self.manifest['quality_comparison_guides']))
         self.assertEqual(len(self.manifest['approved_pages']),0)
         self.assertFalse((self.out/'sitemap.xml').exists())
+    def test_editorial_consolidation_preserves_scope_and_destinations(self):
+        mapping=self.manifest['quality_consolidations']
+        self.assertEqual(len(mapping),47)
+        self.assertFalse(set(mapping)&set(self.manifest['candidate_pages']))
+        for origin,m in mapping.items():
+            dest,_,anchor=m['target'].partition('#')
+            self.assertTrue((self.out/origin).exists(),origin)
+            self.assertIn('id="primary-comparison"',(self.out/origin).read_text())
+            self.assertIn('href="'+m['target']+'"',(self.out/origin).read_text())
+            self.assertIn('id="'+anchor+'"',(self.out/dest).read_text())
+            self.assertIn(dest,self.manifest['candidate_pages'])
+        for path,stats in self.manifest['quality_comparison_stats'].items():
+            self.assertGreaterEqual(stats['local_examples'],stats['locations'])
     def test_shared_scope_and_dated_quality(self):
         from tools.legacy_shared import LegacyShared,shared_key
         from tools.build_public import DETAIL_SCOPES
