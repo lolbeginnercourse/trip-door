@@ -61,6 +61,27 @@ class ExpansionResearchTests(unittest.TestCase):
    self.assertIn('ミリ単位',self.stores['hands:map-'+k]['services']['other_7ac914d03cd1']['conditions']['quantities']['value'])
   self.assertIn('火土休診',self.stores['petemo:hiroshima']['services']['pet_medical_listing']['conditions']['service_hours']['value'])
   self.assertIn('4.6',self.stores['petemo:makuhari']['services']['dog_pool']['conditions']['equipment']['value'])
+ def test_hiroshima_menu_and_standard_poster(self):
+  s=self.stores['kitamura:hiroshima']
+  self.assertEqual(s['fields']['official_url']['value'],'https://store.kitamura.jp/kitamura/detail/4585/')
+  self.assertIn('スマートフォンには非対応',s['services']['camera_coating']['conditions']['prohibited']['value'])
+  self.assertIn('最短1時間',s['services']['film_development']['conditions']['same_day']['value'])
+  self.assertEqual(s['services']['certificate_photo']['conditions']['reservation']['scope'],'store_specific')
+  self.assertIn(1200,[p['yen'] for p in s['services']['smartphone_dvd']['price_examples']])
+  for x in self.stores.values():
+   if x['chain_key']=='kinkos':
+    self.assertIn(6710,[p['yen'] for p in x['services']['poster_print']['price_examples']])
+  for x in self.stores.values():
+   if x['chain_key']=='petemo':self.assertNotEqual(x['fields']['contact']['status'],'根拠不足')
+ def test_empty_gap_csv(self):
+  from tools.expansion_gap_triage import write_csv,CSV_FIELDS
+  import csv
+  p=Path(self.tmp.name)/'empty-gap.csv'
+  write_csv(p,[])
+  with p.open(encoding='utf-8-sig',newline='') as f:
+   reader=csv.DictReader(f)
+   self.assertEqual(tuple(reader.fieldnames),CSV_FIELDS)
+   self.assertEqual(list(reader),[])
  def test_gap_triage_exact_partition(self):
   from tools.expansion_gap_triage import triage,summaries
   rows=triage(self.d);ss=summaries(rows)

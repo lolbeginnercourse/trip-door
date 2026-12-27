@@ -10,6 +10,10 @@ import argparse,csv,json
 from pathlib import Path
 from tools.expansion_research import load,validate,stats
 PRIORITIES=('A','B1','B2','C')
+CSV_FIELDS=('kind','chain','store_id','store','service_id','service','field','priority','reason','official_store_url','listing_source_id')
+def write_csv(path, rows):
+ with path.open('w',encoding='utf-8-sig',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=CSV_FIELDS);w.writeheader();w.writerows(rows)
 # Known source routes, not claims about what these sources will say.
 DETAIL_LABELS={
  'kinkos':{'パネル印刷','チラシ・フライヤー印刷','名刺印刷・名刺コピー','製本と本文プリント','コピー＆プリント（フルサービス）','作業台・お打合せスペース','ブック型図面のデータ化','「宅配受付サービス」','Tシャツプリント','セルフポスター印刷（セルフ大判出力）','データ復旧','【一部店舗限定】耐水紙ポスター印刷','【一部店舗限定】ファブリックポスター印刷'},
@@ -100,8 +104,6 @@ def summaries(rows):
  return result
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--csv',type=Path);p.add_argument('--json',type=Path);a=p.parse_args();rows=triage(load());summary=summaries(rows)
- if a.csv:
-  with a.csv.open('w',encoding='utf-8-sig',newline='') as f:
-   w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+ if a.csv:write_csv(a.csv,rows)
  if a.json:a.json.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(summary,ensure_ascii=False,indent=2))
