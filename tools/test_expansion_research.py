@@ -33,3 +33,25 @@ class ExpansionResearchTests(unittest.TestCase):
    p=self.out/path(s);self.assertTrue(p.is_file())
    self.assertIn('noindex,follow',p.read_text())
   self.assertFalse((self.out/'data/expansion-research-20261227.json.gz').exists())
+
+ def test_gap_triage_exact_partition(self):
+  from tools.expansion_gap_triage import triage,summaries
+  rows=triage(self.d);ss=summaries(rows)
+  self.assertEqual(ss['service']['total'],stats(self.d)['conditions']['根拠不足'])
+  self.assertEqual(ss['facility']['total'],stats(self.d)['facility']['根拠不足'])
+  self.assertEqual(sum(ss['service']['priority'].values()),ss['service']['total'])
+  self.assertEqual(sum(ss['facility']['priority'].values()),ss['facility']['total'])
+  self.assertEqual(len({(r['kind'],r['store_id'],r['service_id'],r['field']) for r in rows}),len(rows))
+  for s in self.stores.values():
+   self.assertFalse(any(z['label'] in ['／','【新宿南口店】'] or z['label'].startswith('ドックランでは') for z in s['services'].values()))
+ def test_current_store_specific_details(self):
+  # Never treat the common 15-minute estimate as the Hamamatsucho branch's stated timing.
+  self.assertIn('30分',self.stores['minit:1184']['services']['suitcase_wheel']['conditions']['same_day']['value'])
+  self.assertEqual(self.stores['minit:1184']['services']['suitcase_wheel']['conditions']['same_day']['scope'],'store_specific')
+  kyoto=self.stores['petemo:normal']['services']['pet_grooming']
+  kaihin=self.stores['petemo:kaihin']['services']['pet_grooming']
+  self.assertEqual(kyoto['price_examples'][0]['yen'],5390)
+  self.assertEqual(kaihin['price_examples'][0]['yen'],5170)
+  self.assertIn('猫・大型犬',kaihin['conditions']['reservation']['value'])
+  self.assertEqual(self.stores['kitamura:normal']['services']['certificate_photo']['listing']['status'],'掲載確認')
+  self.assertIn('普通紙プランのみ',self.stores['kinkos:n001']['services']['self_pc']['conditions']['prohibited']['value'])
