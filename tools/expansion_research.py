@@ -85,7 +85,8 @@ def clean_fact(x):
                 v='、'.join(chunks[:-1])
             else:continue
         if v and v!='当日利用可とは判断しない':kept.append(v)
-    return '。'.join(kept).strip('、。 ・')
+    from tools.editorial_fact_rewrite import factual_text
+    return factual_text('。'.join(kept).strip('、。 ・'))
 def visible(c):
     return c['status'] not in ('根拠不足','掲載候補') and c['value'] is not None and bool(clean_fact(c['value']))
 def chain_path(key):return 'expansion-chain-'+key+'.html'

@@ -365,6 +365,9 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     if out.exists():shutil.rmtree(out)
     out.mkdir(parents=True)
     p=read('data/purpose-analysis.json');snap=read('data/listing-snapshot.json');detail=read('data/store-detail-additions-20261226.json')
+    from tools.editorial_fact_rewrite import apply_legacy_detail
+    legacy_editorial_texts={}
+    legacy_editorial_changes=apply_legacy_detail(detail,legacy_editorial_texts)
     stores=p['stores'];profiles=p['store_profiles'];sc=p['scenarios'];qs=p['condition_questions']
     srcs={x['id']:x for x in detail['sources']}
     sdata={x['store_id']:x for x in snap['stores']}
@@ -373,6 +376,11 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     sr=defaultdict(list);qr=defaultdict(list)
     for r in p['results']:sr[r['store_id']].append(r);qr[r['scenario_id']].append(r)
     originals={n:(ROOT/n).read_text() for n in ('facility-purpose-analysis.html','facility-purpose-store-matrix.html','facility-store-specific-conditions.html')}
+    # The archived context HTML predates this editorial review; apply the
+    # exact reviewed evidence replacement before extracting its sections.
+    for old,new in legacy_editorial_texts.items():
+        key='facility-store-specific-conditions.html'
+        originals[key]=originals[key].replace(E(old),E(new.rstrip('。')))
     sections={n:{m[1]:m[0] for m in SECTION.finditer(b)} for n,b in originals.items()}
     a,b,c=sections.values()
     supplemental=read('data/supplemental-store-facts-20261226.json')
@@ -958,6 +966,9 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
         manifest['contact_method']='operator_supplied_public_contact'
     if expansion_stats is not None:manifest['expansion_research_stats']=expansion_stats
     if expansion100_stats is not None:manifest['expansion100_research_stats']=expansion100_stats
+    from tools.editorial_fact_rewrite import audit_public_voices
+    manifest['editorial_legacy_rewrites']=legacy_editorial_changes
+    manifest['editorial_voice_audit']=audit_public_voices(out)
     manifest['source_rights_inventory']=rights_inventory(out)
     from tools.release_transition import migration_plan
     manifest['migration_plan']=migration_plan(set(manifest['candidate_pages'])|RELEASE_FOUNDATIONS,manifest['quality_consolidations'],manifest['legacy_similarity_review_holds'],out)

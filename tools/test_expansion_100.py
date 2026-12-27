@@ -105,7 +105,9 @@ class Expansion100Test(unittest.TestCase):
         kept,audit=p.independent_gate(self.ind)
         self.assertEqual(len(kept),132)
         self.assertEqual(len(self.ind-kept),50)
-        self.assertEqual(p.stats['dated_topic_consolidated'],21)
+        # Editorially structured Komeri Tonami tariff now has two distinct
+        # fields but still remains in the dated comparison, not a standalone.
+        self.assertEqual(p.stats['dated_topic_consolidated'],22)
         self.assertTrue(all(audit[k]['stable_unique_fields']>=2 or (audit[k]['stable_unique_fields']>=1 and (audit[k]['comparable_price'] or audit[k]['rare_documented_combination'])) for k in kept))
         for sid,prof in p.profiles.items():
             s=p.stores[sid]

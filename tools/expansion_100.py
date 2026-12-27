@@ -348,11 +348,34 @@ def service_rows(s,lab,fields,common_map):
         out+='</p>'
     return out
 
+def full_store_name(s):
+    name=s['name'];brand=s['brand']
+    if unicodedata.normalize('NFKC',name).strip().startswith(unicodedata.normalize('NFKC',brand).strip()):
+        return name
+    return brand+' '+name
+
+def regional_answer(batch):
+    # Each count is limited to this page's selected records. Listing-only
+    # leads are not counted as available services.
+    counts=Counter(lab for s in batch for lab in verified_services(s))
+    labels=sorted(counts.items(),key=lambda z:(-z[1],z[0]))[:3]
+    direct=sum(bool(verified_services(s)) for s in batch)
+    if not labels:
+        return '掲載'+str(len(batch))+'拠点は施設案内からの比較候補。個店条件の確定とは区別します。',''
+    summary='掲載'+str(len(batch))+'拠点のうち'+str(direct)+'拠点に個店サービスの根拠があります。主な対象：'+'、'.join(f'{lab}（{n}拠点）' for lab,n in labels)+'。当日の受付・予約成立は別途確認が必要です。'
+    return summary,'・'.join(lab for lab,n in labels[:2])
+
 def detail(s,reasons,distinctions,standalone=False,common_map=None):
-    rr=s['fields'];out=[f'<section id="{E(anchor(s))}"><h2>{E(s["name"])}</h2><p><strong>選定理由：</strong>{E(reasons[s["id"]])}</p><p>{E(s["address"])}｜<a href="{E(s["location_url"])}" rel="nofollow">個店・所在地の案内</a>（{E(s["location_date"])}）</p>']
+    rr=s['fields'];out=[f'<section id="{E(anchor(s))}"><h2>{E(full_store_name(s))}</h2><p><strong>選定理由：</strong>{E(reasons[s["id"]])}</p><p>{E(s["address"])}｜<a href="{E(s["location_url"])}" rel="nofollow">個店・所在地の案内</a>（{E(s["location_date"])}）</p>']
+    # Move (not duplicate) the actual special schedule to an answer-first
+    # named section for the three locations with reviewed source notices.
+    schedule_first=(s['brand']=='アクセア' and 'カフェ' in s['name'] and any(x in s['name'] for x in ('東京駅八重洲','永田町','本町')) and 'opening_hours' in rr)
+    if schedule_first:
+        out.append('<h3>'+E(full_store_name(s))+'の営業時間・休業予定</h3><dl>'+row_markup('opening_hours',rr['opening_hours'],FACILITY_LABELS)+'</dl>')
     out.append('<!--profile:'+s['id']+'-->')
     if standalone:out.append(distinctive_markup(s,distinctions))
     for k in ('facility_type','operator','opening_hours','operating_status','contact','service_list','equipment_list','unique_features'):
+        if k=='opening_hours' and schedule_first:continue
         if k in rr:out.append('<dl>'+row_markup(k,rr[k],FACILITY_LABELS)+'</dl>')
     extra={k:v for k,v in rr.items() if k not in BASIC|{'unique_features'}}
     if extra:out.append('<details><summary>施設の利用条件・料金など</summary><dl>'+''.join(row_markup(k,v,FACILITY_LABELS) for k,v in extra.items())+'</dl></details>')
@@ -361,10 +384,16 @@ def detail(s,reasons,distinctions,standalone=False,common_map=None):
         out.append(f'<details id="{aa}"><summary>{E(label)}：利用条件・根拠</summary>'+service_rows(s,label,fields,common_map or {})+'</details>')
     out.append('</section>');return ''.join(out)
 
-def load():return json.loads(gzip.decompress((ROOT/DATA).read_bytes()))
+def load():
+    from tools.editorial_fact_rewrite import apply_projection
+    d=json.loads(gzip.decompress((ROOT/DATA).read_bytes()))
+    changes=apply_projection(d)
+    if changes['changed_values'] or 'editorial_rewrite' not in d:d['editorial_rewrite']=changes
+    return d
 def save_projection(input_file):
     raw=json.loads(gzip.decompress(Path(input_file).read_bytes()))
-    d=project(raw);(ROOT/DATA).write_bytes(gzip.compress(json.dumps(d,ensure_ascii=False,separators=(',',':')).encode(),mtime=0));print(d['stats'])
+    from tools.editorial_fact_rewrite import apply_projection
+    d=project(raw);d['editorial_rewrite']=apply_projection(d);(ROOT/DATA).write_bytes(gzip.compress(json.dumps(d,ensure_ascii=False,separators=(',',':')).encode(),mtime=0));print(d['stats'])
     return d
 
 def generate(out,head,write):
@@ -429,18 +458,18 @@ def generate(out,head,write):
             name=slug(bid) if direct else chunk(bid,i)
             for s in batch:targets[s['id']]=name+'#'+anchor(s)
             if not direct:
-                at=area_text(batch);body=[f'<p><a href="{HUB}">100ブランド比較</a> / <a href="{slug(bid)}">{E(label)}の比較・店舗一覧</a>。{E(at)}の選定店舗の条件を確認できます。</p>',
-                    '<p>共通するサービスは店舗ごとの根拠と適用範囲を区別して表示します。予約成立や全国の提供状況を保証しません。</p>']
+                at=area_text(batch);answer,topics=regional_answer(batch);body=[f'<p><a href="{HUB}">100ブランド比較</a> / <a href="{slug(bid)}">{E(label)}の比較・店舗一覧</a>。{E(at)}の選定店舗を、確認できたサービス・設備・条件で比較します。</p>',
+                    '<p>'+E(label)+'（'+E(at)+'）：'+E(answer)+'</p>']
                 if i>1:body.append('<a href="'+chunk(bid,i-1)+'">前の地域・店舗</a>　')
                 if i<len(batches):body.append('<a href="'+chunk(bid,i+1)+'">次の地域・店舗</a>')
                 body.extend(rendered[s['id']] for s in batch)
-                finish(name,f'{label} {at}の選定店舗・利用条件（{i}/{len(batches)}）',body,f'{label}の{at}における選定店舗別の条件・根拠。比較一覧の第{i}ページ、掲載対象{len(batch)}拠点。')
+                finish(name,f'{label} {at}の選定店舗・利用条件（{i}/{len(batches)}）',body,f'{label}の{at}、掲載{len(batch)}拠点の利用条件・公式根拠。'+(f'主な比較対象：{topics}。' if topics else '施設案内の比較候補。')+f'第{i}ページ。')
         for s in stores:
             if s['id'] not in independent:continue
             name=store_path(s);targets[s['id']]=name+'#'+anchor(s)
             direct_labels=verified_services(s)
             body=[f'<p><a href="{HUB}">100ブランド比較</a> / <a href="{slug(bid)}">{E(label)}の店舗比較</a></p>',
-                  '<section><h2>この店舗で確認できる利用内容</h2><p>'+E('・'.join(sorted(direct_labels)))+'。店舗ごとの利用条件は以下の根拠を参照してください。</p>']
+                  '<section><h2>'+E(full_store_name(s))+'で確認できるサービス</h2><p>'+E(full_store_name(s))+'の個店資料で確認したサービス：'+E('・'.join(sorted(direct_labels)))+'。以下は適用条件の掲載例で、受付・予約の確約ではありません。</p>']
             for lab,k,r in examples(s,sorted(direct_labels),2):
                 body.append('<p><strong>'+E(lab)+'・'+E(CONDITION_LABELS[k])+'：</strong>'+E(clean_public(r['value']))+' <small>'+E(r['status'])+'｜'+E(SCOPES[r['scope']])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small></p>')
             body.append('</section>')
@@ -683,7 +712,7 @@ def generate(out,head,write):
     focus_support={store_path(lookup[sid]) for group in GROUPS for sid in group[1]}
     release_candidates-=focus_support
     assert release_candidates<=set(pages)
-    return dict(d['stats'],near_threshold_review=near_records,brands=len(by),standalone=len(independent),consolidated=len(d['stores'])-len(independent),comparison_pages=len(pages)-len(independent)-len(purpose_pages)-len(common_groups)-3,purpose_pages=len(purpose_pages),html_pages=len(pages),review=review,shared_repeated_observations_omitted=shared_removed,shared_unique_conditions=shared_unique,shared_pages=len(common_groups),region_classification=geo()['counts'],same_address_groups=len(same_addr_groups),same_address_records=sum(len(v) for v in same_addr_groups),release_candidates=sorted(release_candidates),release_candidate_count=len(release_candidates),decision_analysis=dict(analysis.stats),parity_analysis=dict(parity.stats),cross_cohort_pet=petstats,condition_guides=2,dated_fuel_examples=len(fuel_examples),dated_course_examples=len(course_examples))
+    return dict(d['stats'],editorial_rewrite=d['editorial_rewrite'],near_threshold_review=near_records,brands=len(by),standalone=len(independent),consolidated=len(d['stores'])-len(independent),comparison_pages=len(pages)-len(independent)-len(purpose_pages)-len(common_groups)-3,purpose_pages=len(purpose_pages),html_pages=len(pages),review=review,shared_repeated_observations_omitted=shared_removed,shared_unique_conditions=shared_unique,shared_pages=len(common_groups),region_classification=geo()['counts'],same_address_groups=len(same_addr_groups),same_address_records=sum(len(v) for v in same_addr_groups),release_candidates=sorted(release_candidates),release_candidate_count=len(release_candidates),decision_analysis=dict(analysis.stats),parity_analysis=dict(parity.stats),cross_cohort_pet=petstats,condition_guides=2,dated_fuel_examples=len(fuel_examples),dated_course_examples=len(course_examples))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--project',required=True);args=ap.parse_args();d=save_projection(args.project);by,ids,reasons,freqs,distinctions,comparisons,review=classify(d)
