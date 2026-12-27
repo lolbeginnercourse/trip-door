@@ -14,7 +14,7 @@ class ExpansionResearchTests(unittest.TestCase):
  def tearDownClass(cls):cls.tmp.cleanup()
  def test_cohort_scope(self):
   self.assertEqual(len(self.stores),93)
-  self.assertEqual(len(list(self.out.rglob('*.html'))),406)
+  self.assertEqual(len(list(self.out.rglob('*.html'))),406+self.manifest['legacy_shared_stats']['pages'])
   self.assertEqual({k:self.manifest['expansion_research_stats'][k] for k in stats(self.d)},stats(self.d))
   self.assertEqual(self.manifest['expansion_research_stats']['standalone_pages'],55)
   self.assertEqual(self.manifest['expansion_research_stats']['consolidated_locations'],38)

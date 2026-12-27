@@ -14,6 +14,8 @@ from tools.source_rights import inventory as rights_inventory, require_review
 from tools.decision_insights import (build_insights, hub_html, answer_html, regional_html, comparisons_for, store_insights_html, HUB, DATA)
 from tools import practical_insights as practical
 from tools.store_selection import legacy_reasons,reason_markup,directory_item
+from tools.legacy_shared import LegacyShared
+from tools import legacy_quality as lq
 
 ROOT=Path(__file__).resolve().parents[1]
 DOMAIN='https://mainitiworakunisuru.com/'
@@ -45,7 +47,7 @@ def meta_descriptions(body):
             found.append((match,parser.attrs.get('content','')))
     return found
 def page_modified_date(path):
-    if path.startswith('expansion100-') or path=='facility-expansion-100.html':return '2026-12-28'
+    if path.startswith(('expansion100-','legacy-common-')) or path=='facility-expansion-100.html':return '2026-12-28'
     # Date of the substantive editorial/generator revision, not evidence freshness
     # or the time a build happens. Historical/other pages keep their original dates.
     if path.startswith(('store-','purpose-','expansion-store-','expansion-chain-')) or path in {'index.html','facility-search.html','method-current.html',HUB,practical.HUB,practical.HOURS,'facility-expansion-review.html'}:
@@ -376,6 +378,46 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     matrices=defaultdict(list)
     for row in p['condition_matrix']:matrices[row['store_id']].append(row)
     field_labels=dict(carry_in='持込',eligible_user='対象・資格',fee='料金例',prohibited='制限・禁止',reservation='予約',same_day='当日',worker='作業者',purchase_condition='購入条件',equipment='設備',service_hours='受付時間',combination='併用',fee_scope='料金範囲',procedure='手順',bring_items='持参物',quantities='数量・時間',delivery='受取・配送',provider='提供主体')
+    legacy_pool=LegacyShared(p['condition_matrix'],stores,sdata,field_labels)
+    # Distinct *local* decision facts, evaluated across the selected chain
+    # after removing identity formatting. Repeated chain rules are excluded.
+    legacy_unique=defaultdict(list);legacy_fact_coverage=defaultdict(set)
+    useful_fields={'carry_in','eligible_user','fee','prohibited','reservation','same_day','worker','purchase_condition','equipment','quantities','delivery','service_hours'}
+    def comparison_value(value,st):
+        import unicodedata
+        v=unicodedata.normalize('NFKC',value)
+        for z in (st['official_name'],st['address']):
+            if len(z)>2:v=v.replace(unicodedata.normalize('NFKC',z),'')
+        v=re.sub(r'(?<![0-9])0[0-9]{1,4}[-ー][0-9]{1,4}[-ー][0-9]{3,4}','電話',v)
+        v=re.sub(r'20[0-9]{2}[-/年][0-9]{1,2}[-/月][0-9]{1,2}日?','日付',v)
+        return re.sub(r'\s+','',v)
+    for row in p['condition_matrix']:
+        sid=row['store_id'];st=stores[sid]
+        for field,values in row['fields'].items():
+            if field not in useful_fields:continue
+            for v in values:
+                if v['scope'] not in DETAIL_SCOPES or not v.get('source_url') or not 6<=len(v['value'])<=220:continue
+                if re.search(r'年末年始|キャンペーン|期間限定|反社会的勢力|要問い合わせのみ|確認先のみ',v['value']):continue
+                norm=comparison_value(v['value'],st)
+                key=(row['chain'],row['service_id'],field,norm)
+                legacy_fact_coverage[key].add(sid)
+                legacy_unique[sid].append((key,row,v))
+    legacy_quality_stats=Counter()
+
+    def fact_annotations(row,items):
+        annotations=[]
+        for v in items:
+            scope=v['scope']
+            if v.get('rule_id'):
+                rule=rules[v['rule_id']];links=' '.join('<a href="'+E(rule_sources[x]['url'])+'">公式根拠 '+E(rule_sources[x].get('checked_jst',''))+'</a>' for x in rule['evidence_ids'])
+                variant='（対象掲載名：'+E('、'.join(rule['raw_names']))+'）' if rule['raw_names'] else ''
+            else:
+                link=v.get('source_url','');page_num=v.get('source_page')
+                links='<a href="'+E(link+('#page='+str(page_num) if page_num and '#' not in link else ''))+'">'+('外部参考情報 ' if scope=='third_party_store_reference_not_official' else '地域資料（掲載時点） ' if scope=='dated_local_service_directory_reference' else '出典 ')+E(v.get('checked_jst',row['source_checked_at']))+'</a>' if link else ''
+                variant=' PDF p.'+E(page_num) if page_num else ''
+            label_scope='地域資料（掲載時点・現行個店未確認）' if scope=='dated_local_service_directory_reference' else '個店の別サービス併記（同時利用未確認）' if scope=='store_co_listing_not_combination_confirmed' else '外部参考情報（現行個店公式未確認）' if scope=='third_party_store_reference_not_official' else '個店範囲' if scope in DETAIL_SCOPES else '共通・限定情報（実際の個店適用は確認要）' if scope!='store_listing_fee_marker_not_total' else '有料・無料の掲載表示のみ'
+            annotations.append('〔'+E(label_scope)+'〕'+variant+' '+links)
+        return annotations
     # Small, independently retrievable records for users and machine readers.
     # Preserve derived analysis and citation lineage; keep research records outside the public output.
     source_by_id={**{x['id']:x for x in detail['sources']},**rule_sources}
@@ -459,6 +501,24 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
         out_html.append(practical.store_practical_html(i,guide))
         if qualified:
             out_html.append('<p>条件根拠付き '+str(len(qualified))+'目的の<a href="#purpose-'+E(i)+'">全判定・別手段と根拠一覧</a>。個店範囲の確定とは限りません。</p>')
+        # Front-load actual site-specific distinguishing evidence before the
+        # shared service policies. Rarity refers to documentation, not service
+        # exclusivity or a claim of nationwide coverage.
+        selected_local=[];seen_local=set()
+        for key,row,v in sorted(legacy_unique[i],key=lambda z:(len(legacy_fact_coverage[z[0]]),z[0][2] not in ('fee','carry_in','eligible_user','reservation','prohibited','quantities'),len(z[2]['value']))):
+            if len(legacy_fact_coverage[key])!=1 or key[:3] in seen_local:continue
+            seen_local.add(key[:3]);selected_local.append((key,row,v))
+        stable_local=[z for z in selected_local if not re.search(r'(?:202[67]年\d{1,2}月|202[67]/\d{1,2}/\d{1,2}).{0,30}(?:講座|教室|講習|開催|告知|価格)|講座.{0,30}202[67]年|2027年1月',z[2]['value'])]
+        if selected_local:
+            legacy_quality_stats['stores_with_unique_local_conditions']+=1
+            out_html.append('<section><h2>この店舗の個別条件から選ぶ</h2><p>同チェーンの選定店舗の個店根拠を照合し、当店の記載が異なる具体的な条件を抜粋しています。表記の差をサービス独占とは扱いません。</p><ul>')
+            for key,row,v in selected_local[:3]:
+                _,svc,field,_=key;label=sdata[i]['listings'].get(svc,{}).get('label',svc)
+                out_html.append('<li><strong>'+E(label+'・'+field_labels[field])+'</strong>：'+E(v['value'])+' '+ ' / '.join(fact_annotations(row,[v]))+'｜<a href="#'+E(practical.field_anchor(svc,field))+'">個店根拠の詳細</a></li>')
+            out_html.append('</ul></section>')
+            legacy_quality_stats['visible_unique_examples']+=min(3,len(selected_local))
+        out_html.append(lq.pit_table(p,source_by_id,storefile,i))
+        out_html.append(lq.port_table(detail,matrices,stores,source_by_id,storefile,i))
         # Surface store-specific factual distinctions rather than repeated listing prose.
         proof=[]
         wanted={sid for r in qualified for sid in r.get('primary_detail_service_ids',[])}
@@ -481,33 +541,32 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
         out_html.append(context)
         # List every known condition and every unresolved field. Chain rules are never individual facts.
         coverage_row=coverage['by_store'][i]
-        out_html.append('<h2>サービス別の根拠と未確認欄</h2><p>個店範囲 '+str(coverage_row.get('individual_scope_evidence',0))+'欄、共通・限定情報 '+str(coverage_row.get('limited_common_or_other_evidence',0))+'欄、料金表示のみ '+str(coverage_row.get('fee_marker_only',0))+'欄、根拠なし '+str(coverage_row.get('no_evidence',0))+'欄、掲載対象外 '+str(profiles[i].get('omitted_field_count',0))+'欄。<a href="data/condition-coverage-summary.json">全店舗の根拠範囲集計</a>。予約成立・総額と区別する。</p>')
+        out_html.append('<h2>サービス別の利用条件・根拠</h2><p>個店範囲 '+str(coverage_row.get('individual_scope_evidence',0))+'欄、共通・限定情報 '+str(coverage_row.get('limited_common_or_other_evidence',0))+'欄、料金表示のみ '+str(coverage_row.get('fee_marker_only',0))+'欄。<a href="data/condition-coverage-summary.json">全店舗の根拠範囲集計</a>。予約成立・総額と区別する。</p>')
         for row in matrices[i]:
             svc=row['service_id'];label=sdata[i]['listings'].get(svc,{}).get('label',svc)
-            out_html.append('<details id="'+E(i+'--'+svc)+'"><summary>'+E(label)+'（'+str(len(row['fields']))+'/'+str(len(row['fields'])+len(row['unknown_fields']))+'掲載対象欄に限定根拠）</summary><ul>')
+            out_html.append('<details id="'+E(i+'--'+svc)+'"><summary>'+E(label)+'（'+str(len(row['fields']))+'条件項目の掲載根拠）</summary><ul>')
+            pooled_links=defaultdict(set)
             for field,values in row['fields'].items():
                 # Identical facts are one visible statement, with every distinct source + scope attached.
                 grouped=defaultdict(list)
                 for v in values:grouped[v['value']].append(v)
                 anchored=False
                 for fact,items in grouped.items():
-                    annotations=[]
-                    for v in items:
-                        scope=v['scope']
-                        if v.get('rule_id'):
-                            rule=rules[v['rule_id']];links=' '.join('<a href="'+E(rule_sources[x]['url'])+'">公式根拠 '+E(rule_sources[x].get('checked_jst',''))+'</a>' for x in rule['evidence_ids'])
-                            variant='（対象掲載名：'+E('、'.join(rule['raw_names']))+'）' if rule['raw_names'] else ''
-                        else:
-                            link=v.get('source_url','');page_num=v.get('source_page')
-                            links='<a href="'+E(link+('#page='+str(page_num) if page_num and '#' not in link else ''))+'">'+('外部参考情報 ' if scope=='third_party_store_reference_not_official' else '地域資料（掲載時点） ' if scope=='dated_local_service_directory_reference' else '出典 ')+E(v.get('checked_jst',row['source_checked_at']))+'</a>' if link else ''
-                            variant=' PDF p.'+E(page_num) if page_num else ''
-                        label_scope='地域資料（掲載時点・現行個店未確認）' if scope=='dated_local_service_directory_reference' else '個店の別サービス併記（同時利用未確認）' if scope=='store_co_listing_not_combination_confirmed' else '外部参考情報（現行個店公式未確認）' if scope=='third_party_store_reference_not_official' else '個店範囲' if scope in DETAIL_SCOPES else '共通・限定情報（実際の個店適用は確認要）' if scope!='store_listing_fee_marker_not_total' else '有料・無料の掲載表示のみ'
-                        annotations.append('〔'+E(label_scope)+'〕'+variant+' '+links)
+                    shared=legacy_pool.target(row,field,fact,items)
+                    if shared:
+                        pooled_links[shared].add(field_labels[field]);continue
+                    annotations=fact_annotations(row,items)
                     field_id=''
                     if not anchored and any(v['scope'] in DETAIL_SCOPES for v in items):
                         field_id=' id="'+E(practical.field_anchor(svc,field))+'"';anchored=True
                     out_html.append('<li'+field_id+'>'+E(field_labels[field])+'：'+E(fact)+' '+' / '.join(dict.fromkeys(annotations))+'</li>')
-            out_html.append('</ul><p>根拠不足：'+E('、'.join(field_labels[x] for x in row['unknown_fields']) or '掲載対象内に未確認欄なし（利用成立の保証ではない）')+'</p>'+('<p>掲載対象外：'+str(row['omitted_field_count'])+'欄（確認済みとは扱わない）。</p>' if row.get('omitted_field_count') else '')+'</details>')
+            for (ppath,pid),fs in sorted(pooled_links.items()):
+                out_html.append('<li><a href="'+E(ppath+'#'+pid)+'">対象店舗を照合した共通・限定条件</a>：'+E('・'.join(sorted(fs)))+'。サービス受付や現地条件は個店案内を参照。</li>')
+            if not row['fields']:
+                # Preserve stable service anchors for existing citation links,
+                # but expose no list of empty fields or fabricated conditions.
+                out_html.append('<li><a href="'+store_slice+'">サービスの調査記録・出典</a></li>')
+            out_html.append('</ul></details>')
         # Normalized conditions and source IDs are retained in the linked store slice; raw source records stay internal.
         out_html.append(practical.decorate_store_claims(b[i].replace('id="'+i+'"','id="purpose-'+i+'"',1),i,p,qrows,question_results[i],source_by_id))
         if hours[i]['dated_exceptions']:
@@ -539,7 +598,20 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
         related=[(n,g) for n,g in enumerate(prices,1) if any(e['store_id']==i for e in g['entries'])]
         if related:
             out_html.append('<h2>同都道府県の公開料金区分比較</h2><ul>'+ ''.join('<li><a href="facility-price-label-comparison.html#group-'+str(n)+'">'+E(g['label']+' '+g['unit'])+'</a>：掲載料金区分の差 '+E(g['published_label_difference_yen'])+'円。条件・追加費用は同一と限りません。</li>' for n,g in related)+'</ul>')
-        write(out,name,head(close(out_html),name,summary,True))
+        if i in lq.REVIEW_HOLD:
+            dest,why=lq.REVIEW_HOLD[i]
+            out_html.append('<section><h2>条件が近い店舗との比較</h2><p>根拠が重なる店舗は一つの条件比較に整理しています。<a href="'+E(dest)+'">'+E(why)+'</a>。個店の資料と適用範囲はこのページと店舗別データを参照できます。</p></section>')
+        if selected_local:
+            labs=list(dict.fromkeys(sdata[i]['listings'].get(k[1],{}).get('label',k[1]) for k,row,v in selected_local[:3]))
+            if labs:
+                precise_title=st['official_name']+'｜'+'・'.join(labs[:2])+'の個店条件と比較'
+                original=close(out_html)
+                original=re.sub(r'<title>.*?</title>','<title>'+E(precise_title)+'｜できること百科</title>',original,count=1,flags=re.S)
+                original=re.sub(r'<h1>.*?</h1>','<h1>'+E(precise_title)+'</h1>',original,count=1,flags=re.S)
+                summary=st['official_name']+'（'+st['municipality']+'）の'+ '・'.join(labs[:2])+'。'+(selected_local[0][2]['value'] if len(selected_local[0][2]['value'])<=90 else '個店の条件根拠を比較。')+' 対象範囲・出典・確認日を掲載。'
+                write(out,name,head(original,name,summary,True))
+            else:write(out,name,head(close(out_html),name,summary,True))
+        else:write(out,name,head(close(out_html),name,summary,True))
         tenant=supplemental.get('new_provider_leads',{}).get(i,{})
         tenant_keywords=(' '+tenant.get('provider','')+' '+' '.join(tenant.get('listed_services',[]))+' 合カギ') if tenant.get('listed_services') else ''
         tenant_summary=' 専門窓口の掲載：'+ '、'.join(tenant['listed_services'])+'（本体の条件集計外、受付未確認）。' if tenant.get('listed_services') else ''
@@ -547,18 +619,29 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
             tenant_keywords+=' 豊田市 シルバーカー 購入費助成 歩行補助車'
             tenant_summary+=' 自治体制度の協力店（条件集計外）。'
         records.append({'title':st['official_name'],'path':name,'selectionReason':selection[i]['reason'],'selection':selection[i],'address':st['address'],'keywords':st['address']+' '+ ' '.join(v['label'] for v in sdata[i]['listings'].values())+' '+ ' '.join(sc[r['scenario_id']]['definition']['title'] for r in qualified+leads)+tenant_keywords,'summary':summary+tenant_summary,'type':'店舗','storeId':i,'chain':st['chain_key'],'prefecture':st['prefecture'],'prefectureCode':st['prefecture_code'],'municipality':st['municipality'],'listings':[{'id':k,'label':v['label']} for k,v in sdata[i]['listings'].items()],'outcomes':{**{r['scenario_id']:{'status':r['status']} for r in qrows},**question_results[i]},'tenantOutcomes':tenant_purposes[i]})
-        if pr['individual_scope_field_cells']>=4 and len(qualified)>=2:candidate_pages.append(name)
+        if pr['individual_scope_field_cells']>=4 and len(qualified)>=2:
+            if len(stable_local)>=2 and i not in lq.REVIEW_HOLD:candidate_pages.append(name);legacy_quality_stats['retained_independent_candidates']+=1
+            else:legacy_quality_stats['held_independent_candidates']+=1
+            if i in lq.REVIEW_HOLD:legacy_quality_stats['similarity_review_holds']+=1
+    for pname,ptitle,pcontent in legacy_pool.render(fact_annotations,storefile):
+        write(out,pname,head(close(page(ptitle)+pcontent),pname,ptitle+'。適用対象店舗・公式根拠を明示。',True))
     for i,info in {**sc,**qs}.items():
         name=purposefile(i);title=info['definition']['title'] if i in sc else info['title']
         if i in sc:
             rows=qr[i];counts=Counter(r['status'] for r in rows)
             summary=f'選定157店舗の比較：条件根拠付き{sum(counts[k] for k in QUALIFIED)}店、掲載のみ{counts["listing_only"]}店、明示不一致{counts["condition_excluded"]}店。残りは部分掲載・共通制度または根拠不足。全国全店の提供率ではありません。'
             useful=sum(counts[k] for k in QUALIFIED)>0 and (bool(info['price_comparison']) or counts['documented_fit']>0 or counts['condition_excluded']>0)
-            if useful:candidate_pages.append(name)
+            if useful and i!='drill-4n':candidate_pages.append(name)
         else:
             counts=info['counts'];summary='選定157店：'+ '、'.join(f'{k} {v}店' for k,v in [('対象料金・受付根拠あり',counts.get('listing_candidate',0)),('条件不一致',counts.get('condition_excluded',0)),('制限・適用確認',counts.get('conditional_restriction',0)),('質問固有の根拠不足',counts.get('unknown',0))])+'。実際の予約・受付は未確認。'
             if counts.get('condition_excluded',0) or counts.get('conditional_restriction',0):candidate_pages.append(name)
-        content=page(title)+['<p>'+E(summary)+'</p><p>根拠確認日 <time datetime="2026-12-26">2026年12月26日</time>。条件根拠と単なる名称掲載を分け、追加条件は公式で確認してください。</p>',a[i]]
+        section=a[i]
+        if i in sc:
+            section,compressed=lq.compact_method_lists(section,stores)
+            legacy_quality_stats.update(compressed)
+        if i in qs:
+            section=re.sub(r'<details><summary>質問固有の根拠不足の店舗</summary>.*?</details>','',section,flags=re.S)
+        content=page(title)+['<p>'+E(summary)+'</p><p>根拠確認日 <time datetime="2026-12-26">2026年12月26日</time>。条件根拠と単なる名称掲載を分け、追加条件は公式で確認してください。</p>',section]
         # Independent geographic aggregation; no copied marketing/service prose.
         if i in sc:
             pref=Counter(stores[r['store_id']]['prefecture'] for r in rows if r['status'] in QUALIFIED)
@@ -594,6 +677,14 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
             for r in sorted(detail['tire_price_examples'],key=lambda r:r['yen']):
                 content.append('<li><a href="'+storefile(r['store_id'])+'">'+E(stores[r['store_id']]['official_name'])+'</a>：'+E(f'{r["yen"]:,}円')+'。<a href="'+E(stores[r['store_id']]['source_url'])+'">公式店舗・個店根拠は店舗ページ</a></li>')
             content.append('</ul>')
+        if i=='drill-2n':
+            content.insert(2,lq.duration_table(p,source_by_id,storefile))
+        if i=='drill-4n':
+            content.insert(2,'<p><a href="purpose-drill-2n.html#duration-comparison">2泊3日との同一店舗比較</a>。期間変更で明示不一致となる店舗を別に整理しています。</p>')
+        if i=='diy-lesson':content.insert(2,lq.course_table(matrices,stores,source_by_id,storefile))
+        if i=='culture-class':content.insert(2,lq.culture_table(matrices,stores,source_by_id,storefile))
+        if i=='tire-general':content.insert(2,lq.pit_table(p,source_by_id,storefile))
+        if i=='bicycle-share':content.insert(2,lq.port_table(detail,matrices,stores,source_by_id,storefile))
         write(out,name,head(close(content),name,title+"："+summary,True))
         records.append({'title':title,'path':name,'keywords':(info['definition']['condition']+' '+ ' '.join(m['title'] for m in info['definition']['methods']) if i in sc else 'ペットホテル 犬 猫 宿泊 予約'),'summary':summary,'type':'目的','purposeId':i,'condition':info['definition']['condition'] if i in sc else title})
     write(out,HUB,head(hub_html(insights,p,prices,page,close),HUB,'木材加工・工具貸出・ペットホテルなど選定157店舗の条件変更、複数目的、地域差を根拠付きで比較。',True))
@@ -773,6 +864,8 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
             body=body.replace('</footer>',ref+'</footer>',1)
         else:
             body=body.replace('</body>','<footer class="operator-footer">'+ref+'</footer></body>',1)
+        if rel.name in ('facility-analysis-dcm.html','facility-analysis-kohnan.html'):
+            body=body.replace('</h1>','</h1>'+ref,1)
         assert ref in body,rel
         f.write_text(body)
     # Site remains unindexed pending explicit publication review. No contradictory generic disallow.
@@ -780,6 +873,9 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     # This is a private candidate manifest, not a public sitemap. Approved pages are currently zero.
     manifest={'price_label_group_count':len(prices),'dated_exception_count':sum(len(x['dated_exceptions']) for x in hours.values()),'mode':'review_noindex','candidate_pages':sorted(candidate_pages),'approved_pages':[],'blocked_by':['正式な訂正窓口・データ利用条件・プライバシーポリシー承認待ち（現行実装の説明は掲載）','情報源の利用条件・著作権確認待ち','公開承認未実施','実クローラー・検索掲載未検証'],'data_version':p['data_version']}
     manifest['release_foundations']=sorted(RELEASE_FOUNDATIONS)
+    manifest['legacy_shared_stats']=dict(legacy_pool.stats)
+    manifest['legacy_quality_stats']=dict(legacy_quality_stats)
+    manifest['legacy_similarity_review_holds']={storefile(k):v for k,v in lq.REVIEW_HOLD.items()}
     manifest['condition_publication_scope']=p['condition_publication_scope']
     manifest['decision_insights_stats']=insights['stats']
     manifest['practical_insights_stats']=guide['stats']

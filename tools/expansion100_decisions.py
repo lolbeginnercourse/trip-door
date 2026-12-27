@@ -100,6 +100,49 @@ SCENARIOS={
  'clothes-bedding':('cleaning','布団専門窓口と衣類の受付条件',r'ふとんクリーニング',('prohibited','eligible_user','carry_in'),r'布団持込者を対象|布団専門',r'衣類のクリーニング受付なし'),
  'delivery-area':('luggage-delivery','当日配送の対象地域・受付時間',r'当日手荷物配送|ホテル.*配送',('delivery','eligible_user','service_hours','carry_in'),r'宿泊先限定|鹿児島県本土|ホテル.{0,16}配送',r'対象エリア外.{0,20}(?:不可|対象外)'),
  'copy-duplex':('copy','両面コピー・データ出力の条件',r'セルフコピー|^コピー$',('equipment','prohibited','carry_in'),r'両面コピー(?:可|可能)|USB.{0,10}出力可',r'両面コピー.{0,55}不可|USB・CDからの出力.{0,40}不可'),
+ 'shoe-heel-quick':('shoe','かかと補修の即日仕上げ例',r'靴.*修理|靴修理',('same_day','quantities','fee'),r'特殊かかと補修は即日15|特殊なかかと補修.{0,20}円',r'かかと補修.{0,12}(?:不可|非対応)'),
+ 'shoe-sole-limit':('shoe','ソール交換の現物状態による条件',r'靴.*修理|靴修理',('carry_in','prohibited'),r'ソール交換.{0,15}(?:対応|可能)',r'ソール交換.{0,30}修理不可の場合'),
+ 'umbrella-bone':('bag','傘の骨折れ・骨関節の修理相談',r'傘の修理',('carry_in','fee'),r'骨が折れたり曲がった傘|骨折れ・骨関節.{0,12}円',r'骨折れ.{0,10}修理不可'),
+ 'umbrella-tip':('bag','傘の露先・ハトメの料金区分',r'傘の修理',('carry_in','fee'),r'露先・ハトメ.{0,10}円|露先や骨関節の破損品',r'露先.{0,10}修理不可'),
+ 'bag-handle':('bag','バッグの持ち手・ファスナー交換',r'バッグ修理|鞄修理',('carry_in','fee'),r'持ち手交換.{0,15}円|ファスナー交換.{0,15}円',r'ファスナー交換.{0,10}不可'),
+ 'bag-dropoff':('bag','バッグの持込受付と後日引渡し',r'バッグ修理|鞄修理',('same_day','carry_in'),r'予約なし持込受付可|バッグを店頭へ持参し預ける方式',r'持込受付不可'),
+ 'catcafe-book':('cat-cafe','猫カフェの来店順・予約方式',r'猫カフェ併設',('reservation','same_day'),r'予約受付なし.{0,10}来店順|予約制ではなく来店順',r'完全予約制|事前予約必須'),
+ 'catcafe-child':('cat-cafe','中学生未満の同伴条件',r'猫カフェ併設',('eligible_user','prohibited'),r'中学生以上は単独利用可',r'中学生未満は成人の親族と同伴'),
+ 'catcafe-items':('cat-cafe','外部のおもちゃ・飲食物の持込制限',r'猫カフェ併設',('carry_in','prohibited'),r'外部のおもちゃ.{0,10}持込可',r'外部のおもちゃ・飲食物は持ち込み不可'),
+ 'pickup-proxy':('online-pickup','代理受取の条件',r'オンライン注文店舗受取|店舗受取り',('eligible_user','prohibited'),r'代理受取可',r'多数の代理受取は不可'),
+ 'pickup-wait':('online-pickup','商品到着通知と受取日数',r'オンライン注文店舗受取|店舗受取り',('same_day','procedure','reservation'),r'通常4.{0,2}9日程度|受取可能通知を待つ必要',r'通知前の受取不可'),
+ 'card-seats':('card-play','対戦スペースの公表席数',r'トレカ対戦スペース',('quantities','equipment'),r'最大\d+席|\d+席',r'対戦席利用不可'),
+ 'uniqlo-bring':('clothes-repair','過去に購入したユニクロ商品の持込',r'RE.UNIQLO STUDIO',('carry_in','eligible_user','prohibited'),r'過去購入したユニクロ商品を持込可|ユニクロ購入品を持つ利用者',r'他社製品.{0,12}不可'),
+ 'uniqlo-today':('clothes-repair','当日受取と翌日以降の条件',r'RE.UNIQLO STUDIO',('same_day','quantities'),r'当日受取の場合もある',r'混雑や作業内容により翌日以降'),
+ 'ink-reserve':('notebook','インク調合体験の予約枠',r'インク.*調合注文',('eligible_user','reservation','same_day'),r'1日1人1予約枠まで|店頭・電話予約制|予約枠で当日調合',r'予約なし不可'),
+ 'notebook-sheets':('notebook','注文ノートの中紙枚数条件',r'ノート.*注文制作',('quantities','fee'),r'リング綴じ10.{0,2}80枚|無線綴じ60枚固定|中紙10枚の場合',r'枚数指定不可'),
+ 'parking-height':('parking','立体駐車場の車高制限',r'^駐車場$',('prohibited','quantities','equipment'),r'高さ制限なし',r'高さ2\.1mまで'),
+ 'parking-hours':('parking','24時間の入出庫条件',r'^駐車場$',('same_day','service_hours'),r'24時間入出庫が可能',r'入出庫不可'),
+ 'name-seal-time':('name-seal','ネーム印30分仕上げの受注条件',r'ネーム印短時間仕上げ',('same_day','procedure','eligible_user'),r'SCネーム印30分仕上げ案内',r'受注・在庫状況により提供不可'),
+ 'car-wash-self':('car-wash','自分で洗車する屋上設備',r'セルフ洗車',('eligible_user','quantities','equipment'),r'利用者自身で洗車可能|洗車機\d+台',r'セルフ洗車不可'),
+ 'id-photo-walkin':('id-photo','予約なし撮影と衣装持参の条件',r'スタジオ.*証明写真|一般証明写真',('reservation','carry_in'),r'予約なし撮影にも対応|撮影衣装の持参・着替えは可',r'完全予約制|衣装持参不可'),
+ 'copy-ownpaper':('copy','コピー用紙の持込と紙種の制限',r'^コピー$|セルフコピー',('carry_in','prohibited'),r'標準的な厚さのコピー用紙を持ち込んで印刷可',r'コピー用紙.{0,10}持込利用不可|厚紙・インクジェット用紙は対象外'),
+ 'laminate-size':('print','セルフラミネートのA3サイズ条件',r'セルフラミネート',('quantities','carry_in','reservation'),r'A3サイズまでセルフ利用可|セルフサービスは来店予約不要',r'A3.{0,10}利用不可'),
+ 'dogcafe-accompany':('dog-cafe','愛犬同伴の飲食・休憩',r'ドッグカフェ',('eligible_user','carry_in'),r'愛犬同伴.{0,30}利用可能|犬同伴の飼い主',r'犬同伴不可'),
+ 'dogrun-book':('dog-run','事前予約・利用枠・登録条件',r'ドッグラン',('reservation','eligible_user','carry_in'),r'事前予約なし|定員5頭|利用条件と登録手続きが必要',r'中学生以下と犬だけの利用は不可'),
+ 'event-toy-weather':('event','大型遊具の天候・年齢制限',r'大型遊具レンタル',('prohibited','quantities','eligible_user'),r'遊戯者は3.{0,2}10歳|定員6名',r'雨天・強風時に使用不可'),
+ 'event-toy-rental':('event','大型遊具の基本貸出期間と追加料金',r'大型遊具レンタル',('quantities','fee'),r'1泊2日基本・1日単位の追加料金|1泊2日143,000円',r'追加貸出不可'),
+ 'clinic-timed':('pet-clinic','午前予約制・午後予約不要の診療窓口',r'動物病院',('reservation','service_hours'),r'午後.{0,25}予約不要',r'午前.{0,25}予約制'),
+ 'clinic-animals':('pet-clinic','診療対象の動物種',r'動物病院',('eligible_user','carry_in'),r'診療対象は犬・猫|犬、猫の診療|犬猫.{0,20}診察',r'犬猫以外.{0,12}対象外'),
+ 'screen-bring':('custom-print','シルクスクリーンの素材持込条件',r'シルクスクリーン',('carry_in','reservation'),r'素材持込可|試し印刷を推奨',r'素材持込不可'),
+ 'print-shirt':('custom-print','完成データと持参Tシャツの扱い',r'即日プリント',('carry_in','prohibited'),r'持参した写真、イラスト等の完成データ',r'持参のTシャツ等は原則非対応'),
+ 'pc-real':('pc-display','ゲーミングPC実機・機種選びの相談',r'ゲーミングPC実機展示',('equipment','procedure','eligible_user'),r'実機を売場で確認でき|店頭実機を確認し',r'実機展示なし'),
+ 'frame-size':('framing','額装希望作品の持込最大寸法',r'額装相談',('carry_in','quantities'),r'最大1,500.{0,3}900mm|額装希望の平面作品・立体物',r'額装不可'),
+ 'frame-guest':('framing','会員ログインなしの額装相談予約',r'額装相談',('eligible_user','reservation'),r'会員ログインせずゲスト予約が可能',r'会員登録必須'),
+ 'tire-storage-return':('tire','保管タイヤの返却・交換希望日の連絡',r'タイヤ保管',('reservation','carry_in'),r'返却・交換希望日を店舗へ電話|タイヤ持参時に申込受付',r'返却不可'),
+ 'dogschool-age':('dog-training','犬の幼稚園の年齢・健康条件',r'犬の幼稚園',('eligible_user','carry_in','prohibited'),r'小型犬12歳まで|中・大型犬10歳まで',r'発情中は参加不可'),
+ 'alignment-time':('alignment','アライメント測定時間・予約条件',r'ホイールアライメント',('quantities','reservation'),r'所要時間60分|事前予約推奨',r'予約不可'),
+ 'chopstick-child':('chopstick','子供の参加・保護者付き添い条件',r'箸(?:作り|づくり)体験',('eligible_user','prohibited'),r'子供も参加可',r'小学校高学年までは保護者付き添い'),
+ 'ring-one':('ring-making','自分用の指輪1本の制作・予約枠',r'手作りコース実施店.*指輪作り',('eligible_user','reservation'),r'自身用の指輪を1本作る場合にも利用できる|制作時間帯1組限定',r'単独制作不可'),
+ 'accessory-tools':('accessory-workshop','本店有料講習の工具持参・予約締切',r'本店有料ワークショップ',('carry_in','reservation'),r'店頭で予約、開催日前日まで受付|自分で準備して持参',r'工具は貸出なし'),
+ 'accessory-cafe':('accessory-workshop','アトリエカフェで初心者制作・予約条件',r'アクセサリー制作ができるアトリエカフェ',('eligible_user','reservation','same_day'),r'初心者もアクセサリー製作|1オーダーで工具を借りて製作',r'カフェ予約不可'),
+ 'laundrycafe-only':('laundry-cafe','洗濯利用なしでのカフェ利用',r'^カフェ$|カフェ・クリーニング',('eligible_user','carry_in'),r'洗濯をしない利用者も歓迎|洗濯待ち以外にも散歩途中',r'洗濯利用者限定'),
+ 'buyer-id':('used','買取依頼の本人確認書類',r'中古買取|買取と店頭販売',('carry_in','eligible_user','procedure'),r'本人確認書類を用意|本人確認書類を持参',r'本人確認書類がない場合.{0,5}不可'),
  'print-poster':('print','ポスター印刷の受付',r'大判.*(?:印刷|出力|コピー)|ポスター印刷',('fee','equipment','procedure'),r'ポスター(?:印刷|出力)(?!不可|非対応)',r'ポスター(?:印刷|出力)(?:不可|非対応)'),
 }
 # Outputs may be multiple evidence rows for the same branch. A contrary row
@@ -268,7 +311,7 @@ class Analysis:
             out.append('<section><h2>店舗固有の条件を選定範囲内で比較</h2><p>同ブランドの選定'+str(self.brand_count[s['brand_id']])+'拠点について、サービス名・条件項目ごとの根拠の掲載範囲を比較しました。表記や出典範囲の違いもあるため、当店だけで利用できるという判定ではありません。</p><ul>')
             for key,fact,r in chosen:
                 _,lab,field=key;n=len(self.field_coverage[key])
-                out.append('<li><strong>'+E(lab)+'・'+E(CONDITION_LABELS.get(field,field))+'</strong>：'+E(clean_public(r['value']))+' <small>'+E(r['status'])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small><br>同じサービス・条件項目の根拠がある選定拠点：'+str(n)+'拠点。正規化した記載内容と確認状態の組合せが一致したのは当店の記録のみ。</li>')
+                out.append('<li><strong>'+E(lab)+'の'+E(CONDITION_LABELS.get(field,field))+'について、当店の案内は？</strong><br>'+E(clean_public(r['value']))+' <small>'+E(r['status'])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small><br>同じサービス・条件項目の根拠がある選定拠点：'+str(n)+'拠点。正規化した記載内容と確認状態の組合せが一致したのは当店の記録のみ。</li>')
             out.append('</ul></section>');self.stats['store_coverage_comparison_pages']+=1
             self.stats['store_coverage_condition_examples']+=len(chosen)
         if self.dec[sid]:

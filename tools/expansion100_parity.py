@@ -122,7 +122,14 @@ class Parity:
                 v=washes[0][3]
                 price=price or any(w[0]['brand_id']==st['brand_id'] and w[3][4:6]==v[4:6] and w[3][-1]!=v[-1] for w in self.analysis.wash)
             ok=len(fields)>=2 or (len(fields)>=1 and (rarecombo or price))
-            audit[sid]={'stable_unique_fields':len(fields),'rare_documented_combination':rarecombo,'comparable_price':price,'independent':ok}
+            # A dated price or a particular class schedule is a useful
+            # comparison record, not sufficient reason for nearly identical
+            # evergreen store pages. Consolidate with the dated comparison.
+            subject_labs={lab for lab,field in fields}
+            dated_only=(st['brand']=='コメリ' and subject_labs=={'灯油宅配受付'}) or (st['brand']=='PARTS CLUB' and subject_labs=={'ビーズ作家による講習会'})
+            if ok and dated_only:
+                ok=False;self.stats['dated_topic_consolidated']+=1
+            audit[sid]={'stable_unique_fields':len(fields),'rare_documented_combination':rarecombo,'comparable_price':price,'dated_topic_consolidation':dated_only,'independent':ok}
             if ok:kept.add(sid)
         self.stats['independent_candidates_reviewed']=len(candidates)
         self.stats['independent_retained']=len(kept)
@@ -262,7 +269,7 @@ class Parity:
         self.stats['cross_cohort_legacy_scenarios']+=len(keys)
         return ''.join(out)
 
-    def condition_guide(self,targets):
+    def condition_guide(self,targets,refs):
         a=self.analysis
         out=['<p>利用したいサービスの条件から、根拠がある店舗を探す案内です。肯定的な記載、制限・対象範囲の記載、併記を別に扱います。どの記載も利用や予約の確約ではありません。</p>',
              '<p>追加調査の選定'+str(len(self.stores))+'拠点。根拠付きの比較条件'+str(len(a.scenarios))+'種類、'+str(sum(len(v) for v in a.scenarios.values()))+'拠点×条件。施設名だけで判断せず、条件と適用範囲を確認してください。</p>']
@@ -275,6 +282,15 @@ class Parity:
             if sum(bool(o.get(topic,{}).get('labels')) for o in a.tm.values())>=2:
                 out.append('<a href="'+E(topic_path(topic)+'#condition-'+key)+'">利用条件の詳しい比較</a>。')
             out.append('</p>')
+            # A short, exact source-backed example helps both people and
+            # retrieval systems understand what the count actually means.
+            examples={}
+            for st,ms in rows:
+                for lab,f,r,kind in ms:
+                    if kind not in examples or len(r['value'])<len(examples[kind][2]['value']):
+                        examples[kind]=(st,lab,r)
+            for kind,(st,lab,r) in examples.items():
+                out.append('<p><strong>'+E(STATE_LABELS[kind])+'の例：</strong><a href="'+E(service_link(targets,st,lab))+'">'+E(st['brand']+' '+st['name'])+'</a>：'+E(clean_public(r['value']))+' <small>'+E(r['status'])+('｜'+E(clean_public(r['qualifier'])) if r.get('qualifier') else '')+'｜'+refs(r)+'</small></p>')
             # Full region-by-condition lists live on each purpose page,
             # keeping the guide a compact jumping-off point.
             per=Counter(area(s['address'])[0] or '所在地別' for s,ms in rows)

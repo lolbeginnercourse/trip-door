@@ -58,7 +58,7 @@ def make(data,zip_path):
  for r in map_.values():
   if r['city']:cities[r['city']].add(r['prefecture'])
   if r['municipality']:cities[r['municipality']].add(r['prefecture'])
- o=dict(source=SOURCE,download=ZIP_SOURCE,dataset_date='2026-11-30',areas=map_,cities={c:next(iter(ps)) for c,ps in cities.items() if len(ps)==1},counts=dict(counts),unmatched=unmatched)
+ o=dict(source=SOURCE,download=ZIP_SOURCE,dataset_date='2026-11-30',areas=map_,cities={c:next(iter(ps)) for c,ps in cities.items() if len(ps)==1 and len(municip.get(c,ps))==1},city_candidates={c:sorted(ps) for c,ps in municip.items() if len(ps)>1},counts=dict(counts),unmatched=unmatched)
  (ROOT/FILE).write_text(json.dumps(o,ensure_ascii=False,separators=(',',':'))+'\n');print(counts,'unmatched',len(unmatched),'city aliases',len(o['cities']))
 if __name__=='__main__':
  import sys

@@ -101,10 +101,11 @@ class Expansion100Test(unittest.TestCase):
         self.assertEqual(p.stats['condition_profiles'],2529)
         self.assertEqual(p.stats['direct_profiles'],2530)
         self.assertEqual(p.stats['facility_lead_profiles'],1258)
-        self.assertEqual(p.stats['combination_profiles'],576)
+        self.assertEqual(p.stats['combination_profiles'],577)
         kept,audit=p.independent_gate(self.ind)
-        self.assertEqual(len(kept),153)
-        self.assertEqual(len(self.ind-kept),29)
+        self.assertEqual(len(kept),132)
+        self.assertEqual(len(self.ind-kept),50)
+        self.assertEqual(p.stats['dated_topic_consolidated'],21)
         self.assertTrue(all(audit[k]['stable_unique_fields']>=2 or (audit[k]['stable_unique_fields']>=1 and (audit[k]['comparable_price'] or audit[k]['rare_documented_combination'])) for k in kept))
         for sid,prof in p.profiles.items():
             s=p.stores[sid]
@@ -143,6 +144,20 @@ class Expansion100Test(unittest.TestCase):
         st['services']['ペットホテル']['prohibited']=[row('8泊以上不可。')]
         c,_=search_conditions(st,['ペットホテル'])
         self.assertEqual(c['eightNights'],'no')
+
+    def test_quality_comparisons_and_numeric_scope(self):
+        from tools.expansion100_quality import fuel_tariffs,course_records
+        from tools.expansion100_topics import numeric_limits,geo
+        tariffs=fuel_tariffs(self.d['stores']);courses=course_records(self.d['stores'])
+        self.assertEqual(len(tariffs),84);self.assertEqual(len(courses),12)
+        self.assertTrue(all(z and date and cans>0 and order>0 for s,r,z,date,cans,order,fixed in tariffs))
+        self.assertEqual(set(geo()['city_candidates']['府中市']),{'東京都','広島県'})
+        self.assertEqual(set(geo()['city_candidates']['伊達市']),{'北海道','福島県'})
+        self.assertNotIn('府中市',geo()['cities'])
+        st=next(s for s in self.d['stores'] if any('レンタル期間は7日間まで' in r['value'] for f in s['services'].get('工具・機械レンタル',{}).values() for r in f))
+        lim=numeric_limits(st,['工具・機械レンタル'])
+        self.assertEqual(lim['toolDays']['max'],7)
+        self.assertIn('7日',lim['toolDays']['value'])
 
     def test_exact_shared_scope(self):
         groups,mapping,removed,unique=common_pool(self.d)

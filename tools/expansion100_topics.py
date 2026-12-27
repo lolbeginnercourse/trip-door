@@ -49,7 +49,7 @@ TOPICS={
  'pc-display':('ゲーミングPC・周辺機器の実機展示',r'ゲーミングPC実機展示|周辺機器実機比較',['ゲーミングPC展示','周辺機器実機','ゲーミングPC実機']),
  'clothes-repair':('衣類のお直し・裾上げ',r'衣類お直し|パンツ裾上げ|作業ズボン裾上げ|RE.UNIQLO STUDIO',['衣類お直し','裾上げ','服のお直し']),
  'dog-run':('ドッグランの利用',r'ドッグラン',['ドッグラン']),
- 'dog-training':('犬のしつけ教室',r'しつけ教室',['犬のしつけ','しつけ教室']),
+ 'dog-training':('犬のしつけ教室',r'しつけ教室|犬の幼稚園',['犬のしつけ','しつけ教室']),
  'cleaning':('衣類クリーニング・受取ロッカー',r'^クリーニング$|24時間クリーニングロッカー|ふとんクリーニング|カフェ・クリーニング',['衣類クリーニング','クリーニングロッカー']),
  'accessory-workshop':('アクセサリー制作・ビーズ講習',r'アクセサリー制作スペース|ビーズ作家による講習会|本店有料ワークショップ|アクセサリー制作ができる',['アクセサリー制作','ビーズ講習']),
  'copy':('セルフコピー',r'^セルフコピー$|^コピー$',['セルフコピー']),
@@ -66,6 +66,14 @@ TOPICS={
  'notebook':('ノートの注文制作・インク調合',r'ノート.*注文制作|インク.*調合注文',['ノート注文制作','インク調合']),
  'custom-print':('衣類・グッズのプリント制作',r'即日プリント|缶バッジ製作|シルクスクリーン',['即日プリント','缶バッジ製作','シルクスクリーン']),
  'workshop-rental':('工房・作業スペースの利用',r'レンタル工房|制作スペース設置|アクセサリー制作ができるアトリエ',['レンタル工房','アトリエカフェ']),
+ 'parking':('店舗併設の時間貸し駐車場',r'^駐車場$',['時間貸し駐車場','駐車場']),
+ 'name-seal':('ネーム印の短時間仕上げ',r'ネーム印短時間仕上げ',['ネーム印','訂正印']),
+ 'framing':('額装の注文・相談',r'額装相談|額装注文',['額装相談','額装']),
+ 'ring-making':('指輪の手作り体験',r'手作りコース実施店.*指輪作り',['指輪作り','手作り指輪']),
+ 'alignment':('四輪アライメント測定・調整',r'ホイールアライメント',['アライメント測定','ホイールアライメント']),
+ 'laundry-cafe':('ランドリー併設カフェ利用',r'^カフェ$|^カフェ・クリーニング$',['ランドリーカフェ','洗濯待ちカフェ']),
+ 'dog-cafe':('愛犬同伴のカフェ',r'ドッグカフェ',['ドッグカフェ']),
+
 
 
 }
@@ -98,6 +106,13 @@ def topic_matches(s,verified):
  for k,(_,pat,_) in TOPICS.items():
   rexp=re.compile(pat,re.I)
   services=sorted(l for l in verified if rexp.search(l))
+  # A combined provider label does not establish each repair object's
+  # conditions. When a label spans shoes and bags, require an actual
+  # object-specific positive scoped value before calling it direct.
+  if k in ('shoe','bag'):
+   objpat=r'靴|かかと|ヒール|ソール|シューズ' if k=='shoe' else r'鞄|かばん|バッグ|傘|革製品'
+   services=[l for l in services if not (re.search(r'靴',l) and re.search(r'鞄|かばん|バッグ|傘',l)) or any(r['scope'] in ('store_specific','store_specific_official_directory','co_located_facility') and r['status'] in ('確認済み','条件付き') and re.search(objpat,r['value']) for field,rs in s['services'][l].items() if field not in ('provider','service_hours') for r in rs)]
+
   # Facility list is a discovery lead only, never evidence a specific
   # user condition is satisfied. Explicit nonavailability stays separate.
   menu=[]
@@ -159,8 +174,10 @@ def search_conditions(s,labels):
         if out[name]=='yes':
             v,u,q,d=min(positives,key=lambda q:len(q[0]));evidence[name]=dict(value=clean_public(v)+('｜適用範囲：'+clean_public(q) if q else '')+('｜確認日：'+d if d else ''),url=u)
     assign('bring',['carry_in','prohibited','purchase_condition'],r'持[ち]?込(?:み)?(?:が|は)?(?:可|可能|対応)|持参可|持[ち]?込.*受[け]?付',r'持[ち]?込(?:み)?(?:は|が)?(?:不可|禁止|できない|お断り)|持込.*非対応|当店購入品に限|購入品(?:のみ|に限)')
-    assign('free',['fee','fee_scope'],r'無料|(?<![0-9])0円',r'無料ではない|無料対象外|有料のみ|無料対応なし')
+    assign('free',['fee','fee_scope'],r'無料貸出|無料(?:で貸|で利用|で作業)|(?:貸出|利用|作業|加工|修理|サービス|料金|工賃|持込)(?:は|が)?無料|^無料。?$|(?:利用料|工賃|料金)(?:は|が|：)?0円',r'無料ではない|無料対象外|有料のみ|無料対応なし|(?:見積|査定|相談)(?:り|もり|は|が)?無料')
+    assign('freeEstimate',['fee','fee_scope'],r'(?:見積|査定|相談)(?:り|もり|は|が)?無料|無料(?:見積|査定|相談)',r'(?:見積|査定|相談)(?:料|料金)?有料')
     assign('sameDay',['same_day'],r'(?:当日|即日)(?:予約|対応|利用|仕上げ|受付)?(?:も|は|が)?(?:可|可能)',r'(?:当日|即日)(?:予約|対応|利用|仕上げ|受付)?(?:は|が)?(?:不可|禁止|できない|非対応)')
+    assign('sameDayComplete',['same_day','quantities','procedure'],r'当日仕上げ(?:可|可能)|即日仕上げ|当日スピード現像の対象|即日15.{0,8}分|当日完了(?:可|可能)',r'当日(?:仕上げ|完了)(?:は|が)?(?:不可|非対応)|引渡しは後日')
     assign('cat',['eligible_user'],r'犬[・、及びと/／]猫|猫(?:の預かり|対象|可|も)|猫を預か',r'犬(?:専用|のみ|限定)|猫(?:は|が)?(?:不可|非対応|対象外)')
     assign('overnight',['quantities','eligible_user','fee','same_day','procedure'],r'宿泊|お泊り|一泊|1泊|泊まり',r'日帰りのみ|宿泊不可|一泊不可')
     assign('dispatch',['delivery','service_hours','procedure','eligible_user'],r'発送受付|空港発|空港.*ホテル.*配送|ホテル.*発送',r'受取専用|受け取り専用|発送不可|発送受付なし')
@@ -196,4 +213,34 @@ def search_conditions(s,labels):
     assign('medication',['eligible_user','carry_in','prohibited','procedure'],r'投薬が必要なら薬と獣医師指示書持参|投薬(?:も|に)?(?:対応|可)',r'(?:服薬中|要投薬|投薬が必要な場合).{0,55}(?:預かり不可|受付不可|は不可)|投薬中.{0,20}不可')
     assign('staff24h',['service_hours','procedure','equipment','worker'],r'24時間(?:スタッフ|職員).{0,10}常駐|スタッフが24時間常駐',r'24時間体制ではない|夜間スタッフ不在|営業時間外は無人')
     assign('hotelDay',['quantities','fee','reservation'],r'一時利用は3時間単位|一時預かりは1時間単位|日帰り.{0,12}円|一時預かり及び1泊以上に対応',r'日帰り(?:不可|非対応)|宿泊のみ')
+    assign('alcohol',['carry_in','prohibited'],r'アルコール(?:の)?持[ち]?込(?:み)?(?:可|可能)|飲酒(?:可|可能)',r'アルコール(?:の)?(?:持[ち]?込(?:み)?)?(?:は|が)?(?:不可|禁止)|飲酒禁止|アルコール持込み、飲酒禁止')
+    assign('minorAlone',['eligible_user','prohibited'],r'18歳未満.{0,12}(?:単独|一人).{0,8}(?:可|可能)|未成年.{0,12}保護者同伴不要',r'18歳未満.{0,20}保護者同伴|未成年.{0,20}保護者同伴(?:必須|必要)')
+    assign('selfWorker',['worker','equipment','carry_in'],r'利用者が(?:加工|工作|切断)|自分で(?:加工|工作|切断)|セルフ(?:加工|工作)|自ら.{0,10}加工',r'購入した素材を店舗で加工する|スタッフのみ|スタッフが加工')
+    assign('staffWorker',['worker','procedure','equipment'],r'店舗で加工するサービス|店舗スタッフが加工|スタッフによる加工|店員が加工',r'利用者が(?:加工|工作|切断)|セルフ(?:加工|工作)のみ')
+    assign('tireUsed',['carry_in','prohibited','eligible_user'],r'中古タイヤ(?:も|の)?(?:持込|取付)(?:可|可能|対応)',r'中古タイヤ(?:の持ち?込み|の取付)?(?:は|が)?(?:不可|非対応)|新品のみ')
+    assign('foreignEligibility',['eligible_user','prohibited','procedure'],r'外国人(?:も|の方も)(?:利用|貸出)(?:可|可能)',r'外国人(?:は|が)?(?:利用|貸出)?不可')
+    assign('halfFilm',['quantities','fee_scope','eligible_user','carry_in'],r'ハーフサイズ.{0,55}2本分の料金|ハーフサイズ(?:のフィルム)?(?:も|は)?(?:現像可|受付可)',r'ハーフサイズ.{0,15}(?:不可|対象外)')
     return out,evidence
+
+def numeric_limits(s,labels):
+    # Extract only an explicit upper boundary for the same individual service.
+    # Fee brackets, price examples, storage slot sizes and generic ranges are
+    # not universal eligibility limits. Multiple conflicting numbers remain
+    # unresolved. Evidence is returned verbatim with its applicability.
+    found=defaultdict(dict)
+    for lab in labels:
+        if re.search(r'工具.*レンタル|機械レンタル|レンタル工具',lab):
+            patterns={'toolDays':r'(?:最長|最大)(\d+)日|(?:レンタル期間|予約期間)(?:は|が)?(\d+)日間まで'}
+        elif re.search(r'手荷物.*預かり|クローク',lab):
+            patterns={'luggageCm':r'3辺(?:合計|計)(?:は|が)?(\d+)cm(?:以内|以下)','luggageKg':r'(\d+)kg(?:以内|以下)'}
+        else:continue
+        for k,rows in s['services'][lab].items():
+            if k not in ('quantities','prohibited','eligible_user','carry_in','fee_scope','reservation'):continue
+            for r in rows:
+                if r['scope'] not in ('store_specific','store_specific_official_directory','co_located_facility') or r['status'] not in ('確認済み','条件付き'):continue
+                v=normalize(r['value']);q=r.get('qualifier','')
+                if re.search(r'期間限定|キャンペーン|イベント期間|取得日限定|年末年始',v+' '+q):continue
+                for name,pat in patterns.items():
+                    for match in re.finditer(pat,v):
+                        value=int(next(x for x in match.groups() if x));found[name].setdefault(value,dict(max=value,value=clean_public(r['value'])+('｜適用範囲：'+clean_public(q) if q else '')+'｜確認日：'+r.get('date',''),url=r['url']))
+    return {k:next(iter(v.values())) for k,v in found.items() if len(v)==1}

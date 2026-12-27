@@ -18,9 +18,33 @@ class PublicBuildTests(unittest.TestCase):
     def tearDownClass(cls):cls.temp.cleanup()
     def test_full_build_link_and_metadata(self):
         with contextlib.redirect_stdout(io.StringIO()):verify(self.out)
-        self.assertEqual(len(list(self.out.rglob('*.html'))),343)
+        self.assertEqual(len(list(self.out.rglob('*.html'))),343+self.manifest['legacy_shared_stats']['pages'])
         self.assertEqual(len(self.manifest['approved_pages']),0)
         self.assertFalse((self.out/'sitemap.xml').exists())
+    def test_shared_scope_and_dated_quality(self):
+        from tools.legacy_shared import LegacyShared,shared_key
+        from tools.build_public import DETAIL_SCOPES
+        self.assertGreater(self.manifest['legacy_shared_stats']['repeated_observations_omitted'],22000)
+        self.assertEqual(len(list(self.out.glob('legacy-common-*.html'))),self.manifest['legacy_shared_stats']['pages'])
+        self.assertFalse(any(x.startswith('legacy-common-') for x in self.manifest['candidate_pages']))
+        self.assertNotIn('purpose-drill-4n.html',self.manifest['candidate_pages'])
+        self.assertIn('duration-comparison',(self.out/'purpose-drill-2n.html').read_text())
+        self.assertNotIn('質問固有の根拠不足の店舗',(self.out/'purpose-hotel-8-nights.html').read_text())
+        self.assertIn('pit-route-comparison',(self.out/'purpose-tire-general.html').read_text())
+        self.assertIn('port-capacity-comparison',(self.out/'purpose-bicycle-share.html').read_text())
+        from tools.legacy_quality import compact_method_lists,REVIEW_HOLD
+        from tools.build_public import SECTION,IDS
+        source=(ROOT/'facility-purpose-analysis.html').read_text()
+        for m in SECTION.finditer(source):
+            if m[1] not in self.p['scenarios']:continue
+            compact,stats=compact_method_lists(m[0],self.p['stores'])
+            old_ids=set(IDS.findall(m[0]));new_ids=set(IDS.findall(compact))
+            self.assertTrue(old_ids<=new_ids,m[1])
+            pat=r'facility-purpose-store-matrix.html#([^"<>]+)'
+            self.assertTrue(set(re.findall(pat,m[0]))<=set(re.findall(pat,compact)),m[1])
+        self.assertFalse({storefile(sid) for sid in REVIEW_HOLD}&set(self.manifest['candidate_pages']))
+
+
     def test_editorial_scope_is_consistent_across_public_artifacts(self):
         import csv
         from tools.condition_gap_queue import summarize
@@ -117,11 +141,20 @@ class PublicBuildTests(unittest.TestCase):
             fixture=deepcopy(settings)
             fixture['operator_release_decision']['review_artifact_sha256']=self.manifest['source_rights_inventory']['review_artifact_sha256']
             fixture['operator_release_decision']['source_set_sha256']=self.manifest['source_rights_inventory']['source_set_sha256']
+            # The old 173 URL selection includes pages that no longer meet the
+            # tightened independence gate. A fresh artifact hash does not grant
+            # authority to approve a held page.
+            allowed=set(self.manifest['candidate_pages'])|RELEASE_FOUNDATIONS
+            self.assertTrue(set(fixture['approved_paths'])-allowed)
+            with self.assertRaisesRegex(ValueError,'reviewed candidate pages only'):
+                publication_release(target,self.manifest,fixture)
+            fixture['approved_paths']=sorted(set(fixture['approved_paths'])&allowed)
+            fixture['operator_release_decision']['approved_paths']=fixture['approved_paths']
             approved=publication_release(target,self.manifest,fixture)
             self.assertEqual(approved['release_basis'],'explicit_operator_deployment_instruction')
             self.assertFalse(approved['source_rights_review_completed'])
             self.assertFalse(approved['policies_review_completed'])
-            self.assertEqual(set(approved['approved_pages']),set(settings['approved_paths']))
+            self.assertEqual(set(approved['approved_pages']),set(fixture['approved_paths']))
             self.assertTrue(approved['advisories'])
             self.assertIn('正式なデータ利用条件は承認待ちです',(target/'operator.html').read_text())
             self.assertIn('正式なポリシーとしての承認',(target/'privacy.html').read_text())

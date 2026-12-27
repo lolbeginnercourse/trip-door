@@ -167,12 +167,16 @@ def regional_html(q,model):
     rows=[]
     for reg in d['prefectures']:
         c=reg['counts'];pos=reg['positive_store_ids']
+        # Regions with no question-specific evidence are retained in JSON,
+        # not repeated as empty search answers on every purpose page.
+        if not any(n for k,n in c.items() if k!='unknown'):continue
         # Exact status denominations in the text so excerpts retain their meaning.
         links=' / '.join(slink(s,model['stores'],q) for s in pos) if pos else '該当する候補を確認できず'
         rows.append('<tr><th scope="row">'+E(reg['region'])+'</th><td>'+str(reg['sample_count'])+'店</td><td>'+
-                    E(status_counts(c,states))+'</td><td>'+links+'</td></tr>')
+                    E('、'.join(states[k]+' '+str(c.get(k,0))+'店' for k in states if c.get(k,0)))+'</td><td>'+links+'</td></tr>')
     caveat='候補は個別条件の根拠がある店舗であり利用保証なし。' if is_primary else '料金・受付の掲載候補は実利用の確認済み店舗ではありません。'
     out='<details><summary>都道府県別の判定内訳・根拠確認先（'+str(len(rows))+'地域）</summary><p>'+E(d['title']+'。'+caveat+'調査対象外地域は判定していません。')+'</p><div class="decision-scroll"><table><caption>'+E(d['title']+'：選定店舗の地域比較')+'</caption><thead><tr><th scope="col">地域</th><th scope="col">選定数</th><th scope="col">判定内訳</th><th scope="col">根拠確認先</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div></details>'
+    if not rows:out='<p>地域別の根拠がある事例は上記の調査範囲と判定データを参照してください。</p>'
     if d['municipalities']:
         out+='<details><summary>同じ市区町村の複数候補（'+str(len(d['municipalities']))+'組）</summary><ul>'+''.join(
           '<li>'+E(r['region'])+'：選定 '+str(r['sample_count'])+'店中 '+str(len(r['positive_store_ids']))+' '+('条件根拠付き候補' if is_primary else '料金・受付案内候補')+'。'+ ' / '.join(slink(s,model['stores'],q) for s in r['positive_store_ids'])+'</li>' for r in d['municipalities'])+'</ul><p>距離・最寄り・同時利用は判定していません。</p></details>'

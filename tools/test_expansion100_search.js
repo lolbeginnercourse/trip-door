@@ -45,4 +45,29 @@ for(const [q,c] of petCases){
  assert.ok(result.hits.every(h=>h.t?.conditions?.[c]!=='no'),q);
  console.log(q,result.hits.length,'候補',result.hits.filter(h=>h.rank===0).length,'条件根拠',result.excluded,'除外');
 }
-console.log('PASS 31 search scenarios, region 47, incorrect direction, same-service and precise pet conditions');
+// Regression suite for the latest 23-case editorial audit. These assertions
+// distinguish evidence for a constraint from generic service name matches.
+const noPositive=['工具を8泊借りたい','木材を持ち込んで自分で加工したい','購入した木材10カットと軽トラック貸出を同じ店で','15インチのタイヤ4本を持ち込み交換したい','中古タイヤを持込交換したい','東京都で予約不要のセルフウォッシュを使いたい','コワーキングにアルコール持参したい','コワーキング 18歳未満 一人で利用','予約なしで当日車検をしたい','大阪で無料の靴修理','フィルム現像 ハーフサイズを当日仕上げたい','当日 大判ポスター A0 印刷','東京で犬を10泊預けたい','府中市 ペットホテル','靴修理と合鍵を同じ店舗で','木材を購入せずに切ってもらいたい','外国人でも軽トラック借りられる店','ペットホテル 生後2ヶ月','犬を預けたい 5kgまで'];
+for(const q of noPositive){const r=search(q,cfg);assert.ok(r.hits.every(h=>h.rank!==0),q);}
+const dur=search('工具を2泊3日借りたい',cfg);
+assert.ok(dur.parsed.criteria.includes('toolDays:3'));
+assert.ok(dur.hits.filter(h=>h.rank===0).length>0);
+assert.ok(dur.hits.filter(h=>h.rank===0).every(h=>h.t.limits.toolDays.max>=3&&h.t.conditionEvidence['toolDays:3']), 'duration proof');
+assert.ok(search('工具を8泊借りたい',cfg).excluded>0);
+const baggage=search('手荷物預かり 3辺180cm 25kg',cfg);
+assert.ok(baggage.hits.filter(h=>h.rank===0).length>0);
+assert.ok(baggage.hits.filter(h=>h.rank===0).every(h=>h.t.limits.luggageCm.max>=180&&h.t.limits.luggageKg.max>=25));
+for(const q of ['購入した木材10カットと軽トラック貸出を同じ店で','靴修理と合鍵を同じ店舗で']){
+ const r=search(q,cfg);assert.equal(r.parsed.topics.length,2);
+ assert.ok(r.hits.every(h=>r.parsed.topics.every(k=>h.r.topics[k])));
+}
+const wash=search('東京都で予約不要のセルフウォッシュを使いたい',cfg);
+assert.ok(wash.hits.filter(h=>h.rank===1).every(h=>/セルフウォッシュ|セルフ.*洗浄|自分で.*洗/.test(h.t.label)));
+assert.ok(search('コワーキングにアルコール持参したい',cfg).excluded>=50);
+assert.ok(search('コワーキング 18歳未満 一人で利用',cfg).excluded>0);
+assert.deepEqual(parse('府中市 ペットホテル',cfg).ambiguousCity,['広島県','東京都']);
+assert.equal(parse('名古屋駅 荷物を預けたい',cfg).landmark,'名古屋駅');
+assert.ok(search('名古屋駅 荷物を預けたい',cfg).hits.every(h=>(h.r.name+' '+h.r.address).includes('名古屋駅')));
+assert.equal(parse('15インチのタイヤ4本を持ち込み交換したい',cfg).topic,'tire');
+assert.equal(search('猫を一泊預けたい',cfg).hits.filter(h=>h.rank===0).length,6);
+console.log('PASS 31 existing + 23 adversarial cases, region 47, strict numeric limits, compound intent, subtype and same-name-city handling');

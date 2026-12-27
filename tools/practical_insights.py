@@ -200,9 +200,13 @@ def decorate_store_claims(body,sid,p,rows,questions,source_by_id):
         needle=re.compile(r'(<li id="'+re.escape(E(claim_anchor(q)))+r'"><a[^>]+>[^<]*</a>：'+re.escape(E(STATUS[r['status']]))+r')')
         body,n=needle.subn(lambda m:m[0]+rule_link,body,count=1)
         if n!=1:raise ValueError('Claim state mismatch '+sid+' '+q)
-    notshown=[]
+    notshown=[];unresolved_anchors=[]
     for q in [*sc,*questions]:
         if q in seen:continue
+        rawstatus=qrows[q]['status'] if q in sc else questions[q]['status']
+        if rawstatus=='unknown':
+            unresolved_anchors.append('<span id="'+E(claim_anchor(q))+'"></span>')
+            continue
         if q in sc:
             label=sc[q]['definition']['title'];status=STATUS[qrows[q]['status']]
         else:
@@ -211,6 +215,8 @@ def decorate_store_claims(body,sid,p,rows,questions,source_by_id):
     body+='<p>判定理由の例を本文に表示。その他の根拠付き判定理由と出典は店舗別JSONと各目的の詳細を確認してください。</p>'
     if notshown:
         body+='<details><summary>その他の目的・質問の判定（'+str(len(notshown))+'件）</summary><p>店舗：'+E(p['stores'][sid]['official_name'])+'。評価基準日 '+E(p['evaluation_date'])+'。根拠不足は利用不可ではありません。</p><ul>'+''.join(notshown)+'</ul></details>'
+    if unresolved_anchors:
+        body+='<p>その他の指定条件の調査記録は店舗別JSONに収録しています。<a href="data/stores/'+E(store_path(sid).removesuffix('.html'))+'.json">条件と出典の全記録</a>。'+''.join(unresolved_anchors)+'</p>'
     return body
 
 def alt_html(q,m):
