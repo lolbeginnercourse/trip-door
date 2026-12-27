@@ -49,10 +49,10 @@ def meta_descriptions(body):
     return found
 def page_modified_date(path):
     if path in ('facility-kohnan-local-choice.html','facility-dcm-local-choice.html','facility-workshop-plan.html','facility-laser-choice.html','facility-tire-choice.html','facility-pet-hotel-choice.html'):return '2026-12-28'
-    if path.startswith(('expansion100-','legacy-common-')) or path=='facility-expansion-100.html':return '2026-12-28'
+    if path.startswith(('expansion100-','legacy-common-','facility-migration-')) or path=='facility-expansion-100.html':return '2026-12-28'
     # Date of the substantive editorial/generator revision, not evidence freshness
     # or the time a build happens. Historical/other pages keep their original dates.
-    if path.startswith(('store-','purpose-')) or path in {'index.html','facility-search.html','method-current.html',HUB}:return '2026-12-28'
+    if path.startswith(('store-','purpose-')) or path in {'index.html','facility-search.html','method-current.html',HUB,practical.HUB}:return '2026-12-28'
     if path.startswith(('expansion-store-','expansion-chain-')) or path in {practical.HUB,practical.HOURS,'facility-expansion-review.html'}:
         return '2026-12-27'
     return None
@@ -304,6 +304,11 @@ def publication_release(out,manifest,settings):
         raise ValueError('Use the approved on-site data and privacy policy pages')
     approved=set(settings.get('approved_paths',[]))
     allowed=set(manifest['candidate_pages'])|RELEASE_FOUNDATIONS
+    migration_review=settings.get('migration_review') or {}
+    if migration_review.get('mode')=='staged_retention':
+        # No unreviewed NEW pages may be included; only existing public
+        # sitemap URLs may be temporarily preserved during the transition.
+        allowed|=set(manifest['migration_plan']['baseline']['paths'])
     if not RELEASE_FOUNDATIONS<=approved or not approved<=allowed:
         raise ValueError('Approve foundations and reviewed candidate pages only')
     if any(not (out/path).is_file() for path in approved):
@@ -360,11 +365,15 @@ def publication_release(out,manifest,settings):
                 policies_review_completed=bool(settings.get('policies_approved')),
                 blocked_by=[],advisories=[] if strict_review else ['情報源の利用条件・著作権確認は未完了','正式なデータ利用条件・プライバシーポリシーの確認は継続中'],
                 post_release_checks=['公開サーバーのHTTP取得・サイトマップ到達確認','実クローラー・検索掲載・AI引用の確認'])
-def build(out,settings_override=None,include_expansion=False,include_expansion100=False):
+def build(out,settings_override=None,include_expansion=False,include_expansion100=False,legal_projection=False):
     if out.resolve()==ROOT or ROOT in out.resolve().parents and out.name!='dist':raise ValueError('output must be outside source or dist')
     if out.exists():shutil.rmtree(out)
     out.mkdir(parents=True)
     p=read('data/purpose-analysis.json');snap=read('data/listing-snapshot.json');detail=read('data/store-detail-additions-20261226.json')
+    legal_outputs={};legal_stats=None
+    if legal_projection:
+        from tools.public_source_projection import make_projection
+        p,detail,legal_outputs,legal_stats=make_projection(snap,read('data/purpose-evidence-rules.json'),detail)
     from tools.editorial_fact_rewrite import apply_legacy_detail
     legacy_editorial_texts={}
     legacy_editorial_changes=apply_legacy_detail(detail,legacy_editorial_texts)
@@ -375,7 +384,7 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     for r in detail['records']:rec[r['store_id']].append(r)
     sr=defaultdict(list);qr=defaultdict(list)
     for r in p['results']:sr[r['store_id']].append(r);qr[r['scenario_id']].append(r)
-    originals={n:(ROOT/n).read_text() for n in ('facility-purpose-analysis.html','facility-purpose-store-matrix.html','facility-store-specific-conditions.html')}
+    originals={n:(legal_outputs[n] if n in legal_outputs else (ROOT/n).read_text()) for n in ('facility-purpose-analysis.html','facility-purpose-store-matrix.html','facility-store-specific-conditions.html')}
     # The archived context HTML predates this editorial review; apply the
     # exact reviewed evidence replacement before extracting its sections.
     for old,new in legacy_editorial_texts.items():
@@ -830,6 +839,7 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     for name in PUBLIC_DATA:
         if 'data/'+name==PURPOSE_JSON:
             write(out,PURPOSE_JSON,json.dumps(dict(p,detail_source_file='data/source-reference-index.json',publication_note='独自の条件判定・比較と出典識別情報。取得記録原本は公開しない。'),ensure_ascii=False,separators=(',',':')))
+        elif 'data/'+name in legal_outputs:write(out,'data/'+name,legal_outputs['data/'+name])
         else:shutil.copyfile(ROOT/'data'/name,out/'data'/name)
     shutil.copytree(ROOT/'assets',out/'assets')
     # Resolve current anchor links to the independent canonical pages; retain archive links.
@@ -864,7 +874,7 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     expansion100_stats=None
     if include_expansion100:
         from tools.expansion_100 import generate as generate_100,HUB as expansion100_hub
-        expansion100_stats=generate_100(out,head,write)
+        expansion100_stats=generate_100(out,head,write,legacy=(p,detail) if legal_projection else None)
         # Editorial review candidates only; the existing publication gate,
         # source-rights hashes, and explicit approval remain mandatory.
         candidate_pages.extend(expansion100_stats['release_candidates'])
@@ -903,6 +913,11 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
             write(out,n,body)
     from tools.quality_consolidation import apply as consolidate_quality
     candidate_pages,quality_mapping,quality_stats,quality_guides=consolidate_quality(out,candidate_pages,p,detail,matrices,stores,sdata,source_by_id,fact_annotations,storefile,page,close,head,write,include_expansion100)
+    migration_guides={}
+    if legal_projection:
+        from tools.migration_guides import apply as add_migration_guides
+        holds={storefile(k):v for k,v in lq.REVIEW_HOLD.items()}
+        candidate_pages,quality_mapping,migration_guides=add_migration_guides(out,candidate_pages,quality_mapping,holds,p,matrices,stores,sdata,storefile,fact_annotations,page,close,head,write)
     # Related comparisons are discoverable in both search cohorts. Keep the
     # underlying store and purpose links intact, add the primary guide route.
     guide_map={k:{'target':v[0],'title':v[1]} for k,v in quality_mapping.items()}
@@ -951,6 +966,8 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     manifest['release_foundations']=sorted(RELEASE_FOUNDATIONS)
     manifest['quality_consolidations']={k:{'target':v[0],'title':v[1]} for k,v in quality_mapping.items()}
     manifest['quality_comparison_guides']=quality_guides
+    manifest['migration_comparison_guides']=migration_guides
+    if legal_stats:manifest['public_source_projection']=legal_stats
     manifest['quality_comparison_stats']=quality_stats
     manifest['near_threshold_review']=near_review_records
     manifest['legacy_shared_stats']=dict(legacy_pool.stats)
@@ -970,6 +987,10 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     manifest['editorial_legacy_rewrites']=legacy_editorial_changes
     manifest['editorial_voice_audit']=audit_public_voices(out)
     manifest['source_rights_inventory']=rights_inventory(out)
+    if legal_projection:
+        from tools.public_source_projection import terms_review
+        manifest['terms_review']=terms_review(p,detail,manifest['source_rights_inventory'])
+    if legal_projection and any('/api/storestock.aspx' in u for v in manifest['source_rights_inventory']['hosts'].values() for u in v['urls']):raise ValueError('Restricted stock endpoint leaked into public projection')
     from tools.release_transition import migration_plan
     manifest['migration_plan']=migration_plan(set(manifest['candidate_pages'])|RELEASE_FOUNDATIONS,manifest['quality_consolidations'],manifest['legacy_similarity_review_holds'],out)
     manifest['post_release_verification_plan']={
@@ -1025,11 +1046,13 @@ def verify(out,approved_pages=()):
     assert not (out/'tools').exists() and not (out/'docs').exists() and not (out/'data/citation-benchmark.csv').exists()
     print('deployable HTML',len(pages),'links',sum(len(x.links) for x in pages.values()),'errors',len(errors),'indexable',len(approved))
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,default=ROOT/'dist');ap.add_argument('--manifest',type=Path);ap.add_argument('--expansion',action='store_true');ap.add_argument('--expansion100',action='store_true');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,default=ROOT/'dist');ap.add_argument('--manifest',type=Path);ap.add_argument('--expansion',action='store_true');ap.add_argument('--expansion100',action='store_true');ap.add_argument('--legal-projection',action='store_true');a=ap.parse_args()
     production=os.environ.get('VERCEL_ENV')=='production'
-    release_path=ROOT/'tools/production-release-20261227.json'
+    release_path=ROOT/('tools/production-release-next.json' if a.legal_projection else 'tools/production-release-20261227.json')
     override=json.loads(release_path.read_text()) if production and release_path.exists() else None
-    manifest=build(a.out,override,include_expansion=a.expansion,include_expansion100=a.expansion100);verify(a.out,manifest['approved_pages'])
+    if production and a.legal_projection and (not override or not override.get('publication_approved')):
+        raise SystemExit('Production deployment blocked: current release approval, contact receipt and index migration decision required. Historical approval is not reusable.')
+    manifest=build(a.out,override,include_expansion=a.expansion,include_expansion100=a.expansion100,legal_projection=a.legal_projection);verify(a.out,manifest['approved_pages'])
     if os.environ.get('VERCEL_ENV')=='production' and manifest['mode']!='approved_indexing':
         raise SystemExit('Production deployment blocked: source rights, policies and release are not approved.')
     if a.manifest:a.manifest.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

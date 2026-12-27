@@ -58,9 +58,10 @@ def old_store_path(sid):
     return 'store-'+sid.replace(':','-')+'.html'
 
 class Parity:
-    def __init__(self,stores,analysis):
+    def __init__(self,stores,analysis,legacy=None):
         self.analysis=analysis
-        self.legacy=json.loads(gzip.decompress((ROOT/'data/purpose-analysis.json.gz').read_bytes()))
+        self.legacy=legacy[0] if legacy else json.loads(gzip.decompress((ROOT/'data/purpose-analysis.json.gz').read_bytes()))
+        self.legacy_detail=legacy[1] if legacy else None
         self.legacy_by=defaultdict(list);self.legacy_region=defaultdict(list)
         for r in self.legacy['results']:
             self.legacy_by[r['scenario_id']].append(r)
@@ -305,7 +306,7 @@ class Parity:
 
     def pet_guide(self,targets,refs):
         legacy=self.legacy
-        detail=json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
+        detail=self.legacy_detail if self.legacy_detail is not None else json.loads((ROOT/'data/store-detail-additions-20261226.json').read_text())
         sources={r['id']:r for r in legacy['sources']+detail['sources']}
         out=['<p>年齢、体格、初回予約、連泊、投薬、夜間の管理など、同じ「ペットホテル」でも条件により利用先が変わります。DCM・コーナン選定157店の既存判定と、新規100ブランドの個店条件記載を、8つの質問ごとに別々の根拠として比較します。</p>',
              '<p>既存調査の条件判定と追加調査の肯定・制限記載は評価方法・対象数が異なるため、単一の提供率や合算した利用可能店舗数を出しません。具体的な動物・健康・部屋・予約日時は各施設の条件を確認してください。</p>']

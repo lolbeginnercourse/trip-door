@@ -396,7 +396,7 @@ def save_projection(input_file):
     d=project(raw);d['editorial_rewrite']=apply_projection(d);(ROOT/DATA).write_bytes(gzip.compress(json.dumps(d,ensure_ascii=False,separators=(',',':')).encode(),mtime=0));print(d['stats'])
     return d
 
-def generate(out,head,write):
+def generate(out,head,write,legacy=None):
     d=load();by,independent,reasons,freqs,distinctions,comparisons,review=classify(d)
     targets={};pages={};search_records=[];release_candidates=set();topic_rows=defaultdict(list)
     common_groups,common_map,shared_removed,shared_unique=common_pool(d);lookup={s["id"]:s for s in d["stores"]}
@@ -437,7 +437,7 @@ def generate(out,head,write):
     # another store or unnamed service.
     tm={s['id']:topic_matches(s,verified_services(s)) for s in d['stores']}
     analysis=Analysis(d['stores'],tm)
-    parity=Parity(d['stores'],analysis)
+    parity=Parity(d['stores'],analysis,legacy=legacy)
     fuel_examples=fuel_tariffs(d['stores']);course_examples=course_records(d['stores'])
     independent,quality_gate=parity.independent_gate(independent)
     review['parity_gate_consolidated']=parity.stats['independent_consolidated']

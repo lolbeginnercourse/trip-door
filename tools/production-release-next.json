@@ -1,0 +1,1057 @@
+{
+  "publication_approved": false,
+  "operator_name": "山田亜紀",
+  "correction_contact_url": "mailto:lolbeginnercourse@gmail.com",
+  "data_terms_url": "https://mainitiworakunisuru.com/operator.html#data-use",
+  "privacy_policy_url": "https://mainitiworakunisuru.com/privacy.html",
+  "approved_paths": [],
+  "approved_data_version": "",
+  "contact_verified": false,
+  "policies_approved": false,
+  "contact_data_handling_notice": "お寄せいただいた内容は掲載情報の確認、訂正の検討、必要な返信のために利用する方針です。返信に必要な情報以外の個人情報・機密情報は送信しないでください。メールの保管・削除や取り扱いに関するお問い合わせは同じ窓口へご連絡ください。",
+  "contact_verification_method": "operator supplied public address; syntax verified; receipt not tested",
+  "source_rights_review_approved": false,
+  "source_rights_review_note": "公開物と参照URL集合の版を固定し、引用・事実整理・利用条件の適用範囲を実際に確認する。未審査のまま本番公開しない。",
+  "source_rights_review": null,
+  "contact_address_supplied": true,
+  "contact_delivery_verification": null,
+  "migration_review": null,
+  "operator_release_decision": null,
+  "draft_review_packet": {
+    "status": "unsigned_draft",
+    "mode": "staged_retention",
+    "candidate_paths": [
+      "expansion100-brand-003.html",
+      "expansion100-brand-004.html",
+      "expansion100-brand-007.html",
+      "expansion100-brand-011.html",
+      "expansion100-brand-013.html",
+      "expansion100-brand-017.html",
+      "expansion100-brand-020.html",
+      "expansion100-brand-030.html",
+      "expansion100-brand-031.html",
+      "expansion100-brand-032.html",
+      "expansion100-brand-035.html",
+      "expansion100-brand-042.html",
+      "expansion100-brand-043.html",
+      "expansion100-brand-046.html",
+      "expansion100-brand-047.html",
+      "expansion100-brand-049.html",
+      "expansion100-brand-050.html",
+      "expansion100-brand-051.html",
+      "expansion100-brand-057.html",
+      "expansion100-brand-058.html",
+      "expansion100-brand-060.html",
+      "expansion100-brand-066.html",
+      "expansion100-brand-070.html",
+      "expansion100-brand-073.html",
+      "expansion100-brand-075.html",
+      "expansion100-brand-080.html",
+      "expansion100-brand-083.html",
+      "expansion100-brand-087.html",
+      "expansion100-brand-088.html",
+      "expansion100-brand-091.html",
+      "expansion100-brand-094.html",
+      "expansion100-brand-099.html",
+      "expansion100-brand-100.html",
+      "expansion100-compare-07bc36b43e4c9b58.html",
+      "expansion100-compare-3ccfb9661c752b93.html",
+      "expansion100-compare-47a6563fe1429bf0.html",
+      "expansion100-compare-786a2304855f7395.html",
+      "expansion100-compare-7c70d2b28f8c7211.html",
+      "expansion100-condition-guide.html",
+      "expansion100-pet-hotel-conditions.html",
+      "expansion100-purpose-accessory-workshop.html",
+      "expansion100-purpose-bag.html",
+      "expansion100-purpose-bike.html",
+      "expansion100-purpose-car-av.html",
+      "expansion100-purpose-cleaning.html",
+      "expansion100-purpose-clothes-repair.html",
+      "expansion100-purpose-copy.html",
+      "expansion100-purpose-coworking.html",
+      "expansion100-purpose-custom-print.html",
+      "expansion100-purpose-dog-run.html",
+      "expansion100-purpose-dog-training.html",
+      "expansion100-purpose-embroidery.html",
+      "expansion100-purpose-id-photo.html",
+      "expansion100-purpose-kerosene-delivery.html",
+      "expansion100-purpose-knife.html",
+      "expansion100-purpose-luggage-delivery.html",
+      "expansion100-purpose-luggage.html",
+      "expansion100-purpose-online-pickup.html",
+      "expansion100-purpose-pc.html",
+      "expansion100-purpose-pet-clinic.html",
+      "expansion100-purpose-pet-groom.html",
+      "expansion100-purpose-pet-hotel.html",
+      "expansion100-purpose-phone.html",
+      "expansion100-purpose-reform.html",
+      "expansion100-purpose-sewing.html",
+      "expansion100-purpose-shoe.html",
+      "expansion100-purpose-tire.html",
+      "expansion100-purpose-truck.html",
+      "expansion100-purpose-used.html",
+      "expansion100-purpose-wood.html",
+      "expansion100-purpose-workshop-rental.html",
+      "expansion100-store-0531a7cdf96773ab.html",
+      "expansion100-store-08da0ef9f4171de6.html",
+      "expansion100-store-08f97dee6e4b082c.html",
+      "expansion100-store-09e6c346e1de8a01.html",
+      "expansion100-store-0d7b02f0888f72d2.html",
+      "expansion100-store-0fc8d3aa569b7739.html",
+      "expansion100-store-1162529762a4a030.html",
+      "expansion100-store-12168a6fb233dd5c.html",
+      "expansion100-store-121e760f9722177e.html",
+      "expansion100-store-12adacf3e6535949.html",
+      "expansion100-store-13c9c903f7e6fa9b.html",
+      "expansion100-store-194de4700f3257af.html",
+      "expansion100-store-1c05b00f5db08e58.html",
+      "expansion100-store-23032b8dcbec32ad.html",
+      "expansion100-store-240b19ed5bbc7419.html",
+      "expansion100-store-279be8196629df4f.html",
+      "expansion100-store-27f00019134e29d0.html",
+      "expansion100-store-29ff5e7189461589.html",
+      "expansion100-store-2a42cf6f8e6223e5.html",
+      "expansion100-store-2b36d7797bbd964b.html",
+      "expansion100-store-2d10f850be39af90.html",
+      "expansion100-store-339d3e6730b8c6f9.html",
+      "expansion100-store-3a544e2f1cc80818.html",
+      "expansion100-store-3baeba61d7183a0b.html",
+      "expansion100-store-3ec2836350a35ea3.html",
+      "expansion100-store-43c5ebcf90345d60.html",
+      "expansion100-store-4452d39860b702e1.html",
+      "expansion100-store-48bfc13c45647303.html",
+      "expansion100-store-4df2da4c356682d5.html",
+      "expansion100-store-544c0019a5f40668.html",
+      "expansion100-store-57f1ede2d7259e7f.html",
+      "expansion100-store-581d792d84d1e954.html",
+      "expansion100-store-5a0ad8d0b79db6ae.html",
+      "expansion100-store-5aa75de718baf198.html",
+      "expansion100-store-5db54df3b67eddf1.html",
+      "expansion100-store-5ec2d46185a96ee5.html",
+      "expansion100-store-61612735cb47afc8.html",
+      "expansion100-store-6657cc0a30dbcb3a.html",
+      "expansion100-store-678b5711d0d72681.html",
+      "expansion100-store-68694f22cf02eb99.html",
+      "expansion100-store-72458f4867b4b2f5.html",
+      "expansion100-store-77723a90452eeb3b.html",
+      "expansion100-store-77bf4296b01bc5c5.html",
+      "expansion100-store-78f47e7c0044307c.html",
+      "expansion100-store-79c9b52e9e7644df.html",
+      "expansion100-store-7d809c9d75abfa54.html",
+      "expansion100-store-7d88680b352634e4.html",
+      "expansion100-store-7e7a7e3fc92d73e5.html",
+      "expansion100-store-7f5fd24ca79295a1.html",
+      "expansion100-store-82d2f230e35b5d45.html",
+      "expansion100-store-898c0a48e4d062e4.html",
+      "expansion100-store-8a90fda2127aeb05.html",
+      "expansion100-store-8d9b41f5984933b6.html",
+      "expansion100-store-8f81aa25c4e920f9.html",
+      "expansion100-store-90b8409ef974d71a.html",
+      "expansion100-store-91cdde260c5ff081.html",
+      "expansion100-store-92296dd4c10ee4fd.html",
+      "expansion100-store-97af06a3f8f6dd7d.html",
+      "expansion100-store-97fb292608abefe4.html",
+      "expansion100-store-9bbea1f35a523066.html",
+      "expansion100-store-a6dfbe6be87a05dc.html",
+      "expansion100-store-a8451bbdf535f290.html",
+      "expansion100-store-aa9658ac113fef75.html",
+      "expansion100-store-ab720f81e48a61d3.html",
+      "expansion100-store-ab794dac473bb8af.html",
+      "expansion100-store-ab840f07b97de145.html",
+      "expansion100-store-abdefe7e98c9290e.html",
+      "expansion100-store-ad502df249658baf.html",
+      "expansion100-store-aecb4a4e819d6783.html",
+      "expansion100-store-b2949a03b5277c72.html",
+      "expansion100-store-b35fd099e3e749cc.html",
+      "expansion100-store-b54ef994ab732288.html",
+      "expansion100-store-b5b9af9cb749e529.html",
+      "expansion100-store-b71ea537944a58fb.html",
+      "expansion100-store-b811c58448fa4e42.html",
+      "expansion100-store-b9229c35fce76333.html",
+      "expansion100-store-bc89e18fae937f09.html",
+      "expansion100-store-bd7267e32ef5b05b.html",
+      "expansion100-store-bdcbc1137985c265.html",
+      "expansion100-store-c1262cab352c2d74.html",
+      "expansion100-store-c350b88340943c30.html",
+      "expansion100-store-c35e18a0a3a6037c.html",
+      "expansion100-store-c39ab1d9545d8387.html",
+      "expansion100-store-c4ac21cfb225b475.html",
+      "expansion100-store-c5b012ccda19faa6.html",
+      "expansion100-store-c74ab7832337eb9c.html",
+      "expansion100-store-cb64fa8d10df5666.html",
+      "expansion100-store-ccad511b4d140774.html",
+      "expansion100-store-cd58e2695a40c12c.html",
+      "expansion100-store-d02d10b7260c9d98.html",
+      "expansion100-store-d22f17fcea52bf86.html",
+      "expansion100-store-d25e6705584837fe.html",
+      "expansion100-store-d39cbdebd761fd21.html",
+      "expansion100-store-d5bafeb70ff9209f.html",
+      "expansion100-store-d78f6c6d91c3d674.html",
+      "expansion100-store-d7d8e6a015f6b3e6.html",
+      "expansion100-store-d87bcca0245dc371.html",
+      "expansion100-store-db9d5357cc28448e.html",
+      "expansion100-store-ddd05ba71f733ca7.html",
+      "expansion100-store-de6e0efbe30e15c9.html",
+      "expansion100-store-df562f229bbcecd9.html",
+      "expansion100-store-dfa5c7614b515db8.html",
+      "expansion100-store-e08638eab13035c0.html",
+      "expansion100-store-e0d75ed7f8c8e880.html",
+      "expansion100-store-e1525fdf12a7cdf0.html",
+      "expansion100-store-e22fdac3e4b9c0f4.html",
+      "expansion100-store-e455e81183ce6237.html",
+      "expansion100-store-ebee21114f522247.html",
+      "expansion100-store-f2f6f0569521e273.html",
+      "expansion100-store-f579e283dcb6ff4e.html",
+      "expansion100-store-f6bfeb0c1e9d72c0.html",
+      "expansion100-store-f8d6cb972bca7525.html",
+      "expansion100-store-f901aefc72464cf3.html",
+      "expansion100-store-f94b3b73a911c4c5.html",
+      "expansion100-store-f99c6cc50e524b0e.html",
+      "expansion100-store-fa4ad976230aae0f.html",
+      "expansion100-store-fcb638235ea8a2a0.html",
+      "expansion100-store-fd1355f314e4b0b4.html",
+      "expansion100-store-fdc53d8bad3e8810.html",
+      "expansion100-store-fe464a835346350a.html",
+      "facility-dcm-local-choice.html",
+      "facility-decision-insights.html",
+      "facility-expansion-100.html",
+      "facility-holiday-hours-2026-2027.html",
+      "facility-kohnan-local-choice.html",
+      "facility-laser-choice.html",
+      "facility-migration-east-central.html",
+      "facility-migration-kinki.html",
+      "facility-migration-north.html",
+      "facility-migration-west.html",
+      "facility-practical-insights.html",
+      "facility-price-label-comparison.html",
+      "facility-search.html",
+      "facility-tire-choice.html",
+      "facility-workshop-plan.html",
+      "index.html",
+      "method-current.html",
+      "operator.html",
+      "privacy.html",
+      "purpose-drill-2n.html",
+      "purpose-drill-4n.html",
+      "purpose-hotel-8-nights.html",
+      "purpose-hotel-age-10.html",
+      "purpose-hotel-cat.html",
+      "purpose-hotel-first-no-trial.html",
+      "purpose-hotel-large-dog.html",
+      "purpose-hotel-medication.html",
+      "purpose-hotel-new-online.html",
+      "purpose-hotel-staff-24h.html",
+      "purpose-laser-own-self.html",
+      "purpose-laser-staff.html",
+      "purpose-online-pickup.html",
+      "purpose-tire-carry15.html",
+      "purpose-wood-10.html",
+      "purpose-workroom-purchased.html",
+      "store-dcm-01_0208.html",
+      "store-dcm-01_0214.html",
+      "store-dcm-01_0251.html",
+      "store-dcm-01_0268.html",
+      "store-dcm-01_0281.html",
+      "store-dcm-01_0300.html",
+      "store-dcm-01_0301.html",
+      "store-dcm-01_0302.html",
+      "store-dcm-01_0305.html",
+      "store-dcm-01_0308.html",
+      "store-dcm-01_0323.html",
+      "store-dcm-02_4028.html",
+      "store-dcm-02_4063.html",
+      "store-dcm-02_4453.html",
+      "store-dcm-02_4507.html",
+      "store-dcm-02_4562.html",
+      "store-dcm-02_4563.html",
+      "store-dcm-03_0137.html",
+      "store-dcm-03_0205.html",
+      "store-dcm-03_0208.html",
+      "store-dcm-03_0706.html",
+      "store-dcm-03_3002.html",
+      "store-dcm-03_3003.html",
+      "store-dcm-03_3004.html",
+      "store-dcm-03_3005.html",
+      "store-dcm-03_3006.html",
+      "store-dcm-03_3009.html",
+      "store-dcm-03_3011.html",
+      "store-dcm-03_3012.html",
+      "store-dcm-03_3014.html",
+      "store-dcm-03_3101.html",
+      "store-dcm-03_3103.html",
+      "store-dcm-03_3108.html",
+      "store-dcm-03_3206.html",
+      "store-dcm-03_3207.html",
+      "store-dcm-03_3208.html",
+      "store-dcm-03_4202.html",
+      "store-dcm-03_4203.html",
+      "store-dcm-03_4302.html",
+      "store-dcm-03_6101.html",
+      "store-dcm-12_0487.html",
+      "store-dcm-13_0297.html",
+      "store-dcm-13_0304.html",
+      "store-kohnan-100.html",
+      "store-kohnan-101.html",
+      "store-kohnan-106.html",
+      "store-kohnan-121.html",
+      "store-kohnan-124.html",
+      "store-kohnan-127.html",
+      "store-kohnan-144.html",
+      "store-kohnan-147.html",
+      "store-kohnan-149.html",
+      "store-kohnan-151.html",
+      "store-kohnan-152.html",
+      "store-kohnan-153.html",
+      "store-kohnan-154.html",
+      "store-kohnan-158.html",
+      "store-kohnan-166.html",
+      "store-kohnan-168.html",
+      "store-kohnan-169.html",
+      "store-kohnan-171.html",
+      "store-kohnan-180.html",
+      "store-kohnan-183.html",
+      "store-kohnan-201.html",
+      "store-kohnan-204.html",
+      "store-kohnan-205.html",
+      "store-kohnan-207.html",
+      "store-kohnan-211.html",
+      "store-kohnan-215.html",
+      "store-kohnan-219.html",
+      "store-kohnan-221.html",
+      "store-kohnan-222.html",
+      "store-kohnan-227.html",
+      "store-kohnan-229.html",
+      "store-kohnan-230.html",
+      "store-kohnan-232.html",
+      "store-kohnan-234.html",
+      "store-kohnan-235.html",
+      "store-kohnan-239.html",
+      "store-kohnan-245.html",
+      "store-kohnan-248.html",
+      "store-kohnan-252.html",
+      "store-kohnan-253.html",
+      "store-kohnan-254.html",
+      "store-kohnan-258.html",
+      "store-kohnan-259.html",
+      "store-kohnan-261.html",
+      "store-kohnan-264.html",
+      "store-kohnan-265.html",
+      "store-kohnan-279.html",
+      "store-kohnan-282.html",
+      "store-kohnan-286.html",
+      "store-kohnan-287.html",
+      "store-kohnan-289.html",
+      "store-kohnan-302.html",
+      "store-kohnan-305.html",
+      "store-kohnan-309.html",
+      "store-kohnan-310.html",
+      "store-kohnan-313.html",
+      "store-kohnan-314.html",
+      "store-kohnan-321.html",
+      "store-kohnan-327.html",
+      "store-kohnan-331.html",
+      "store-kohnan-335.html",
+      "store-kohnan-337.html",
+      "store-kohnan-338.html",
+      "store-kohnan-339.html",
+      "store-kohnan-341.html",
+      "store-kohnan-344.html",
+      "store-kohnan-345.html",
+      "store-kohnan-347.html",
+      "store-kohnan-348.html",
+      "store-kohnan-350.html",
+      "store-kohnan-353.html",
+      "store-kohnan-355.html",
+      "store-kohnan-356.html",
+      "store-kohnan-36.html",
+      "store-kohnan-361.html",
+      "store-kohnan-370.html",
+      "store-kohnan-371.html",
+      "store-kohnan-378.html",
+      "store-kohnan-38.html",
+      "store-kohnan-381.html",
+      "store-kohnan-382.html",
+      "store-kohnan-383.html",
+      "store-kohnan-387.html",
+      "store-kohnan-389.html",
+      "store-kohnan-41.html",
+      "store-kohnan-44.html",
+      "store-kohnan-48.html",
+      "store-kohnan-504.html",
+      "store-kohnan-519.html",
+      "store-kohnan-52.html",
+      "store-kohnan-63.html",
+      "store-kohnan-644.html",
+      "store-kohnan-75.html",
+      "store-kohnan-76.html",
+      "store-kohnan-78.html",
+      "store-kohnan-802.html",
+      "store-kohnan-803.html",
+      "store-kohnan-804.html",
+      "store-kohnan-805.html",
+      "store-kohnan-806.html",
+      "store-kohnan-807.html",
+      "store-kohnan-808.html",
+      "store-kohnan-831.html",
+      "store-kohnan-85.html",
+      "store-kohnan-89.html"
+    ],
+    "data_version": "97f7faf237b573b081113291fe7e39d01f7e515722491a73fd6efc9c01c35db3",
+    "source_set_sha256": "272cad913ed1a5bb423217e74edd6809d70770dde8d8a34eb271be91f993d3af",
+    "review_artifact_sha256": "9caae5c813792ac8cf00d61b66031a5c5fec7f1d140801291aff224345c112fe",
+    "baseline_sha256": "a5fa9a604dd0a3ae3dee137ab7f17a885dd9c46113d18125702afc53f695159b",
+    "plan_sha256": "a337e3bc7fe37a91f8bc20aa7397d75172a51d22b9ea5fbfeb24855e80f4eb47",
+    "proposed_withdrawals": [],
+    "withdrawal_recommendations": {},
+    "temporary_retention_recommendations": {
+      "purpose-drill-2n.html": {
+        "destination": "facility-workshop-plan.html#drill-2n",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "purpose-drill-4n.html": {
+        "destination": "facility-workshop-plan.html#drill-4n",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "purpose-hotel-8-nights.html": {
+        "destination": "expansion100-pet-hotel-conditions.html#hotel_8_nights",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "purpose-hotel-cat.html": {
+        "destination": "expansion100-pet-hotel-conditions.html#hotel_cat",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "purpose-hotel-first-no-trial.html": {
+        "destination": "expansion100-pet-hotel-conditions.html#hotel_first_no_trial",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "purpose-hotel-large-dog.html": {
+        "destination": "expansion100-pet-hotel-conditions.html#hotel_large_dog",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "purpose-hotel-new-online.html": {
+        "destination": "expansion100-pet-hotel-conditions.html#hotel_new_online",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "purpose-laser-own-self.html": {
+        "destination": "facility-laser-choice.html#laser-own-self",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "purpose-laser-staff.html": {
+        "destination": "facility-laser-choice.html#laser-staff",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "purpose-tire-carry15.html": {
+        "destination": "facility-tire-choice.html#tire-carry15",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "purpose-wood-10.html": {
+        "destination": "facility-workshop-plan.html#wood-10",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "purpose-workroom-purchased.html": {
+        "destination": "facility-workshop-plan.html#workroom-purchased",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-01_0208.html": {
+        "destination": "facility-migration-east-central.html#migration-dcm-01_0208",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-01_0214.html": {
+        "destination": "facility-migration-east-central.html#migration-dcm-01_0214",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-01_0251.html": {
+        "destination": "facility-migration-east-central.html#migration-dcm-01_0251",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-01_0268.html": {
+        "destination": "facility-migration-east-central.html#migration-dcm-01_0268",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-01_0281.html": {
+        "destination": "facility-dcm-local-choice.html#compare-dcm-01_0281",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-01_0300.html": {
+        "destination": "facility-migration-east-central.html#migration-dcm-01_0300",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-01_0301.html": {
+        "destination": "facility-migration-east-central.html#migration-dcm-01_0301",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-01_0302.html": {
+        "destination": "facility-migration-east-central.html#migration-dcm-01_0302",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-01_0305.html": {
+        "destination": "facility-dcm-local-choice.html#compare-dcm-01_0305",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-01_0323.html": {
+        "destination": "facility-migration-east-central.html#migration-dcm-01_0323",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-02_4028.html": {
+        "destination": "facility-migration-west.html#migration-dcm-02_4028",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-02_4063.html": {
+        "destination": "facility-migration-west.html#migration-dcm-02_4063",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-02_4562.html": {
+        "destination": "facility-migration-west.html#migration-dcm-02_4562",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_0137.html": {
+        "destination": "facility-dcm-local-choice.html#compare-dcm-03_0137",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_0205.html": {
+        "destination": "facility-migration-north.html#migration-dcm-03_0205",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_0208.html": {
+        "destination": "facility-migration-north.html#migration-dcm-03_0208",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_0706.html": {
+        "destination": "facility-migration-north.html#migration-dcm-03_0706",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_3002.html": {
+        "destination": "facility-migration-north.html#migration-dcm-03_3002",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_3003.html": {
+        "destination": "facility-dcm-local-choice.html#compare-dcm-03_3003",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_3004.html": {
+        "destination": "facility-dcm-local-choice.html#compare-dcm-03_3004",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_3009.html": {
+        "destination": "facility-migration-north.html#migration-dcm-03_3009",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_3011.html": {
+        "destination": "facility-migration-north.html#migration-dcm-03_3011",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_3012.html": {
+        "destination": "facility-migration-north.html#migration-dcm-03_3012",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_3101.html": {
+        "destination": "facility-migration-north.html#migration-dcm-03_3101",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-03_4202.html": {
+        "destination": "facility-migration-east-central.html#migration-dcm-03_4202",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-dcm-13_0297.html": {
+        "destination": "facility-migration-east-central.html#migration-dcm-13_0297",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-100.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-100",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-101.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-101",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-106.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-106",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-121.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-121",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-124.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-124",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-144.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-144",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-147.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-147",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-149.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-149",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-151.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-151",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-152.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-152",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-154.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-154",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-158.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-158",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-166.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-166",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-168.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-168",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-169.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-169",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-171.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-171",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-180.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-180",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-201.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-201",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-204.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-204",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-215.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-215",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-221.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-221",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-230.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-230",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-232.html": {
+        "destination": "facility-migration-west.html#migration-kohnan-232",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-234.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-234",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-245.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-245",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-252.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-252",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-254.html": {
+        "destination": "facility-migration-east-central.html#migration-kohnan-254",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-258.html": {
+        "destination": "facility-migration-east-central.html#migration-kohnan-258",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-259.html": {
+        "destination": "facility-migration-east-central.html#migration-kohnan-259",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-261.html": {
+        "destination": "facility-migration-east-central.html#migration-kohnan-261",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-286.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-286",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-287.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-287",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-289.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-289",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-302.html": {
+        "destination": "facility-migration-west.html#migration-kohnan-302",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-305.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-305",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-310.html": {
+        "destination": "facility-migration-east-central.html#migration-kohnan-310",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-314.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-314",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-321.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-321",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-327.html": {
+        "destination": "facility-migration-west.html#migration-kohnan-327",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-339.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-339",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-341.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-341",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-344.html": {
+        "destination": "facility-migration-east-central.html#migration-kohnan-344",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-345.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-345",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-347.html": {
+        "destination": "facility-migration-east-central.html#migration-kohnan-347",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-348.html": {
+        "destination": "facility-migration-east-central.html#migration-kohnan-348",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-350.html": {
+        "destination": "facility-migration-east-central.html#migration-kohnan-350",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-353.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-353",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-36.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-36",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-361.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-361",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-370.html": {
+        "destination": "facility-migration-west.html#migration-kohnan-370",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-371.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-371",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-381.html": {
+        "destination": "facility-migration-west.html#migration-kohnan-381",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-382.html": {
+        "destination": "facility-migration-west.html#migration-kohnan-382",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-387.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-387",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-389.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-389",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-44.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-44",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-48.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-48",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-519.html": {
+        "destination": "facility-migration-west.html#migration-kohnan-519",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-52.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-52",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-63.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-63",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-644.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-644",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-75.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-75",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-76.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-76",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-78.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-78",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-802.html": {
+        "destination": "facility-migration-kinki.html#migration-kohnan-802",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-806.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-806",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-807.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-807",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-808.html": {
+        "destination": "facility-migration-west.html#migration-kohnan-808",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      },
+      "store-kohnan-85.html": {
+        "destination": "facility-kohnan-local-choice.html#compare-kohnan-85",
+        "action": "retain_existing_index_temporarily",
+        "status": "owner_review_required"
+      }
+    },
+    "contact_receipt": "not_confirmed",
+    "source_rights": "not_approved",
+    "source_projection": {
+      "membership_observations_rechecked": 334,
+      "corporate_facts_narrowed": 212,
+      "independent_store_colistings": 65,
+      "api_observations_withheld": 24,
+      "api_sources_withheld": 21,
+      "dependent_model_observations_withheld": 14,
+      "diyclub_observations_withheld": 69,
+      "diyclub_sources_withheld": 19,
+      "camp_store_selection_records_withheld": 7,
+      "bbq_product_selection_records_withheld": 7,
+      "farm_product_selection_records_withheld": 4,
+      "new_fact_source": "https://www.hc-kohnan.com/pet_trimming/",
+      "new_source_policy": "https://www.hc-kohnan.com/disclaimer/",
+      "review_date": "2026-12-28",
+      "note": "旧取得記録を変更しない。商用利用の許諾・全出典審査の完了を意味しない。"
+    },
+    "terms_review": {
+      "known_policy_scopes": {
+        "www.dcm-hc.co.jp": {
+          "policy_url": "https://www.dcm-hc.co.jp/terms/",
+          "review_note": "引用掲載時の連絡・無許可複製等に関する規約。適用範囲要確認。",
+          "direct_observations": 1728,
+          "distinct_service_field_value_source": 882,
+          "associated_rules": [
+            "auto_pit_dcm_02_4453",
+            "culture_4",
+            "culture_5",
+            "culture_6",
+            "culture_7",
+            "d_benben_no_shoe",
+            "d_benben_shoe",
+            "d_benben_watch",
+            "d_bike",
+            "d_cycle_truck",
+            "d_diy_nishioka",
+            "d_meister",
+            "d_place_cut",
+            "d_place_space",
+            "d_self_workroom",
+            "d_taihei_jan",
+            "d_tool",
+            "d_tool_late",
+            "d_welfare_directory",
+            "d_wood",
+            "d_workroom",
+            "fastgap_d_cycle_package",
+            "gap_d_nameplate_extra",
+            "gap_d_oil_uwajima",
+            "gap_d_pet_hotel_extra",
+            "gap_d_recycle_ink",
+            "gap_d_refaq_extra",
+            "gap_d_smile_extra",
+            "gap_d_tool_extra",
+            "gap_d_welfare_extra",
+            "gap_d_workroom_extra"
+          ],
+          "referenced_urls": 208,
+          "status": "review_required_not_permission"
+        },
+        "www.kohnan-eshop.com": {
+          "policy_url": "https://www.kohnan-eshop.com/shop/pages/kiyaku.aspx",
+          "review_note": "私的利用以外の情報利用に関する制限。適用範囲要確認。",
+          "direct_observations": 959,
+          "distinct_service_field_value_source": 181,
+          "associated_rules": [
+            "gap_k_pickup_bike",
+            "gap_k_pickup_locker",
+            "gap_k_pickup_regular",
+            "k_camp_manufacturer",
+            "k_camp_marked_pickup",
+            "k_gardens_excluded",
+            "k_pickup"
+          ],
+          "referenced_urls": 156,
+          "status": "review_required_not_permission"
+        },
+        "dcm-diyclub.com": {
+          "policy_url": "https://dcm-diyclub.com/kiyaku",
+          "review_note": "商業目的でのサービス利用に関する禁止条項。適用範囲要確認。",
+          "direct_observations": 0,
+          "distinct_service_field_value_source": 0,
+          "associated_rules": [],
+          "referenced_urls": 9,
+          "status": "review_required_not_permission"
+        },
+        "contents.kohnan-eshop.com": {
+          "policy_url": "https://contents.kohnan-eshop.com/termsofservice/",
+          "review_note": "著作権・サービス利用条件の適用範囲要確認。",
+          "direct_observations": 586,
+          "distinct_service_field_value_source": 6,
+          "associated_rules": [
+            "gap_k_delivery_coupon",
+            "gap_k_wood_extra",
+            "gap_k_workshop_tools",
+            "k_wood"
+          ],
+          "referenced_urls": 1,
+          "status": "review_required_not_permission"
+        }
+      },
+      "corporate_alternative_policy": "https://www.hc-kohnan.com/disclaimer/",
+      "note": "個別の直接根拠件数。共通規則に依存する派生判定は別。出典URL・外部リンクのみを直接利用の件数に混ぜない。許諾・適法性の保証ではない。"
+    },
+    "operator_decisions_required": [
+      "実際の問い合わせ受信確認",
+      "規約適用範囲・情報利用の根拠の確認",
+      "移行方法・対象URLの承認",
+      "公開する版と範囲の承認"
+    ],
+    "note": "承認ではない。未確認の値を事実として設定しない。旧了承は流用しない。段階移行は旧公開URLだけ暫定維持し、30日以内の再確認を要する。"
+  }
+}
