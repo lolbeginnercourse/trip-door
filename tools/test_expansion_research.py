@@ -20,6 +20,16 @@ class ExpansionResearchTests(unittest.TestCase):
   self.assertNotIn(HUB,self.manifest['candidate_pages'])
   self.assertIn(HUB,(self.out/'index.html').read_text())
   verify(self.out)
+ def test_ahb_school_and_kitamura_distinct_services(self):
+  s=self.stores['cainz:yoshikawa']['services']
+  self.assertIn('登園10',s['dog_nursery']['conditions']['service_hours']['value'])
+  self.assertIn('セット',s['dog_training_overnight']['conditions']['fee_scope']['value'])
+  self.assertIn('12か月未満',s['dog_training']['conditions']['eligible_user']['value'])
+  self.assertEqual(s['dog_training']['conditions']['service_hours']['status'],'根拠不足')
+  for k in ('4937','8436','4994','4012'):
+   t=self.stores['kitamura:'+k]['services']
+   self.assertEqual(t['portrait_studio']['listing']['status'],'掲載確認')
+  self.assertIn('モールディング背景なし',self.stores['kitamura:4994']['services']['self_photo_studio']['conditions']['equipment']['value'])
  def test_nonoffering_and_scope(self):
   self.assertEqual(self.stores['minit:normal']['services']['shoe_waterproof']['listing']['status'],'利用不可')
   s=self.stores['minit:2007']
