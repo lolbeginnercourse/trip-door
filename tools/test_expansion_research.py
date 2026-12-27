@@ -45,6 +45,22 @@ class ExpansionResearchTests(unittest.TestCase):
   self.assertIn('2〜3週間',self.stores['kitamura:normal']['services']['camera_repair']['conditions']['same_day']['value'])
   self.assertEqual(self.stores['petemo:inage']['services']['pet_adoption']['conditions']['service_hours']['value'],'10:00〜17:00')
   self.assertEqual(self.stores['petemo:makuhari']['services']['pet_adoption']['conditions']['service_hours']['value'],'10:00〜20:00')
+ def test_pickup_specialist_and_provider_scope(self):
+  c=self.stores['cainz:map-urawa']['services']
+  self.assertIn('ゲスト',c['other_b917f6719320']['conditions']['eligible_user']['value'])
+  tax=c['other_2b58421c8bbd']
+  self.assertIn('90日',tax['conditions']['procedure']['value'])
+  self.assertEqual(tax['conditions']['procedure']['scope'],'provider_policy_not_store_confirmed')
+  self.assertEqual(tax['conditions']['fee']['status'],'根拠不足')
+  n=self.stores['minit:2001']
+  self.assertIn('予約不要',n['services']['suitcase_body']['conditions']['reservation']['value'])
+  self.assertIn('渋谷明治通り店',n['fields']['restrictions']['value'])
+  self.assertIn('12月18日',n['services']['insurance_estimate']['conditions']['fee_scope']['value'])
+  for k in ('shinjuku','hakata'):
+   self.assertNotIn('other_2354ad2f193a',self.stores['hands:map-'+k]['services'])
+   self.assertIn('ミリ単位',self.stores['hands:map-'+k]['services']['other_7ac914d03cd1']['conditions']['quantities']['value'])
+  self.assertIn('火土休診',self.stores['petemo:hiroshima']['services']['pet_medical_listing']['conditions']['service_hours']['value'])
+  self.assertIn('4.6',self.stores['petemo:makuhari']['services']['dog_pool']['conditions']['equipment']['value'])
  def test_gap_triage_exact_partition(self):
   from tools.expansion_gap_triage import triage,summaries
   rows=triage(self.d);ss=summaries(rows)
