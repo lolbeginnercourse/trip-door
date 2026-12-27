@@ -55,3 +55,15 @@ class ExpansionResearchTests(unittest.TestCase):
   self.assertIn('猫・大型犬',kaihin['conditions']['reservation']['value'])
   self.assertEqual(self.stores['kitamura:normal']['services']['certificate_photo']['listing']['status'],'掲載確認')
   self.assertIn('普通紙プランのみ',self.stores['kinkos:n001']['services']['self_pc']['conditions']['prohibited']['value'])
+ def test_distinct_providers_and_specific_gallery(self):
+  niihama=self.stores['petemo:niihama']['services']
+  self.assertIn('AHB',niihama['pet_grooming']['conditions']['provider']['value'])
+  self.assertEqual(niihama['pet_hotel']['listing']['scope'],'co_located_facility')
+  self.assertIn(4400,[p['yen'] for p in niihama['pet_hotel']['price_examples']])
+  self.assertIn('ミネルバ',self.stores['petemo:takamatsu']['services']['pet_grooming']['conditions']['provider']['value'])
+  self.assertEqual(self.stores['petemo:takamatsu']['services']['pet_grooming']['conditions']['reservation']['status'],'根拠不足')
+  self.assertEqual(self.stores['cainz:map-asaka']['services']['pet_grooming']['conditions']['service_hours']['status'],'根拠不足')
+  for sid in ['4937','8436','4994','4125','4012']:
+   t=self.stores['kitamura:'+sid]['services']['photo_gallery']
+   self.assertIn(22000,[p['yen'] for p in t['price_examples']])
+  self.assertFalse(any(p['yen']==2500 for p in self.stores['kitamura:shinjuku']['services']['self_photo_studio']['price_examples']))
