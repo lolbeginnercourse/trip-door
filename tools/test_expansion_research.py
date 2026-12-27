@@ -208,3 +208,11 @@ class ExpansionResearchTests(unittest.TestCase):
   self.assertEqual(d['petemo:hiroshima']['services']['dog_run_outdoor']['conditions']['service_hours']['status'],'根拠不足')
   self.assertEqual(d['cainz:map-lect']['services']['pet_grooming']['conditions']['service_hours']['status'],'根拠不足')
   self.assertEqual(d['cainz:map-urawa']['services']['other_7226ebc1f390']['conditions']['fee']['status'],'根拠不足')
+ def test_pass14_named_store_engraving(self):
+  d=self.stores
+  self.assertIn('数日',d['hands:map-shinjuku']['services']['personalized_gift']['conditions']['same_day']['value'])
+  self.assertIn('13〜18',d['hands:map-shinjuku']['services']['chopstick_engraving']['conditions']['service_hours']['value'])
+  self.assertIn('3時間',d['hands:map-hakata']['services']['personalized_gift']['conditions']['same_day']['value'])
+  self.assertNotIn('towel_embroidery',d['hands:map-shinsaibashi']['services'])
+  self.assertIn('翌日',d['hands:map-normal']['services']['leather_personalization']['conditions']['same_day']['value'])
+  self.assertIn('部門別',d['petemo:nagoyanishi']['fields']['opening_hours']['value'])
