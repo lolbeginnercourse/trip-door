@@ -13,6 +13,7 @@ from tools.purpose_artifact import PURPOSE_JSON, purpose_bytes
 from tools.source_rights import inventory as rights_inventory, require_review
 from tools.decision_insights import (build_insights, hub_html, answer_html, regional_html, comparisons_for, store_insights_html, HUB, DATA)
 from tools import practical_insights as practical
+from tools.store_selection import legacy_reasons,reason_markup,directory_item
 
 ROOT=Path(__file__).resolve().parents[1]
 DOMAIN='https://mainitiworakunisuru.com/'
@@ -354,6 +355,7 @@ def build(out,settings_override=None,include_expansion=False):
     sections={n:{m[1]:m[0] for m in SECTION.finditer(b)} for n,b in originals.items()}
     a,b,c=sections.values()
     supplemental=read('data/supplemental-store-facts-20261226.json')
+    selection=legacy_reasons(snap,detail,supplemental)
     hours=hours_review(detail);prices=price_groups(detail,stores)
     insights=build_insights(p)
     guide=practical.build_practical(p,detail,hours)
@@ -430,6 +432,7 @@ def build(out,settings_override=None,include_expansion=False):
         local=[r for r in qualified if r['sole_positive_in_selected_prefecture']]
         summary=f'{st["official_name"]}（{st["address"]}）は選定157店中の1店。条件根拠付き目的{len(qualified)}件、掲載のみ{len(leads)}件、個店スコープ条件{pr["individual_scope_field_cells"]}欄。'
         out_html=page(title)+['<p>'+E(summary)+'</p><p>公式確認日 <time datetime="2026-12-26">2026年12月26日</time>。店の営業とサービス受付は別。実利用保証・全国唯一の意味ではありません。<a href="'+E(st['source_url'])+'">公式店舗</a></p>']
+        out_html.append('<section><h2>この店舗を選定した理由・特徴</h2><p>'+reason_markup(selection[i])+'</p><p>掲載数は同チェーンの選定店舗内での比較です。全国の通常店との優劣や非掲載店の非対応を示しません。</p></section>')
         if qualified:
             selected=qualified[:3] # classification order, not a quality/distance rank
             out_html.append('<h2>この店舗で条件根拠を確認できた利用目的（例）</h2><ul>'+''.join(
@@ -439,7 +442,7 @@ def build(out,settings_override=None,include_expansion=False):
             out_html.append('<p>条件根拠付きの利用目的はこの調査範囲では未確認です。掲載サービスが利用不可という意味ではありません。</p>')
         if local:
             out_html.append('<h2>この調査範囲で条件根拠のある候補が当店だけの目的</h2><ul>'+''.join('<li><a href="'+purposefile(r['scenario_id'])+'">'+E(sc[r['scenario_id']]['definition']['title'])+'</a>：'+E(STATUS[r['status']])+'</li>' for r in local)+'</ul><p>対象地域全店舗の唯一性ではありません。掲載だけの調査先は除外。</p>')
-        store_slice=data_slice('stores',name.removesuffix('.html'),{'store_id':i,'store':st,'condition_matrix':matrices[i],'results':qrows,'individual_questions':question_results[i],
+        store_slice=data_slice('stores',name.removesuffix('.html'),{'store_id':i,'store':st,'selection_reason':selection[i],'condition_matrix':matrices[i],'results':qrows,'individual_questions':question_results[i],
             'question_evidence':[{'question_id':qid,**r} for qid,q in qs.items() for r in q['results'] if r['store_id']==i],
             'claim_links':{q:practical.claim_path(i,q) for q in [*sc,*qs]},
             'primary_claim_reasons':practical.primary_reason_records(p,qrows,source_by_id),
@@ -536,7 +539,7 @@ def build(out,settings_override=None,include_expansion=False):
         if i in supplemental.get('municipal_programs',{}):
             tenant_keywords+=' 豊田市 シルバーカー 購入費助成 歩行補助車'
             tenant_summary+=' 自治体制度の協力店（条件集計外）。'
-        records.append({'title':st['official_name'],'path':name,'keywords':st['address']+' '+ ' '.join(v['label'] for v in sdata[i]['listings'].values())+' '+ ' '.join(sc[r['scenario_id']]['definition']['title'] for r in qualified+leads)+tenant_keywords,'summary':summary+tenant_summary,'type':'店舗','storeId':i,'chain':st['chain_key'],'prefecture':st['prefecture'],'prefectureCode':st['prefecture_code'],'municipality':st['municipality'],'listings':[{'id':k,'label':v['label']} for k,v in sdata[i]['listings'].items()],'outcomes':{**{r['scenario_id']:{'status':r['status']} for r in qrows},**question_results[i]},'tenantOutcomes':tenant_purposes[i]})
+        records.append({'title':st['official_name'],'path':name,'selectionReason':selection[i]['reason'],'selection':selection[i],'address':st['address'],'keywords':st['address']+' '+ ' '.join(v['label'] for v in sdata[i]['listings'].values())+' '+ ' '.join(sc[r['scenario_id']]['definition']['title'] for r in qualified+leads)+tenant_keywords,'summary':summary+tenant_summary,'type':'店舗','storeId':i,'chain':st['chain_key'],'prefecture':st['prefecture'],'prefectureCode':st['prefecture_code'],'municipality':st['municipality'],'listings':[{'id':k,'label':v['label']} for k,v in sdata[i]['listings'].items()],'outcomes':{**{r['scenario_id']:{'status':r['status']} for r in qrows},**question_results[i]},'tenantOutcomes':tenant_purposes[i]})
         if pr['individual_scope_field_cells']>=4 and len(qualified)>=2:candidate_pages.append(name)
     for i,info in {**sc,**qs}.items():
         name=purposefile(i);title=info['definition']['title'] if i in sc else info['title']
@@ -648,7 +651,7 @@ def build(out,settings_override=None,include_expansion=False):
             body=body.replace('<form class="searchform" id="search-form" role="search">','<form class="searchform" action="facility-search.html" method="get" id="primary-facility-search" role="search" aria-label="全店舗・目的検索"><input name="q" type="search" aria-label="店舗・地域・利用目的を検索" placeholder="例：大阪市で猫を1泊預けたい" required><button class="primary" type="submit">店舗・条件検索</button></form><p>6テーマの旧版サービス比較を絞り込む場合は下の検索をご利用ください。</p><form class="searchform" id="search-form" role="search" aria-label="6テーマの旧版比較検索">')
             body=body.replace('調査データ / DEMO','店舗・目的データ / 評価基準日 2026-12-26').replace('<span class="big">06</span><p class="small">比較テーマ','<span class="big">'+str(len(stores))+'</span><p class="small">選定店舗').replace('<span class="big">29</span><p class="small">比較行（重複除外）','<span class="big">'+str(len(sc)+len(qs))+'</span><p class="small">目的・個別条件').replace('該当するテーマがありません。デモは6テーマのみです。','旧版6テーマ内では一致しません。<a href="facility-search.html">全店舗・目的検索</a>もご確認ください。')
             body=body.replace('href="method.html">調査対象・出典・確認日を見る','href="method-current.html">調査対象・出典・確認日を見る')
-            body=body.replace('</h1>','</h1><p><a href="facility-decision-insights.html">条件変更・複数目的比較</a> ／ <a href="facility-practical-insights.html">代替手段・3目的以上・料金の判断ガイド</a> ／ <a href="facility-holiday-hours-2026-2027.html">年末年始の掲載営業時間（指定日）</a> ／ <a href="facility-price-label-comparison.html">地域の公開料金区分比較</a> ／ <a href="facility-search.html">店舗・利用目的・地域から検索（157店）</a> ／ <a href="method-current.html">現在の調査方法・注意事項</a></p>',1)
+            body=body.replace('</h1>','</h1><p><a href="facility-decision-insights.html">条件変更・複数目的比較</a> ／ <a href="facility-practical-insights.html">代替手段・3目的以上・料金の判断ガイド</a> ／ <a href="facility-holiday-hours-2026-2027.html">年末年始の掲載営業時間（指定日）</a> ／ <a href="facility-price-label-comparison.html">地域の公開料金区分比較</a> ／ <a href="facility-search.html">店舗・利用目的・地域から検索（157店）</a> ／ <a href="facility-search.html#store-tree">店舗の特徴・選定理由一覧</a> ／ <a href="method-current.html">現在の調査方法・注意事項</a></p>',1)
         if relative=='method.html':
             body=body.replace('</h1>','</h1><p><strong>このページは2026年12月20日基準の6テーマ・旧版サービス調査の方法です。</strong> DCM・コーナン157店舗の比較は<a href="method-current.html">現在の店舗調査方法・データの範囲</a>をご確認ください。</p>',1)
         if relative=='operator.html':
@@ -665,7 +668,7 @@ def build(out,settings_override=None,include_expansion=False):
     method.append('<h2>条件差と複数目的の独自分析</h2><p>同じ選定店舗の目的別判定を比較し、明示不一致と根拠不足・掲載のみを区別します。複数目的の候補の交差は、同日・同時利用や同一窓口での受付を意味しません。地域別は選定範囲に限定します。<a href="facility-decision-insights.html">比較ページ</a>。</p>')
     method.append('<h2>各判定・個店条件の参照リンク</h2><p>店舗ごとに目的・質問別の判定リンクと個店範囲の根拠欄へのリンクを用意しています。判定・出典・確認日・適用範囲を一緒に参照してください。<a href="facility-practical-insights.html">別手段・複数目的・料金の判断ガイド</a>も同一の既存記録に基づきます。</p>')
     write(out,'method-current.html',head(close(method),'method-current.html'))
-    search=page('店舗・利用目的検索')+['<p>選定'+str(len(stores))+'店舗および'+str(len(sc)+len(qs))+'目的・個別条件を検索できます。対象外地域や未調査の条件は利用不可という意味ではありません。条件付き候補と名称掲載のみ、条件不一致は分けて表示します。</p><form id="facility-search-form" role="search"><label for="facility-query">店舗名・地域・目的</label> <input id="facility-query" name="q" type="search" placeholder="例：大阪市で猫を一泊預けたい"><button>検索</button></form><p><label for="facility-result-filter">判定で絞り込み</label> <select id="facility-result-filter"><option value="all">すべて</option><option value="positive">根拠付き・条件付き候補</option><option value="leads">調査先・条件未確認</option><option value="excluded">条件不一致</option><option value="stores">店舗名・地域一致</option></select></p><p id="facility-count" role="status" aria-live="polite"></p><ul id="facility-results"></ul><p><button id="facility-prev" type="button" disabled>前の20件</button> <span id="facility-page" aria-live="polite">0 / 0</span> <button id="facility-next" type="button" disabled>次の20件</button></p><noscript>検索にはJavaScriptが必要です。次の一覧から選択できます。</noscript><details open><summary>全店舗・目的一覧（静的リンク）</summary><ul>'+''.join('<li><a href="'+E(r['path'])+'">'+E(r['title'])+'</a></li>' for r in records)+'</ul></details><script src="facility-search.js" defer></script>']
+    search=page('店舗・利用目的検索')+['<p>選定'+str(len(stores))+'店舗および'+str(len(sc)+len(qs))+'目的・個別条件を検索できます。対象外地域や未調査の条件は利用不可という意味ではありません。条件付き候補と名称掲載のみ、条件不一致は分けて表示します。</p><form id="facility-search-form" role="search"><label for="facility-query">店舗名・地域・目的</label> <input id="facility-query" name="q" type="search" placeholder="例：大阪市で猫を一泊預けたい"><button>検索</button></form><p><label for="facility-result-filter">判定で絞り込み</label> <select id="facility-result-filter"><option value="all">すべて</option><option value="positive">根拠付き・条件付き候補</option><option value="leads">調査先・条件未確認</option><option value="excluded">条件不一致</option><option value="stores">店舗名・地域一致</option></select></p><p id="facility-count" role="status" aria-live="polite"></p><ul id="facility-results"></ul><p><button id="facility-prev" type="button" disabled>前の20件</button> <span id="facility-page" aria-live="polite">0 / 0</span> <button id="facility-next" type="button" disabled>次の20件</button></p><noscript>検索にはJavaScriptが必要です。次の一覧から選択できます。</noscript><section id="store-tree"><h2>店舗一覧と選定理由</h2><p>企業名を開くと、各店舗名の横に公式案内で確認した特徴と選定理由を表示します。数はこの調査範囲の店舗だけで、全国の全店舗や提供率を表しません。</p>'+''.join('<details><summary>'+E(label)+'（'+str(sum(r.get('chain')==ch for r in records))+'店舗）</summary><ul>'+''.join(directory_item(r['title'],r['path'],r['address'],r['selection']) for r in records if r.get('chain')==ch)+'</ul></details>' for ch,label in [('dcm','DCM'),('kohnan','コーナン')])+'<!-- expansion tree -->'+'</section><details><summary>利用目的一覧（静的リンク）</summary><ul>'+''.join('<li><a href="'+E(r['path'])+'">'+E(r['title'])+'</a></li>' for r in records if r['type']=='目的')+'</ul></details><script src="facility-search.js" defer></script>']
     search.insert(1,'<p><a href="facility-decision-insights.html">2つの目的を条件別・地域別に比較</a></p>')
     search.insert(2,'<p><a href="facility-practical-insights.html">別手段・複数目的の共通候補・料金例</a> ／ <a href="facility-holiday-hours-2026-2027.html">指定日の店舗営業時間</a></p>')
     write(out,'facility-search.html',head(close(search),'facility-search.html'))
@@ -698,8 +701,11 @@ def build(out,settings_override=None,include_expansion=False):
     # shared large condition hub comfortably below its existing size limit.
     expansion_stats=None
     if include_expansion:
-        from tools.expansion_research import generate,HUB as expansion_hub
+        from tools.expansion_research import generate,HUB as expansion_hub,load as expansion_load,expansion_tree
         expansion_stats=generate(out,head,write)
+        search_body=(out/'facility-search.html').read_text()
+        search_body=search_body.replace('<!-- expansion tree -->','<p>追加7社は通常比較店との掲載差で選定しています。<a href="'+expansion_hub+'">企業別の詳細比較</a>。</p>'+expansion_tree(expansion_load()))
+        write(out,'facility-search.html',search_body)
         for n in ('index.html','facility-search.html','method-current.html'):
             body=(out/n).read_text()
             body=body.replace('</h1>','</h1><p><a href="'+expansion_hub+'">追加7社93店舗のサービス・利用条件比較</a>。既存157店舗の比較集計とは別です。</p>',1)

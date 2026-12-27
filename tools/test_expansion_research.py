@@ -40,6 +40,40 @@ class ExpansionResearchTests(unittest.TestCase):
    body=(self.out/chain_path(k)).read_text()
    for word in ('根拠不足','掲載候補','未確認','未確定','未調査','未検証'):self.assertNotIn(word,body)
   self.assertEqual(stats(self.d)['conditions']['根拠不足'],5573)
+ def test_selection_reason_tree(self):
+  from tools.expansion_research import expansion_reasons,target,standalone,chain_path
+  from tools.store_selection import legacy_reasons
+  from tools.build_purpose_analysis import read
+  from html import escape
+  from urllib.parse import urlsplit
+  from collections import Counter
+  d=self.d;expanded=expansion_reasons(d)
+  snap=read('data/listing-snapshot.json')
+  legacy=legacy_reasons(snap,read('data/store-detail-additions-20261226.json'),read('data/supplemental-store-facts-20261226.json'))
+  self.assertEqual(len(legacy),157);self.assertEqual(len(expanded),93)
+  tree=(self.out/'facility-search.html').read_text().split('id="store-tree"',1)[1].split('</section>',1)[0]
+  self.assertEqual(tree.count('class="selection-reason"'),250)
+  self.assertIn('facility-search.html#store-tree',(self.out/'index.html').read_text())
+  for r in list(legacy.values())+list(expanded.values()):
+   self.assertTrue(r['reason']);self.assertEqual(urlsplit(r['source_url']).scheme,'https')
+   self.assertIn(escape(r['reason'],quote=True),tree)
+  for s in d['stores']:
+   rr=expanded[s['store_id']]; chain=(self.out/chain_path(s['chain_key'])).read_text()
+   self.assertIn(escape(rr['reason'],quote=True),chain)
+   self.assertIn(target(s),tree)
+   if standalone(s):self.assertIn(escape(rr['reason'],quote=True),(self.out/path(s)).read_text())
+   for f in rr['features']:
+    z=s['services'][f['id']]
+    self.assertEqual(z['listing']['status'],'掲載確認')
+    self.assertEqual(f['source_url'],self.sources[z['listing']['source_id']]['url'])
+  for s in snap['stores']:
+   rr=legacy[s['store_id']]
+   for f in rr['features']:
+    self.assertEqual(s['listings'][f['id']]['status'],'listed')
+    self.assertEqual(f['listed_count'],sum(1 for t in snap['stores'] if t['chain_key']==s['chain_key'] and t['listings'].get(f['id'],{}).get('status')=='listed'))
+  self.assertIn('アウトドア専門業態',legacy['kohnan:575']['reason'])
+  self.assertIn('レジレス無人売店',expanded['cainz:yoshikawa']['reason'])
+  self.assertIn('犬用リハビリ・運動プール',expanded['petemo:makuhari']['reason'])
  def test_shared_source_scope_and_coverage(self):
   from tools.expansion_research import shared_conditions,standalone,chain_path,fingerprint
   groups,mapping,refs=shared_conditions(self.d)

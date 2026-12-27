@@ -347,7 +347,7 @@ if(typeof document!=='undefined'){
       for(const r of hits.slice((page-1)*size,page*size)){
         const li=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p'),badge=document.createElement('strong');
         a.href=r.path;a.textContent=r.title+'（'+r.type+'）';badge.textContent=r.statusLabel;li.append(a,document.createTextNode('　'),badge);
-        p.textContent=[r.purposeTitle&&r.type==='店舗'?'利用目的：'+r.purposeTitle:'',r.reason,r.queryExtra?.length?'追加条件未検証：'+r.queryExtra.join('・'):'',r.summary].filter(Boolean).join('。');li.append(p);
+        p.textContent=[r.purposeTitle&&r.type==='店舗'?'利用目的：'+r.purposeTitle:'',r.reason,r.queryExtra?.length?'追加条件未検証：'+r.queryExtra.join('・'):'',r.selectionReason?'選定理由：'+r.selectionReason:'',r.summary].filter(Boolean).join('。');li.append(p);
         if(r.purposePath){const l=document.createElement('a');l.href=r.purposePath;l.textContent='目的別の根拠・条件を見る';li.append(l);}
         output.append(li);
       }

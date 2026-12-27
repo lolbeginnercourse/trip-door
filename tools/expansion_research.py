@@ -147,10 +147,93 @@ LOCAL_ADDITIONS={
  'minit:2004':('東京駅グランスタ地下1階の改札内窓口。改札への入場条件は鉄道事業者の規則を確認する必要がある。','https://www.minit.co.jp/shopsearch/detail/2004/'),
  'minit:2021':('JR新横浜駅2階の北口改札内。平日も休憩による中断があり、土日祝の終了は19:00。','https://www.minit.co.jp/shopsearch/detail/2021/'),
 }
+def expansion_reasons(d):
+    from tools.store_selection import reason_markup
+    sources={x['id']:x for x in d['sources']}
+    ordinary={s['chain_key']:s for s in d['stores'] if s['selection']=='ordinary_reference'}
+    counts=Counter((s['chain_key'],i) for s in d['stores'] for i,z in current_services(s))
+    preferred={
+      'cainz:yoshikawa':['cashierless_shop','co_located_vet','dog_nursery'],
+      'hands:map-shinjuku':['jewelry_repair','laser_engraving','other_daccebda8a9f'],
+      'hands:map-shinsaibashi':['other_2354ad2f193a','other_9bb8219a5757','seal_order'],
+      'hands:map-hakata':['other_0f9f4ffb0d99','other_daccebda8a9f','other_7ac914d03cd1'],
+      'kitamura:4937':['photo_gallery','self_photo_studio','studio_mario'],
+      'kitamura:8436':['merci_studio','self_photo_studio','photo_gallery'],
+      'kitamura:4994':['paper_select_print','self_photo_studio','photo_gallery'],
+      'kitamura:4125':['photo_gallery','camera_trial','custom_frame'],
+      'kitamura:4012':['portrait_studio','self_photo_studio','photo_gallery'],
+      'kitamura:shinjuku':['other_sh_reversal','photo_gallery','self_photo_studio'],
+      'kitamura:hiroshima':['film_development','camera_appraisal','camera_coating'],
+      'petemo:makuhari':['dog_pool','dog_run_indoor','dog_run_outdoor'],
+      'petemo:kaihin':['groom_model'],
+      'petemo:hinode-shop':['dog_nursery','dog_training_overnight','dog_run'],
+      'petemo:nagoyanishi':['pet_emergency','dog_training'],
+      'petemo:takamatsu':['dog_run'],
+      'petemo:niihama':['dog_run'],
+      'petemo:hiroshima':['dog_run_indoor','dog_run_outdoor'],
+      'petemo:inage':['pet_adoption','pet_interaction'],
+    }
+    result={}
+    for s in d['stores']:
+        sid=s['store_id'];ch=s['chain_key'];items=dict(current_services(s));base=ordinary[ch]
+        baseitems=dict(current_services(base));diff=[i for i in items if i not in baseitems]
+        source=sources[s['fields']['official_url']['source_id']]
+        r=dict(source_url=s['fields']['official_url']['value'],checked=source['checked_jst'],basis='',reason='',features=[],detail=None,cohort_size=CHAIN_COUNTS[ch])
+        if s['selection']=='ordinary_reference':
+            r.update(reason='通常比較店。チェーン共通サービスと特徴店舗の掲載・受付条件の違いを比較するため基準店に選定。',basis='通常比較店1店舗')
+            result[sid]=r;continue
+        # Preserve the originally recorded distinguishing feature when it is
+        # backed by a listed specific service; prefer concrete features over
+        # broad adjectives and arbitrary alphabetic order.
+        keys=preferred.get(sid,[])
+        if ch=='cainz' and sid!='cainz:yoshikawa':keys=['laser_self','diy_space_rental']
+        if ch=='minit':keys=['suitcase_specialist']
+        if ch=='magic':keys=['onepoint_embroidery','name_embroidery']
+        ids=[i for i in keys if i in diff]
+        more=sorted((i for i in diff if i not in ids),key=lambda i:(counts[ch,i],i))
+        ids=(ids+more)[:3] if ch!='minit' else ids[:1]
+        r['features']=[dict(id=i,label=items[i]['label'],listed_count=counts[ch,i],source_url=sources[items[i]['listing']['source_id']]['url']) for i in ids]
+        if ch=='minit':
+            r.update(reason='スーツケース修理専門窓口。通常比較店の総合修理窓口と提供サービス・受付経路が異なるため選定。',basis='通常比較店との業態・掲載の比較')
+            c=s['fields']['restrictions']
+            if visible(c):r['detail']={'text':clean_fact(c['value']),'url':sources[c['source_id']]['url'],'checked':sources[c['source_id']]['checked_jst']}
+            if sid in ('minit:2035','minit:2044'):
+                r['detail']={'text':('通常月曜は21:30閉店。選定専門窓口中で遅い閉店時間。' if sid=='minit:2035' else '通常月曜は8:00開店。選定専門窓口中で早い開店時間。'),'url':source['url'],'checked':source['checked_jst']}
+        elif sid=='kinkos:pacifico':
+            r.update(reason='パシフィコ横浜の展示ホール・会議センター等に拠点を置く会場内型店舗。通常の街中店舗とは利用場面が異なるため選定。',basis='個店公式所在地')
+        elif ids:
+            labels='・'.join(items[i]['label'] for i in ids)
+            r.update(reason=labels+'の公式掲載があり、'+base['official_name']+'の掲載一覧と異なるサービスを比較できるため選定。',basis='通常比較店1店舗との掲載差')
+        else:
+            r.update(reason='公式案内に基づき、個店の受付条件・施設の違いを比較するため選定。',basis='公式店舗案内')
+        if sid in LOCAL_ADDITIONS:
+            note,url=LOCAL_ADDITIONS[sid];r['detail']={'text':note,'url':url,'checked':d['checked_jst']}
+        elif sid=='minit:1184':
+            c=items['suitcase_wheel']['conditions']['same_day'];r['detail']={'text':'キャスター交換：'+clean_fact(c['value']),'url':sources[c['source_id']]['url'],'checked':sources[c['source_id']]['checked_jst']}
+        elif r['detail'] is None:
+            choices=[]
+            for i in ids:
+                for f in ['equipment','carry_in','reservation','same_day','quantities','service_hours','fee','delivery','prohibited']:
+                    c=items[i]['conditions'][f];v=clean_fact(c['value'])
+                    if visible(c) and c['scope'] in ('store_specific','store_specific_official_directory','co_located_facility') and isinstance(v,str) and 5<=len(v)<=120 and not UNKNOWN_COPY.search(v):
+                        choices.append((i,f,v,c));break
+            if choices:
+                i,f,v,c=choices[0];ss=sources[c['source_id']];r['detail']={'text':items[i]['label']+'：'+v,'url':ss['url'],'checked':ss['checked_jst']}
+        result[sid]=r
+    return result
+
+def expansion_tree(d):
+    from tools.store_selection import directory_item
+    reasons=expansion_reasons(d);groups=defaultdict(list)
+    for s in d['stores']:groups[s['chain_key']].append(s)
+    return ''.join('<details><summary>'+E(stores[0]['chain'])+'（'+str(len(stores))+'店舗）</summary><p><a href="'+chain_path(key)+'">企業別比較へ</a></p><ul>'+''.join(directory_item(s['official_name'],target(s),s['fields']['address']['value'],reasons[s['store_id']]) for s in sorted(stores,key=lambda x:(x['selection']!='ordinary_reference',x['official_name'])))+'</ul></details>' for key,stores in groups.items())
+
 def generate(out,head,write):
     d=load();src=validate(d);summary=stats(d)
     shared,shared_map,shared_refs=shared_conditions(d)
     all_stores={s["store_id"]:s for s in d["stores"]}
+    from tools.store_selection import reason_markup,directory_item
+    reasons=expansion_reasons(d)
     def cite(k):
         s=src[k]
         return '<a href="'+E(s['url'])+'">公式情報（'+E(s['checked_jst'])+'確認）</a>'
@@ -179,6 +262,7 @@ def generate(out,head,write):
         items=current(s);different=highlighted(s);labels={i:z['label'] for i,z in s['services'].items()}
         result=page(s['official_name']+'｜サービス・利用条件・料金')
         result.append('<p><a href="'+HUB+'">7社93店舗の一覧</a> / <a href="'+chain_path(s['chain_key'])+'">'+E(s['chain'])+'の店舗比較</a></p>')
+        result.append('<section><h2>この店舗を選定した理由・特徴</h2><p>'+reason_markup(reasons[s['store_id']])+'</p></section>')
         result.append('<section><h2>この店舗で案内されているサービス</h2><p>'+E(s['official_name'])+'（'+E(s['fields']['address']['value'])+'）の公式案内で確認したサービスは'+str(len(items))+'件です。受付・空き・料金は利用前に公式窓口でご確認ください。</p>')
         if different:
             result.append('<p>同じチェーンの通常比較店の掲載一覧に見られないサービス：'+E('、'.join(different))+'。掲載内容の比較であり、他店にサービスがないことを示すものではありません。</p>')
@@ -227,7 +311,7 @@ def generate(out,head,write):
         write(out,path(s),head(close(result),path(s),desc,True))
     hub=page('7社93店舗のサービス・利用条件比較')
     hub.append('<p>通常比較店7店と特徴店舗86店を、公式案内に基づき整理しました。サービス条件が共通する専門窓口は店舗比較表にまとめ、店舗固有の違いがある店舗は個別ページに掲載しています。既存DCM・コーナン157店の目的別比較とは別の選定店舗群です。'+E(d['checked_jst'])+'確認。</p>')
-    hub.append('<p>掲載されているサービスの利用条件、料金、設備、条件の出典を店舗別に確認できます。</p>')
+    hub.append('<p>各店舗名の横に、選定理由と通常比較店との公式掲載差を記載します。通常比較店は各社1店舗であり、他の全店舗にサービスがない意味ではありません。</p>')
     hub.append('<label for="expansion-query">店舗・サービス検索</label> <input id="expansion-query" type="search" placeholder="例：刺繍、スーツケース、ドッグラン"><p id="expansion-count" aria-live="polite"></p>')
     for brand,stores in groups.items():
         name=stores[0]['chain']
@@ -240,9 +324,8 @@ def generate(out,head,write):
             labels=' '.join(z['label'] for i,z in current(st)); dif=highlighted(st)
             selection='通常比較店' if st['selection']=='ordinary_reference' else '特徴店舗'
             summary_text='・'.join(dif[:5]) if dif else '・'.join(z['label'] for i,z in current(st)[:5])
-            line='<a href="'+target(st)+'">'+E(st['official_name'])+'</a>｜'+E(selection)+'｜'+E(st['fields']['address']['value'])+'｜'+E(summary_text)
-            hub.append('<li class="expansion-result" data-search="'+E(labels)+'">'+line+'</li>')
-            chain.append('<li>'+line+(' <a href="'+E(st['fields']['official_url']['value'])+'">公式店舗ページ</a> ' if not standalone(st) else '')+'</li>')
+            hub.append(directory_item(st['official_name'],target(st),st['fields']['address']['value'],reasons[st['store_id']],cls='expansion-result',search=labels+' '+reasons[st['store_id']]['reason']))
+            chain.append(directory_item(st['official_name'],target(st),st['fields']['address']['value'],reasons[st['store_id']]))
             for i,z in current(st):services[i].append((st,z))
         hub.append('</ul></section>')
         chain.append('</ul></section><section><h2>サービスから店舗を比較</h2><p>選定店舗の公式掲載件数。掲載されていないことは非対応を意味しません。個別条件は各店舗のサービス欄で確認してください。</p>')
