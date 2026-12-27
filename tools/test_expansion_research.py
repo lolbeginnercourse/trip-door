@@ -254,3 +254,18 @@ class ExpansionResearchTests(unittest.TestCase):
    if p['source_id']=='pass17-ad-price':
     self.assertEqual(p['scope'],'provider_policy_not_store_confirmed')
   self.assertEqual(d['cainz:map-asaka']['services']['other_b917f6719320']['conditions']['fee']['status'],'根拠不足')
+ def test_pass18_service_scope_and_calendar(self):
+  d=self.stores
+  s=d['cainz:yoshikawa']['services']['pet_photo_studio']
+  self.assertIn('完全予約制',s['conditions']['reservation']['value'])
+  self.assertIn('1枠1頭',s['conditions']['quantities']['value'])
+  self.assertIn('税区分明記なし',s['conditions']['fee']['value'])
+  self.assertFalse(s['price_examples'])
+  for sid,k,n in [('map-shingu','pass18-cal-828',2500),('map-urawa','pass18-cal-816',2800),('yoshikawa','pass18-cal-956',1000)]:
+   t=d['cainz:'+sid]['services']['other_5f8f64c94be1']
+   self.assertTrue(any(p['source_id']==k and p['yen']==n and p['scope']=='dated_official_announcement' for p in t['price_examples']))
+  for sid in ('map-shinjuku','map-hakata','map-shinsaibashi'):
+   self.assertIn('手数料0円',d['hands:'+sid]['services']['hands_keeper']['conditions']['fee']['value'])
+  self.assertEqual(d['cainz:map-urawa']['services']['pet_self_wash']['conditions']['delivery']['status'],'該当なし')
+  self.assertEqual(d['cainz:map-lect']['services']['pet_grooming']['conditions']['service_hours']['status'],'根拠不足')
+  self.assertEqual(d['kinkos:normal']['services']['other_3cd345752207']['conditions']['delivery']['status'],'該当なし')
