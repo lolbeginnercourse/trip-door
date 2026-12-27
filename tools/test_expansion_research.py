@@ -238,3 +238,19 @@ class ExpansionResearchTests(unittest.TestCase):
   self.assertNotIn('towel_embroidery',d['hands:map-shinsaibashi']['services'])
   self.assertIn('翌日',d['hands:map-normal']['services']['leather_personalization']['conditions']['same_day']['value'])
   self.assertIn('部門別',d['petemo:nagoyanishi']['fields']['opening_hours']['value'])
+ def test_pass17_soil_and_tenant_scope(self):
+  d=self.stores
+  for sid in ('yoshikawa','map-urawa','map-asaka'):
+   t=d['cainz:'+sid]['services']['garden_soil_recycling']
+   self.assertIn('回収料金なし',t['conditions']['fee']['value'])
+   self.assertIn('会員',t['conditions']['eligible_user']['value'])
+   self.assertEqual(t['listing']['source_id'],'pass17-soil')
+  self.assertNotIn('garden_soil_recycling',d['cainz:map-shingu']['services'])
+  self.assertIn('量上限なし',d['cainz:yoshikawa']['services']['garden_soil_recycling']['conditions']['quantities']['value'])
+  self.assertEqual(d['cainz:map-asaka']['services']['garden_soil_recycling']['conditions']['quantities']['status'],'根拠不足')
+  self.assertIn('当日に猫を連れて帰ることは不可',d['cainz:yoshikawa']['services']['cat_adoption_event']['conditions']['same_day']['value'])
+  self.assertEqual(d['cainz:yoshikawa']['services']['co_located_vet']['conditions']['equipment']['scope'],'co_located_facility')
+  for p in d['kinkos:n003']['services']['other_fb0e47d43c0e']['price_examples']:
+   if p['source_id']=='pass17-ad-price':
+    self.assertEqual(p['scope'],'provider_policy_not_store_confirmed')
+  self.assertEqual(d['cainz:map-asaka']['services']['other_b917f6719320']['conditions']['fee']['status'],'根拠不足')
