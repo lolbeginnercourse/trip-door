@@ -14,26 +14,54 @@ class ExpansionResearchTests(unittest.TestCase):
  def tearDownClass(cls):cls.tmp.cleanup()
  def test_cohort_scope(self):
   self.assertEqual(len(self.stores),93)
-  self.assertEqual(len(list(self.out.rglob('*.html'))),444)
-  self.assertEqual(self.manifest['expansion_research_stats'],stats(self.d))
+  self.assertEqual(len(list(self.out.rglob('*.html'))),406)
+  self.assertEqual({k:self.manifest['expansion_research_stats'][k] for k in stats(self.d)},stats(self.d))
+  self.assertEqual(self.manifest['expansion_research_stats']['standalone_pages'],55)
+  self.assertEqual(self.manifest['expansion_research_stats']['consolidated_locations'],38)
   self.assertFalse(self.manifest['approved_pages'])
   self.assertNotIn(HUB,self.manifest['candidate_pages'])
   self.assertIn(HUB,(self.out/'index.html').read_text())
   verify(self.out)
  def test_public_projection(self):
-  from tools.expansion_research import clean_fact,chain_path,CHAIN_COUNTS
+  from tools.expansion_research import clean_fact,chain_path,CHAIN_COUNTS,standalone
   from html.parser import HTMLParser
   self.assertEqual(clean_fact('店舗スタッフが修理相談を受付。実際の作業主体は未確認'),'店舗スタッフが修理相談を受付')
   self.assertEqual(clean_fact('裁断機と作業台（機種別仕様・設置台数は未確認）'),'裁断機と作業台')
+  self.assertIn('素材は指定適合品に限る',clean_fact('画像は別添。素材は指定適合品に限り購入先の条件は未確認'))
   for s in self.stores.values():
+   if not standalone(s):continue
    body=(self.out/path(s)).read_text()
    for word in ('根拠不足','掲載候補','未確認','未確定','未調査'):
     self.assertNotIn(word,body,(s['store_id'],word))
    for k,z in s['services'].items():
     if z['listing']['status']=='掲載確認' and z['listing']['scope']!='dated_official_announcement':
      self.assertIn('id="'+k+'"',body)
-  for k in CHAIN_COUNTS:self.assertTrue((self.out/chain_path(k)).is_file())
+  for k in CHAIN_COUNTS:
+   body=(self.out/chain_path(k)).read_text()
+   for word in ('根拠不足','掲載候補','未確認','未確定','未調査','未検証'):self.assertNotIn(word,body)
   self.assertEqual(stats(self.d)['conditions']['根拠不足'],5573)
+ def test_shared_source_scope_and_coverage(self):
+  from tools.expansion_research import shared_conditions,standalone,chain_path,fingerprint
+  groups,mapping,refs=shared_conditions(self.d)
+  self.assertGreater(len(mapping),3000)
+  for brand,gs in groups.items():
+   body=(self.out/chain_path(brand)).read_text()
+   for anchor,i,ids,rows in gs:
+    self.assertGreaterEqual(len(ids),2)
+    self.assertIn('id="'+anchor+'"',body)
+    for kind,f,fp,obj in rows:
+     self.assertNotIn(obj['scope'],('store_specific','store_specific_official_directory','co_located_facility'))
+     for sid in ids:
+      z=self.stores[sid]['services'][i]
+      self.assertEqual(z['listing']['status'],'掲載確認')
+      if kind=='condition':self.assertEqual(fingerprint(z['conditions'][f]),fp)
+      else:self.assertIn(fp,[fingerprint(p) for p in z['price_examples']])
+      if standalone(self.stores[sid]):self.assertIn(chain_path(brand)+'#'+anchor,(self.out/path(self.stores[sid])).read_text())
+  s=(self.out/path(self.stores['magic:makuhari'])).read_text()
+  self.assertIn('20:00以降は隣接するリアット！で受取りのみ',s)
+  self.assertIn('素材は指定適合品に限る',(self.out/path(self.stores['cainz:map-urawa'])).read_text())
+  self.assertIn('最も早いグループ',(self.out/path(self.stores['minit:2044'])).read_text())
+  self.assertIn('最も遅いグループ',(self.out/path(self.stores['minit:2035'])).read_text())
  def test_ahb_school_and_kitamura_distinct_services(self):
   s=self.stores['cainz:yoshikawa']['services']
   self.assertIn('登園10',s['dog_nursery']['conditions']['service_hours']['value'])
@@ -65,9 +93,16 @@ class ExpansionResearchTests(unittest.TestCase):
   self.assertEqual(self.stores['kinkos:n001']['services']['heat_transfer_self']['price_examples'][0]['yen'],1650)
   self.assertEqual(self.stores['kinkos:n001']['services']['heat_transfer_staff']['price_examples'][0]['yen'],1980)
  def test_linked_individual_pages(self):
+  from tools.expansion_research import standalone,chain_path,loc_anchor,target
+  hub=(self.out/HUB).read_text()
   for s in self.stores.values():
-   p=self.out/path(s);self.assertTrue(p.is_file())
-   self.assertIn('noindex,follow',p.read_text())
+   p=self.out/path(s)
+   if standalone(s):
+    self.assertTrue(p.is_file());self.assertIn('noindex,follow',p.read_text())
+   else:
+    self.assertFalse(p.exists())
+    self.assertIn('id="'+loc_anchor(s)+'"',(self.out/chain_path(s['chain_key'])).read_text())
+   self.assertIn(target(s),hub)
   self.assertFalse((self.out/'data/expansion-research-20261227.json.gz').exists())
 
  def test_special_print_and_adoption_conditions(self):
