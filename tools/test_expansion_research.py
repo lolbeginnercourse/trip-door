@@ -195,3 +195,16 @@ class ExpansionResearchTests(unittest.TestCase):
   self.assertIn('ポリエステル',z['conditions']['carry_in']['value'])
   v=self.stores['cainz:map-asaka']['services']['other_5fb37599f902']
   self.assertEqual(v['conditions']['fee_scope']['scope'],'provider_policy_not_store_confirmed')
+ def test_pass13_local_workshops_and_mobile_store(self):
+  d=self.stores
+  self.assertIn('1000円',d['cainz:map-tomiya']['services']['other_6b88b8a7560d']['conditions']['fee']['value'])
+  self.assertIn('4800円',d['cainz:map-urawa']['services']['other_6b88b8a7560d']['conditions']['fee']['value'])
+  self.assertIn('初回講習5000円',d['cainz:map-lect']['services']['other_6b88b8a7560d']['conditions']['fee']['value'])
+  self.assertIn('LINE',d['cainz:yoshikawa']['services']['cashierless_shop']['conditions']['eligible_user']['value'])
+  self.assertIn('退店可',d['cainz:yoshikawa']['services']['cashierless_shop']['conditions']['purchase_condition']['value'])
+  self.assertIn('17時',d['hands:map-hakata']['services']['smartphone_repair_icracked']['conditions']['service_hours']['value'])
+  self.assertIn('20時',d['hands:map-shinjuku']['services']['smartphone_repair_icracked']['conditions']['service_hours']['value'])
+  self.assertNotIn('smartphone_repair_icracked',d['hands:map-normal']['services'])
+  self.assertEqual(d['petemo:hiroshima']['services']['dog_run_outdoor']['conditions']['service_hours']['status'],'根拠不足')
+  self.assertEqual(d['cainz:map-lect']['services']['pet_grooming']['conditions']['service_hours']['status'],'根拠不足')
+  self.assertEqual(d['cainz:map-urawa']['services']['other_7226ebc1f390']['conditions']['fee']['status'],'根拠不足')
