@@ -168,8 +168,8 @@ const facilitySearch=(()=>{
     'laser-metal':/レーザー|金属|切断|切る|加工/g,
     'laser-no-data':/レーザー|アクリル|切断|切る|加工|データなし|データを持たず|データ無し/g,
     'laser-jan':/レーザー|加工|2027年1月|来年1月|1月/g,
-    'laser-own-self':/レーザー|加工|持込|持込み|持ち込み|持ち込|持参|素材|セルフ|自分で/g,
-    'laser-staff':/レーザー|加工|木材|アクリル|購入|スタッフ|店員|彫刻|切断|予約/g,
+    'laser-own-self':/レーザー加工機|レーザー|加工|持込|持込み|持ち込み|持ち込|持参|素材|セルフ|自分で/g,
+    'laser-staff':/レーザー加工機|レーザー|加工|木材|アクリル|購入|スタッフ|店員|彫刻|切断|予約/g,
     'wood-steel':/木材|木|鋼材|鉄材|両方|同じ店舗|同じ店|切断|カット|加工/g,
     'wood-transport':/木材|木|購入|カット|切断|加工|運び|運ぶ|持ち帰り|持ち帰る|軽トラ|自分で/g,
     'staff-custom':/木材|木|スタッフ|店員|直線以外|曲線加工|曲線|オーダーメイド|加工|相談/g,
@@ -251,7 +251,9 @@ const facilitySearch=(()=>{
     return [...new Set(extra)];
   }
   function label(row,status,extra={}){return {...row,...extra,status,statusLabel:labels[status]||status};}
-  function analyze(entries,raw){
+  const todayJst=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  const paused=(periods,date)=>(periods||[]).some(v=>date>=v.scheduled_suspension_from_jst&&(!v.resume_date_jst||date<v.resume_date_jst));
+  function analyze(entries,raw,asOfJst=todayJst()){
     const q=norm(raw);if(!q)return {hits:[],mode:'empty',message:'店舗名・地域・目的を入力してください。',counts:{}};
     const stores=entries.filter(r=>r.type==='店舗'),purposes=entries.filter(r=>r.type==='目的');
     const exact=stores.filter(r=>norm(r.title)===q || (q.length>=5&&nameNorm(r.title).replace(/店$/,'')===q));
@@ -292,11 +294,13 @@ const facilitySearch=(()=>{
       if(purpose){
         const hits=[],counts={};for(const st of regionStores){
           const outcome=st.outcomes?.[id];if(!outcome)continue;let status=outcome.status;
+          const suspended=paused(outcome.operationalPeriods,asOfJst);
+          if(suspended)status='condition_excluded';
           const baseStatus=status;
           if(extra.length&&status!=='unknown')status='unverified_query';
           counts[status]=(counts[status]||0)+1;
           if(status!=='unknown'){
-            hits.push(label(st,status,{purposeId:id,purposeTitle:purpose.title,purposePath:purpose.path,baseStatus,reason:(extra.length?'元の登録目的の判定：'+(labels[baseStatus]||baseStatus)+'。':'')+(outcome.reason||''),queryExtra:extra}));
+            hits.push(label(st,status,{purposeId:id,purposeTitle:purpose.title,purposePath:purpose.path,baseStatus,reason:(extra.length?'元の登録目的の判定：'+(labels[baseStatus]||baseStatus)+'。':'')+(suspended?'公式の休止告知：2027年1月から休止、再開時期未確認。':outcome.reason||''),queryExtra:extra}));
           }
           const tenant=st.tenantOutcomes?.[id];
           if(tenant){
@@ -320,7 +324,13 @@ const facilitySearch=(()=>{
     if(toolQuery&&!extra.length)extra.push('工具の種類・貸出日数');
     let candidates=regionStores.filter(r=>r.listings?.some(x=>toolQuery?x.id==='tool_rental':clean&&(norm(x.label)===clean||norm(x.label).includes(clean)&&clean.length>=3)));
     if(candidates.length){
-      return {mode:'listing',hits:candidates.map(r=>label(r,extra.length?'unverified_query':'listing_match',{reason:'サービス名称の掲載のみ。条件・受付・料金は確認が必要です。',queryExtra:extra})),counts:{[extra.length?'unverified_query':'listing_match']:candidates.length},message:extra.length?'追加条件を確定できません。名称掲載の調査先のみです。':'名称掲載の調査先。利用条件を判定した結果ではありません。'};
+      const hits=candidates.map(r=>{
+        const matching=r.listings.filter(x=>toolQuery?x.id==='tool_rental':clean&&(norm(x.label)===clean||norm(x.label).includes(clean)&&clean.length>=3));
+        const allPaused=matching.length&&matching.every(x=>paused((r.operationalPeriods||[]).filter(v=>v.service_id===x.id),asOfJst));
+        return label(r,extra.length?'unverified_query':allPaused?'condition_excluded':'listing_match',{reason:allPaused?'公式の休止告知あり。再開時期未確認。':'サービス名称の掲載のみ。条件・受付・料金は確認が必要です。',queryExtra:extra});
+      });
+      const counts={};for(const h of hits)counts[h.status]=(counts[h.status]||0)+1;
+      return {mode:'listing',hits,counts,message:extra.length?'追加条件を確定できません。名称掲載の調査先のみです。':'名称掲載の調査先と公式休止の情報。受付を保証しません。'};
     }
     if(clean&&clean.length>=2){
       const partial=regionStores.filter(r=>nameNorm(r.title).includes(clean) || nameNorm(r.title).replace(/^(?:dcm|コーナン)/,'').includes(clean));

@@ -44,6 +44,19 @@ class SourceProjectionTests(unittest.TestCase):
         self.assertEqual(len(reduced),25)
         for sid in reduced:
             self.assertTrue(any('ワクチン' in f['value'] and f['scope'].startswith(('store_specific_provider','provider_policy_for_verified_store')) for f in alternate[sid]))
+    def test_laser_dated_window_is_explicit_in_public_payload(self):
+        windows=self.p['operational_periods']
+        self.assertEqual(len(windows),1)
+        w=windows[0]
+        self.assertEqual(w['store_id'],'kohnan:331')
+        self.assertEqual(w['service_id'],'laser_processing')
+        self.assertEqual(w['valid_through_jst'],'2026-12-31')
+        self.assertEqual(w['scheduled_suspension_from_jst'],'2027-01-01')
+        self.assertIsNone(w['resume_date_jst'])
+        for mode in ('laser-staff','laser-own-self'):
+            r=next(r for r in self.p['results'] if r['store_id']=='kohnan:331' and r['scenario_id']==mode)
+            self.assertEqual(r['status'],'documented_fit') # dated historic snapshot
+            self.assertEqual(r['routes'][0]['operational_periods'],[w])
     def test_no_api_or_diyclub_dependent_facts(self):
         self.assertEqual(self.stats['api_observations_withheld'],24)
         self.assertEqual(self.stats['api_sources_withheld'],21)

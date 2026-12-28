@@ -183,6 +183,32 @@ def input_override(inputs):
     try:yield
     finally:pa.read=original
 
+def mark_dated_suspensions(p,snap):
+    """Public snapshots retain historical facts and expose explicit validity.
+    A scheduled pause is not permanent closure; no reopening date is inferred.
+    """
+    from datetime import date,timedelta
+    notices={x['store_id']:x for x in snap['stores']}
+    periods={}
+    for st in notices.values():
+        for n in st.get('notice_review',[]):
+            if n.get('kind')!='scheduled_suspension' or not n.get('effective_month'):continue
+            start=date.fromisoformat(n['effective_month']+'-01')
+            period={'store_id':st['store_id'],'service_id':n['service_id'],
+                    'valid_through_jst':(start-timedelta(days=1)).isoformat(),
+                    'scheduled_suspension_from_jst':start.isoformat(),
+                    'resume_date_jst':None,'status_from_suspension':'condition_excluded',
+                    'source_url':st['source_url'],'source_checked_jst':st['source_checked_at'],
+                    'note':'休止開始月から再開時期未確認。休止前の条件は当時の参考情報。'}
+            periods[(st['store_id'],n['service_id'])]=period
+    p['operational_periods']=list(periods.values())
+    for row in p['results']:
+        for route in row['routes']:
+            relevant=[periods[(row['store_id'],s)] for s in route['matched'] if (row['store_id'],s) in periods]
+            if relevant:
+                route['operational_periods']=relevant
+    return len(periods)
+
 def make_projection(snap,ev,detail):
     ev2,d2,stats=project_inputs(ev,detail,snap)
     sc=pa.read('data/purpose-scenarios.json')
@@ -190,6 +216,7 @@ def make_projection(snap,ev,detail):
             'data/purpose-scenarios.json':sc,pa.DETAIL:d2}
     with input_override(inputs):
         p=pa.build()
+        stats['dated_suspension_windows']=mark_dated_suspensions(p,snap)
         original_version=p['data_version']
         p['data_version']=hashlib.sha256(pa.enc({'base':original_version,'public_evidence':ev2,'public_detail':d2,'projection':stats})).hexdigest()
         p['editorial_source_projection']=stats

@@ -674,6 +674,14 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
             tenant_keywords+=' 豊田市 シルバーカー 購入費助成 歩行補助車'
             tenant_summary+=' 自治体制度の協力店（条件集計外）。'
         records.append({'title':st['official_name'],'path':name,'selectionReason':selection[i]['reason'],'selection':selection[i],'address':st['address'],'keywords':st['address']+' '+ ' '.join(v['label'] for v in sdata[i]['listings'].values())+' '+ ' '.join(sc[r['scenario_id']]['definition']['title'] for r in qualified+leads)+tenant_keywords,'summary':summary+tenant_summary,'type':'店舗','storeId':i,'chain':st['chain_key'],'prefecture':st['prefecture'],'prefectureCode':st['prefecture_code'],'municipality':st['municipality'],'listings':[{'id':k,'label':v['label']} for k,v in sdata[i]['listings'].items()],'outcomes':{**{r['scenario_id']:{'status':r['status']} for r in qrows},**question_results[i]},'tenantOutcomes':tenant_purposes[i]})
+        if legal_projection:
+            periods=[v for v in p.get('operational_periods',[]) if v['store_id']==i]
+            if periods:
+                records[-1]['operationalPeriods']=periods
+                for row in qrows:
+                    windows=[v for route in row['routes'] if route['kind']=='primary' and route['status'] in QUALIFIED for v in route.get('operational_periods',[])]
+                    if windows and all(route.get('operational_periods') for route in row['routes'] if route['kind']=='primary' and route['status'] in QUALIFIED):
+                        records[-1]['outcomes'][row['scenario_id']]['operationalPeriods']=windows
         if pr['individual_scope_field_cells']>=4 and len(qualified)>=2:
             if len(stable_local)>=2 and i not in lq.REVIEW_HOLD:candidate_pages.append(name);legacy_quality_stats['retained_independent_candidates']+=1
             else:legacy_quality_stats['held_independent_candidates']+=1
@@ -690,6 +698,8 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
         else:
             counts=info['counts'];summary='選定157店：'+ '、'.join(f'{k} {v}店' for k,v in [('対象料金・受付根拠あり',counts.get('listing_candidate',0)),('条件不一致',counts.get('condition_excluded',0)),('制限・適用確認',counts.get('conditional_restriction',0)),('質問固有の根拠不足',counts.get('unknown',0))])+'。実際の予約・受付は未確認。'
             if counts.get('condition_excluded',0) or counts.get('conditional_restriction',0):candidate_pages.append(name)
+        if legal_projection and i in ('laser-staff','laser-own-self'):
+            summary='2026年12月時点の条件比較。2027年1月からドイト西新井店のセルフ時間貸し・スタッフ加工はともに休止（再開時期未確認）。以下は休止前の条件・料金例。'+summary
         section=a[i]
         if i in sc:
             section,compressed=lq.compact_method_lists(section,stores)

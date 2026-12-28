@@ -396,9 +396,9 @@
       "store-kohnan-85.html",
       "store-kohnan-89.html"
     ],
-    "data_version": "099284450ab9895fab5081143c88bdc9dede6a2f7cb9ca6ee47ac7b0219a2f79",
+    "data_version": "3b085a6db0dee3050602df0de611bc7d63e1d84ccf32e98da52be6d6b3558f3a",
     "source_set_sha256": "272cad913ed1a5bb423217e74edd6809d70770dde8d8a34eb271be91f993d3af",
-    "review_artifact_sha256": "967d7a657d4c2b18009af7c66afade182d3f13ef18027d4c3e6daff514c4e74f",
+    "review_artifact_sha256": "d865c6295a1f0bd2827f69403b4325f21faaf2f54340cd8fabd86d3e8e6d95f5",
     "baseline_sha256": "a5fa9a604dd0a3ae3dee137ab7f17a885dd9c46113d18125702afc53f695159b",
     "plan_sha256": "a337e3bc7fe37a91f8bc20aa7397d75172a51d22b9ea5fbfeb24855e80f4eb47",
     "proposed_withdrawals": [],
@@ -960,7 +960,8 @@
       "new_fact_source": "https://www.hc-kohnan.com/pet_trimming/",
       "new_source_policy": "https://www.hc-kohnan.com/disclaimer/",
       "review_date": "2026-12-28",
-      "note": "旧取得記録を変更しない。商用利用の許諾・全出典審査の完了を意味しない。"
+      "note": "旧取得記録を変更しない。商用利用の許諾・全出典審査の完了を意味しない。",
+      "dated_suspension_windows": 1
     },
     "terms_review": {
       "known_policy_scopes": {
