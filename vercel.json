@@ -1,5 +1,5 @@
 {
-  "buildCommand": "python3 -m tools.build_public",
+  "buildCommand": "python3 -m tools.build_public --expansion --expansion100 --legal-projection",
   "outputDirectory": "dist",
   "redirects": [
     {

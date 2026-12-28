@@ -167,12 +167,16 @@ def regional_html(q,model):
     rows=[]
     for reg in d['prefectures']:
         c=reg['counts'];pos=reg['positive_store_ids']
+        # Regions with no question-specific evidence are retained in JSON,
+        # not repeated as empty search answers on every purpose page.
+        if not any(n for k,n in c.items() if k!='unknown'):continue
         # Exact status denominations in the text so excerpts retain their meaning.
         links=' / '.join(slink(s,model['stores'],q) for s in pos) if pos else '該当する候補を確認できず'
         rows.append('<tr><th scope="row">'+E(reg['region'])+'</th><td>'+str(reg['sample_count'])+'店</td><td>'+
-                    E(status_counts(c,states))+'</td><td>'+links+'</td></tr>')
+                    E('、'.join(states[k]+' '+str(c.get(k,0))+'店' for k in states if c.get(k,0)))+'</td><td>'+links+'</td></tr>')
     caveat='候補は個別条件の根拠がある店舗であり利用保証なし。' if is_primary else '料金・受付の掲載候補は実利用の確認済み店舗ではありません。'
     out='<details><summary>都道府県別の判定内訳・根拠確認先（'+str(len(rows))+'地域）</summary><p>'+E(d['title']+'。'+caveat+'調査対象外地域は判定していません。')+'</p><div class="decision-scroll"><table><caption>'+E(d['title']+'：選定店舗の地域比較')+'</caption><thead><tr><th scope="col">地域</th><th scope="col">選定数</th><th scope="col">判定内訳</th><th scope="col">根拠確認先</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div></details>'
+    if not rows:out='<p>地域別の根拠がある事例は上記の調査範囲と判定データを参照してください。</p>'
     if d['municipalities']:
         out+='<details><summary>同じ市区町村の複数候補（'+str(len(d['municipalities']))+'組）</summary><ul>'+''.join(
           '<li>'+E(r['region'])+'：選定 '+str(r['sample_count'])+'店中 '+str(len(r['positive_store_ids']))+' '+('条件根拠付き候補' if is_primary else '料金・受付案内候補')+'。'+ ' / '.join(slink(s,model['stores'],q) for s in r['positive_store_ids'])+'</li>' for r in d['municipalities'])+'</ul><p>距離・最寄り・同時利用は判定していません。</p></details>'
@@ -247,6 +251,22 @@ def hub_html(model,p,price_groups,page,close):
        '<p><a href="'+DATA+'">条件差・地域別の独自集計（JSON）</a> ／ <a href="facility-search.html">店舗・目的検索</a> ／ <a href="method-current.html">判定方法</a></p>',
        '<h2>任意の2目的を比較</h2><p>2つの目的の判定を同じ選定店舗について比較します。同時利用可否の判定ではありません。</p><form id="decision-form"><label for="decision-a">目的A</label> <select id="decision-a">'+''.join('<option value="'+E(q)+'">'+E(qs[q]['title'])+'</option>' for q in model['purpose_ids'])+'</select> <label for="decision-b">目的B</label> <select id="decision-b">'+''.join('<option value="'+E(q)+'"'+(' selected' if q=='own-wood' else '')+'>'+E(qs[q]['title'])+'</option>' for q in model['purpose_ids'])+'</select> <label for="decision-pref">調査対象地域</label> <select id="decision-pref"><option value="">全選定店舗</option>'+''.join('<option value="'+E(code)+'">'+E(name)+'</option>' for code,name in sorted({(v['prefecture_code'],v['prefecture']) for v in stores.values()}))+'</select> <button>比較する</button></form><div id="decision-result" aria-live="polite"></div><noscript>JavaScriptが無効でも、下の比較結果をご覧いただけます。</noscript><script defer src="facility-decision.js"></script>',
        '<h2>地域別の比較候補</h2><p>都道府県×目的のうち2店以上の条件根拠付き候補がある組 '+str(s['prefecture_comparable_groups'])+'、市区町村×目的で2店以上の組 '+str(s['municipality_comparable_groups'])+'。全店舗を網羅した地域統計ではありません。</p><ul>'+''.join('<li>'+link(q,qs[q]['title'])+'：複数候補地域 '+str(sum(len(r['positive_store_ids'])>=2 for r in qs[q]['prefectures']))+'組</li>' for q in model['purpose_ids'] if any(len(r['positive_store_ids'])>=2 for r in qs[q]['prefectures']))+'</ul>']
+    # Source-level examples for the aggregate guide. Link exact rules and
+    # affected locations, so a machine reader need not infer a condition from
+    # a count or directory link. Do not extend shared policy to an entire chain.
+    from tools.quality_consolidation import source_rules
+    from tools.practical_insights import claim_anchor
+    rules={r['id']:r for r in p['rules']}
+    sources={r['id']:r for r in p['sources']}
+    out=['<section id="decision-source-examples"><h2>条件変更の根拠を確認する例</h2><p>同じ選定店舗に対し、登録目的ごとの一次手段の判定と根拠を示します。掲載時の条件を現在の受付と同一視しません。</p><ul>']
+    for q in ('wood-10','own-wood','drill-2n','drill-4n','workroom-purchased','workroom-own'):
+        rows=[r for r in p['results'] if r['scenario_id']==q and r['status'] in QUALIFIED|{'condition_excluded'}]
+        hit=next((r for r in rows if any(v['kind']=='primary' and v['status']==r['status'] and v.get('rule_ids') for v in r['routes'])),None)
+        if not hit:continue
+        route=next(v for v in hit['routes'] if v['kind']=='primary' and v['status']==hit['status'] and v.get('rule_ids'))
+        sid=hit['store_id'];name=stores[sid]['official_name']
+        out.append('<li><strong>'+E(qs[q]['title'])+'</strong>：<a href="store-'+E(sid.replace(':','-'))+'.html#'+claim_anchor(q)+'">'+E(name)+'</a>、'+E(STATUS[hit['status']])+'。'+source_rules(route,rules,sources)+'</li>')
+    out.append('</ul></section>');content.append(''.join(out))
     categories=defaultdict(list)
     for q,v in qs.items():categories[v['category']].append(q)
     content.append('<h2>利用目的の選択ガイド</h2><p>目的を選ぶと、判定内訳・根拠・地域差・関連する別条件を確認できます。</p><div class="cards">'+''.join(

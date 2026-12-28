@@ -92,3 +92,11 @@ main.v10-main:has(>nav[aria-label="情報ネットワーク"]):not(:has(.ai-answ
 #plan-form select,#wood-price-form select,#fee-form select{max-width:100%;min-width:0}
 
 .purpose code{overflow-wrap:anywhere}
+
+
+/* Store directory: distinguish the reason for inclusion from address and proof. */
+.purpose li.selection-entry {margin:.65rem 0;padding:.65rem .8rem;border-left:3px solid #bd3d32;background:#fff;line-height:1.65;overflow-wrap:anywhere}
+.purpose li.selection-entry small {color:#484848;font-size:.88em}
+.purpose .selection-reason {color:inherit}
+.purpose #store-tree summary {cursor:pointer;font-weight:700;padding:.35rem .2rem}
+@media(max-width:600px){.purpose li.selection-entry{padding:.55rem;line-height:1.65}.purpose #store-tree ul{padding-left:1.1rem}}

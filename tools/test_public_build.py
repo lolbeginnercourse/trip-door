@@ -16,11 +16,51 @@ class PublicBuildTests(unittest.TestCase):
         cls.rows={(r['scenario_id'],r['store_id']):r for r in cls.p['results']}
     @classmethod
     def tearDownClass(cls):cls.temp.cleanup()
+    def _mock_migration_review(self,settings):
+        plan=self.manifest['migration_plan'];removed=sorted(set(plan['baseline']['paths'])-set(settings['approved_paths']))
+        settings['migration_review']={'baseline_sha256':plan['baseline']['sitemap_sha256'],'plan_sha256':plan['plan_sha256'],'approved_paths':settings['approved_paths'],'approved_withdrawals':removed,'reviewed_on':'TEST ONLY','withdrawal_decisions':{p:{'action':'retain_detail_noindex','reason':'TEST ONLY'} for p in removed}}
     def test_full_build_link_and_metadata(self):
         with contextlib.redirect_stdout(io.StringIO()):verify(self.out)
-        self.assertEqual(len(list(self.out.rglob('*.html'))),343)
+        self.assertEqual(len(list(self.out.rglob('*.html'))),343+self.manifest['legacy_shared_stats']['pages']+len(self.manifest['quality_comparison_guides']))
         self.assertEqual(len(self.manifest['approved_pages']),0)
         self.assertFalse((self.out/'sitemap.xml').exists())
+    def test_editorial_consolidation_preserves_scope_and_destinations(self):
+        mapping=self.manifest['quality_consolidations']
+        self.assertEqual(len(mapping),47)
+        self.assertFalse(set(mapping)&set(self.manifest['candidate_pages']))
+        for origin,m in mapping.items():
+            dest,_,anchor=m['target'].partition('#')
+            self.assertTrue((self.out/origin).exists(),origin)
+            self.assertIn('id="primary-comparison"',(self.out/origin).read_text())
+            self.assertIn('href="'+m['target']+'"',(self.out/origin).read_text())
+            self.assertIn('id="'+anchor+'"',(self.out/dest).read_text())
+            self.assertIn(dest,self.manifest['candidate_pages'])
+        for path,stats in self.manifest['quality_comparison_stats'].items():
+            self.assertGreaterEqual(stats['local_examples'],stats['locations'])
+    def test_shared_scope_and_dated_quality(self):
+        from tools.legacy_shared import LegacyShared,shared_key
+        from tools.build_public import DETAIL_SCOPES
+        self.assertGreater(self.manifest['legacy_shared_stats']['repeated_observations_omitted'],22000)
+        self.assertEqual(len(list(self.out.glob('legacy-common-*.html'))),self.manifest['legacy_shared_stats']['pages'])
+        self.assertFalse(any(x.startswith('legacy-common-') for x in self.manifest['candidate_pages']))
+        self.assertNotIn('purpose-drill-4n.html',self.manifest['candidate_pages'])
+        self.assertIn('duration-comparison',(self.out/'purpose-drill-2n.html').read_text())
+        self.assertNotIn('質問固有の根拠不足の店舗',(self.out/'purpose-hotel-8-nights.html').read_text())
+        self.assertIn('pit-route-comparison',(self.out/'purpose-tire-general.html').read_text())
+        self.assertIn('port-capacity-comparison',(self.out/'purpose-bicycle-share.html').read_text())
+        from tools.legacy_quality import compact_method_lists,REVIEW_HOLD
+        from tools.build_public import SECTION,IDS
+        source=(ROOT/'facility-purpose-analysis.html').read_text()
+        for m in SECTION.finditer(source):
+            if m[1] not in self.p['scenarios']:continue
+            compact,stats=compact_method_lists(m[0],self.p['stores'])
+            old_ids=set(IDS.findall(m[0]));new_ids=set(IDS.findall(compact))
+            self.assertTrue(old_ids<=new_ids,m[1])
+            pat=r'facility-purpose-store-matrix.html#([^"<>]+)'
+            self.assertTrue(set(re.findall(pat,m[0]))<=set(re.findall(pat,compact)),m[1])
+        self.assertFalse({storefile(sid) for sid in REVIEW_HOLD}&set(self.manifest['candidate_pages']))
+
+
     def test_editorial_scope_is_consistent_across_public_artifacts(self):
         import csv
         from tools.condition_gap_queue import summarize
@@ -79,6 +119,12 @@ class PublicBuildTests(unittest.TestCase):
                 publication_release(target,self.manifest,missing)
             with self.assertRaises(ValueError):
                 publication_release(target,self.manifest,dict(settings,approved_data_version='obsolete'))
+            with self.assertRaisesRegex(ValueError,'Delivery confirmation'):
+                publication_release(target,self.manifest,settings)
+            settings['contact_delivery_verification']={'address':settings['correction_contact_url'],'status':'confirmed_received','verified_on':'TEST ONLY'}
+            with self.assertRaisesRegex(ValueError,'Index migration review missing'):
+                publication_release(target,self.manifest,settings)
+            self._mock_migration_review(settings)
             approved=publication_release(target,self.manifest,settings)
             self.assertEqual(approved['mode'],'approved_indexing')
             self.assertEqual(set(approved['approved_pages']),set(settings['approved_paths']))
@@ -86,7 +132,7 @@ class PublicBuildTests(unittest.TestCase):
             urls={x.text for x in ET.parse(target/'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
             self.assertIn(DOMAIN,urls)
             urls_meta={x.find('s:loc',{'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}).text:x.findtext('s:lastmod',namespaces={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}) for x in ET.parse(target/'sitemap.xml').getroot()}
-            self.assertEqual(urls_meta[DOMAIN],'2026-12-27')
+            self.assertEqual(urls_meta[DOMAIN],'2026-12-28')
             self.assertNotIn(DOMAIN+'facility-history.html',urls)
             self.assertIn('https://example.test/contact',(target/'operator.html').read_text())
             self.assertNotIn('お問い合わせフォームは準備中です。',(target/'operator.html').read_text())
@@ -107,11 +153,32 @@ class PublicBuildTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'exact reviewed artifact'):
                 publication_release(target,self.manifest,bad)
             self.assertFalse((target/'sitemap.xml').exists())
-            approved=publication_release(target,self.manifest,settings)
+            # The existing recorded production approval is bound to an older
+            # artifact. New selection reasons and links must invalidate it.
+            with self.assertRaisesRegex(ValueError,'exact reviewed artifact'):
+                publication_release(target,self.manifest,settings)
+            self.assertFalse((target/'sitemap.xml').exists())
+            # A hypothetical new decision is constructed solely inside this
+            # temporary test fixture. Never write it to the actual settings.
+            fixture=deepcopy(settings)
+            fixture['operator_release_decision']['review_artifact_sha256']=self.manifest['source_rights_inventory']['review_artifact_sha256']
+            fixture['operator_release_decision']['source_set_sha256']=self.manifest['source_rights_inventory']['source_set_sha256']
+            # The old 173 URL selection includes pages that no longer meet the
+            # tightened independence gate. A fresh artifact hash does not grant
+            # authority to approve a held page.
+            allowed=set(self.manifest['candidate_pages'])|RELEASE_FOUNDATIONS
+            self.assertTrue(set(fixture['approved_paths'])-allowed)
+            with self.assertRaisesRegex(ValueError,'reviewed candidate pages only'):
+                publication_release(target,self.manifest,fixture)
+            fixture['approved_paths']=sorted(set(fixture['approved_paths'])&allowed)
+            fixture['operator_release_decision']['approved_paths']=fixture['approved_paths']
+            fixture['contact_delivery_verification']={'address':fixture['correction_contact_url'],'status':'confirmed_received','verified_on':'TEST ONLY'}
+            self._mock_migration_review(fixture)
+            approved=publication_release(target,self.manifest,fixture)
             self.assertEqual(approved['release_basis'],'explicit_operator_deployment_instruction')
             self.assertFalse(approved['source_rights_review_completed'])
             self.assertFalse(approved['policies_review_completed'])
-            self.assertEqual(set(approved['approved_pages']),set(settings['approved_paths']))
+            self.assertEqual(set(approved['approved_pages']),set(fixture['approved_paths']))
             self.assertTrue(approved['advisories'])
             self.assertIn('正式なデータ利用条件は承認待ちです',(target/'operator.html').read_text())
             self.assertIn('正式なポリシーとしての承認',(target/'privacy.html').read_text())
@@ -220,7 +287,7 @@ class PublicBuildTests(unittest.TestCase):
         self.assertNotIn('datePublished',o)
         for f in ('store-dcm-02_4507.html','purpose-tire-carry15.html'):
             web=next(n for m in JSONLD.finditer((self.out/f).read_text()) for n in json.loads(m[2]).get('@graph',[]) if n.get('@type')=='WebPage')
-            self.assertEqual(web['dateModified'],'2026-12-27')
+            self.assertEqual(web['dateModified'],'2026-12-28')
     def test_privacy_notice_does_not_claim_approved_contact(self):
         privacy=(self.out/'privacy.html').read_text()
         self.assertIn('正式なポリシーとしての承認',privacy)
