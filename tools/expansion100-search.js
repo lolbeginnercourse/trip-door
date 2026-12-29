@@ -243,6 +243,8 @@ const input=doc.getElementById('exp100-q'),list=doc.getElementById('exp100-resul
 const regionSelect=doc.getElementById('exp100-region'),purposeSelect=doc.getElementById('exp100-purpose');
 let promise,current=null,offset=0,seq=0;
 function render(){
+ const sources=doc.getElementById('result-sources'),refs=new Map();
+ if(sources){sources.replaceChildren();sources.hidden=true}
  list.replaceChildren();if(!current)return;
  for(const h of current.hits.slice(offset,offset+20)){
   const r=h.r,t=h.t,li=doc.createElement('li'),a=doc.createElement('a'),p=doc.createElement('p'),b=doc.createElement('strong');
@@ -255,7 +257,14 @@ function render(){
   if(t&&t.hint){const evid=h.criteria.map(c=>t.conditionEvidence?.[c]).filter(Boolean);
    const visible=evid.length?evid:[{value:t.hint,url:t.source}];
    for(const item of visible){const detail=doc.createElement('p');detail.textContent=item.value;
-   if(item.url){const src=doc.createElement('a');src.href=item.url;src.rel='nofollow';src.textContent=' 根拠';detail.append(src)}
+   if(item.url && sources){
+    if(!refs.has(item.url)){
+     const id='検索'+(refs.size+1),src=doc.createElement('a'),line=doc.createElement('p');
+     refs.set(item.url,id);src.href=item.url;src.rel='nofollow';
+     src.textContent='['+id+'] '+a.textContent+'の参照元';line.append(src);sources.append(line);sources.hidden=false;
+    }
+    const mark=doc.createElement('sup');mark.textContent='['+refs.get(item.url)+']';detail.append(mark);
+   }
    li.append(detail);}
   }
   for(const option of h.extra||[]){const a=doc.createElement('a');a.href=option.path;a.textContent='別の指定サービス：'+option.label;li.append(a,doc.createElement('br'));}

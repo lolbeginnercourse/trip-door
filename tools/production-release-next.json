@@ -1211,9 +1211,9 @@
   },
   "operator_release_decision": {
     "kind": "explicit_operator_deployment_instruction",
-    "requested_on": "2026-12-28",
-    "request": "ユーザーの「デプロイして」による文言修正版の本番反映承認",
-    "review_artifact_sha256": "d71aa6259161acd03a815aeb594959e7bb1baf517649e4baa2991a20ac36d276",
+    "requested_on": "2026-12-29",
+    "request": "全ページの出典リンクを下部に集約した版をデプロイしてとの指示",
+    "review_artifact_sha256": "9cc138337559c6c7366c1007eb35c8cd38b0fad03f600e235a28834c5fe0d3dc",
     "source_set_sha256": "272cad913ed1a5bb423217e74edd6809d70770dde8d8a34eb271be91f993d3af",
     "data_version": "3b085a6db0dee3050602df0de611bc7d63e1d84ccf32e98da52be6d6b3558f3a",
     "approved_paths": [

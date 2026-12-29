@@ -998,6 +998,9 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
     from tools.editorial_fact_rewrite import audit_public_voices
     manifest['editorial_legacy_rewrites']=legacy_editorial_changes
     manifest['editorial_voice_audit']=audit_public_voices(out)
+    from tools.page_sources import collect_sources
+    for path in out.rglob('*.html'):
+        collect_sources(path)
     manifest['source_rights_inventory']=rights_inventory(out)
     if legal_projection:
         from tools.public_source_projection import terms_review
