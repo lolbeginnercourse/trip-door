@@ -258,6 +258,7 @@ def configure_public_contact(out,settings):
     for name in ('index.html','method.html','method-current.html'):
         f=out/name;body=f.read_text()
         body=body.replace('お問い合わせフォーム・正式なデータ利用条件は準備中です。','訂正・お問い合わせは運営者情報に掲載しました。正式なデータ利用条件は承認待ちです。')
+        body=body.replace('を掲載し、<a href="operator.html#contact">お問い合わせ窓口</a>は準備中です。','と<a href="operator.html#contact">お問い合わせ窓口</a>は運営者情報に掲載しています。')
         body=body.replace('お問い合わせ窓口は準備中です。','お問い合わせ窓口は運営者情報に掲載しています。')
         body=body.replace('正式な訂正窓口、データ利用条件、プライバシーポリシーの承認は設定待ちです。','訂正窓口は運営者情報に掲載しました。正式なデータ利用条件・プライバシーポリシーの承認は設定待ちです。')
         f.write_text(body)
@@ -342,8 +343,8 @@ def publication_release(out,manifest,settings):
     for name in ('index.html','method.html','method-current.html'):
         path=out/name;body=path.read_text()
         body=body.replace('訂正窓口は運営者情報に掲載しました。正式なデータ利用条件・プライバシーポリシーの承認は設定待ちです。検索公開承認まで全ページをnoindexに維持しています。',
-            ('公開対象のページのみ検索登録を許可しています。旧版と対象外ページはnoindexのままです。検索登録・AI引用は保証されません。' if strict_review else
-             '訂正窓口は運営者情報に掲載しています。正式なデータ利用条件・プライバシーポリシーの確認は継続中です。運営者の公開指定により、対象ページのみ検索登録を許可しています。対象外ページと旧版はnoindexです。検索登録・AI引用は保証されません。'))
+            ('訂正のご連絡先とデータの利用条件は運営者情報をご覧ください。' if strict_review else
+             '訂正窓口は運営者情報に掲載しています。正式なデータ利用条件・プライバシーポリシーの確認は継続中です。'))
         if strict_review:body=body.replace('正式なデータ利用条件は承認待ちです。','データ利用条件は運営者情報をご確認ください。')
         path.write_text(body)
     for path in approved:
@@ -816,10 +817,11 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
             archive.append((relative,strip_tags(re.search(r'<title>(.*?)</title>',body,re.S).group(1))))
             body=archive_banner(body,relative,snap)
         # Internal unexecuted benchmark is deliberately not a public download.
-        body=re.sub(r'<a\b[^>]*href="(?:\.\./)?data/citation-benchmark\.csv"[^>]*>(.*?)</a>',r'\1（内部評価用、AI検索実測未実施）',body,flags=re.S)
+        body=re.sub(r'<a\b[^>]*href="(?:\.\./)?data/citation-benchmark\.csv"[^>]*>(.*?)</a>','',body,flags=re.S)
+        body=body.replace('href="facility-listing-snapshot.html">店舗掲載情報の再集計','href="facility-listing-snapshot.html">店舗別のサービス掲載状況').replace('href="kohnan-review.html">コーナン追加調査','href="kohnan-review.html">コーナンの店舗別サービス')
         if relative=='index.html':
-            body=body.replace('<form class="searchform" id="search-form" role="search">','<form class="searchform" action="facility-search.html" method="get" id="primary-facility-search" role="search" aria-label="全店舗・目的検索"><input name="q" type="search" aria-label="店舗・地域・利用目的を検索" placeholder="例：大阪市で猫を1泊預けたい" required><button class="primary" type="submit">店舗・条件検索</button></form><p>6テーマの旧版サービス比較を絞り込む場合は下の検索をご利用ください。</p><form class="searchform" id="search-form" role="search" aria-label="6テーマの旧版比較検索">')
-            body=body.replace('調査データ / DEMO','店舗・目的データ / 評価基準日 2026-12-26').replace('<span class="big">06</span><p class="small">比較テーマ','<span class="big">'+str(len(stores))+'</span><p class="small">選定店舗').replace('<span class="big">29</span><p class="small">比較行（重複除外）','<span class="big">'+str(len(sc)+len(qs))+'</span><p class="small">目的・個別条件').replace('該当するテーマがありません。デモは6テーマのみです。','旧版6テーマ内では一致しません。<a href="facility-search.html">全店舗・目的検索</a>もご確認ください。')
+            body=body.replace('<form class="searchform" id="search-form" role="search">','<form class="searchform" action="facility-search.html" method="get" id="primary-facility-search" role="search" aria-label="全店舗・目的検索"><input name="q" type="search" aria-label="店舗・地域・利用目的を検索" placeholder="例：大阪市で猫を1泊預けたい" required><button class="primary" type="submit">店舗・条件検索</button></form><p>下の検索では、加工・制作・データ化の6テーマを絞り込めます（2026年12月20日時点）。</p><form class="searchform" id="search-form" role="search" aria-label="加工・制作・データ化の6テーマを検索">')
+            body=body.replace('調査データ / DEMO','店舗・目的データ / 評価基準日 2026-12-26').replace('<span class="big">06</span><p class="small">比較テーマ','<span class="big">'+str(len(stores))+'</span><p class="small">選定店舗').replace('<span class="big">29</span><p class="small">比較行（重複除外）','<span class="big">'+str(len(sc)+len(qs))+'</span><p class="small">目的・個別条件').replace('該当するテーマがありません。デモは6テーマのみです。','6テーマの中に該当するものがありません。<a href="facility-search.html">全店舗・目的検索</a>もご確認ください。')
             body=body.replace('href="method.html">調査対象・出典・確認日を見る','href="method-current.html">調査対象・出典・確認日を見る')
             body=body.replace('</h1>','</h1><p><a href="facility-decision-insights.html">条件変更・複数目的比較</a> ／ <a href="facility-practical-insights.html">代替手段・3目的以上・料金の判断ガイド</a> ／ <a href="facility-holiday-hours-2026-2027.html">年末年始の掲載営業時間（指定日）</a> ／ <a href="facility-price-label-comparison.html">地域の公開料金区分比較</a> ／ <a href="facility-search.html">店舗・利用目的・地域から検索（157店）</a> ／ <a href="facility-search.html#store-tree">店舗の特徴・選定理由一覧</a> ／ <a href="method-current.html">現在の調査方法・注意事項</a></p>',1)
         if relative=='method.html':
@@ -833,7 +835,7 @@ def build(out,settings_override=None,include_expansion=False,include_expansion10
         write(out,relative,head(body,relative,archive=old))
     history=page('店舗分析の旧版・履歴')+['<p>ここは比較履歴のみ。最新の店舗利用条件は<a href="facility-purpose-analysis.html">現在の比較</a>へ。</p><ul>'+''.join('<li><a href="'+E(n)+'">'+E(t)+'</a></li>' for n,t in archive)+'</ul>']
     write(out,'facility-history.html',head(close(history),'facility-history.html'))
-    method=page('調査方法・データの範囲と限界')+['<p>この版の評価基準日は2026年12月26日です。公開公式情報に基づく選定157店舗（DCM43、コーナン114）の比較記録であり、個々の根拠の取得日・適用日は別途記録しています。特徴店舗として選定された記録集合で、全店抽出や無作為標本ではありません。全国の割合・最寄り・唯一性・予約成立を示しません。</p><h2>判定の区別</h2><p>店舗固有条件、チェーン共通条件、掲載のみ、条件不一致、根拠不足を区別します。掲載のみは調査先で、条件が合う比較候補ではありません。根拠を確定できなかった一部条件は編集上の掲載対象から除外し、確認済み・利用不可とはみなしません。掲載対象外の欄数は店舗別と運営者情報の集計に明示しています。地域の候補順は根拠・同市区町村を優先し、距離は計算していません。</p><h2>検証と更新</h2><p>確認日と適用日を区別します。特別営業時間は取得週の記録で翌週へ転用せず、日付を越えた情報は公式で確認してください。受入・料金・営業時間は訪問前に提供者へ確認。根拠不足は利用不可ではありません。自動リンク・判定検証と実際のAI引用は別で、後者は未実施です。</p><h2>公開準備</h2><p>運営・編集責任者は山田亜紀です。<a href="operator.html">運営者情報と編集方針</a>を掲載しています。<a href="privacy.html">現行サイトのプライバシー説明</a>を掲載しています。<a href="operator.html#data-use">データ参照上の注意</a>を掲載しています。正式な訂正窓口、データ利用条件、プライバシーポリシーの承認は設定待ちです。検索公開承認まで全ページをnoindexに維持しています。</p><p><a href="facility-listing-snapshot.html">根拠データ</a> ／ <a href="data/evidence-slices.json">店舗・目的別JSON一覧</a> ／ <a href="facility-history.html">旧版履歴</a></p>']
+    method=page('調査方法・データの範囲と限界')+['<p>この版の評価基準日は2026年12月26日です。公開公式情報に基づく選定157店舗（DCM43、コーナン114）の比較記録であり、個々の根拠の取得日・適用日は別途記録しています。特徴店舗として選定された記録集合で、全店抽出や無作為標本ではありません。全国の割合・最寄り・唯一性・予約成立を示しません。</p><h2>判定の区別</h2><p>店舗固有条件、チェーン共通条件、掲載のみ、条件不一致、根拠不足を区別します。掲載のみは調査先で、条件が合う比較候補ではありません。根拠を確定できなかった一部条件は編集上の掲載対象から除外し、確認済み・利用不可とはみなしません。掲載対象外の欄数は店舗別と運営者情報の集計に明示しています。地域の候補順は根拠・同市区町村を優先し、距離は計算していません。</p><h2>検証と更新</h2><p>確認日と適用日を区別します。特別営業時間は取得週の記録で翌週へ転用せず、日付を越えた情報は公式で確認してください。受入・料金・営業時間は訪問前に提供者へ確認。根拠不足は利用不可ではありません。</p><h2>運営者とお問い合わせ</h2><p>運営・編集責任者は山田亜紀です。<a href="operator.html">運営者情報と編集方針</a>を掲載しています。<a href="privacy.html">現行サイトのプライバシー説明</a>を掲載しています。<a href="operator.html#data-use">データ参照上の注意</a>を掲載しています。正式な訂正窓口、データ利用条件、プライバシーポリシーの承認は設定待ちです。検索公開承認まで全ページをnoindexに維持しています。</p><p><a href="facility-listing-snapshot.html">根拠データ</a> ／ <a href="data/evidence-slices.json">店舗・目的別JSON一覧</a> ／ <a href="facility-history.html">旧版履歴</a></p>']
     method.append('<h2>独自分析と出典の区別</h2><p>当サイトは公式URL、確認日、対象範囲を根拠に独自の利用条件・地域別比較を整理します。公式資料の全文・画像・原表・調査用取得記録を再配布する方針ではありません。必要な引用は引用部分と独自分析を区別し、出所・必要性・利用条件を確認します。情報源の規約と法令上の引用要件は別々に確認します。</p>')
     method.append('<h2>条件差と複数目的の独自分析</h2><p>同じ選定店舗の目的別判定を比較し、明示不一致と根拠不足・掲載のみを区別します。複数目的の候補の交差は、同日・同時利用や同一窓口での受付を意味しません。地域別は選定範囲に限定します。<a href="facility-decision-insights.html">比較ページ</a>。</p>')
     method.append('<h2>各判定・個店条件の参照リンク</h2><p>店舗ごとに目的・質問別の判定リンクと個店範囲の根拠欄へのリンクを用意しています。判定・出典・確認日・適用範囲を一緒に参照してください。<a href="facility-practical-insights.html">別手段・複数目的・料金の判断ガイド</a>も同一の既存記録に基づきます。</p>')

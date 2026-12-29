@@ -80,7 +80,7 @@ def inventory(out):
         rows[host]={'url_count':len(values),'url_set_sha256':digest(values),'urls':values,
                     'policy_url':policy,'review_note':note,'review_status':'unreviewed'}
     # Bind even a changed page/record using identical sources to a new review.
-    files={str(p.relative_to(out)):hashlib.sha256(p.read_bytes()).hexdigest()
+    files={p.relative_to(out).as_posix():hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
            for p in sorted(out.rglob('*')) if p.is_file()}
     return {'schema':'source-rights-inventory-1','host_count':len(rows),
             'url_count':sum(r['url_count'] for r in rows.values()),
